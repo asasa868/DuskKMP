@@ -1,0 +1,12 @@
+.gradle/
+**/build/
+.kotlin/
+.idea/
+.DS_Store
+.env.local
+local.properties
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.claude/settings.json
+.claude/workflow/environment.md
