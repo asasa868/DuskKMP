@@ -56,7 +56,7 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 | Desktop | Kotlin/JVM 11 字节码 | Windows 分发包实际启动与初始、加载、成功、失败、重试、取消交互通过；核心 11 项与示例 3 项 JVM 测试通过 |
 | Web | Kotlin/WasmGC 浏览器 | Windows 打包机 Wasm 开发构建、14 项浏览器测试及完整交互通过；不提供 JS 回退 |
 
-Desktop 的 macOS 与 Linux 运行、各 Android 与 iOS 系统版本兼容性尚未完整验证；CI 配置已包含可执行的检查，但未远端运行。WasmGC 浏览器支持以浏览器实际实现为准。
+Desktop 的 macOS 与 Linux 运行、各 Android 与 iOS 系统版本兼容性尚未完整验证；CI 已在远端执行，具体检查结果以对应提交的 GitHub Actions 为准。iOS 应用交互与最终验收仍暂停。WasmGC 浏览器支持以浏览器实际实现为准。
 
 ## 维护库
 
