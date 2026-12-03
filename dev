@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+cd "$ROOT_DIR"
+
+fail() {
+    echo "错误：$1" >&2
+    exit 2
+}
+
+require_command() {
+    command -v "$1" >/dev/null 2>&1 || fail "缺少命令 $1；请按 README 对应平台安装官方工具链。"
+}
+
+require_java() {
+    require_command java
+    local version major
+    version="$(java -version 2>&1 | awk -F'"' '/version/ { print $2; exit }')"
+    major="${version%%.*}"
+    [[ "$major" =~ ^[0-9]+$ ]] && (( major >= 21 )) || fail "需要 JDK 21 或更新版本，当前识别到：${version:-未知}"
+    [[ -x ./gradlew ]] || fail "Gradle Wrapper 不存在或不可执行；请运行 README 中的 Wrapper 校验步骤。"
+}
+
+select_android_device() {
+    require_command adb
+    local devices count
+    devices="$(adb devices | awk 'NR > 1 && $2 == "device" { print $1 }')"
+    if [[ -n "${ANDROID_SERIAL:-}" ]]; then
+        grep -Fxq "$ANDROID_SERIAL" <<< "$devices" || fail "ANDROID_SERIAL=$ANDROID_SERIAL 不在已授权设备列表中。"
+        echo "$ANDROID_SERIAL"
+        return
+    fi
+    count="$(awk 'NF { n++ } END { print n+0 }' <<< "$devices")"
+    (( count == 1 )) || fail "需要恰好一台已授权 Android 设备；当前数量为 $count。设置 ANDROID_SERIAL 可指定设备。"
+    echo "$devices"
+}
+
+case "${1:-}" in
+    desktop)
+        require_java
+        exec ./gradlew :desktopApp:run
+        ;;
+    web)
+        require_java
+        require_command node
+        node -e 'if (Number(process.versions.node.split(".")[0]) < 20) process.exit(1)' || fail "Web 开发需要 Node.js 20 或更新版本。"
+        exec ./gradlew :composeApp:wasmJsBrowserDevelopmentRun
+        ;;
+    android)
+        require_java
+        device="$(select_android_device)"
+        ANDROID_SERIAL="$device" ./gradlew :androidApp:installDebug
+        adb -s "$device" shell am start -n io.github.asasa868.dusk.samples.android/.MainActivity
+        pid="$(adb -s "$device" shell pidof -s io.github.asasa868.dusk.samples.android | awk '{print $1}')"
+        [[ -n "$pid" ]] || fail "应用已安装，但未能读取运行进程。"
+        exec adb -s "$device" logcat --pid="$pid"
+        ;;
+    ios)
+        require_java
+        require_command xcodebuild
+        require_command xcrun
+        simulator_id="${SIMULATOR_UDID:-$(xcrun simctl list devices available --json | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next((device["udid"] for group,devices in data["devices"].items() if "iOS" in group for device in devices if device["isAvailable"] and "iPhone" in device["name"]), ""))')}"
+        [[ -n "$simulator_id" ]] || fail "没有可用的 iPhone 模拟器；安装 iOS Simulator Runtime 后重试，或设置 SIMULATOR_UDID。"
+        xcodebuild -project samples/iosApp/iosApp.xcodeproj -scheme DuskKMPiOS -destination "platform=iOS Simulator,id=$simulator_id" -derivedDataPath "$ROOT_DIR/build/ios-derived" build
+        booted="$(xcrun simctl list devices booted | awk -v id="$simulator_id" 'index($0,id) { found=1 } END { print found+0 }')"
+        if [[ "$booted" == 0 ]]; then
+            xcrun simctl boot "$simulator_id"
+            xcrun simctl bootstatus "$simulator_id" -b
+            stop_simulator=1
+        else
+            stop_simulator=0
+        fi
+        cleanup() {
+            if [[ "${stop_simulator:-0}" == 1 ]]; then xcrun simctl shutdown "$simulator_id"; fi
+        }
+        trap cleanup EXIT
+        xcrun simctl install "$simulator_id" "$ROOT_DIR/build/ios-derived/Build/Products/Debug-iphonesimulator/DuskKMPiOS.app"
+        xcrun simctl launch "$simulator_id" io.github.asasa868.dusk.samples.ios
+        log stream --style compact --level info --predicate 'process == "DuskKMPiOS"'
+        ;;
+    -h|--help|help)
+        echo '用法：./dev desktop|web|android|ios'
+        ;;
+    *)
+        echo '用法：./dev desktop|web|android|ios' >&2
+        exit 2
+        ;;
+esac
