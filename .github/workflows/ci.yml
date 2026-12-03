@@ -33,6 +33,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: 运行 Android 主机测试并构建应用
         run: ./gradlew :dusk-core:testAndroidHostTest :dusk-compose:testAndroidHostTest :composeApp:testAndroidHostTest :androidApp:assembleDebug
 
