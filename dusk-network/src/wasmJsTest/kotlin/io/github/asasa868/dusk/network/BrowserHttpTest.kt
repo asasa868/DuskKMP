@@ -73,12 +73,40 @@ class BrowserHttpTest {
             }))
         }
         val network = runtime.service(Network.key)
+        var completedRequests = 0
         try {
-            repeat(100) { index -> assertEquals("demo", network.get("/v1/profiles/demo", TestProfile.serializer(), "browser-hundred-" + index).id) }
-            assertEquals(0, network.activeRequests)
-        } finally { runtime.close() }
-        assertTrue(captured!!.coroutineContext[Job]!!.isCompleted)
-        assertTrue(captured!!.engine.coroutineContext[Job]!!.isCompleted)
+            repeat(100) { index ->
+                try {
+                    assertEquals("demo", network.get("/v1/profiles/demo", TestProfile.serializer(), "browser-hundred-" + index).id)
+                    completedRequests++
+                } catch (error: Throwable) {
+                    println("BROWSER_HTTP_100_REQUEST_FAILURE index=" + index + " completed=" + completedRequests +
+                        " activeRequests=" + network.activeRequests + " error=" + error.stackTraceToString())
+                    throw error
+                }
+            }
+            assertEquals(0, network.activeRequests,
+                "百次成功响应后仍有在途登记：completedRequests=" + completedRequests + " activeRequests=" + network.activeRequests)
+        } finally {
+            try {
+                runtime.close()
+            } catch (error: Throwable) {
+                println("BROWSER_HTTP_100_CLOSE_FAILURE completed=" + completedRequests +
+                    " activeRequests=" + network.activeRequests +
+                    " clientJobCompleted=" + captured?.coroutineContext?.get(Job)?.isCompleted +
+                    " engineJobCompleted=" + captured?.engine?.coroutineContext?.get(Job)?.isCompleted +
+                    " error=" + error.stackTraceToString())
+                throw error
+            }
+        }
+        val clientJob = captured!!.coroutineContext[Job]!!
+        val engineJob = captured!!.engine.coroutineContext[Job]!!
+        println("BROWSER_HTTP_100_CLOSE_STATE completed=" + completedRequests +
+            " activeRequests=" + network.activeRequests + " clientJobCompleted=" + clientJob.isCompleted +
+            " engineJobCompleted=" + engineJob.isCompleted)
+        assertEquals(0, network.activeRequests, "关闭返回后仍有已登记请求")
+        assertTrue(clientJob.isCompleted, "关闭返回后自建客户端任务尚未完成")
+        assertTrue(engineJob.isCompleted, "关闭返回后自建引擎任务尚未完成")
         assertFailsWith<DuskLifecycleException> { network.get("/v1/profiles/demo", TestProfile.serializer()) }
     }
 

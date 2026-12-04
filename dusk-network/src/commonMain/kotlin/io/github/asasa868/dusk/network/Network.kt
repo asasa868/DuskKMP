@@ -34,6 +34,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.sync.Mutex
@@ -230,6 +231,7 @@ public class DuskNetwork internal constructor(
                     }
                     withTimeout(closeTimeoutMillis) {
                         jobs.joinAll()
+                        lease.first { it.jobs.isEmpty() }
                         if (configuration.client == null) {
                             client.coroutineContext[Job]?.join()
                             client.engine.coroutineContext[Job]?.join()
