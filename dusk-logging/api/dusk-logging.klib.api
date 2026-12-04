@@ -1,0 +1,113 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-logging>
+final enum class io.github.asasa868.dusk.logging/LogLevel : kotlin/Enum<io.github.asasa868.dusk.logging/LogLevel> { // io.github.asasa868.dusk.logging/LogLevel|null[0]
+    enum entry DEBUG // io.github.asasa868.dusk.logging/LogLevel.DEBUG|null[0]
+    enum entry ERROR // io.github.asasa868.dusk.logging/LogLevel.ERROR|null[0]
+    enum entry INFO // io.github.asasa868.dusk.logging/LogLevel.INFO|null[0]
+    enum entry WARN // io.github.asasa868.dusk.logging/LogLevel.WARN|null[0]
+
+    final val entries // io.github.asasa868.dusk.logging/LogLevel.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.logging/LogLevel> // io.github.asasa868.dusk.logging/LogLevel.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.logging/LogLevel // io.github.asasa868.dusk.logging/LogLevel.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.logging/LogLevel> // io.github.asasa868.dusk.logging/LogLevel.values|values#static(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.logging/LogSink : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.logging/LogSink|null[0]
+    abstract fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging/LogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/BrowserConsoleLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging/BrowserConsoleLogSink|null[0]
+    constructor <init>() // io.github.asasa868.dusk.logging/BrowserConsoleLogSink.<init>|<init>(){}[0]
+
+    final fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging/BrowserConsoleLogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging/BrowserConsoleLogSink.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/ConsoleLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging/ConsoleLogSink|null[0]
+    constructor <init>() // io.github.asasa868.dusk.logging/ConsoleLogSink.<init>|<init>(){}[0]
+
+    final fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging/ConsoleLogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging/ConsoleLogSink.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/DuskLogger : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.logging/DuskLogger|null[0]
+    final fun diagnostic(io.github.asasa868.dusk.core/DuskDiagnostic, kotlin/Throwable? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.diagnostic|diagnostic(io.github.asasa868.dusk.core.DuskDiagnostic;kotlin.Throwable?;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun info(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.info|info(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun log(io.github.asasa868.dusk.logging/LogLevel, kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.log|log(io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging/DuskLogger.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/LogEvent { // io.github.asasa868.dusk.logging/LogEvent|null[0]
+    constructor <init>(kotlin.time/Instant, kotlin.time/Duration, io.github.asasa868.dusk.logging/LogLevel, kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>) // io.github.asasa868.dusk.logging/LogEvent.<init>|<init>(kotlin.time.Instant;kotlin.time.Duration;io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val fields // io.github.asasa868.dusk.logging/LogEvent.fields|{}fields[0]
+        final fun <get-fields>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.logging/LogEvent.fields.<get-fields>|<get-fields>(){}[0]
+    final val level // io.github.asasa868.dusk.logging/LogEvent.level|{}level[0]
+        final fun <get-level>(): io.github.asasa868.dusk.logging/LogLevel // io.github.asasa868.dusk.logging/LogEvent.level.<get-level>|<get-level>(){}[0]
+    final val message // io.github.asasa868.dusk.logging/LogEvent.message|{}message[0]
+        final fun <get-message>(): kotlin/String // io.github.asasa868.dusk.logging/LogEvent.message.<get-message>|<get-message>(){}[0]
+    final val tag // io.github.asasa868.dusk.logging/LogEvent.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // io.github.asasa868.dusk.logging/LogEvent.tag.<get-tag>|<get-tag>(){}[0]
+    final val timestamp // io.github.asasa868.dusk.logging/LogEvent.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin.time/Instant // io.github.asasa868.dusk.logging/LogEvent.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val uptime // io.github.asasa868.dusk.logging/LogEvent.uptime|{}uptime[0]
+        final fun <get-uptime>(): kotlin.time/Duration // io.github.asasa868.dusk.logging/LogEvent.uptime.<get-uptime>|<get-uptime>(){}[0]
+
+    final fun component1(): kotlin.time/Instant // io.github.asasa868.dusk.logging/LogEvent.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Duration // io.github.asasa868.dusk.logging/LogEvent.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.logging/LogLevel // io.github.asasa868.dusk.logging/LogEvent.component3|component3(){}[0]
+    final fun component4(): kotlin/String // io.github.asasa868.dusk.logging/LogEvent.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.asasa868.dusk.logging/LogEvent.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.logging/LogEvent.component6|component6(){}[0]
+    final fun copy(kotlin.time/Instant = ..., kotlin.time/Duration = ..., io.github.asasa868.dusk.logging/LogLevel = ..., kotlin/String = ..., kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.asasa868.dusk.logging/LogEvent // io.github.asasa868.dusk.logging/LogEvent.copy|copy(kotlin.time.Instant;kotlin.time.Duration;io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.logging/LogEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.logging/LogEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/LogEvent.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/LoggingConfiguration { // io.github.asasa868.dusk.logging/LoggingConfiguration|null[0]
+    constructor <init>(kotlin/Boolean = ..., io.github.asasa868.dusk.logging/LogLevel = ..., io.github.asasa868.dusk.logging/LogSink? = ..., io.github.asasa868.dusk.core/ResourceOwnership = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.logging/LoggingConfiguration.<init>|<init>(kotlin.Boolean;io.github.asasa868.dusk.logging.LogLevel;io.github.asasa868.dusk.logging.LogSink?;io.github.asasa868.dusk.core.ResourceOwnership;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.Boolean){}[0]
+
+    final val enabled // io.github.asasa868.dusk.logging/LoggingConfiguration.enabled|{}enabled[0]
+        final fun <get-enabled>(): kotlin/Boolean // io.github.asasa868.dusk.logging/LoggingConfiguration.enabled.<get-enabled>|<get-enabled>(){}[0]
+    final val minimumLevel // io.github.asasa868.dusk.logging/LoggingConfiguration.minimumLevel|{}minimumLevel[0]
+        final fun <get-minimumLevel>(): io.github.asasa868.dusk.logging/LogLevel // io.github.asasa868.dusk.logging/LoggingConfiguration.minimumLevel.<get-minimumLevel>|<get-minimumLevel>(){}[0]
+    final val sensitiveKeys // io.github.asasa868.dusk.logging/LoggingConfiguration.sensitiveKeys|{}sensitiveKeys[0]
+        final fun <get-sensitiveKeys>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/LoggingConfiguration.sensitiveKeys.<get-sensitiveKeys>|<get-sensitiveKeys>(){}[0]
+    final val sensitiveValues // io.github.asasa868.dusk.logging/LoggingConfiguration.sensitiveValues|{}sensitiveValues[0]
+        final fun <get-sensitiveValues>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/LoggingConfiguration.sensitiveValues.<get-sensitiveValues>|<get-sensitiveValues>(){}[0]
+    final val sink // io.github.asasa868.dusk.logging/LoggingConfiguration.sink|{}sink[0]
+        final fun <get-sink>(): io.github.asasa868.dusk.logging/LogSink? // io.github.asasa868.dusk.logging/LoggingConfiguration.sink.<get-sink>|<get-sink>(){}[0]
+    final val sinkOwnership // io.github.asasa868.dusk.logging/LoggingConfiguration.sinkOwnership|{}sinkOwnership[0]
+        final fun <get-sinkOwnership>(): io.github.asasa868.dusk.core/ResourceOwnership // io.github.asasa868.dusk.logging/LoggingConfiguration.sinkOwnership.<get-sinkOwnership>|<get-sinkOwnership>(){}[0]
+    final val trustedDiagnostics // io.github.asasa868.dusk.logging/LoggingConfiguration.trustedDiagnostics|{}trustedDiagnostics[0]
+        final fun <get-trustedDiagnostics>(): kotlin/Boolean // io.github.asasa868.dusk.logging/LoggingConfiguration.trustedDiagnostics.<get-trustedDiagnostics>|<get-trustedDiagnostics>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.asasa868.dusk.logging/LoggingConfiguration.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.logging/LogLevel // io.github.asasa868.dusk.logging/LoggingConfiguration.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.logging/LogSink? // io.github.asasa868.dusk.logging/LoggingConfiguration.component3|component3(){}[0]
+    final fun component4(): io.github.asasa868.dusk.core/ResourceOwnership // io.github.asasa868.dusk.logging/LoggingConfiguration.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/LoggingConfiguration.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/LoggingConfiguration.component6|component6(){}[0]
+    final fun component7(): kotlin/Boolean // io.github.asasa868.dusk.logging/LoggingConfiguration.component7|component7(){}[0]
+    final fun copy(kotlin/Boolean = ..., io.github.asasa868.dusk.logging/LogLevel = ..., io.github.asasa868.dusk.logging/LogSink? = ..., io.github.asasa868.dusk.core/ResourceOwnership = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.logging/LoggingConfiguration // io.github.asasa868.dusk.logging/LoggingConfiguration.copy|copy(kotlin.Boolean;io.github.asasa868.dusk.logging.LogLevel;io.github.asasa868.dusk.logging.LogSink?;io.github.asasa868.dusk.core.ResourceOwnership;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.logging/LoggingConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.logging/LoggingConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/LoggingConfiguration.toString|toString(){}[0]
+}
+
+final object io.github.asasa868.dusk.logging/Logging : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.logging/LoggingConfiguration, io.github.asasa868.dusk.logging/DuskLogger> { // io.github.asasa868.dusk.logging/Logging|null[0]
+    final val key // io.github.asasa868.dusk.logging/Logging.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.logging/DuskLogger> // io.github.asasa868.dusk.logging/Logging.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.logging/LoggingConfiguration): io.github.asasa868.dusk.logging/LoggingConfiguration // io.github.asasa868.dusk.logging/Logging.freeze|freeze(io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
+    final fun validate(io.github.asasa868.dusk.logging/LoggingConfiguration) // io.github.asasa868.dusk.logging/Logging.validate|validate(io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.logging/LoggingConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.logging/DuskLogger> // io.github.asasa868.dusk.logging/Logging.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
+}

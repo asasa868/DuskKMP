@@ -1,0 +1,94 @@
+public final class io/github/asasa868/dusk/logging/AndroidLogSink : io/github/asasa868/dusk/logging/LogSink {
+	public fun <init> ()V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun emit (Lio/github/asasa868/dusk/logging/LogEvent;)V
+}
+
+public final class io/github/asasa868/dusk/logging/ConsoleLogSink : io/github/asasa868/dusk/logging/LogSink {
+	public fun <init> ()V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun emit (Lio/github/asasa868/dusk/logging/LogEvent;)V
+}
+
+public final class io/github/asasa868/dusk/logging/DuskLogger : io/github/asasa868/dusk/core/DuskService {
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun diagnostic (Lio/github/asasa868/dusk/core/DuskDiagnostic;Ljava/lang/Throwable;Ljava/util/Map;)V
+	public static synthetic fun diagnostic$default (Lio/github/asasa868/dusk/logging/DuskLogger;Lio/github/asasa868/dusk/core/DuskDiagnostic;Ljava/lang/Throwable;Ljava/util/Map;ILjava/lang/Object;)V
+	public final fun info (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public static synthetic fun info$default (Lio/github/asasa868/dusk/logging/DuskLogger;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
+	public final fun log (Lio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public static synthetic fun log$default (Lio/github/asasa868/dusk/logging/DuskLogger;Lio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/logging/LogEvent {
+	public synthetic fun <init> (Lkotlin/time/Instant;JLio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun component2-UwyO8pc ()J
+	public final fun component3 ()Lio/github/asasa868/dusk/logging/LogLevel;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy-NcHsxvU (Lkotlin/time/Instant;JLio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lio/github/asasa868/dusk/logging/LogEvent;
+	public static synthetic fun copy-NcHsxvU$default (Lio/github/asasa868/dusk/logging/LogEvent;Lkotlin/time/Instant;JLio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lio/github/asasa868/dusk/logging/LogEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFields ()Ljava/util/Map;
+	public final fun getLevel ()Lio/github/asasa868/dusk/logging/LogLevel;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTimestamp ()Lkotlin/time/Instant;
+	public final fun getUptime-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/logging/LogLevel : java/lang/Enum {
+	public static final field DEBUG Lio/github/asasa868/dusk/logging/LogLevel;
+	public static final field ERROR Lio/github/asasa868/dusk/logging/LogLevel;
+	public static final field INFO Lio/github/asasa868/dusk/logging/LogLevel;
+	public static final field WARN Lio/github/asasa868/dusk/logging/LogLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/logging/LogLevel;
+	public static fun values ()[Lio/github/asasa868/dusk/logging/LogLevel;
+}
+
+public abstract interface class io/github/asasa868/dusk/logging/LogSink : io/github/asasa868/dusk/core/DuskResource {
+	public abstract fun emit (Lio/github/asasa868/dusk/logging/LogEvent;)V
+}
+
+public final class io/github/asasa868/dusk/logging/Logging : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/logging/Logging;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/logging/LoggingConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/logging/LoggingConfiguration;)Lio/github/asasa868/dusk/logging/LoggingConfiguration;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/logging/LoggingConfiguration;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/logging/LoggingConfiguration {
+	public fun <init> ()V
+	public fun <init> (ZLio/github/asasa868/dusk/logging/LogLevel;Lio/github/asasa868/dusk/logging/LogSink;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/util/Set;Ljava/util/Set;Z)V
+	public synthetic fun <init> (ZLio/github/asasa868/dusk/logging/LogLevel;Lio/github/asasa868/dusk/logging/LogSink;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/util/Set;Ljava/util/Set;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lio/github/asasa868/dusk/logging/LogLevel;
+	public final fun component3 ()Lio/github/asasa868/dusk/logging/LogSink;
+	public final fun component4 ()Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Ljava/util/Set;
+	public final fun component7 ()Z
+	public final fun copy (ZLio/github/asasa868/dusk/logging/LogLevel;Lio/github/asasa868/dusk/logging/LogSink;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/util/Set;Ljava/util/Set;Z)Lio/github/asasa868/dusk/logging/LoggingConfiguration;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/logging/LoggingConfiguration;ZLio/github/asasa868/dusk/logging/LogLevel;Lio/github/asasa868/dusk/logging/LogSink;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/util/Set;Ljava/util/Set;ZILjava/lang/Object;)Lio/github/asasa868/dusk/logging/LoggingConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getMinimumLevel ()Lio/github/asasa868/dusk/logging/LogLevel;
+	public final fun getSensitiveKeys ()Ljava/util/Set;
+	public final fun getSensitiveValues ()Ljava/util/Set;
+	public final fun getSink ()Lio/github/asasa868/dusk/logging/LogSink;
+	public final fun getSinkOwnership ()Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public final fun getTrustedDiagnostics ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
