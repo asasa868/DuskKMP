@@ -18,17 +18,48 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.asasa868.dusk.core.AsyncState
-import io.github.asasa868.dusk.compose.collectAsDuskState
+import io.github.asasa868.dusk.state.LoadState
+import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.withContext
+import io.github.asasa868.dusk.core.Dusk
+import io.github.asasa868.dusk.logging.Logging
+import io.github.asasa868.dusk.logging.LoggingConfiguration
+import io.github.asasa868.dusk.network.Network
+import io.github.asasa868.dusk.network.NetworkConfiguration
 
 @Composable
-public fun App() {
+public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
     val scope = rememberCoroutineScope()
-    val presenter = remember { DemoPresenter(scope) }
-    val state by presenter.state.collectAsDuskState()
+    var presenter by remember { mutableStateOf<DemoPresenter?>(null) }
+    LaunchedEffect(baseUrl) {
+        val runtime = Dusk.create {
+            install(Logging, LoggingConfiguration(enabled = true))
+            install(Network, NetworkConfiguration(baseUrl, allowInsecureHttp = true))
+        }
+        val controller = DemoPresenter(this, ProfileRepository(runtime.service(Network.key), runtime.service(Logging.key)))
+        presenter = controller
+        try { awaitCancellation() }
+        finally {
+            presenter = null
+            withContext(NonCancellable) {
+                try { controller.close() } finally { runtime.close() }
+            }
+        }
+    }
+    val controller = presenter
+    if (controller == null) {
+        Text("正在创建示例服务")
+        return
+    }
+    val state by controller.state.collectAsState()
 
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
@@ -36,47 +67,50 @@ public fun App() {
                 modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("DuskKMP 状态与异步任务", style = MaterialTheme.typography.headlineMedium)
-                Text("同一套共享契约驱动 Android、iOS、Desktop 与 Wasm 浏览器示例。")
+                Text("DuskKMP 真实网络示例", style = MaterialTheme.typography.headlineMedium)
+                Text("共享网络、状态与日志驱动安卓、桌面和浏览器；苹果端仍暂停验证。")
                 Text("当前状态：${stateLabel(state.request)}")
                 Text("请求次数：${state.attempts}")
 
                 when (val request = state.request) {
-                    is AsyncState.Success -> {
-                        Text(request.value.name, style = MaterialTheme.typography.titleLarge)
-                        Text(request.value.detail)
+                    is LoadState.Success -> {
+                        Text(request.value.displayName, style = MaterialTheme.typography.titleLarge)
+                        Text("档案编号：" + request.value.id)
                     }
-                    is AsyncState.Failure -> Text(request.error.message)
+                    is LoadState.Failure -> Text(request.error.message)
                     else -> Unit
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { scope.launch { presenter.dispatch(DemoAction.Load) } }) {
+                    Button(onClick = { scope.launch { controller.dispatch(DemoAction.Load) } }) {
                         Text("加载成功")
                     }
-                    Button(onClick = { scope.launch { presenter.dispatch(DemoAction.Fail) } }) {
-                        Text("模拟失败")
+                    Button(onClick = { scope.launch { controller.dispatch(DemoAction.Fail) } }) {
+                        Text("请求失败")
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { scope.launch { presenter.dispatch(DemoAction.Retry) } }) {
+                    Button(onClick = { scope.launch { controller.dispatch(DemoAction.Retry) } }) {
                         Text("重试")
                     }
-                    OutlinedButton(onClick = { scope.launch { presenter.dispatch(DemoAction.Cancel) } }) {
+                    OutlinedButton(onClick = { scope.launch { controller.dispatch(DemoAction.Slow) } }) {
+                        Text("慢请求")
+                    }
+                    OutlinedButton(onClick = { scope.launch { controller.dispatch(DemoAction.Cancel) } }) {
                         Text("取消")
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("演示数据来自延时仓库；失败按钮只用于观察错误与重试路径。")
+                Text("数据来自可控测试服务，请先启动示例服务；日志仅记录编号、耗时与结果类别。")
             }
         }
     }
 }
 
-private fun stateLabel(state: AsyncState<Profile>): String = when (state) {
-    AsyncState.Idle -> "初始"
-    AsyncState.Loading -> "加载中"
-    is AsyncState.Success -> "成功"
-    is AsyncState.Failure -> "失败"
-    AsyncState.Cancelled -> "已取消"
+private fun stateLabel(state: LoadState<Profile>): String = when (state) {
+    LoadState.Idle -> "初始"
+    LoadState.Loading -> "加载中"
+    is LoadState.Success -> "成功"
+    is LoadState.Failure -> "失败"
+    LoadState.Cancelled -> "已取消"
 }

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation
+        android:name="io.github.asasa868.dusk.samples.android.LogSinkInstrumentation"
+        android:targetPackage="io.github.asasa868.dusk.samples.android" />
+</manifest>

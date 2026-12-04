@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -21,20 +22,24 @@ kotlin {
     }
 
     jvm()
-    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
-        target.binaries.framework {
-            baseName = "ComposeApp"
-            isStatic = true
+    if (providers.gradleProperty("dusk.enableIos").map(String::toBoolean).getOrElse(false)) {
+        listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+            target.binaries.framework {
+                baseName = "ComposeApp"
+                isStatic = true
+            }
         }
     }
     wasmJs {
-        browser()
+        browser { testTask { useKarma { useChromeHeadless() } } }
         binaries.executable()
     }
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":dusk-compose"))
+            implementation(project(":dusk-state"))
+            api(project(":dusk-logging"))
+            api(project(":dusk-network"))
             api("org.jetbrains.compose.runtime:runtime:1.13.0")
             api("org.jetbrains.compose.foundation:foundation:1.13.0")
             api("org.jetbrains.compose.material3:material3:1.13.0")
