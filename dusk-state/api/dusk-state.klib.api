@@ -1,0 +1,98 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-state>
+abstract fun interface <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> io.github.asasa868.dusk.state/Reducer { // io.github.asasa868.dusk.state/Reducer|null[0]
+    abstract fun reduce(#A, #B): io.github.asasa868.dusk.state/StoreUpdate<#A, #C> // io.github.asasa868.dusk.state/Reducer.reduce|reduce(1:0;1:1){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.state/LoadState { // io.github.asasa868.dusk.state/LoadState|null[0]
+    final class <#A1: kotlin/Any?> Success : io.github.asasa868.dusk.state/LoadState<#A1> { // io.github.asasa868.dusk.state/LoadState.Success|null[0]
+        constructor <init>(#A1) // io.github.asasa868.dusk.state/LoadState.Success.<init>|<init>(1:0){}[0]
+
+        final val value // io.github.asasa868.dusk.state/LoadState.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // io.github.asasa868.dusk.state/LoadState.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // io.github.asasa868.dusk.state/LoadState.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): io.github.asasa868.dusk.state/LoadState.Success<#A1> // io.github.asasa868.dusk.state/LoadState.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/LoadState.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/LoadState.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.state/LoadState.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : io.github.asasa868.dusk.state/LoadState<kotlin/Nothing> { // io.github.asasa868.dusk.state/LoadState.Failure|null[0]
+        constructor <init>(io.github.asasa868.dusk.core/DuskFailure) // io.github.asasa868.dusk.state/LoadState.Failure.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure){}[0]
+
+        final val error // io.github.asasa868.dusk.state/LoadState.Failure.error|{}error[0]
+            final fun <get-error>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.state/LoadState.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.state/LoadState.Failure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.core/DuskFailure = ...): io.github.asasa868.dusk.state/LoadState.Failure // io.github.asasa868.dusk.state/LoadState.Failure.copy|copy(io.github.asasa868.dusk.core.DuskFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/LoadState.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/LoadState.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.state/LoadState.Failure.toString|toString(){}[0]
+    }
+
+    final object Cancelled : io.github.asasa868.dusk.state/LoadState<kotlin/Nothing> { // io.github.asasa868.dusk.state/LoadState.Cancelled|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/LoadState.Cancelled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/LoadState.Cancelled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.state/LoadState.Cancelled.toString|toString(){}[0]
+    }
+
+    final object Idle : io.github.asasa868.dusk.state/LoadState<kotlin/Nothing> { // io.github.asasa868.dusk.state/LoadState.Idle|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/LoadState.Idle.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/LoadState.Idle.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.state/LoadState.Idle.toString|toString(){}[0]
+    }
+
+    final object Loading : io.github.asasa868.dusk.state/LoadState<kotlin/Nothing> { // io.github.asasa868.dusk.state/LoadState.Loading|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/LoadState.Loading.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/LoadState.Loading.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.state/LoadState.Loading.toString|toString(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> io.github.asasa868.dusk.state/StateStore : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.state/StateStore|null[0]
+    constructor <init>(#A, kotlinx.coroutines/CoroutineScope, io.github.asasa868.dusk.state/Reducer<#A, #B, #C>, kotlin/Int = ...) // io.github.asasa868.dusk.state/StateStore.<init>|<init>(1:0;kotlinx.coroutines.CoroutineScope;io.github.asasa868.dusk.state.Reducer<1:0,1:1,1:2>;kotlin.Int){}[0]
+
+    final val droppedEffects // io.github.asasa868.dusk.state/StateStore.droppedEffects|{}droppedEffects[0]
+        final fun <get-droppedEffects>(): kotlinx.coroutines.flow/StateFlow<kotlin/Long> // io.github.asasa868.dusk.state/StateStore.droppedEffects.<get-droppedEffects>|<get-droppedEffects>(){}[0]
+    final val effects // io.github.asasa868.dusk.state/StateStore.effects|{}effects[0]
+        final fun <get-effects>(): kotlinx.coroutines.flow/Flow<#C> // io.github.asasa868.dusk.state/StateStore.effects.<get-effects>|<get-effects>(){}[0]
+    final val state // io.github.asasa868.dusk.state/StateStore.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<#A> // io.github.asasa868.dusk.state/StateStore.state.<get-state>|<get-state>(){}[0]
+
+    final suspend fun close() // io.github.asasa868.dusk.state/StateStore.close|close(){}[0]
+    final suspend fun dispatch(#B) // io.github.asasa868.dusk.state/StateStore.dispatch|dispatch(1:1){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> io.github.asasa868.dusk.state/CoroutineTask : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.state/CoroutineTask|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, kotlin.coroutines/SuspendFunction1<#A, #B>, kotlin/Function1<kotlin/Throwable, io.github.asasa868.dusk.core/DuskFailure> = ..., kotlin/Long? = ...) // io.github.asasa868.dusk.state/CoroutineTask.<init>|<init>(kotlinx.coroutines.CoroutineScope;kotlin.coroutines.SuspendFunction1<1:0,1:1>;kotlin.Function1<kotlin.Throwable,io.github.asasa868.dusk.core.DuskFailure>;kotlin.Long?){}[0]
+
+    final val state // io.github.asasa868.dusk.state/CoroutineTask.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.state/LoadState<#B>> // io.github.asasa868.dusk.state/CoroutineTask.state.<get-state>|<get-state>(){}[0]
+
+    final suspend fun cancel() // io.github.asasa868.dusk.state/CoroutineTask.cancel|cancel(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.state/CoroutineTask.close|close(){}[0]
+    final suspend fun start(#A): kotlinx.coroutines/Job // io.github.asasa868.dusk.state/CoroutineTask.start|start(1:0){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> io.github.asasa868.dusk.state/StoreUpdate { // io.github.asasa868.dusk.state/StoreUpdate|null[0]
+    constructor <init>(#A, kotlin.collections/List<#B> = ...) // io.github.asasa868.dusk.state/StoreUpdate.<init>|<init>(1:0;kotlin.collections.List<1:1>){}[0]
+
+    final val effects // io.github.asasa868.dusk.state/StoreUpdate.effects|{}effects[0]
+        final fun <get-effects>(): kotlin.collections/List<#B> // io.github.asasa868.dusk.state/StoreUpdate.effects.<get-effects>|<get-effects>(){}[0]
+    final val state // io.github.asasa868.dusk.state/StoreUpdate.state|{}state[0]
+        final fun <get-state>(): #A // io.github.asasa868.dusk.state/StoreUpdate.state.<get-state>|<get-state>(){}[0]
+
+    final fun component1(): #A // io.github.asasa868.dusk.state/StoreUpdate.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<#B> // io.github.asasa868.dusk.state/StoreUpdate.component2|component2(){}[0]
+    final fun copy(#A = ..., kotlin.collections/List<#B> = ...): io.github.asasa868.dusk.state/StoreUpdate<#A, #B> // io.github.asasa868.dusk.state/StoreUpdate.copy|copy(1:0;kotlin.collections.List<1:1>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/StoreUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/StoreUpdate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.state/StoreUpdate.toString|toString(){}[0]
+}
