@@ -1,0 +1,212 @@
+public final class io/github/asasa868/dusk/core/Dusk {
+	public static final field INSTANCE Lio/github/asasa868/dusk/core/Dusk;
+	public final fun create (Lio/github/asasa868/dusk/core/DuskEnvironment;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun create$default (Lio/github/asasa868/dusk/core/Dusk;Lio/github/asasa868/dusk/core/DuskEnvironment;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/core/DuskBuilder {
+	public final fun install (Lio/github/asasa868/dusk/core/DuskPlugin;Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/core/DuskCloseException : java/lang/IllegalStateException {
+	public final fun getFailedKeys ()Ljava/util/List;
+}
+
+public final class io/github/asasa868/dusk/core/DuskContext {
+	public final fun getEnvironment ()Lio/github/asasa868/dusk/core/DuskEnvironment;
+	public final fun getLifecycle ()Lio/github/asasa868/dusk/core/DuskLifecycle;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun service (Lio/github/asasa868/dusk/core/ServiceKey;)Lio/github/asasa868/dusk/core/DuskResource;
+}
+
+public final class io/github/asasa868/dusk/core/DuskDiagnostic {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/DuskPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/DuskPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/asasa868/dusk/core/DuskPhase;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/DuskPhase;Ljava/lang/String;)Lio/github/asasa868/dusk/core/DuskDiagnostic;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/DuskDiagnostic;Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/DuskPhase;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/DuskDiagnostic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ljava/lang/String;
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getCorrelationId ()Ljava/lang/String;
+	public final fun getPhase ()Lio/github/asasa868/dusk/core/DuskPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/DuskDispatchers {
+	public fun <init> ()V
+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public final fun copy (Lkotlinx/coroutines/CoroutineDispatcher;)Lio/github/asasa868/dusk/core/DuskDispatchers;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/DuskDispatchers;Lkotlinx/coroutines/CoroutineDispatcher;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/DuskDispatchers;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getWorker ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/DuskEnvironment {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lio/github/asasa868/dusk/core/DuskDispatchers;J)V
+	public synthetic fun <init> (Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lio/github/asasa868/dusk/core/DuskDispatchers;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/time/Clock;
+	public final fun component2 ()Lkotlin/time/TimeSource;
+	public final fun component3 ()Lio/github/asasa868/dusk/core/DuskDispatchers;
+	public final fun component4 ()J
+	public final fun copy (Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lio/github/asasa868/dusk/core/DuskDispatchers;J)Lio/github/asasa868/dusk/core/DuskEnvironment;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/DuskEnvironment;Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lio/github/asasa868/dusk/core/DuskDispatchers;JILjava/lang/Object;)Lio/github/asasa868/dusk/core/DuskEnvironment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getCloseTimeoutMillis ()J
+	public final fun getDispatchers ()Lio/github/asasa868/dusk/core/DuskDispatchers;
+	public final fun getTimeSource ()Lkotlin/time/TimeSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/DuskFailure {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/FailureCategory;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/FailureCategory;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/asasa868/dusk/core/FailureCategory;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/FailureCategory;Ljava/lang/String;)Lio/github/asasa868/dusk/core/DuskFailure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/DuskFailure;Ljava/lang/String;Ljava/lang/String;Lio/github/asasa868/dusk/core/FailureCategory;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/DuskFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lio/github/asasa868/dusk/core/FailureCategory;
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getCorrelationId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/DuskInitializationException : java/lang/IllegalStateException {
+	public final fun getPluginName ()Ljava/lang/String;
+	public final fun getRollbackFailedKeys ()Ljava/util/List;
+	public final fun getStage ()Lio/github/asasa868/dusk/core/InitializationStage;
+}
+
+public final class io/github/asasa868/dusk/core/DuskLifecycle {
+	public final fun ensureActive ()V
+	public final fun getPhase ()Lio/github/asasa868/dusk/core/DuskPhase;
+}
+
+public final class io/github/asasa868/dusk/core/DuskLifecycleException : java/lang/IllegalStateException {
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskPhase;)V
+	public final fun getPhase ()Lio/github/asasa868/dusk/core/DuskPhase;
+}
+
+public final class io/github/asasa868/dusk/core/DuskPhase : java/lang/Enum {
+	public static final field CLOSED Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field CLOSING Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field CONFIGURING Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field CREATING Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field FAILED Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field NEW Lio/github/asasa868/dusk/core/DuskPhase;
+	public static final field READY Lio/github/asasa868/dusk/core/DuskPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/DuskPhase;
+	public static fun values ()[Lio/github/asasa868/dusk/core/DuskPhase;
+}
+
+public abstract interface class io/github/asasa868/dusk/core/DuskPlugin {
+	public abstract fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public abstract fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/core/DuskPlugin$DefaultImpls {
+	public static fun getDependencies (Lio/github/asasa868/dusk/core/DuskPlugin;)Ljava/util/Set;
+	public static fun validate (Lio/github/asasa868/dusk/core/DuskPlugin;Ljava/lang/Object;)V
+}
+
+public abstract interface class io/github/asasa868/dusk/core/DuskResource {
+	public abstract fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/core/DuskRuntime : io/github/asasa868/dusk/core/DuskResource {
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getEnvironment ()Lio/github/asasa868/dusk/core/DuskEnvironment;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun service (Lio/github/asasa868/dusk/core/ServiceKey;)Lio/github/asasa868/dusk/core/DuskResource;
+	public final fun snapshot ()Lio/github/asasa868/dusk/core/DuskSnapshot;
+}
+
+public abstract class io/github/asasa868/dusk/core/DuskService : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> ()V
+	protected final fun ensureServiceActive ()V
+}
+
+public final class io/github/asasa868/dusk/core/DuskSnapshot {
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskPhase;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/DuskPhase;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Lio/github/asasa868/dusk/core/DuskPhase;Ljava/util/List;Ljava/util/List;)Lio/github/asasa868/dusk/core/DuskSnapshot;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/DuskSnapshot;Lio/github/asasa868/dusk/core/DuskPhase;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/DuskSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailedClosures ()Ljava/util/List;
+	public final fun getInstalledPlugins ()Ljava/util/List;
+	public final fun getPhase ()Lio/github/asasa868/dusk/core/DuskPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/FailureCategory : java/lang/Enum {
+	public static final field BUSINESS Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field DECODING Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field HTTP Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field PLATFORM_UNSUPPORTED Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field TIMEOUT Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field TRANSPORT Lio/github/asasa868/dusk/core/FailureCategory;
+	public static final field UNKNOWN Lio/github/asasa868/dusk/core/FailureCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/FailureCategory;
+	public static fun values ()[Lio/github/asasa868/dusk/core/FailureCategory;
+}
+
+public final class io/github/asasa868/dusk/core/InitializationStage : java/lang/Enum {
+	public static final field CONFIGURATION Lio/github/asasa868/dusk/core/InitializationStage;
+	public static final field INSTALLATION Lio/github/asasa868/dusk/core/InitializationStage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/InitializationStage;
+	public static fun values ()[Lio/github/asasa868/dusk/core/InitializationStage;
+}
+
+public final class io/github/asasa868/dusk/core/ResourceBinding {
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskResource;Lio/github/asasa868/dusk/core/ResourceOwnership;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/DuskResource;Lio/github/asasa868/dusk/core/ResourceOwnership;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/DuskResource;
+	public final fun component2 ()Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public final fun copy (Lio/github/asasa868/dusk/core/DuskResource;Lio/github/asasa868/dusk/core/ResourceOwnership;)Lio/github/asasa868/dusk/core/ResourceBinding;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/core/ResourceBinding;Lio/github/asasa868/dusk/core/DuskResource;Lio/github/asasa868/dusk/core/ResourceOwnership;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/ResourceBinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOwnership ()Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public final fun getService ()Lio/github/asasa868/dusk/core/DuskResource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/core/ResourceOwnership : java/lang/Enum {
+	public static final field BORROWED Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public static final field OWNED Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/ResourceOwnership;
+	public static fun values ()[Lio/github/asasa868/dusk/core/ResourceOwnership;
+}
+
+public final class io/github/asasa868/dusk/core/ServiceKey {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+

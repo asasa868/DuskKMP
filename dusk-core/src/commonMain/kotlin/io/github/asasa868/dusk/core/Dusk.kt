@@ -1,0 +1,226 @@
+package io.github.asasa868.dusk.core
+
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+
+internal class Registration(
+    val key: ServiceKey<*>,
+    val dependencies: Set<ServiceKey<*>>,
+    val validate: () -> Unit,
+    val create: suspend (DuskContext) -> ResourceBinding<*>,
+)
+
+/** 一次创建专用的配置收集器；冻结后或发生配置错误后不能再次使用。 */
+public class DuskBuilder internal constructor() {
+    private val registrations = linkedMapOf<ServiceKey<*>, Registration>()
+    private val names = mutableSetOf<String>()
+    private var sealed = false
+    private var invalid = false
+
+    /** 收集组件并冻结配置；重复标识会使本构建器永久失效。 */
+    public fun <Configuration : Any, Service : DuskService> install(
+        plugin: DuskPlugin<Configuration, Service>,
+        configuration: Configuration,
+    ) {
+        check(!sealed && !invalid) { "配置收集器已冻结或失效" }
+        try {
+            require(names.add(plugin.key.name)) { "组件标识重复：" + plugin.key.name }
+            val frozen = plugin.freeze(configuration)
+            registrations[plugin.key] = Registration(
+                plugin.key,
+                plugin.dependencies.toSet(),
+                { plugin.validate(frozen) },
+                { plugin.create(it, frozen) },
+            )
+        } catch (failure: Throwable) {
+            invalid = true
+            throw failure
+        }
+    }
+
+    internal fun freeze(): List<Registration> {
+        check(!sealed && !invalid) { "配置收集器已冻结或失效" }
+        sealed = true
+        registrations.values.forEach { it.validate() }
+        val visiting = mutableSetOf<ServiceKey<*>>()
+        val visited = mutableSetOf<ServiceKey<*>>()
+        val result = mutableListOf<Registration>()
+        fun visit(key: ServiceKey<*>) {
+            if (key in visited) return
+            require(visiting.add(key)) { "组件依赖存在环：" + key.name }
+            val registration = registrations[key] ?: error("缺少组件依赖：" + key.name)
+            registration.dependencies.forEach(::visit)
+            visiting.remove(key)
+            visited.add(key)
+            result += registration
+        }
+        registrations.keys.forEach(::visit)
+        return result.toList()
+    }
+}
+
+internal data class Installed(val key: String, val binding: ResourceBinding<*>)
+internal data class CloseFailure(val key: String, val cause: Throwable)
+
+internal suspend fun release(installed: List<Installed>, timeout: Long): List<CloseFailure> {
+    val failures = mutableListOf<CloseFailure>()
+    for (entry in installed.asReversed()) {
+        if (entry.binding.ownership == ResourceOwnership.BORROWED) continue
+        try {
+            withTimeout(timeout) { entry.binding.service.close() }
+        } catch (failure: Throwable) {
+            failures += CloseFailure(entry.key, failure)
+        }
+    }
+    return failures
+}
+
+internal suspend fun shutdown(job: Job, installed: List<Installed>, timeout: Long): List<CloseFailure> {
+    val failures = mutableListOf<CloseFailure>()
+    try { job.cancel() } catch (failure: Throwable) { failures += CloseFailure("core.scope", failure) }
+    failures += release(installed, timeout)
+    try { withTimeout(timeout) { job.join() } } catch (failure: Throwable) {
+        failures += CloseFailure("core.scope", failure)
+    }
+    return failures
+}
+
+private class ClosingContext(val runtime: DuskRuntime) : AbstractCoroutineContextElement(Key) {
+    companion object Key : CoroutineContext.Key<ClosingContext>
+}
+
+/** 独立框架实例；并发关闭共享同一次释放过程，不维护全局默认实例。 */
+public class DuskRuntime internal constructor(
+    public val environment: DuskEnvironment,
+    public val scope: CoroutineScope,
+    private val job: Job,
+    private val installed: List<Installed>,
+    private val services: Map<ServiceKey<*>, DuskResource>,
+    private val lifecycle: DuskLifecycle,
+) : DuskResource {
+    private val closeGate = Mutex()
+    private val completedClose = CompletableDeferred<List<CloseFailure>>()
+    private val state = MutableStateFlow(DuskSnapshot(DuskPhase.READY, installed.map { it.key }, emptyList()))
+
+    /** 获取已安装服务；关闭开始后立即拒绝新的查找。 */
+    public fun <Service : DuskResource> service(key: ServiceKey<Service>): Service {
+        if (lifecycle.phase != DuskPhase.READY) throw DuskLifecycleException(lifecycle.phase)
+        @Suppress("UNCHECKED_CAST")
+        return (services[key] ?: error("未安装组件：" + key.name)) as Service
+    }
+
+    /** 返回独立的脱敏快照；调用方修改其列表也不会影响内部状态。 */
+    public fun snapshot(): DuskSnapshot = state.value.let {
+        it.copy(installedPlugins = it.installedPlugins.toList(), failedClosures = it.failedClosures.toList())
+    }
+
+    /**
+     * 停止自建作用域并逆序关闭拥有的资源；并发与重复调用复用同一结果。
+     * 关闭过程不受调用方取消中断；超时或补偿失败仍释放其余组件并报告失败。
+     */
+    override suspend fun close() {
+        if (currentCoroutineContext()[ClosingContext]?.runtime === this) {
+            throw DuskLifecycleException(DuskPhase.CLOSING)
+        }
+        closeGate.withLock {
+            if (lifecycle.phase == DuskPhase.READY) {
+                lifecycle.transition(DuskPhase.CLOSING)
+                state.value = state.value.copy(phase = DuskPhase.CLOSING)
+                // 独立关闭作用域确保等待者取消不会取消资源释放。
+                val closingJob = SupervisorJob()
+                CoroutineScope(environment.dispatchers.worker + closingJob + ClosingContext(this))
+                    .launch(start = CoroutineStart.UNDISPATCHED) {
+                        val failures = mutableListOf<CloseFailure>()
+                        try {
+                            failures += shutdown(job, installed, environment.closeTimeoutMillis)
+                        } catch (failure: Throwable) {
+                            failures += CloseFailure("core.close", failure)
+                        } finally {
+                            lifecycle.transition(DuskPhase.CLOSED)
+                            state.value = state.value.copy(phase = DuskPhase.CLOSED, failedClosures = failures.map { it.key })
+                            completedClose.complete(failures.toList())
+                            closingJob.complete()
+                        }
+                    }
+            }
+        }
+        val failures = completedClose.await()
+        if (failures.isNotEmpty()) {
+            throw DuskCloseException(failures.map { it.key }).also { result ->
+                failures.forEach { result.addSuppressed(it.cause) }
+            }
+        }
+    }
+}
+
+/** 框架创建门面；只在配置全部验证成功后创建作用域和组件资源。 */
+public object Dusk {
+    /** 显式创建一个实例；失败会逆序回滚自建资源，取消保持协程取消语义。 */
+    public suspend fun create(
+        environment: DuskEnvironment = DuskEnvironment(),
+        configure: DuskBuilder.() -> Unit = {},
+    ): DuskRuntime {
+        currentCoroutineContext().ensureActive()
+        val lifecycle = DuskLifecycle()
+        lifecycle.transition(DuskPhase.CONFIGURING)
+        val registrations = try {
+            require(environment.closeTimeoutMillis > 0) { "关闭等待预算必须大于零" }
+            DuskBuilder().apply(configure).freeze()
+        } catch (cancellation: CancellationException) {
+            lifecycle.transition(DuskPhase.FAILED)
+            throw cancellation
+        } catch (failure: Throwable) {
+            lifecycle.transition(DuskPhase.FAILED)
+            throw DuskInitializationException(InitializationStage.CONFIGURATION, null, emptyList(), failure)
+        }
+        currentCoroutineContext().ensureActive()
+        lifecycle.transition(DuskPhase.CREATING)
+        val job = SupervisorJob()
+        val scope = CoroutineScope(environment.dispatchers.worker + job)
+        val installed = mutableListOf<Installed>()
+        val services = linkedMapOf<ServiceKey<*>, DuskResource>()
+        var installing: String? = null
+        try {
+            for (registration in registrations) {
+                currentCoroutineContext().ensureActive()
+                installing = registration.key.name
+                val context = DuskContext(environment, scope, lifecycle, services.toMap(), registration.dependencies)
+                val binding = registration.create(context)
+                installed += Installed(registration.key.name, binding)
+                (binding.service as DuskService).bind(lifecycle)
+                services[registration.key] = binding.service
+                currentCoroutineContext().ensureActive()
+            }
+            currentCoroutineContext().ensureActive()
+            lifecycle.transition(DuskPhase.READY)
+            return DuskRuntime(environment, scope, job, installed.toList(), services.toMap(), lifecycle)
+        } catch (failure: Throwable) {
+            lifecycle.transition(DuskPhase.FAILED)
+            val rollback = withContext(NonCancellable) {
+                shutdown(job, installed, environment.closeTimeoutMillis)
+            }
+            if (failure is CancellationException) {
+                rollback.forEach { failure.addSuppressed(it.cause) }
+                throw failure
+            }
+            throw DuskInitializationException(
+                InitializationStage.INSTALLATION, installing, rollback.map { it.key }, failure,
+            ).also { result -> rollback.forEach { result.addSuppressed(it.cause) } }
+        }
+    }
+}
