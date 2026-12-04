@@ -43,7 +43,28 @@ jobs:
             exit 1
           fi
       - name: 运行 JVM 与 Wasm 测试
-        run: ./gradlew :dusk-core:jvmTest :dusk-core:wasmJsTest :dusk-core:wasmJsBrowserTest :dusk-state:jvmTest :dusk-state:wasmJsTest :dusk-state:wasmJsBrowserTest :dusk-logging:jvmTest :dusk-logging:wasmJsTest :dusk-logging:wasmJsBrowserTest :dusk-network:jvmTest :dusk-network:wasmJsTest :dusk-network:wasmJsBrowserTest :dusk-starter:jvmTest :dusk-starter:wasmJsTest :dusk-starter:wasmJsBrowserTest :composeApp:jvmTest :composeApp:wasmJsTest :composeApp:wasmJsBrowserTest
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :dusk-core:jvmTest :dusk-core:wasmJsTest :dusk-core:wasmJsBrowserTest :dusk-state:jvmTest :dusk-state:wasmJsTest :dusk-state:wasmJsBrowserTest :dusk-logging:jvmTest :dusk-logging:wasmJsTest :dusk-logging:wasmJsBrowserTest :dusk-network:jvmTest :dusk-network:wasmJsTest :dusk-network:wasmJsBrowserTest :dusk-starter:jvmTest :dusk-starter:wasmJsTest :dusk-starter:wasmJsBrowserTest :composeApp:jvmTest :composeApp:wasmJsTest :composeApp:wasmJsBrowserTest 2>&1 | tee wasm-tests.log
+      - name: 打印失败测试详情
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          python3 -c 'import glob, xml.etree.ElementTree as ET; [print("FAILED " + str(case.attrib) + "\n" + str(failure.get("message", "")) + "\n" + (failure.text or "")) for path in glob.glob("**/build/test-results/**/*.xml", recursive=True) for case in ET.parse(path).getroot().iter("testcase") for failure in list(case.findall("failure")) + list(case.findall("error"))]'
+      - name: 上传 Wasm 测试诊断产物
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: common-and-wasm-failure-diagnostics
+          if-no-files-found: warn
+          path: |
+            **/build/test-results/**
+            **/build/reports/tests/**
+            **/build/karma/**
+            **/build/wasm/packages/**/karma*.log
+            wasm-tests.log
+            fixture.log
       - name: 输出夹具日志（失败时）
         if: ${{ failure() }}
         run: cat fixture.log || true
