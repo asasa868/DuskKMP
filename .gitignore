@@ -8,5 +8,4 @@ local.properties
 *.xcuserstate
 xcuserdata/
 DerivedData/
-.claude/settings.json
-.claude/workflow/environment.md
+.claude

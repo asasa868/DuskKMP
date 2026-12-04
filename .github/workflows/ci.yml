@@ -4,11 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # 兼容桥接模块已无源码，移除其空测试任务；其依赖仍由实际模块与应用覆盖。
   common-and-wasm:
     runs-on: ubuntu-24.04
     steps:
@@ -21,8 +23,35 @@ jobs:
         with:
           node-version: 22
       - uses: browser-actions/setup-chrome@v2
-      - name: 运行 JVM 与 Wasm 浏览器测试
-        run: ./gradlew :dusk-core:jvmTest :dusk-core:wasmJsTest :dusk-core:wasmJsBrowserTest :dusk-compose:jvmTest :dusk-compose:wasmJsTest :dusk-compose:wasmJsBrowserTest :composeApp:jvmTest :composeApp:wasmJsTest :composeApp:wasmJsBrowserTest
+      - name: 启动 HTTP 测试夹具
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 samples/http-fixture/server.py > fixture.log 2>&1 &
+          echo $! > fixture.pid
+          ready=false
+          for attempt in $(seq 1 40); do
+            if grep -q 'HTTP-01_READY 18891,18892' fixture.log && (curl --fail --silent http://127.0.0.1:18891/metrics >/dev/null) && (curl --fail --silent http://127.0.0.1:18892/metrics >/dev/null); then
+              ready=true
+              break
+            fi
+            sleep 0.25
+          done
+          if [ "$ready" != true ]; then
+            echo 'HTTP 夹具未在规定时间内就绪' >&2
+            cat fixture.log >&2 || true
+            exit 1
+          fi
+      - name: 运行 JVM 与 Wasm 测试
+        run: ./gradlew :dusk-core:jvmTest :dusk-core:wasmJsTest :dusk-core:wasmJsBrowserTest :dusk-state:jvmTest :dusk-state:wasmJsTest :dusk-state:wasmJsBrowserTest :dusk-logging:jvmTest :dusk-logging:wasmJsTest :dusk-logging:wasmJsBrowserTest :dusk-network:jvmTest :dusk-network:wasmJsTest :dusk-network:wasmJsBrowserTest :dusk-starter:jvmTest :dusk-starter:wasmJsTest :dusk-starter:wasmJsBrowserTest :composeApp:jvmTest :composeApp:wasmJsTest :composeApp:wasmJsBrowserTest
+      - name: 输出夹具日志（失败时）
+        if: ${{ failure() }}
+        run: cat fixture.log || true
+      - name: 清理 HTTP 测试夹具
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [ -f fixture.pid ]; then kill "$(cat fixture.pid)" 2>/dev/null || true; fi
 
   android:
     runs-on: ubuntu-24.04
@@ -35,20 +64,53 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
+      - name: 启动 HTTP 测试夹具
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 samples/http-fixture/server.py > fixture.log 2>&1 &
+          echo $! > fixture.pid
+          ready=false
+          for attempt in $(seq 1 40); do
+            if grep -q 'HTTP-01_READY 18891,18892' fixture.log && (curl --fail --silent http://127.0.0.1:18891/metrics >/dev/null); then
+              ready=true
+              break
+            fi
+            sleep 0.25
+          done
+          if [ "$ready" != true ]; then
+            echo 'HTTP 夹具未在规定时间内就绪' >&2
+            cat fixture.log >&2 || true
+            exit 1
+          fi
       - name: 运行 Android 主机测试并构建应用
-        run: ./gradlew :dusk-core:testAndroidHostTest :dusk-compose:testAndroidHostTest :composeApp:testAndroidHostTest :androidApp:assembleDebug
+        run: ./gradlew :dusk-core:testAndroidHostTest :dusk-state:testAndroidHostTest :dusk-logging:testAndroidHostTest :dusk-network:testAndroidHostTest :dusk-starter:testAndroidHostTest :composeApp:testAndroidHostTest :androidApp:assembleDebug
+      - name: 输出夹具日志（失败时）
+        if: ${{ failure() }}
+        run: cat fixture.log || true
+      - name: 清理 HTTP 测试夹具
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [ -f fixture.pid ]; then kill "$(cat fixture.pid)" 2>/dev/null || true; fi
 
   ios:
     runs-on: macos-15
+    if: ${{ vars.DUSK_IOS_ENABLED == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+      # 苹果平台默认暂停；补齐网络平台实现并完成真机验证后，设置 DUSK_IOS_ENABLED=true 恢复。
+      # 启用时必须显式打开目标；核心库不再声明框架产物，保留其测试与示例框架链接检查。
       - name: 运行模拟器测试并链接 framework
-        run: ./gradlew :dusk-core:iosSimulatorArm64Test :dusk-core:linkDebugFrameworkIosSimulatorArm64 :dusk-compose:iosSimulatorArm64Test :composeApp:iosSimulatorArm64Test :composeApp:linkDebugFrameworkIosSimulatorArm64
+        run: ./gradlew -Pdusk.enableIos=true :dusk-core:iosSimulatorArm64Test :composeApp:iosSimulatorArm64Test :composeApp:linkDebugFrameworkIosSimulatorArm64
       - name: 构建 iOS 示例应用
+        # 示例工程的构建阶段会再次调用包装器，必须继承相同的目标开关。
+        env:
+          GRADLE_OPTS: -Dorg.gradle.project.dusk.enableIos=true
         run: xcodebuild -project samples/iosApp/iosApp.xcodeproj -scheme DuskKMPiOS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
   desktop:
@@ -60,4 +122,4 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: 运行 Desktop 测试并构建启动器
-        run: ./gradlew :desktopApp:test :desktopApp:compileKotlin
+        run: ./gradlew :desktopApp:test :desktopApp:compileKotlin :desktopApp:installDist

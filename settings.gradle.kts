@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -15,4 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "DuskKMP"
-include(":dusk-core", ":dusk-compose", ":composeApp", ":androidApp", ":desktopApp")
+include(":dusk-core", ":dusk-state", ":dusk-logging", ":dusk-network", ":dusk-starter", ":dusk-compose", ":composeApp", ":androidApp", ":desktopApp")

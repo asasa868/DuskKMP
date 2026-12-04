@@ -1,0 +1,52 @@
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.publish.PublishingExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+
+plugins {
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.kotlin.multiplatform.library")
+    id("maven-publish")
+}
+
+val libraries = extensions.getByType<VersionCatalogsExtension>().named("libs")
+
+kotlin {
+    explicitApi()
+    android {
+        namespace = "io.github.asasa868." + project.name.replace('-', '.')
+        compileSdk { version = release(37) { minorApiLevel = 2 } }
+        minSdk = 24
+        withHostTestBuilder {}.configure {}
+        compilerOptions.jvmTarget.set(JvmTarget.JVM_11)
+    }
+    jvm { compilerOptions.jvmTarget.set(JvmTarget.JVM_11) }
+    wasmJs {
+        browser { testTask { useKarma { useChromeHeadless() } } }
+        binaries.library()
+    }
+    if (providers.gradleProperty("dusk.enableIos").map(String::toBoolean).getOrElse(false)) {
+        iosArm64()
+        iosSimulatorArm64()
+    }
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
+    sourceSets {
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libraries.findLibrary("kotlinx-coroutines-test").get())
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(kotlin("test"))
+            implementation(libraries.findLibrary("kotlinx-coroutines-test").get())
+        }
+    }
+}
+
+extensions.configure<PublishingExtension> {
+    repositories.maven {
+        name = "isolatedTest"
+        url = uri(providers.gradleProperty("duskTestRepository").getOrElse(layout.buildDirectory.dir("test-maven").get().asFile.absolutePath))
+    }
+}
