@@ -1,0 +1,60 @@
+public final class io/github/asasa868/dusk/network/DuskNetwork : io/github/asasa868/dusk/core/DuskService {
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun get (Ljava/lang/String;Lkotlinx/serialization/DeserializationStrategy;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun get$default (Lio/github/asasa868/dusk/network/DuskNetwork;Ljava/lang/String;Lkotlinx/serialization/DeserializationStrategy;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getActiveRequests ()I
+	public final fun getAdapted (Ljava/lang/String;Lkotlinx/serialization/DeserializationStrategy;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getAdapted$default (Lio/github/asasa868/dusk/network/DuskNetwork;Ljava/lang/String;Lkotlinx/serialization/DeserializationStrategy;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/network/Network : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/network/Network;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/network/NetworkConfiguration;)Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/network/NetworkConfiguration;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/network/NetworkConfiguration {
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/Json;JJJZLio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/Json;JJJZLio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlinx/serialization/json/Json;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun component6 ()Z
+	public final fun component7 ()Lio/ktor/client/HttpClient;
+	public final fun component8 ()Lkotlin/jvm/functions/Function1;
+	public final fun component9 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Lkotlinx/serialization/json/Json;JJJZLio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/NetworkConfiguration;Ljava/lang/String;Lkotlinx/serialization/json/Json;JJJZLio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowInsecureHttp ()Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getClient ()Lio/ktor/client/HttpClient;
+	public final fun getClientFactory ()Lkotlin/jvm/functions/Function1;
+	public final fun getConfigureClient ()Lkotlin/jvm/functions/Function1;
+	public final fun getConnectTimeoutMillis ()J
+	public final fun getJson ()Lkotlinx/serialization/json/Json;
+	public final fun getRequestTimeoutMillis ()J
+	public final fun getSocketTimeoutMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/NetworkException : java/lang/Exception {
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskFailure;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/DuskFailure;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFailure ()Lio/github/asasa868/dusk/core/DuskFailure;
+}
+
+public final class io/github/asasa868/dusk/network/NetworkKt {
+	public static final fun createPlatformHttpClient (Lkotlin/jvm/functions/Function1;)Lio/ktor/client/HttpClient;
+	public static synthetic fun createPlatformHttpClient$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/ktor/client/HttpClient;
+}
+

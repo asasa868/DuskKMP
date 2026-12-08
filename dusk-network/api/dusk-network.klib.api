@@ -1,0 +1,71 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-network>
+final class io.github.asasa868.dusk.network/DuskNetwork : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.network/DuskNetwork|null[0]
+    final val activeRequests // io.github.asasa868.dusk.network/DuskNetwork.activeRequests|{}activeRequests[0]
+        final fun <get-activeRequests>(): kotlin/Int // io.github.asasa868.dusk.network/DuskNetwork.activeRequests.<get-activeRequests>|<get-activeRequests>(){}[0]
+
+    final suspend fun <#A1: kotlin/Any?, #B1: kotlin/Any?> getAdapted(kotlin/String, kotlinx.serialization/DeserializationStrategy<#A1>, kotlin/String? = ..., kotlin/Function1<io.ktor.client.request/HttpRequestBuilder, kotlin/Unit> = ..., kotlin/Function1<#A1, #B1>): #B1 // io.github.asasa868.dusk.network/DuskNetwork.getAdapted|getAdapted(kotlin.String;kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.String?;kotlin.Function1<io.ktor.client.request.HttpRequestBuilder,kotlin.Unit>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+    final suspend fun <#A1: kotlin/Any?> get(kotlin/String, kotlinx.serialization/DeserializationStrategy<#A1>, kotlin/String? = ..., kotlin/Function1<io.ktor.client.request/HttpRequestBuilder, kotlin/Unit> = ...): #A1 // io.github.asasa868.dusk.network/DuskNetwork.get|get(kotlin.String;kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.String?;kotlin.Function1<io.ktor.client.request.HttpRequestBuilder,kotlin.Unit>){0§<kotlin.Any?>}[0]
+    final suspend fun close() // io.github.asasa868.dusk.network/DuskNetwork.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.network/NetworkConfiguration { // io.github.asasa868.dusk.network/NetworkConfiguration|null[0]
+    constructor <init>(kotlin/String, kotlinx.serialization.json/Json = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Boolean = ..., io.ktor.client/HttpClient? = ..., kotlin/Function1<kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>, io.ktor.client/HttpClient>? = ..., kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>? = ...) // io.github.asasa868.dusk.network/NetworkConfiguration.<init>|<init>(kotlin.String;kotlinx.serialization.json.Json;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Boolean;io.ktor.client.HttpClient?;kotlin.Function1<kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>,io.ktor.client.HttpClient>?;kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>?){}[0]
+
+    final val allowInsecureHttp // io.github.asasa868.dusk.network/NetworkConfiguration.allowInsecureHttp|{}allowInsecureHttp[0]
+        final fun <get-allowInsecureHttp>(): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkConfiguration.allowInsecureHttp.<get-allowInsecureHttp>|<get-allowInsecureHttp>(){}[0]
+    final val baseUrl // io.github.asasa868.dusk.network/NetworkConfiguration.baseUrl|{}baseUrl[0]
+        final fun <get-baseUrl>(): kotlin/String // io.github.asasa868.dusk.network/NetworkConfiguration.baseUrl.<get-baseUrl>|<get-baseUrl>(){}[0]
+    final val client // io.github.asasa868.dusk.network/NetworkConfiguration.client|{}client[0]
+        final fun <get-client>(): io.ktor.client/HttpClient? // io.github.asasa868.dusk.network/NetworkConfiguration.client.<get-client>|<get-client>(){}[0]
+    final val clientFactory // io.github.asasa868.dusk.network/NetworkConfiguration.clientFactory|{}clientFactory[0]
+        final fun <get-clientFactory>(): kotlin/Function1<kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>, io.ktor.client/HttpClient>? // io.github.asasa868.dusk.network/NetworkConfiguration.clientFactory.<get-clientFactory>|<get-clientFactory>(){}[0]
+    final val configureClient // io.github.asasa868.dusk.network/NetworkConfiguration.configureClient|{}configureClient[0]
+        final fun <get-configureClient>(): kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>? // io.github.asasa868.dusk.network/NetworkConfiguration.configureClient.<get-configureClient>|<get-configureClient>(){}[0]
+    final val connectTimeoutMillis // io.github.asasa868.dusk.network/NetworkConfiguration.connectTimeoutMillis|{}connectTimeoutMillis[0]
+        final fun <get-connectTimeoutMillis>(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.connectTimeoutMillis.<get-connectTimeoutMillis>|<get-connectTimeoutMillis>(){}[0]
+    final val json // io.github.asasa868.dusk.network/NetworkConfiguration.json|{}json[0]
+        final fun <get-json>(): kotlinx.serialization.json/Json // io.github.asasa868.dusk.network/NetworkConfiguration.json.<get-json>|<get-json>(){}[0]
+    final val requestTimeoutMillis // io.github.asasa868.dusk.network/NetworkConfiguration.requestTimeoutMillis|{}requestTimeoutMillis[0]
+        final fun <get-requestTimeoutMillis>(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.requestTimeoutMillis.<get-requestTimeoutMillis>|<get-requestTimeoutMillis>(){}[0]
+    final val socketTimeoutMillis // io.github.asasa868.dusk.network/NetworkConfiguration.socketTimeoutMillis|{}socketTimeoutMillis[0]
+        final fun <get-socketTimeoutMillis>(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.socketTimeoutMillis.<get-socketTimeoutMillis>|<get-socketTimeoutMillis>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.network/NetworkConfiguration.component1|component1(){}[0]
+    final fun component2(): kotlinx.serialization.json/Json // io.github.asasa868.dusk.network/NetworkConfiguration.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.component4|component4(){}[0]
+    final fun component5(): kotlin/Long // io.github.asasa868.dusk.network/NetworkConfiguration.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkConfiguration.component6|component6(){}[0]
+    final fun component7(): io.ktor.client/HttpClient? // io.github.asasa868.dusk.network/NetworkConfiguration.component7|component7(){}[0]
+    final fun component8(): kotlin/Function1<kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>, io.ktor.client/HttpClient>? // io.github.asasa868.dusk.network/NetworkConfiguration.component8|component8(){}[0]
+    final fun component9(): kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>? // io.github.asasa868.dusk.network/NetworkConfiguration.component9|component9(){}[0]
+    final fun copy(kotlin/String = ..., kotlinx.serialization.json/Json = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Boolean = ..., io.ktor.client/HttpClient? = ..., kotlin/Function1<kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>, io.ktor.client/HttpClient>? = ..., kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit>? = ...): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/NetworkConfiguration.copy|copy(kotlin.String;kotlinx.serialization.json.Json;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Boolean;io.ktor.client.HttpClient?;kotlin.Function1<kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>,io.ktor.client.HttpClient>?;kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkConfiguration.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network/NetworkException : kotlin/Exception { // io.github.asasa868.dusk.network/NetworkException|null[0]
+    constructor <init>(io.github.asasa868.dusk.core/DuskFailure, kotlin/Throwable? = ...) // io.github.asasa868.dusk.network/NetworkException.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure;kotlin.Throwable?){}[0]
+
+    final val failure // io.github.asasa868.dusk.network/NetworkException.failure|{}failure[0]
+        final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network/NetworkException.failure.<get-failure>|<get-failure>(){}[0]
+}
+
+final object io.github.asasa868.dusk.network/Network : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network/Network|null[0]
+    final val key // io.github.asasa868.dusk.network/Network.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/Network.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.network/NetworkConfiguration): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/Network.freeze|freeze(io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
+    final fun validate(io.github.asasa868.dusk.network/NetworkConfiguration) // io.github.asasa868.dusk.network/Network.validate|validate(io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.network/NetworkConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/Network.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
+}
+
+final fun io.github.asasa868.dusk.network/createPlatformHttpClient(kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit> = ...): io.ktor.client/HttpClient // io.github.asasa868.dusk.network/createPlatformHttpClient|createPlatformHttpClient(kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>){}[0]
