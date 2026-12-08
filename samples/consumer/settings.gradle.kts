@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "DuskExternalConsumer"
-include(":plain", ":state-only", ":compose")
+include(":plain", ":state-only", ":compose", ":per-module", ":no-logging")
