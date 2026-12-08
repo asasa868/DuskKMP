@@ -31,6 +31,8 @@ public class DuskBuilder internal constructor() {
     private val names = mutableSetOf<String>()
     private var sealed = false
     private var invalid = false
+    internal var failurePluginName: String? = null
+        private set
 
     /** 收集组件并冻结配置；重复标识会使本构建器永久失效。 */
     public fun <Configuration : Any, Service : DuskService> install(
@@ -49,6 +51,7 @@ public class DuskBuilder internal constructor() {
             )
         } catch (failure: Throwable) {
             invalid = true
+            failurePluginName = plugin.key.name
             throw failure
         }
     }
@@ -56,7 +59,13 @@ public class DuskBuilder internal constructor() {
     internal fun freeze(): List<Registration> {
         check(!sealed && !invalid) { "配置收集器已冻结或失效" }
         sealed = true
-        registrations.values.forEach { it.validate() }
+        registrations.values.forEach { registration ->
+            try { registration.validate() }
+            catch (failure: Throwable) {
+                failurePluginName = registration.key.name
+                throw failure
+            }
+        }
         val visiting = mutableSetOf<ServiceKey<*>>()
         val visited = mutableSetOf<ServiceKey<*>>()
         val result = mutableListOf<Registration>()
@@ -69,7 +78,13 @@ public class DuskBuilder internal constructor() {
             visited.add(key)
             result += registration
         }
-        registrations.keys.forEach(::visit)
+        registrations.keys.forEach { key ->
+            try { visit(key) }
+            catch (failure: Throwable) {
+                failurePluginName = key.name
+                throw failure
+            }
+        }
         return result.toList()
     }
 }
@@ -178,15 +193,16 @@ public object Dusk {
         currentCoroutineContext().ensureActive()
         val lifecycle = DuskLifecycle()
         lifecycle.transition(DuskPhase.CONFIGURING)
+        val builder = DuskBuilder()
         val registrations = try {
             require(environment.closeTimeoutMillis > 0) { "关闭等待预算必须大于零" }
-            DuskBuilder().apply(configure).freeze()
+            builder.apply(configure).freeze()
         } catch (cancellation: CancellationException) {
             lifecycle.transition(DuskPhase.FAILED)
             throw cancellation
         } catch (failure: Throwable) {
             lifecycle.transition(DuskPhase.FAILED)
-            throw DuskInitializationException(InitializationStage.CONFIGURATION, null, emptyList(), failure)
+            throw DuskInitializationException(InitializationStage.CONFIGURATION, builder.failurePluginName, emptyList(), failure)
         }
         currentCoroutineContext().ensureActive()
         lifecycle.transition(DuskPhase.CREATING)
