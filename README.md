@@ -1,19 +1,24 @@
 # DuskKMP
 
-DuskKMP 是面向 Kotlin Multiplatform 的模块化核心、状态、日志与 HTTP 库。当前 alpha02 实现和受测目标为 Android host、Desktop JVM 与 WasmGC 浏览器；iOS 仍暂停验收。项目版本保持 0.1.0-alpha01，alpha02 表示本轮工作范围。
+DuskKMP 是面向 Kotlin Multiplatform 的模块化核心、状态、日志与 HTTP 库。当前 alpha02 实现和受测目标为 Android host、Desktop JVM 与 WasmGC 浏览器；iOS 仍暂停验收。项目版本保持 0.1.0-alpha01；alpha02 与 0.1.0 试用候选是内部工作包阶段，尚未公开发布。
 
 ## 使用库
 
-### 快速体验
+从空 KMP 工程开始接入的完整步骤见 [接入指南](docs/接入指南.zh-CN.md)：先获取同一修订的源码资料快照（或含该修订的仓库）与完整隔离候选 Maven 仓库，再创建自带 Desktop、Android 宿主和 Wasm 浏览器入口的空模板。当前真实候选坐标为 io.github.asasa868:dusk-starter:0.1.0-alpha01，仅在隔离候选仓库中可解析；没有公共发布或公共模板下载声明。Windows 支持原生 PowerShell 的 gradlew.bat 与 Git Bash 的 bash gradlew，系统 WSL Bash 不属于此路径；指南提供显式工具链自检、空模板预热、构建安装及日志入口。
 
-先准备 JDK 21 或更新版本。Android 需要 Android SDK 和一台已授权设备；iOS 需要 Xcode 与可用的 iPhone 模拟器；Web 开发需要 Node.js 20 或更新版本。启动器会检查必需工具并在缺少环境时给出具体提示。
+五分钟从工具链、模板、依赖缓存与可访问仓库准备完成后的第一个接入步骤开始，到一个目标成功和失败交互均完成；首次下载另记成本。指南与模板经三轮修订后，已由未参与实现者按文重演：安卓、网页、桌面三种目标各两种入口均在五分钟内完成。
+
+### 仓库快速体验
+
+以下 dev 命令运行本仓库源码示例；独立业务工程接入使用上面的接入指南与外部候选坐标。
+
+先准备 JDK 21 与 Python 3。Android 需要 Android SDK 和一台已授权设备；Web 开发需要 Node.js 20 或更新版本。启动器检查工具、设备状态和端口，退出时只回收本次启动的进程，不关闭已有模拟器。iOS 继续暂停，不提供本轮启动入口。本工作区默认在 Windows 构建机运行下列命令；Mac 上只有用户明确要求本地构建时才设置 WBUILD_LOCAL=1。
 
     ./dev desktop
     ./dev web
     ./dev android
-    ./dev ios
 
-Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 WebAssembly GC 的浏览器。Android 构建使用 SDK 37.2，当前依赖要求 compileSdk 至少为 37；运行最低版本为 Android 7.0（API 24）。Android 有多台设备时，用 ANDROID_SERIAL=<设备序列号> ./dev android 指定目标。iOS 有多个模拟器时，可用 SIMULATOR_UDID=<模拟器 UUID> ./dev ios 指定目标。
+Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 WebAssembly GC 的浏览器；DUSK_WEB_PORT 可修改端口。Android 构建使用 SDK 37.2，当前依赖要求 compileSdk 至少为 37；运行最低版本为 Android 7.0（API 24）。Android 有多台设备时，用 ANDROID_SERIAL=<设备序列号> ./dev android 指定目标。.env.example 只是手动 shell 导出示例，启动器不自动读取。
 
 演示页面可以分别触发初始、加载、成功、失败、重试与取消状态。数据来自真实 HTTP 测试夹具 `samples/http-fixture/server.py`，默认监听 18891/18892；桌面和 Android 示例分别使用 127.0.0.1:18891 与模拟器宿主地址 10.0.2.2:18891。Web 同源服务由 `samples/http-fixture/web.py` 提供，静态页面开发服务需代理 `/v1/` 与 `/metrics` 到夹具。夹具是开发工具，不进入库制品。
 
@@ -50,12 +55,12 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 
 | 目标 | 已配置目标 | 验证范围 |
 |---|---|---|
-| Android | Android KMP library，minSdk 24 | Windows 构建机 APK 构建和 87 项 host tests 通过；本轮未执行设备页面交互 |
+| Android | Android KMP library，minSdk 24 | Windows 构建机 APK 构建、89 项 host tests 与 API34 模拟器仪器化旅程测试通过（10 个检查点） |
 | iOS | arm64 真机与 arm64 模拟器 | 暂未完成验收；模拟器测试、framework 链接、应用构建与交互仍待验证 |
-| Desktop | Kotlin/JVM 11 字节码 | Windows 分发目录构建与 90 项 JVM 测试通过；本轮未执行桌面窗口交互 |
-| Web | Kotlin/WasmGC 浏览器 | Windows 构建机开发构建、91 项真实 Chrome 浏览器测试，以及成功、失败、重试、取消页面交互通过 |
+| Desktop | Kotlin/JVM 11 字节码 | Windows 分发目录构建、92 项 JVM 测试与分发版六场景页面交互通过 |
+| Web | Kotlin/WasmGC 浏览器 | Windows 构建机开发构建、93 项真实 Chrome 浏览器测试，以及成功、失败、重试、取消页面交互通过 |
 
-上述 268 次测试执行覆盖 core、state、logging、network、starter 与共享示例，不等同于 Android 设备或桌面窗口验收。Desktop 的 macOS/Linux 运行与各系统版本兼容性未完整验证。本轮未触发远端 CI，iOS 应用交互与最终验收仍暂停。
+上述 274 次测试执行覆盖 core、state、logging、network、starter 与共享示例；Android 与 Desktop 的页面交互只在 Windows 构建机的模拟器和分发版上各执行一轮，不代表实体设备或其它系统版本。Desktop 的 macOS/Linux 运行与各系统版本兼容性未完整验证。iOS 应用交互与最终验收仍暂停。
 
 ## 维护库
 
