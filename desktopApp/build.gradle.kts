@@ -36,6 +36,10 @@ val prepareDesktopRuntime by tasks.registering(Sync::class) {
 tasks.named<CreateStartScripts>("startScripts") {
     dependsOn(prepareDesktopRuntime)
     classpath = files(desktopRuntimeDirectory.map { it.asFileTree })
+    doLast {
+        // 窗口命令行有长度上限；分发目录已包含全部且唯一命名的运行库。
+        windowsScript.writeText(windowsScript.readText().replace(Regex("(?m)^set CLASSPATH=.*$"), "set CLASSPATH=%APP_HOME%/lib/*"))
+    }
 }
 
 distributions.named("main") {
