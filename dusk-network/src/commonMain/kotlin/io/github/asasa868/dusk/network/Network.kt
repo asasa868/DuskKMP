@@ -1,6 +1,7 @@
 package io.github.asasa868.dusk.network
 
 import io.github.asasa868.dusk.core.DuskContext
+import io.github.asasa868.dusk.core.DuskDiagnostic
 import io.github.asasa868.dusk.core.DuskFailure
 import io.github.asasa868.dusk.core.DuskLifecycleException
 import io.github.asasa868.dusk.core.DuskPhase
@@ -73,7 +74,10 @@ public data class NetworkConfiguration(
 
 /** 安全失败信息与内部诊断原因分离；界面只读取失败模型。 */
 public class NetworkException(public val failure: DuskFailure, cause: Throwable? = null) :
-    Exception(failure.message, cause)
+    Exception(failure.message, cause) {
+    /** 每次请求独立生成的白名单诊断，不通过共享可变状态传递结果。 */
+    public val diagnostic: DuskDiagnostic = DuskDiagnostic("network", failure.code, DuskPhase.READY, failure.correlationId)
+}
 
 /** 显式安装网络能力；读取组件键不会创建连接或启动请求。 */
 public object Network : DuskPlugin<NetworkConfiguration, DuskNetwork> {
@@ -97,17 +101,59 @@ public object Network : DuskPlugin<NetworkConfiguration, DuskNetwork> {
     }
 
     override suspend fun create(context: DuskContext, configuration: NetworkConfiguration): ResourceBinding<DuskNetwork> {
-        val client = configuration.client ?: (configuration.clientFactory ?: ::createPlatformHttpClient) {
-            expectSuccess = false
-            install(HttpTimeout) {
-                requestTimeoutMillis = configuration.requestTimeoutMillis
-                connectTimeoutMillis = configuration.connectTimeoutMillis
-                socketTimeoutMillis = configuration.socketTimeoutMillis
-            }
-            configuration.configureClient?.invoke(this)
-        }
-        return ResourceBinding(DuskNetwork(configuration, client, context.environment.closeTimeoutMillis))
+        return createNetwork(context, configuration, failover = null, retry = null)
     }
+}
+
+/** 显式选择受限域名容灾；与普通 Network 使用同一服务键，不能同时安装。 */
+public data class NetworkFailoverConfiguration(
+    public val network: NetworkConfiguration,
+    public val policy: DuskFailoverPolicy,
+)
+
+/** 仅在调用方明确给出备地址时安装网络容灾。 */
+public object NetworkWithFailover : DuskPlugin<NetworkFailoverConfiguration, DuskNetwork> {
+    override val key: ServiceKey<DuskNetwork> = Network.key
+
+    override fun freeze(configuration: NetworkFailoverConfiguration): NetworkFailoverConfiguration =
+        configuration.copy(
+            network = Network.freeze(configuration.network),
+            policy = configuration.policy.copy(
+                backupBaseUrls = configuration.policy.backupBaseUrls.toList(),
+                forwardSensitiveHeaders = configuration.policy.forwardSensitiveHeaders.toSet(),
+            ),
+        )
+
+    override fun validate(configuration: NetworkFailoverConfiguration) {
+        Network.validate(configuration.network)
+        validateFailover(configuration.network, configuration.policy)
+    }
+
+    override suspend fun create(
+        context: DuskContext,
+        configuration: NetworkFailoverConfiguration,
+    ): ResourceBinding<DuskNetwork> = createNetwork(context, configuration.network, configuration.policy, retry = null)
+}
+
+internal suspend fun createNetwork(
+    context: DuskContext,
+    configuration: NetworkConfiguration,
+    failover: DuskFailoverPolicy?,
+    retry: RetryPolicy?,
+): ResourceBinding<DuskNetwork> {
+    val client = configuration.client ?: (configuration.clientFactory ?: ::createPlatformHttpClient) {
+        expectSuccess = false
+        if (failover != null) followRedirects = false
+        install(HttpTimeout) {
+            requestTimeoutMillis = configuration.requestTimeoutMillis
+            connectTimeoutMillis = configuration.connectTimeoutMillis
+            socketTimeoutMillis = configuration.socketTimeoutMillis
+        }
+        configuration.configureClient?.invoke(this)
+    }
+    if (failover != null) installDomainFailover(client, configuration.baseUrl, failover)
+    if (retry != null) installTimeoutRetry(client, retry)
+    return ResourceBinding(DuskNetwork(configuration, client, context.environment.closeTimeoutMillis))
 }
 
 private data class RequestLease(val closed: Boolean = false, val jobs: Set<Job> = emptySet())

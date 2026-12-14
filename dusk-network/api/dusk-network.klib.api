@@ -6,6 +6,53 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.asasa868:dusk-network>
+sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.network/NetworkResult { // io.github.asasa868.dusk.network/NetworkResult|null[0]
+    final class <#A1: kotlin/Any?> Success : io.github.asasa868.dusk.network/NetworkResult<#A1> { // io.github.asasa868.dusk.network/NetworkResult.Success|null[0]
+        constructor <init>(#A1) // io.github.asasa868.dusk.network/NetworkResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // io.github.asasa868.dusk.network/NetworkResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // io.github.asasa868.dusk.network/NetworkResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // io.github.asasa868.dusk.network/NetworkResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): io.github.asasa868.dusk.network/NetworkResult.Success<#A1> // io.github.asasa868.dusk.network/NetworkResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkResult.Success.toString|toString(){}[0]
+    }
+
+    final class Failure : io.github.asasa868.dusk.network/NetworkResult<kotlin/Nothing> { // io.github.asasa868.dusk.network/NetworkResult.Failure|null[0]
+        constructor <init>(io.github.asasa868.dusk.core/DuskFailure) // io.github.asasa868.dusk.network/NetworkResult.Failure.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure){}[0]
+
+        final val failure // io.github.asasa868.dusk.network/NetworkResult.Failure.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network/NetworkResult.Failure.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network/NetworkResult.Failure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.core/DuskFailure = ...): io.github.asasa868.dusk.network/NetworkResult.Failure // io.github.asasa868.dusk.network/NetworkResult.Failure.copy|copy(io.github.asasa868.dusk.core.DuskFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkResult.Failure.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.network/DuskFailoverPolicy { // io.github.asasa868.dusk.network/DuskFailoverPolicy|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin/Int = ..., kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.network/DuskFailoverPolicy.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.Int;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val backupBaseUrls // io.github.asasa868.dusk.network/DuskFailoverPolicy.backupBaseUrls|{}backupBaseUrls[0]
+        final fun <get-backupBaseUrls>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.network/DuskFailoverPolicy.backupBaseUrls.<get-backupBaseUrls>|<get-backupBaseUrls>(){}[0]
+    final val forwardSensitiveHeaders // io.github.asasa868.dusk.network/DuskFailoverPolicy.forwardSensitiveHeaders|{}forwardSensitiveHeaders[0]
+        final fun <get-forwardSensitiveHeaders>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.network/DuskFailoverPolicy.forwardSensitiveHeaders.<get-forwardSensitiveHeaders>|<get-forwardSensitiveHeaders>(){}[0]
+    final val maxAttempts // io.github.asasa868.dusk.network/DuskFailoverPolicy.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.asasa868.dusk.network/DuskFailoverPolicy.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+
+    final fun component1(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.network/DuskFailoverPolicy.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // io.github.asasa868.dusk.network/DuskFailoverPolicy.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.network/DuskFailoverPolicy.component3|component3(){}[0]
+    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin/Int = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.network/DuskFailoverPolicy // io.github.asasa868.dusk.network/DuskFailoverPolicy.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.Int;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/DuskFailoverPolicy.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/DuskFailoverPolicy.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network/DuskFailoverPolicy.toString|toString(){}[0]
+}
+
 final class io.github.asasa868.dusk.network/DuskNetwork : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.network/DuskNetwork|null[0]
     final val activeRequests // io.github.asasa868.dusk.network/DuskNetwork.activeRequests|{}activeRequests[0]
         final fun <get-activeRequests>(): kotlin/Int // io.github.asasa868.dusk.network/DuskNetwork.activeRequests.<get-activeRequests>|<get-activeRequests>(){}[0]
@@ -55,8 +102,64 @@ final class io.github.asasa868.dusk.network/NetworkConfiguration { // io.github.
 final class io.github.asasa868.dusk.network/NetworkException : kotlin/Exception { // io.github.asasa868.dusk.network/NetworkException|null[0]
     constructor <init>(io.github.asasa868.dusk.core/DuskFailure, kotlin/Throwable? = ...) // io.github.asasa868.dusk.network/NetworkException.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure;kotlin.Throwable?){}[0]
 
+    final val diagnostic // io.github.asasa868.dusk.network/NetworkException.diagnostic|{}diagnostic[0]
+        final fun <get-diagnostic>(): io.github.asasa868.dusk.core/DuskDiagnostic // io.github.asasa868.dusk.network/NetworkException.diagnostic.<get-diagnostic>|<get-diagnostic>(){}[0]
     final val failure // io.github.asasa868.dusk.network/NetworkException.failure|{}failure[0]
         final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network/NetworkException.failure.<get-failure>|<get-failure>(){}[0]
+}
+
+final class io.github.asasa868.dusk.network/NetworkFailoverConfiguration { // io.github.asasa868.dusk.network/NetworkFailoverConfiguration|null[0]
+    constructor <init>(io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network/DuskFailoverPolicy) // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.<init>|<init>(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.DuskFailoverPolicy){}[0]
+
+    final val network // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.network|{}network[0]
+        final fun <get-network>(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.network.<get-network>|<get-network>(){}[0]
+    final val policy // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.policy|{}policy[0]
+        final fun <get-policy>(): io.github.asasa868.dusk.network/DuskFailoverPolicy // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.policy.<get-policy>|<get-policy>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.network/DuskFailoverPolicy // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.component2|component2(){}[0]
+    final fun copy(io.github.asasa868.dusk.network/NetworkConfiguration = ..., io.github.asasa868.dusk.network/DuskFailoverPolicy = ...): io.github.asasa868.dusk.network/NetworkFailoverConfiguration // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.copy|copy(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.DuskFailoverPolicy){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkFailoverConfiguration.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network/NetworkRetryConfiguration { // io.github.asasa868.dusk.network/NetworkRetryConfiguration|null[0]
+    constructor <init>(io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network/RetryPolicy) // io.github.asasa868.dusk.network/NetworkRetryConfiguration.<init>|<init>(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.RetryPolicy){}[0]
+
+    final val network // io.github.asasa868.dusk.network/NetworkRetryConfiguration.network|{}network[0]
+        final fun <get-network>(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/NetworkRetryConfiguration.network.<get-network>|<get-network>(){}[0]
+    final val retryPolicy // io.github.asasa868.dusk.network/NetworkRetryConfiguration.retryPolicy|{}retryPolicy[0]
+        final fun <get-retryPolicy>(): io.github.asasa868.dusk.network/RetryPolicy // io.github.asasa868.dusk.network/NetworkRetryConfiguration.retryPolicy.<get-retryPolicy>|<get-retryPolicy>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network/NetworkRetryConfiguration.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.network/RetryPolicy // io.github.asasa868.dusk.network/NetworkRetryConfiguration.component2|component2(){}[0]
+    final fun copy(io.github.asasa868.dusk.network/NetworkConfiguration = ..., io.github.asasa868.dusk.network/RetryPolicy = ...): io.github.asasa868.dusk.network/NetworkRetryConfiguration // io.github.asasa868.dusk.network/NetworkRetryConfiguration.copy|copy(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.RetryPolicy){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/NetworkRetryConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkRetryConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkRetryConfiguration.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network/RetryPolicy { // io.github.asasa868.dusk.network/RetryPolicy|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ...) // io.github.asasa868.dusk.network/RetryPolicy.<init>|<init>(kotlin.Int;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+
+    final val initialDelayMillis // io.github.asasa868.dusk.network/RetryPolicy.initialDelayMillis|{}initialDelayMillis[0]
+        final fun <get-initialDelayMillis>(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.initialDelayMillis.<get-initialDelayMillis>|<get-initialDelayMillis>(){}[0]
+    final val maxAttempts // io.github.asasa868.dusk.network/RetryPolicy.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.asasa868.dusk.network/RetryPolicy.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val maxDelayMillis // io.github.asasa868.dusk.network/RetryPolicy.maxDelayMillis|{}maxDelayMillis[0]
+        final fun <get-maxDelayMillis>(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.maxDelayMillis.<get-maxDelayMillis>|<get-maxDelayMillis>(){}[0]
+    final val totalTimeoutMillis // io.github.asasa868.dusk.network/RetryPolicy.totalTimeoutMillis|{}totalTimeoutMillis[0]
+        final fun <get-totalTimeoutMillis>(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.totalTimeoutMillis.<get-totalTimeoutMillis>|<get-totalTimeoutMillis>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.network/RetryPolicy.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.asasa868.dusk.network/RetryPolicy.component4|component4(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ...): io.github.asasa868.dusk.network/RetryPolicy // io.github.asasa868.dusk.network/RetryPolicy.copy|copy(kotlin.Int;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network/RetryPolicy.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/RetryPolicy.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network/RetryPolicy.toString|toString(){}[0]
 }
 
 final object io.github.asasa868.dusk.network/Network : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network/Network|null[0]
@@ -68,4 +171,24 @@ final object io.github.asasa868.dusk.network/Network : io.github.asasa868.dusk.c
     final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.network/NetworkConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/Network.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
 }
 
+final object io.github.asasa868.dusk.network/NetworkWithFailover : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network/NetworkFailoverConfiguration, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network/NetworkWithFailover|null[0]
+    final val key // io.github.asasa868.dusk.network/NetworkWithFailover.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/NetworkWithFailover.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.network/NetworkFailoverConfiguration): io.github.asasa868.dusk.network/NetworkFailoverConfiguration // io.github.asasa868.dusk.network/NetworkWithFailover.freeze|freeze(io.github.asasa868.dusk.network.NetworkFailoverConfiguration){}[0]
+    final fun validate(io.github.asasa868.dusk.network/NetworkFailoverConfiguration) // io.github.asasa868.dusk.network/NetworkWithFailover.validate|validate(io.github.asasa868.dusk.network.NetworkFailoverConfiguration){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.network/NetworkFailoverConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/NetworkWithFailover.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.network.NetworkFailoverConfiguration){}[0]
+}
+
+final object io.github.asasa868.dusk.network/NetworkWithRetry : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network/NetworkRetryConfiguration, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network/NetworkWithRetry|null[0]
+    final val key // io.github.asasa868.dusk.network/NetworkWithRetry.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/NetworkWithRetry.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.network/NetworkRetryConfiguration): io.github.asasa868.dusk.network/NetworkRetryConfiguration // io.github.asasa868.dusk.network/NetworkWithRetry.freeze|freeze(io.github.asasa868.dusk.network.NetworkRetryConfiguration){}[0]
+    final fun validate(io.github.asasa868.dusk.network/NetworkRetryConfiguration) // io.github.asasa868.dusk.network/NetworkWithRetry.validate|validate(io.github.asasa868.dusk.network.NetworkRetryConfiguration){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.network/NetworkRetryConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/NetworkWithRetry.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.network.NetworkRetryConfiguration){}[0]
+}
+
 final fun io.github.asasa868.dusk.network/createPlatformHttpClient(kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit> = ...): io.ktor.client/HttpClient // io.github.asasa868.dusk.network/createPlatformHttpClient|createPlatformHttpClient(kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>){}[0]
+final suspend fun <#A: kotlin/Any?> io.github.asasa868.dusk.network/networkResult(kotlin.coroutines/SuspendFunction0<#A>): io.github.asasa868.dusk.network/NetworkResult<#A> // io.github.asasa868.dusk.network/networkResult|networkResult(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> io.github.asasa868.dusk.network/retryNetwork(io.github.asasa868.dusk.network/RetryPolicy = ..., kotlin.coroutines/SuspendFunction0<#A>): #A // io.github.asasa868.dusk.network/retryNetwork|retryNetwork(io.github.asasa868.dusk.network.RetryPolicy;kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
