@@ -118,6 +118,9 @@ public class DuskLogger internal constructor(
         }
     }
 
+    /** 复用已有级别、脱敏和所有权约定。 */
+    public fun write(level: LogLevel, tag: String, text: String) { log(level, tag, text) }
+
     /** 记录普通诊断事件；关联编号等非敏感结构化字段由调用方传入。 */
     public fun info(tag: String, message: String, fields: Map<String, String> = emptyMap()): Unit =
         log(LogLevel.INFO, tag, message, fields)

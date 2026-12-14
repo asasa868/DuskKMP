@@ -23,6 +23,7 @@ public final class io/github/asasa868/dusk/logging/DuskLogger : io/github/asasa8
 	public static synthetic fun info$default (Lio/github/asasa868/dusk/logging/DuskLogger;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
 	public final fun log (Lio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
 	public static synthetic fun log$default (Lio/github/asasa868/dusk/logging/DuskLogger;Lio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
+	public final fun write (Lio/github/asasa868/dusk/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;)V
 }
 
 public final class io/github/asasa868/dusk/logging/DuskTelemetry : io/github/asasa868/dusk/core/DuskService {
@@ -164,5 +165,43 @@ public final class io/github/asasa868/dusk/logging/TelemetryEvent {
 
 public abstract interface class io/github/asasa868/dusk/logging/TelemetrySink : io/github/asasa868/dusk/core/DuskResource {
 	public abstract fun emit (Lio/github/asasa868/dusk/logging/TelemetryEvent;)V
+}
+
+public final class io/github/asasa868/dusk/logging/crash/CrashOptions {
+	public fun <init> (Lio/github/asasa868/dusk/logging/DuskLogger;Ljava/util/Set;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/logging/DuskLogger;Ljava/util/Set;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLogger ()Lio/github/asasa868/dusk/logging/DuskLogger;
+	public final fun getOnCrash ()Lkotlin/jvm/functions/Function1;
+	public final fun getSensitiveValues ()Ljava/util/Set;
+}
+
+public final class io/github/asasa868/dusk/logging/crash/CrashPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/logging/crash/CrashPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/logging/crash/CrashOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/logging/crash/CrashOptions;)Lio/github/asasa868/dusk/logging/crash/CrashOptions;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public final fun install (Lio/github/asasa868/dusk/logging/crash/CrashOptions;)Lio/github/asasa868/dusk/logging/crash/CrashService;
+	public fun validate (Lio/github/asasa868/dusk/logging/crash/CrashOptions;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/logging/crash/CrashService : io/github/asasa868/dusk/core/DuskService {
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/logging/file/CompositeLogSink : io/github/asasa868/dusk/logging/LogSink {
+	public fun <init> (Ljava/util/List;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun emit (Lio/github/asasa868/dusk/logging/LogEvent;)V
+}
+
+public final class io/github/asasa868/dusk/logging/file/RotatingLogSink : io/github/asasa868/dusk/logging/LogSink {
+	public fun <init> (Lio/github/asasa868/dusk/core/file/FileRef;I)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun emit (Lio/github/asasa868/dusk/logging/LogEvent;)V
+	public final fun getLastError ()Lkotlinx/coroutines/flow/StateFlow;
 }
 

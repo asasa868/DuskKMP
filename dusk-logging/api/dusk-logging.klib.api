@@ -27,6 +27,38 @@ abstract interface io.github.asasa868.dusk.logging/TelemetrySink : io.github.asa
     abstract fun emit(io.github.asasa868.dusk.logging/TelemetryEvent) // io.github.asasa868.dusk.logging/TelemetrySink.emit|emit(io.github.asasa868.dusk.logging.TelemetryEvent){}[0]
 }
 
+final class io.github.asasa868.dusk.logging.crash/CrashOptions { // io.github.asasa868.dusk.logging.crash/CrashOptions|null[0]
+    constructor <init>(io.github.asasa868.dusk.logging/DuskLogger, kotlin.collections/Set<kotlin/String> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ...) // io.github.asasa868.dusk.logging.crash/CrashOptions.<init>|<init>(io.github.asasa868.dusk.logging.DuskLogger;kotlin.collections.Set<kotlin.String>;kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
+
+    final val logger // io.github.asasa868.dusk.logging.crash/CrashOptions.logger|{}logger[0]
+        final fun <get-logger>(): io.github.asasa868.dusk.logging/DuskLogger // io.github.asasa868.dusk.logging.crash/CrashOptions.logger.<get-logger>|<get-logger>(){}[0]
+    final val onCrash // io.github.asasa868.dusk.logging.crash/CrashOptions.onCrash|{}onCrash[0]
+        final fun <get-onCrash>(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.logging.crash/CrashOptions.onCrash.<get-onCrash>|<get-onCrash>(){}[0]
+    final val sensitiveValues // io.github.asasa868.dusk.logging.crash/CrashOptions.sensitiveValues|{}sensitiveValues[0]
+        final fun <get-sensitiveValues>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging.crash/CrashOptions.sensitiveValues.<get-sensitiveValues>|<get-sensitiveValues>(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging.crash/CrashService : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.logging.crash/CrashService|null[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging.crash/CrashService.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging.file/CompositeLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging.file/CompositeLogSink|null[0]
+    constructor <init>(kotlin.collections/List<io.github.asasa868.dusk.logging/LogSink>) // io.github.asasa868.dusk.logging.file/CompositeLogSink.<init>|<init>(kotlin.collections.List<io.github.asasa868.dusk.logging.LogSink>){}[0]
+
+    final fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging.file/CompositeLogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging.file/CompositeLogSink.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging.file/RotatingLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging.file/RotatingLogSink|null[0]
+    constructor <init>(io.github.asasa868.dusk.core.file/FileRef, kotlin/Int) // io.github.asasa868.dusk.logging.file/RotatingLogSink.<init>|<init>(io.github.asasa868.dusk.core.file.FileRef;kotlin.Int){}[0]
+
+    final val lastError // io.github.asasa868.dusk.logging.file/RotatingLogSink.lastError|{}lastError[0]
+        final fun <get-lastError>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.core/DuskFailure?> // io.github.asasa868.dusk.logging.file/RotatingLogSink.lastError.<get-lastError>|<get-lastError>(){}[0]
+
+    final fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging.file/RotatingLogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.logging.file/RotatingLogSink.close|close(){}[0]
+}
+
 final class io.github.asasa868.dusk.logging/BrowserConsoleLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging/BrowserConsoleLogSink|null[0]
     constructor <init>() // io.github.asasa868.dusk.logging/BrowserConsoleLogSink.<init>|<init>(){}[0]
 
@@ -58,6 +90,7 @@ final class io.github.asasa868.dusk.logging/DuskLogger : io.github.asasa868.dusk
     final fun diagnostic(io.github.asasa868.dusk.core/DuskDiagnostic, kotlin/Throwable? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.diagnostic|diagnostic(io.github.asasa868.dusk.core.DuskDiagnostic;kotlin.Throwable?;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final fun info(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.info|info(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final fun log(io.github.asasa868.dusk.logging/LogLevel, kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.log|log(io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun write(io.github.asasa868.dusk.logging/LogLevel, kotlin/String, kotlin/String) // io.github.asasa868.dusk.logging/DuskLogger.write|write(io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String){}[0]
     final suspend fun close() // io.github.asasa868.dusk.logging/DuskLogger.close|close(){}[0]
 }
 
@@ -174,6 +207,15 @@ final class io.github.asasa868.dusk.logging/TelemetryEvent { // io.github.asasa8
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryEvent.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.logging/TelemetryEvent.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/TelemetryEvent.toString|toString(){}[0]
+}
+
+final object io.github.asasa868.dusk.logging.crash/CrashPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.logging.crash/CrashOptions, io.github.asasa868.dusk.logging.crash/CrashService> { // io.github.asasa868.dusk.logging.crash/CrashPlugin|null[0]
+    final val key // io.github.asasa868.dusk.logging.crash/CrashPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.logging.crash/CrashService> // io.github.asasa868.dusk.logging.crash/CrashPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.logging.crash/CrashOptions): io.github.asasa868.dusk.logging.crash/CrashOptions // io.github.asasa868.dusk.logging.crash/CrashPlugin.freeze|freeze(io.github.asasa868.dusk.logging.crash.CrashOptions){}[0]
+    final fun install(io.github.asasa868.dusk.logging.crash/CrashOptions): io.github.asasa868.dusk.logging.crash/CrashService // io.github.asasa868.dusk.logging.crash/CrashPlugin.install|install(io.github.asasa868.dusk.logging.crash.CrashOptions){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.logging.crash/CrashOptions): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.logging.crash/CrashService> // io.github.asasa868.dusk.logging.crash/CrashPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.logging.crash.CrashOptions){}[0]
 }
 
 final object io.github.asasa868.dusk.logging/Logging : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.logging/LoggingConfiguration, io.github.asasa868.dusk.logging/DuskLogger> { // io.github.asasa868.dusk.logging/Logging|null[0]
