@@ -1,0 +1,15 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 05:25"
+ * @version 0.1.0-alpha01
+ * @description 由宿主声明拍摄与录音授权，低版本仅共享拍摄目录。
+ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <application>
+        <provider android:name="io.github.asasa868.dusk.camera.capture.CaptureProvider" android:authorities="${applicationId}.dusk.capture" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/dusk_capture_paths" />
+        </provider>
+    </application>
+</manifest>

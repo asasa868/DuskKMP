@@ -1,0 +1,222 @@
+public final class io/github/asasa868/dusk/camera/DuskCamera {
+	public static final field $stable I
+	public final fun focus (FFLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getDurationMs ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun release ()V
+	public final fun setFlash (Lio/github/asasa868/dusk/camera/config/DuskFlashMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setFrameAnalyzer (Lio/github/asasa868/dusk/camera/analyzer/DuskFrameAnalyzer;)V
+	public final fun setLens (Lio/github/asasa868/dusk/camera/config/DuskLens;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setZoom (FLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun startRecording (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun startWithPermission (Lio/github/asasa868/dusk/core/system/PermissionRequester;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stop (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stopRecording (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun takePhoto (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/camera/DuskCameraProvider {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/camera/DuskCameraProvider;
+	public final fun create (Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;)Lio/github/asasa868/dusk/camera/DuskCamera;
+	public static synthetic fun create$default (Lio/github/asasa868/dusk/camera/DuskCameraProvider;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;ILjava/lang/Object;)Lio/github/asasa868/dusk/camera/DuskCamera;
+}
+
+public final class io/github/asasa868/dusk/camera/analyzer/DuskFrame {
+	public static final field $stable I
+	public final fun close ()V
+	public final fun getBytes ()[B
+	public final fun getFormat ()Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+	public final fun getHeight ()I
+	public final fun getRotation ()I
+	public final fun getWidth ()I
+}
+
+public abstract interface class io/github/asasa868/dusk/camera/analyzer/DuskFrameAnalyzer {
+	public abstract fun analyze (Lio/github/asasa868/dusk/camera/analyzer/DuskFrame;)V
+}
+
+public final class io/github/asasa868/dusk/camera/analyzer/FrameFormat : java/lang/Enum {
+	public static final field BGR Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+	public static final field I420 Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+	public static final field RGBA Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/analyzer/FrameFormat;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/CaptureProvider : androidx/core/content/FileProvider {
+	public static final field $stable I
+	public fun <init> ()V
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCameraError : java/lang/Enum {
+	public static final field BUSY Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static final field CAPTURE Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static final field CLOSED Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static final field DENIED Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static final field RECORDING Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static final field UNAVAILABLE Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCameraException : java/lang/IllegalStateException {
+	public static final field $stable I
+	public fun <init> (Lio/github/asasa868/dusk/camera/capture/DuskCameraError;)V
+	public final fun getError ()Lio/github/asasa868/dusk/camera/capture/DuskCameraError;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCameraPermissionChecker {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/camera/capture/DuskCameraPermissionChecker;
+	public final fun check (Lio/github/asasa868/dusk/core/system/PermissionRequester;Lio/github/asasa868/dusk/core/system/Permission;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCameraState : java/lang/Enum {
+	public static final field BUSY Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field CLOSED Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field DENIED Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field IDLE Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field READY Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field RECORDING Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field STARTING Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static final field UNAVAILABLE Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/capture/DuskCameraState;
+}
+
+public abstract interface class io/github/asasa868/dusk/camera/capture/DuskCaptureResult {
+	public abstract fun getFile ()Lio/github/asasa868/dusk/core/file/FileRef;
+	public abstract fun getMediaType ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCaptureResult$Photo : io/github/asasa868/dusk/camera/capture/DuskCaptureResult {
+	public static final field $stable I
+	public fun <init> (Lio/github/asasa868/dusk/core/file/FileRef;Ljava/lang/String;Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/file/FileRef;Ljava/lang/String;Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/file/FileRef;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public final fun copy (Lio/github/asasa868/dusk/core/file/FileRef;Ljava/lang/String;Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;)Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Photo;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Photo;Lio/github/asasa868/dusk/core/file/FileRef;Ljava/lang/String;Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;ILjava/lang/Object;)Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Photo;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getFile ()Lio/github/asasa868/dusk/core/file/FileRef;
+	public fun getMediaType ()Ljava/lang/String;
+	public final fun getOrientation ()Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskCaptureResult$Video : io/github/asasa868/dusk/camera/capture/DuskCaptureResult {
+	public static final field $stable I
+	public fun <init> (Lio/github/asasa868/dusk/core/file/FileRef;JLjava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/file/FileRef;JLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/file/FileRef;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lio/github/asasa868/dusk/core/file/FileRef;JLjava/lang/String;)Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Video;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Video;Lio/github/asasa868/dusk/core/file/FileRef;JLjava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/camera/capture/DuskCaptureResult$Video;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDurationMs ()J
+	public fun getFile ()Lio/github/asasa868/dusk/core/file/FileRef;
+	public fun getMediaType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskExifOrientation : java/lang/Enum {
+	public static final field DOWN Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public static final field LEFT Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public static final field RIGHT Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public static final field UP Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public final fun getDegrees ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/capture/DuskExifOrientation;
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskYuvPacker {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/camera/capture/DuskYuvPacker;
+	public final fun pack (IILjava/util/List;)[B
+}
+
+public final class io/github/asasa868/dusk/camera/capture/DuskYuvPacker$Plane {
+	public static final field $stable I
+	public fun <init> ([BII)V
+	public final fun component1 ()[B
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy ([BII)Lio/github/asasa868/dusk/camera/capture/DuskYuvPacker$Plane;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/camera/capture/DuskYuvPacker$Plane;[BIIILjava/lang/Object;)Lio/github/asasa868/dusk/camera/capture/DuskYuvPacker$Plane;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getPixelStride ()I
+	public final fun getRowStride ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/camera/config/DuskCameraConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lio/github/asasa868/dusk/camera/config/DuskLens;ZII)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/camera/config/DuskLens;ZIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/camera/config/DuskLens;
+	public final fun component2 ()Z
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (Lio/github/asasa868/dusk/camera/config/DuskLens;ZII)Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lio/github/asasa868/dusk/camera/config/DuskLens;ZIIILjava/lang/Object;)Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAudio ()Z
+	public final fun getHeight ()I
+	public final fun getLens ()Lio/github/asasa868/dusk/camera/config/DuskLens;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/camera/config/DuskFlashMode : java/lang/Enum {
+	public static final field AUTO Lio/github/asasa868/dusk/camera/config/DuskFlashMode;
+	public static final field OFF Lio/github/asasa868/dusk/camera/config/DuskFlashMode;
+	public static final field ON Lio/github/asasa868/dusk/camera/config/DuskFlashMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/config/DuskFlashMode;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/config/DuskFlashMode;
+}
+
+public final class io/github/asasa868/dusk/camera/config/DuskLens : java/lang/Enum {
+	public static final field BACK Lio/github/asasa868/dusk/camera/config/DuskLens;
+	public static final field FRONT Lio/github/asasa868/dusk/camera/config/DuskLens;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/camera/config/DuskLens;
+	public static fun values ()[Lio/github/asasa868/dusk/camera/config/DuskLens;
+}
+
+public final class io/github/asasa868/dusk/camera/plugin/CameraPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/camera/plugin/CameraPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;)Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/camera/plugin/DuskCameraRuntime : io/github/asasa868/dusk/core/DuskService {
+	public static final field $stable I
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun create ()Lio/github/asasa868/dusk/camera/DuskCamera;
+}
+
+public final class io/github/asasa868/dusk/camera/preview/AndroidPreviewKt {
+	public static final fun DuskCameraPreview (Lio/github/asasa868/dusk/camera/DuskCamera;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

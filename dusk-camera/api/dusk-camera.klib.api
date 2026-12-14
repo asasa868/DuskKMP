@@ -1,0 +1,272 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-camera>
+final enum class io.github.asasa868.dusk.camera.analyzer/FrameFormat : kotlin/Enum<io.github.asasa868.dusk.camera.analyzer/FrameFormat> { // io.github.asasa868.dusk.camera.analyzer/FrameFormat|null[0]
+    enum entry BGR // io.github.asasa868.dusk.camera.analyzer/FrameFormat.BGR|null[0]
+    enum entry I420 // io.github.asasa868.dusk.camera.analyzer/FrameFormat.I420|null[0]
+    enum entry RGBA // io.github.asasa868.dusk.camera.analyzer/FrameFormat.RGBA|null[0]
+
+    final val entries // io.github.asasa868.dusk.camera.analyzer/FrameFormat.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.analyzer/FrameFormat> // io.github.asasa868.dusk.camera.analyzer/FrameFormat.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.analyzer/FrameFormat // io.github.asasa868.dusk.camera.analyzer/FrameFormat.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.analyzer/FrameFormat> // io.github.asasa868.dusk.camera.analyzer/FrameFormat.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.camera.capture/DuskCameraError : kotlin/Enum<io.github.asasa868.dusk.camera.capture/DuskCameraError> { // io.github.asasa868.dusk.camera.capture/DuskCameraError|null[0]
+    enum entry BUSY // io.github.asasa868.dusk.camera.capture/DuskCameraError.BUSY|null[0]
+    enum entry CAPTURE // io.github.asasa868.dusk.camera.capture/DuskCameraError.CAPTURE|null[0]
+    enum entry CLOSED // io.github.asasa868.dusk.camera.capture/DuskCameraError.CLOSED|null[0]
+    enum entry DENIED // io.github.asasa868.dusk.camera.capture/DuskCameraError.DENIED|null[0]
+    enum entry RECORDING // io.github.asasa868.dusk.camera.capture/DuskCameraError.RECORDING|null[0]
+    enum entry UNAVAILABLE // io.github.asasa868.dusk.camera.capture/DuskCameraError.UNAVAILABLE|null[0]
+
+    final val entries // io.github.asasa868.dusk.camera.capture/DuskCameraError.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.capture/DuskCameraError> // io.github.asasa868.dusk.camera.capture/DuskCameraError.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.capture/DuskCameraError // io.github.asasa868.dusk.camera.capture/DuskCameraError.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.capture/DuskCameraError> // io.github.asasa868.dusk.camera.capture/DuskCameraError.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.camera.capture/DuskCameraState : kotlin/Enum<io.github.asasa868.dusk.camera.capture/DuskCameraState> { // io.github.asasa868.dusk.camera.capture/DuskCameraState|null[0]
+    enum entry BUSY // io.github.asasa868.dusk.camera.capture/DuskCameraState.BUSY|null[0]
+    enum entry CLOSED // io.github.asasa868.dusk.camera.capture/DuskCameraState.CLOSED|null[0]
+    enum entry DENIED // io.github.asasa868.dusk.camera.capture/DuskCameraState.DENIED|null[0]
+    enum entry IDLE // io.github.asasa868.dusk.camera.capture/DuskCameraState.IDLE|null[0]
+    enum entry READY // io.github.asasa868.dusk.camera.capture/DuskCameraState.READY|null[0]
+    enum entry RECORDING // io.github.asasa868.dusk.camera.capture/DuskCameraState.RECORDING|null[0]
+    enum entry STARTING // io.github.asasa868.dusk.camera.capture/DuskCameraState.STARTING|null[0]
+    enum entry UNAVAILABLE // io.github.asasa868.dusk.camera.capture/DuskCameraState.UNAVAILABLE|null[0]
+
+    final val entries // io.github.asasa868.dusk.camera.capture/DuskCameraState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.capture/DuskCameraState> // io.github.asasa868.dusk.camera.capture/DuskCameraState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.capture/DuskCameraState // io.github.asasa868.dusk.camera.capture/DuskCameraState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.capture/DuskCameraState> // io.github.asasa868.dusk.camera.capture/DuskCameraState.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.camera.capture/DuskExifOrientation : kotlin/Enum<io.github.asasa868.dusk.camera.capture/DuskExifOrientation> { // io.github.asasa868.dusk.camera.capture/DuskExifOrientation|null[0]
+    enum entry DOWN // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.DOWN|null[0]
+    enum entry LEFT // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.LEFT|null[0]
+    enum entry RIGHT // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.RIGHT|null[0]
+    enum entry UP // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.UP|null[0]
+
+    final val degrees // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.degrees|{}degrees[0]
+        final fun <get-degrees>(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.degrees.<get-degrees>|<get-degrees>(){}[0]
+    final val entries // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.capture/DuskExifOrientation> // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.capture/DuskExifOrientation // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.capture/DuskExifOrientation> // io.github.asasa868.dusk.camera.capture/DuskExifOrientation.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.camera.config/DuskFlashMode : kotlin/Enum<io.github.asasa868.dusk.camera.config/DuskFlashMode> { // io.github.asasa868.dusk.camera.config/DuskFlashMode|null[0]
+    enum entry AUTO // io.github.asasa868.dusk.camera.config/DuskFlashMode.AUTO|null[0]
+    enum entry OFF // io.github.asasa868.dusk.camera.config/DuskFlashMode.OFF|null[0]
+    enum entry ON // io.github.asasa868.dusk.camera.config/DuskFlashMode.ON|null[0]
+
+    final val entries // io.github.asasa868.dusk.camera.config/DuskFlashMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.config/DuskFlashMode> // io.github.asasa868.dusk.camera.config/DuskFlashMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.config/DuskFlashMode // io.github.asasa868.dusk.camera.config/DuskFlashMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.config/DuskFlashMode> // io.github.asasa868.dusk.camera.config/DuskFlashMode.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.camera.config/DuskLens : kotlin/Enum<io.github.asasa868.dusk.camera.config/DuskLens> { // io.github.asasa868.dusk.camera.config/DuskLens|null[0]
+    enum entry BACK // io.github.asasa868.dusk.camera.config/DuskLens.BACK|null[0]
+    enum entry FRONT // io.github.asasa868.dusk.camera.config/DuskLens.FRONT|null[0]
+
+    final val entries // io.github.asasa868.dusk.camera.config/DuskLens.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.camera.config/DuskLens> // io.github.asasa868.dusk.camera.config/DuskLens.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.camera.config/DuskLens // io.github.asasa868.dusk.camera.config/DuskLens.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.camera.config/DuskLens> // io.github.asasa868.dusk.camera.config/DuskLens.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.camera.analyzer/DuskFrameAnalyzer { // io.github.asasa868.dusk.camera.analyzer/DuskFrameAnalyzer|null[0]
+    abstract fun analyze(io.github.asasa868.dusk.camera.analyzer/DuskFrame) // io.github.asasa868.dusk.camera.analyzer/DuskFrameAnalyzer.analyze|analyze(io.github.asasa868.dusk.camera.analyzer.DuskFrame){}[0]
+}
+
+sealed interface io.github.asasa868.dusk.camera.capture/DuskCaptureResult { // io.github.asasa868.dusk.camera.capture/DuskCaptureResult|null[0]
+    abstract val file // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.file|{}file[0]
+        abstract fun <get-file>(): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.file.<get-file>|<get-file>(){}[0]
+    abstract val mediaType // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.mediaType|{}mediaType[0]
+        abstract fun <get-mediaType>(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.mediaType.<get-mediaType>|<get-mediaType>(){}[0]
+
+    final class Photo : io.github.asasa868.dusk.camera.capture/DuskCaptureResult { // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo|null[0]
+        constructor <init>(io.github.asasa868.dusk.core.file/FileRef, kotlin/String = ..., io.github.asasa868.dusk.camera.capture/DuskExifOrientation = ...) // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.<init>|<init>(io.github.asasa868.dusk.core.file.FileRef;kotlin.String;io.github.asasa868.dusk.camera.capture.DuskExifOrientation){}[0]
+
+        final val file // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.file|{}file[0]
+            final fun <get-file>(): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.file.<get-file>|<get-file>(){}[0]
+        final val mediaType // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.mediaType|{}mediaType[0]
+            final fun <get-mediaType>(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.mediaType.<get-mediaType>|<get-mediaType>(){}[0]
+        final val orientation // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.orientation|{}orientation[0]
+            final fun <get-orientation>(): io.github.asasa868.dusk.camera.capture/DuskExifOrientation // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.orientation.<get-orientation>|<get-orientation>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.component1|component1(){}[0]
+        final fun component2(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.component2|component2(){}[0]
+        final fun component3(): io.github.asasa868.dusk.camera.capture/DuskExifOrientation // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.component3|component3(){}[0]
+        final fun copy(io.github.asasa868.dusk.core.file/FileRef = ..., kotlin/String = ..., io.github.asasa868.dusk.camera.capture/DuskExifOrientation = ...): io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.copy|copy(io.github.asasa868.dusk.core.file.FileRef;kotlin.String;io.github.asasa868.dusk.camera.capture.DuskExifOrientation){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo.toString|toString(){}[0]
+    }
+
+    final class Video : io.github.asasa868.dusk.camera.capture/DuskCaptureResult { // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video|null[0]
+        constructor <init>(io.github.asasa868.dusk.core.file/FileRef, kotlin/Long, kotlin/String = ...) // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.<init>|<init>(io.github.asasa868.dusk.core.file.FileRef;kotlin.Long;kotlin.String){}[0]
+
+        final val durationMs // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.durationMs|{}durationMs[0]
+            final fun <get-durationMs>(): kotlin/Long // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.durationMs.<get-durationMs>|<get-durationMs>(){}[0]
+        final val file // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.file|{}file[0]
+            final fun <get-file>(): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.file.<get-file>|<get-file>(){}[0]
+        final val mediaType // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.mediaType|{}mediaType[0]
+            final fun <get-mediaType>(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.mediaType.<get-mediaType>|<get-mediaType>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.component1|component1(){}[0]
+        final fun component2(): kotlin/Long // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.component2|component2(){}[0]
+        final fun component3(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.component3|component3(){}[0]
+        final fun copy(io.github.asasa868.dusk.core.file/FileRef = ..., kotlin/Long = ..., kotlin/String = ...): io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.copy|copy(io.github.asasa868.dusk.core.file.FileRef;kotlin.Long;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.camera.analyzer/DuskFrame { // io.github.asasa868.dusk.camera.analyzer/DuskFrame|null[0]
+    final val bytes // io.github.asasa868.dusk.camera.analyzer/DuskFrame.bytes|{}bytes[0]
+        final fun <get-bytes>(): kotlin/ByteArray // io.github.asasa868.dusk.camera.analyzer/DuskFrame.bytes.<get-bytes>|<get-bytes>(){}[0]
+    final val format // io.github.asasa868.dusk.camera.analyzer/DuskFrame.format|{}format[0]
+        final fun <get-format>(): io.github.asasa868.dusk.camera.analyzer/FrameFormat // io.github.asasa868.dusk.camera.analyzer/DuskFrame.format.<get-format>|<get-format>(){}[0]
+    final val height // io.github.asasa868.dusk.camera.analyzer/DuskFrame.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // io.github.asasa868.dusk.camera.analyzer/DuskFrame.height.<get-height>|<get-height>(){}[0]
+    final val rotation // io.github.asasa868.dusk.camera.analyzer/DuskFrame.rotation|{}rotation[0]
+        final fun <get-rotation>(): kotlin/Int // io.github.asasa868.dusk.camera.analyzer/DuskFrame.rotation.<get-rotation>|<get-rotation>(){}[0]
+    final val width // io.github.asasa868.dusk.camera.analyzer/DuskFrame.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // io.github.asasa868.dusk.camera.analyzer/DuskFrame.width.<get-width>|<get-width>(){}[0]
+
+    final fun close() // io.github.asasa868.dusk.camera.analyzer/DuskFrame.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.camera.capture/DuskCameraException : kotlin/IllegalStateException { // io.github.asasa868.dusk.camera.capture/DuskCameraException|null[0]
+    constructor <init>(io.github.asasa868.dusk.camera.capture/DuskCameraError) // io.github.asasa868.dusk.camera.capture/DuskCameraException.<init>|<init>(io.github.asasa868.dusk.camera.capture.DuskCameraError){}[0]
+
+    final val error // io.github.asasa868.dusk.camera.capture/DuskCameraException.error|{}error[0]
+        final fun <get-error>(): io.github.asasa868.dusk.camera.capture/DuskCameraError // io.github.asasa868.dusk.camera.capture/DuskCameraException.error.<get-error>|<get-error>(){}[0]
+}
+
+final class io.github.asasa868.dusk.camera.config/DuskCameraConfig { // io.github.asasa868.dusk.camera.config/DuskCameraConfig|null[0]
+    constructor <init>(io.github.asasa868.dusk.camera.config/DuskLens = ..., kotlin/Boolean = ..., kotlin/Int = ..., kotlin/Int = ...) // io.github.asasa868.dusk.camera.config/DuskCameraConfig.<init>|<init>(io.github.asasa868.dusk.camera.config.DuskLens;kotlin.Boolean;kotlin.Int;kotlin.Int){}[0]
+
+    final val audio // io.github.asasa868.dusk.camera.config/DuskCameraConfig.audio|{}audio[0]
+        final fun <get-audio>(): kotlin/Boolean // io.github.asasa868.dusk.camera.config/DuskCameraConfig.audio.<get-audio>|<get-audio>(){}[0]
+    final val height // io.github.asasa868.dusk.camera.config/DuskCameraConfig.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // io.github.asasa868.dusk.camera.config/DuskCameraConfig.height.<get-height>|<get-height>(){}[0]
+    final val lens // io.github.asasa868.dusk.camera.config/DuskCameraConfig.lens|{}lens[0]
+        final fun <get-lens>(): io.github.asasa868.dusk.camera.config/DuskLens // io.github.asasa868.dusk.camera.config/DuskCameraConfig.lens.<get-lens>|<get-lens>(){}[0]
+    final val width // io.github.asasa868.dusk.camera.config/DuskCameraConfig.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // io.github.asasa868.dusk.camera.config/DuskCameraConfig.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.camera.config/DuskLens // io.github.asasa868.dusk.camera.config/DuskCameraConfig.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.camera.config/DuskCameraConfig.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.asasa868.dusk.camera.config/DuskCameraConfig.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // io.github.asasa868.dusk.camera.config/DuskCameraConfig.component4|component4(){}[0]
+    final fun copy(io.github.asasa868.dusk.camera.config/DuskLens = ..., kotlin/Boolean = ..., kotlin/Int = ..., kotlin/Int = ...): io.github.asasa868.dusk.camera.config/DuskCameraConfig // io.github.asasa868.dusk.camera.config/DuskCameraConfig.copy|copy(io.github.asasa868.dusk.camera.config.DuskLens;kotlin.Boolean;kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.camera.config/DuskCameraConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.camera.config/DuskCameraConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.camera.config/DuskCameraConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime|null[0]
+    final fun create(): io.github.asasa868.dusk.camera/DuskCamera // io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime.create|create(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.camera/DuskCamera { // io.github.asasa868.dusk.camera/DuskCamera|null[0]
+    final val durationMs // io.github.asasa868.dusk.camera/DuskCamera.durationMs|{}durationMs[0]
+        final fun <get-durationMs>(): kotlinx.coroutines.flow/StateFlow<kotlin/Long> // io.github.asasa868.dusk.camera/DuskCamera.durationMs.<get-durationMs>|<get-durationMs>(){}[0]
+    final val state // io.github.asasa868.dusk.camera/DuskCamera.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.camera.capture/DuskCameraState> // io.github.asasa868.dusk.camera/DuskCamera.state.<get-state>|<get-state>(){}[0]
+
+    final fun release() // io.github.asasa868.dusk.camera/DuskCamera.release|release(){}[0]
+    final fun setFrameAnalyzer(io.github.asasa868.dusk.camera.analyzer/DuskFrameAnalyzer?) // io.github.asasa868.dusk.camera/DuskCamera.setFrameAnalyzer|setFrameAnalyzer(io.github.asasa868.dusk.camera.analyzer.DuskFrameAnalyzer?){}[0]
+    final suspend fun focus(kotlin/Float, kotlin/Float): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.focus|focus(kotlin.Float;kotlin.Float){}[0]
+    final suspend fun setFlash(io.github.asasa868.dusk.camera.config/DuskFlashMode): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.setFlash|setFlash(io.github.asasa868.dusk.camera.config.DuskFlashMode){}[0]
+    final suspend fun setLens(io.github.asasa868.dusk.camera.config/DuskLens): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.setLens|setLens(io.github.asasa868.dusk.camera.config.DuskLens){}[0]
+    final suspend fun setZoom(kotlin/Float): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.setZoom|setZoom(kotlin.Float){}[0]
+    final suspend fun startRecording(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.startRecording|startRecording(){}[0]
+    final suspend fun startWithPermission(io.github.asasa868.dusk.core.system/PermissionRequester): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.camera/DuskCamera.startWithPermission|startWithPermission(io.github.asasa868.dusk.core.system.PermissionRequester){}[0]
+    final suspend fun stop() // io.github.asasa868.dusk.camera/DuskCamera.stop|stop(){}[0]
+    final suspend fun stopRecording(): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Video> // io.github.asasa868.dusk.camera/DuskCamera.stopRecording|stopRecording(){}[0]
+    final suspend fun takePhoto(): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.camera.capture/DuskCaptureResult.Photo> // io.github.asasa868.dusk.camera/DuskCamera.takePhoto|takePhoto(){}[0]
+}
+
+final object io.github.asasa868.dusk.camera.capture/DuskCameraPermissionChecker { // io.github.asasa868.dusk.camera.capture/DuskCameraPermissionChecker|null[0]
+    final suspend fun check(io.github.asasa868.dusk.core.system/PermissionRequester, io.github.asasa868.dusk.core.system/Permission): io.github.asasa868.dusk.core.system/PermissionStatus // io.github.asasa868.dusk.camera.capture/DuskCameraPermissionChecker.check|check(io.github.asasa868.dusk.core.system.PermissionRequester;io.github.asasa868.dusk.core.system.Permission){}[0]
+}
+
+final object io.github.asasa868.dusk.camera.capture/DuskYuvPacker { // io.github.asasa868.dusk.camera.capture/DuskYuvPacker|null[0]
+    final fun pack(kotlin/Int, kotlin/Int, kotlin.collections/List<io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane>): kotlin/ByteArray // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.pack|pack(kotlin.Int;kotlin.Int;kotlin.collections.List<io.github.asasa868.dusk.camera.capture.DuskYuvPacker.Plane>){}[0]
+
+    final class Plane { // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane|null[0]
+        constructor <init>(kotlin/ByteArray, kotlin/Int, kotlin/Int) // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.<init>|<init>(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+
+        final val bytes // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val pixelStride // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.pixelStride|{}pixelStride[0]
+            final fun <get-pixelStride>(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.pixelStride.<get-pixelStride>|<get-pixelStride>(){}[0]
+        final val rowStride // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.rowStride|{}rowStride[0]
+            final fun <get-rowStride>(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.rowStride.<get-rowStride>|<get-rowStride>(){}[0]
+
+        final fun component1(): kotlin/ByteArray // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.component2|component2(){}[0]
+        final fun component3(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.component3|component3(){}[0]
+        final fun copy(kotlin/ByteArray = ..., kotlin/Int = ..., kotlin/Int = ...): io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.copy|copy(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.camera.capture/DuskYuvPacker.Plane.toString|toString(){}[0]
+    }
+}
+
+final object io.github.asasa868.dusk.camera.plugin/CameraPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.camera.config/DuskCameraConfig, io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime> { // io.github.asasa868.dusk.camera.plugin/CameraPlugin|null[0]
+    final val key // io.github.asasa868.dusk.camera.plugin/CameraPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime> // io.github.asasa868.dusk.camera.plugin/CameraPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.camera.config/DuskCameraConfig): io.github.asasa868.dusk.camera.config/DuskCameraConfig // io.github.asasa868.dusk.camera.plugin/CameraPlugin.freeze|freeze(io.github.asasa868.dusk.camera.config.DuskCameraConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.camera.config/DuskCameraConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.camera.plugin/DuskCameraRuntime> // io.github.asasa868.dusk.camera.plugin/CameraPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.camera.config.DuskCameraConfig){}[0]
+}
+
+final object io.github.asasa868.dusk.camera/DuskCameraProvider { // io.github.asasa868.dusk.camera/DuskCameraProvider|null[0]
+    final fun create(io.github.asasa868.dusk.camera.config/DuskCameraConfig = ...): io.github.asasa868.dusk.camera/DuskCamera // io.github.asasa868.dusk.camera/DuskCameraProvider.create|create(io.github.asasa868.dusk.camera.config.DuskCameraConfig){}[0]
+}
+
+final val io.github.asasa868.dusk.camera.analyzer/io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop // io.github.asasa868.dusk.camera.analyzer/io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop|#static{}io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop[0]
+final val io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop|#static{}io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop[0]
+final val io.github.asasa868.dusk.camera.config/io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop // io.github.asasa868.dusk.camera.config/io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop|#static{}io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop[0]
+final val io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop // io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop|#static{}io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop[0]
+final val io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop // io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop|#static{}io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop[0]
+final val io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCamera$stableprop // io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCamera$stableprop|#static{}io_github_asasa868_dusk_camera_DuskCamera$stableprop[0]
+final val io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop // io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop|#static{}io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop[0]
+
+final fun io.github.asasa868.dusk.camera.analyzer/io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.analyzer/io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop_getter|io_github_asasa868_dusk_camera_analyzer_DuskFrame$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskCameraException$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskCameraPermissionChecker$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Photo$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskCaptureResult_Video$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskYuvPacker$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.capture/io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop_getter|io_github_asasa868_dusk_camera_capture_DuskYuvPacker_Plane$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.config/io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.config/io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop_getter|io_github_asasa868_dusk_camera_config_DuskCameraConfig$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop_getter|io_github_asasa868_dusk_camera_plugin_CameraPlugin$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera.plugin/io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop_getter|io_github_asasa868_dusk_camera_plugin_DuskCameraRuntime$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera.preview/DuskCameraPreview(io.github.asasa868.dusk.camera/DuskCamera, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.asasa868.dusk.camera.preview/DuskCameraPreview|DuskCameraPreview(io.github.asasa868.dusk.camera.DuskCamera;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCamera$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCamera$stableprop_getter|io_github_asasa868_dusk_camera_DuskCamera$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.camera/io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop_getter|io_github_asasa868_dusk_camera_DuskCameraProvider$stableprop_getter(){}[0]

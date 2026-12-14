@@ -1,0 +1,8 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 05:25"
+ * @version 0.1.0-alpha01
+ * @description 限制应用专属文件授权范围。
+ -->
+<paths><files-path name="capture" path="dusk-capture/" /></paths>
