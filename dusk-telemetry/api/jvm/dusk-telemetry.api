@@ -1,0 +1,103 @@
+public final class io/github/asasa868/dusk/telemetry/DuskTelemetry : io/github/asasa868/dusk/core/DuskService, io/github/asasa868/dusk/telemetry/event/Analytics {
+	public static final field $stable I
+	public final fun activate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun addSink (Lio/github/asasa868/dusk/telemetry/event/AnalyticsSink;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getHasConsent ()Z
+	public fun removeSink (Lio/github/asasa868/dusk/telemetry/event/AnalyticsSink;)V
+	public fun reportCrash (Ljava/lang/Throwable;)V
+	public fun screen (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setConsent (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun track (Lio/github/asasa868/dusk/telemetry/event/AnalyticsEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/telemetry/compose/DuskExposureKt {
+	public static final fun duskExposure (Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/util/Map;J)Landroidx/compose/ui/Modifier;
+	public static synthetic fun duskExposure$default (Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/util/Map;JILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun getLocalAnalytics ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public abstract interface class io/github/asasa868/dusk/telemetry/event/Analytics {
+	public abstract fun addSink (Lio/github/asasa868/dusk/telemetry/event/AnalyticsSink;)V
+	public abstract fun removeSink (Lio/github/asasa868/dusk/telemetry/event/AnalyticsSink;)V
+	public abstract fun reportCrash (Ljava/lang/Throwable;)V
+	public abstract fun screen (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setConsent (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun track (Lio/github/asasa868/dusk/telemetry/event/AnalyticsEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/telemetry/event/AnalyticsEvent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Lio/github/asasa868/dusk/telemetry/event/AnalyticsEvent;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/telemetry/event/AnalyticsEvent;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lio/github/asasa868/dusk/telemetry/event/AnalyticsEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProperties ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/telemetry/event/AnalyticsSink {
+	public abstract fun emit (Lio/github/asasa868/dusk/logging/TelemetryEvent;)V
+}
+
+public abstract interface class io/github/asasa868/dusk/telemetry/event/CrashReporter {
+	public abstract fun report (Ljava/lang/Throwable;)V
+}
+
+public final class io/github/asasa868/dusk/telemetry/event/TelemetryConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;)Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReporters ()Ljava/util/List;
+	public final fun getSensitiveKeys ()Ljava/util/Set;
+	public final fun getSensitiveValues ()Ljava/util/Set;
+	public final fun getSinks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/telemetry/event/TelemetryPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/telemetry/event/TelemetryPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;)Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/telemetry/jank/FrameMonitor {
+	public static final field $stable I
+	public fun <init> (Lio/github/asasa868/dusk/telemetry/DuskTelemetry;Lkotlinx/coroutines/CoroutineScope;)V
+	public final fun reportFullyDrawn ()Lio/github/asasa868/dusk/core/Outcome;
+	public final fun start (Lio/github/asasa868/dusk/telemetry/jank/WindowRef;)Lio/github/asasa868/dusk/core/Outcome;
+	public final fun stop ()V
+}
+
+public final class io/github/asasa868/dusk/telemetry/jank/FrameMonitorKt {
+	public static final fun MonitorFrames (Lio/github/asasa868/dusk/telemetry/DuskTelemetry;Landroidx/compose/runtime/Composer;I)V
+}
+
+public abstract interface class io/github/asasa868/dusk/telemetry/jank/WindowRef {
+	public abstract fun fullyDrawn ()V
+	public abstract fun getForeground ()Z
+	public abstract fun getMetric ()Ljava/lang/String;
+	public abstract fun listen (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function0;
+}
+

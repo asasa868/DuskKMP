@@ -1,0 +1,118 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-telemetry>
+abstract fun interface io.github.asasa868.dusk.telemetry.event/AnalyticsSink { // io.github.asasa868.dusk.telemetry.event/AnalyticsSink|null[0]
+    abstract fun emit(io.github.asasa868.dusk.logging/TelemetryEvent) // io.github.asasa868.dusk.telemetry.event/AnalyticsSink.emit|emit(io.github.asasa868.dusk.logging.TelemetryEvent){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.telemetry.event/CrashReporter { // io.github.asasa868.dusk.telemetry.event/CrashReporter|null[0]
+    abstract fun report(kotlin/Throwable) // io.github.asasa868.dusk.telemetry.event/CrashReporter.report|report(kotlin.Throwable){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.telemetry.event/Analytics { // io.github.asasa868.dusk.telemetry.event/Analytics|null[0]
+    abstract fun addSink(io.github.asasa868.dusk.telemetry.event/AnalyticsSink) // io.github.asasa868.dusk.telemetry.event/Analytics.addSink|addSink(io.github.asasa868.dusk.telemetry.event.AnalyticsSink){}[0]
+    abstract fun removeSink(io.github.asasa868.dusk.telemetry.event/AnalyticsSink) // io.github.asasa868.dusk.telemetry.event/Analytics.removeSink|removeSink(io.github.asasa868.dusk.telemetry.event.AnalyticsSink){}[0]
+    abstract fun reportCrash(kotlin/Throwable) // io.github.asasa868.dusk.telemetry.event/Analytics.reportCrash|reportCrash(kotlin.Throwable){}[0]
+    abstract suspend fun screen(kotlin/String) // io.github.asasa868.dusk.telemetry.event/Analytics.screen|screen(kotlin.String){}[0]
+    abstract suspend fun setConsent(kotlin/Boolean) // io.github.asasa868.dusk.telemetry.event/Analytics.setConsent|setConsent(kotlin.Boolean){}[0]
+    abstract suspend fun track(io.github.asasa868.dusk.telemetry.event/AnalyticsEvent) // io.github.asasa868.dusk.telemetry.event/Analytics.track|track(io.github.asasa868.dusk.telemetry.event.AnalyticsEvent){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.telemetry.jank/WindowRef { // io.github.asasa868.dusk.telemetry.jank/WindowRef|null[0]
+    abstract val foreground // io.github.asasa868.dusk.telemetry.jank/WindowRef.foreground|{}foreground[0]
+        abstract fun <get-foreground>(): kotlin/Boolean // io.github.asasa868.dusk.telemetry.jank/WindowRef.foreground.<get-foreground>|<get-foreground>(){}[0]
+    abstract val metric // io.github.asasa868.dusk.telemetry.jank/WindowRef.metric|{}metric[0]
+        abstract fun <get-metric>(): kotlin/String // io.github.asasa868.dusk.telemetry.jank/WindowRef.metric.<get-metric>|<get-metric>(){}[0]
+
+    abstract fun fullyDrawn() // io.github.asasa868.dusk.telemetry.jank/WindowRef.fullyDrawn|fullyDrawn(){}[0]
+    abstract fun listen(kotlinx.coroutines/CoroutineScope, kotlin/Function1<kotlin/Long, kotlin/Unit>): kotlin/Function0<kotlin/Unit> // io.github.asasa868.dusk.telemetry.jank/WindowRef.listen|listen(kotlinx.coroutines.CoroutineScope;kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
+}
+
+final class io.github.asasa868.dusk.telemetry.event/AnalyticsEvent { // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.<init>|<init>(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val name // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.name.<get-name>|<get-name>(){}[0]
+    final val properties // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.properties.<get-properties>|<get-properties>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.asasa868.dusk.telemetry.event/AnalyticsEvent // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.copy|copy(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.telemetry.event/AnalyticsEvent.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.telemetry.event/TelemetryConfig { // io.github.asasa868.dusk.telemetry.event/TelemetryConfig|null[0]
+    constructor <init>(kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/AnalyticsSink> = ..., kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/CrashReporter> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.<init>|<init>(kotlin.collections.List<io.github.asasa868.dusk.telemetry.event.AnalyticsSink>;kotlin.collections.List<io.github.asasa868.dusk.telemetry.event.CrashReporter>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val reporters // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.reporters|{}reporters[0]
+        final fun <get-reporters>(): kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/CrashReporter> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.reporters.<get-reporters>|<get-reporters>(){}[0]
+    final val sensitiveKeys // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sensitiveKeys|{}sensitiveKeys[0]
+        final fun <get-sensitiveKeys>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sensitiveKeys.<get-sensitiveKeys>|<get-sensitiveKeys>(){}[0]
+    final val sensitiveValues // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sensitiveValues|{}sensitiveValues[0]
+        final fun <get-sensitiveValues>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sensitiveValues.<get-sensitiveValues>|<get-sensitiveValues>(){}[0]
+    final val sinks // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sinks|{}sinks[0]
+        final fun <get-sinks>(): kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/AnalyticsSink> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.sinks.<get-sinks>|<get-sinks>(){}[0]
+
+    final fun component1(): kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/AnalyticsSink> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/CrashReporter> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.component4|component4(){}[0]
+    final fun copy(kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/AnalyticsSink> = ..., kotlin.collections/List<io.github.asasa868.dusk.telemetry.event/CrashReporter> = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.telemetry.event/TelemetryConfig // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.copy|copy(kotlin.collections.List<io.github.asasa868.dusk.telemetry.event.AnalyticsSink>;kotlin.collections.List<io.github.asasa868.dusk.telemetry.event.CrashReporter>;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.telemetry.event/TelemetryConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.telemetry.jank/FrameMonitor { // io.github.asasa868.dusk.telemetry.jank/FrameMonitor|null[0]
+    constructor <init>(io.github.asasa868.dusk.telemetry/DuskTelemetry, kotlinx.coroutines/CoroutineScope) // io.github.asasa868.dusk.telemetry.jank/FrameMonitor.<init>|<init>(io.github.asasa868.dusk.telemetry.DuskTelemetry;kotlinx.coroutines.CoroutineScope){}[0]
+
+    final fun reportFullyDrawn(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.telemetry.jank/FrameMonitor.reportFullyDrawn|reportFullyDrawn(){}[0]
+    final fun start(io.github.asasa868.dusk.telemetry.jank/WindowRef): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.telemetry.jank/FrameMonitor.start|start(io.github.asasa868.dusk.telemetry.jank.WindowRef){}[0]
+    final fun stop() // io.github.asasa868.dusk.telemetry.jank/FrameMonitor.stop|stop(){}[0]
+}
+
+final class io.github.asasa868.dusk.telemetry/DuskTelemetry : io.github.asasa868.dusk.core/DuskService, io.github.asasa868.dusk.telemetry.event/Analytics { // io.github.asasa868.dusk.telemetry/DuskTelemetry|null[0]
+    final val hasConsent // io.github.asasa868.dusk.telemetry/DuskTelemetry.hasConsent|{}hasConsent[0]
+        final fun <get-hasConsent>(): kotlin/Boolean // io.github.asasa868.dusk.telemetry/DuskTelemetry.hasConsent.<get-hasConsent>|<get-hasConsent>(){}[0]
+
+    final fun addSink(io.github.asasa868.dusk.telemetry.event/AnalyticsSink) // io.github.asasa868.dusk.telemetry/DuskTelemetry.addSink|addSink(io.github.asasa868.dusk.telemetry.event.AnalyticsSink){}[0]
+    final fun removeSink(io.github.asasa868.dusk.telemetry.event/AnalyticsSink) // io.github.asasa868.dusk.telemetry/DuskTelemetry.removeSink|removeSink(io.github.asasa868.dusk.telemetry.event.AnalyticsSink){}[0]
+    final fun reportCrash(kotlin/Throwable) // io.github.asasa868.dusk.telemetry/DuskTelemetry.reportCrash|reportCrash(kotlin.Throwable){}[0]
+    final suspend fun activate() // io.github.asasa868.dusk.telemetry/DuskTelemetry.activate|activate(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.telemetry/DuskTelemetry.close|close(){}[0]
+    final suspend fun screen(kotlin/String) // io.github.asasa868.dusk.telemetry/DuskTelemetry.screen|screen(kotlin.String){}[0]
+    final suspend fun setConsent(kotlin/Boolean) // io.github.asasa868.dusk.telemetry/DuskTelemetry.setConsent|setConsent(kotlin.Boolean){}[0]
+    final suspend fun track(io.github.asasa868.dusk.telemetry.event/AnalyticsEvent) // io.github.asasa868.dusk.telemetry/DuskTelemetry.track|track(io.github.asasa868.dusk.telemetry.event.AnalyticsEvent){}[0]
+}
+
+final object io.github.asasa868.dusk.telemetry.event/TelemetryPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.telemetry.event/TelemetryConfig, io.github.asasa868.dusk.telemetry/DuskTelemetry> { // io.github.asasa868.dusk.telemetry.event/TelemetryPlugin|null[0]
+    final val key // io.github.asasa868.dusk.telemetry.event/TelemetryPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.telemetry/DuskTelemetry> // io.github.asasa868.dusk.telemetry.event/TelemetryPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.telemetry.event/TelemetryConfig): io.github.asasa868.dusk.telemetry.event/TelemetryConfig // io.github.asasa868.dusk.telemetry.event/TelemetryPlugin.freeze|freeze(io.github.asasa868.dusk.telemetry.event.TelemetryConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.telemetry.event/TelemetryConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.telemetry/DuskTelemetry> // io.github.asasa868.dusk.telemetry.event/TelemetryPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.telemetry.event.TelemetryConfig){}[0]
+}
+
+final val io.github.asasa868.dusk.telemetry.compose/LocalAnalytics // io.github.asasa868.dusk.telemetry.compose/LocalAnalytics|{}LocalAnalytics[0]
+    final fun <get-LocalAnalytics>(): androidx.compose.runtime/ProvidableCompositionLocal<io.github.asasa868.dusk.telemetry/DuskTelemetry?> // io.github.asasa868.dusk.telemetry.compose/LocalAnalytics.<get-LocalAnalytics>|<get-LocalAnalytics>(){}[0]
+final val io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop|#static{}io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop[0]
+final val io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop|#static{}io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop[0]
+final val io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop|#static{}io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop[0]
+final val io.github.asasa868.dusk.telemetry.jank/io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop // io.github.asasa868.dusk.telemetry.jank/io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop|#static{}io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop[0]
+final val io.github.asasa868.dusk.telemetry/io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop // io.github.asasa868.dusk.telemetry/io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop|#static{}io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).io.github.asasa868.dusk.telemetry.compose/duskExposure(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Long = ...): androidx.compose.ui/Modifier // io.github.asasa868.dusk.telemetry.compose/duskExposure|duskExposure@androidx.compose.ui.Modifier(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Long){}[0]
+final fun io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop_getter|io_github_asasa868_dusk_telemetry_event_AnalyticsEvent$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop_getter|io_github_asasa868_dusk_telemetry_event_TelemetryConfig$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.telemetry.event/io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop_getter|io_github_asasa868_dusk_telemetry_event_TelemetryPlugin$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.telemetry.jank/MonitorFrames(io.github.asasa868.dusk.telemetry/DuskTelemetry, androidx.compose.runtime/Composer?, kotlin/Int) // io.github.asasa868.dusk.telemetry.jank/MonitorFrames|MonitorFrames(io.github.asasa868.dusk.telemetry.DuskTelemetry;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun io.github.asasa868.dusk.telemetry.jank/io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.telemetry.jank/io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop_getter|io_github_asasa868_dusk_telemetry_jank_FrameMonitor$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.telemetry/io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.telemetry/io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop_getter|io_github_asasa868_dusk_telemetry_DuskTelemetry$stableprop_getter(){}[0]
