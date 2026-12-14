@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import sys
@@ -447,7 +448,7 @@ def collect_m4(directory, matrix, files):
         files.add(path)
         return read(path)
 
-    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    check_ci(evidence, git("show", "7d620e5a9ff6d5fee31aaff8c41b2c1774dd374d:.github/workflows/ci.yml"), check_reports=True)
     require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
     modules = ["dusk-compose", "dusk-navigation", "dusk-telemetry", "composeApp"]
     for name, tasks in {
@@ -464,6 +465,28 @@ def collect_m4(directory, matrix, files):
                         for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
     devices = matrix["m4Devices"]
     check_m4_hosts(evidence, devices, directory)
+    methods = platform_methods(matrix, modules, files)
+    rows = []
+    start = len(IDS) + len(M2_IDS) + len(M3_IDS)
+    for item in matrix["items"][start:start + len(M4_TESTS)]:
+        key, commit = item["id"], item["commit"]
+        package, test, source = M4_TESTS[key]
+        module = "dusk-" + package.split(".")[0]
+        namespace = "io.github.asasa868.dusk." + package
+        require(item["title"].strip() and item["assertion"].strip() and set(item["platforms"]) == set(TARGETS), key)
+        require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        path = f"{module}/src/commonMain/kotlin/{namespace.replace('.', '/')}/{source}"
+        require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", path), key)
+        for platform, record in item["platforms"].items():
+            check_m4_platform(key, platform, record)
+            require(record["tests"][test] == methods[platform, module, namespace + "." + test], test)
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
+                             hosts=[devices.get(r) or matrix["devices"][r] for r in record["devices"]], **record))
+    return rows
+
+
+def platform_methods(matrix, modules, files):
     methods = {}
     for platform, task in TARGETS.items():
         runner = matrix["devices"][M4_HOSTS[platform][0]]["name"]
@@ -485,21 +508,148 @@ def collect_m4(directory, matrix, files):
                     method = platform, module, cls + "." + test.split("[")[0]
                     require(method not in methods, path)
                     methods[method] = str(path.relative_to(ROOT))
+    return methods
+
+
+M5_TESTS = {
+    "P01": ("playback", "player/DuskPlayer.kt"),
+    "P02": ("headers", "config/DuskMediaConfig.kt"),
+    "P03": ("policies", "audio/DuskAudioFocusController.kt"),
+    "P04": ("viewOwnership", "ui/DuskPlayerSurface.kt"),
+    "P05": ("closedSession", "session/PlaybackSession.kt"),
+    "K01": ("permissions", "DuskCamera.kt"),
+    "K02": ("controls", "preview/DuskCameraPreview.kt"),
+    "K03": ("cancelRecording", "capture/DuskCameraEngine.kt"),
+    "K04": ("latestFrame", "analyzer/DuskFrame.kt"),
+    "X06": ("signatures", "image/DuskImages.kt"),
+}
+M5_CASES = {"formatsCacheAndBackground", "captureFramesAndCopies"}
+M5_LIMITS = {"Android": "模拟器，真实硬件未验证", "Desktop": "摄像头与播放运行库不可用",
+             "Wasm": "模拟摄像头，真实硬件未验证"}
+
+
+def check_m5_capture(lines):
+    # 日志可能包含上一次运行。仅接受最后一次采集后的计数。
+    starts = [i for i, line in enumerate(lines) if " I DuskM5 " in line and "front=" in line]
+    require(starts, "没有采集帧")
+    records = [line for line in lines[starts[-1]:] if " I DuskM5 " in line]
+    require(int(records[0].split("frames=")[-1]) >= 3, "分析异常后没有继续采集")
+    photos = [line for line in records if "photo=" in line]
+    require(len(photos) == 1 and re.search(r"photo=([a-f0-9]{64}) after=\1 orientation=[1-8]$", photos[0]),
+            "原图摘要或方向不符")
+    for ext in ("mp4", "m3u8", "mpd"):
+        counts = [line for line in records if f"{ext} first=" in line]
+        require(len(counts) == 1 and re.search(r"first=[1-9]\d* replay=0$", counts[0]), f"{ext} 缓存未命中")
+
+
+def check_m5_browser(web, server):
+    events = web["events"]
+    require(web["secure"] is True and web["browser"].startswith("Chrome/") and
+            web["device"] == "Chrome simulated camera" and "DuskM5 camera=READY" in events and
+            "DuskM5 session=Value(value=kotlin.Unit)" in events and "DuskM5 image=true type=image/jpeg" in events and
+            "DuskM5 frame=RGBA bytes=307200" in events and events[-1] == "DuskM5 complete", "网页采集证据不符")
+    playback = [s for s in events if s.startswith(("DuskM5 format=", "DuskM5 playback=", "DuskM5 video="))]
+    require(len(playback) == 14 and re.fullmatch(r"DuskM5 video=video/webm;codecs=vp8 duration=[1-9]\d+", playback[0]),
+            "缺少录制证据")
+    require(playback[2::2] == [f"DuskM5 format={ext} round={i}" for ext in ("mp4", "m3u8", "mpd") for i in range(2)]
+            and all(re.fullmatch(r"DuskM5 playback=ENDED error=null position=[1-9]\d+", s) for s in playback[1::2]),
+            "网页回放未完成")
+    names = ["clip.mp4", "clip.m3u8", "clip.mpd", "init-stream0.m4s"] + [f"clip{i}.ts" for i in range(3)]
+    names += [f"chunk-stream0-{i:05}.m4s" for i in range(1, 4)]
+    requests = re.findall(r'"GET /([^ ]+) HTTP/1.1" (\d+)', server)
+    require(sorted(requests) == sorted((name, "200") for name in names) and
+            sorted(url for url, code in web["network"] if code != 204) ==
+            sorted("http://127.0.0.1:18953/" + name for name in names) and
+            all(code in (200, 204) for _, code in web["network"]), "网页分段缺失或重复请求")
+
+
+def check_m5_hosts(evidence, devices, directory):
+    require(set(devices) == {"api26", "api34", "api37", "window", "web"}, "宿主不全")
+    for name in M4_HOSTS["Android"][1:]:
+        device = devices[name]
+        serial, avd, fingerprint = device["name"].split(" / ")
+        lines = evidence(name + ".log").decode().splitlines()
+        package = "io.github.asasa868.dusk.samples.android"
+        require(serial.startswith("emulator-") and avd == "std_" + name and avd in lines and
+                fingerprint in lines and ":" in fingerprint and "/" in fingerprint and
+                any(f"'-s', '{serial}', 'shell', 'am', 'instrument'" in line and package + ".MediaDeviceTest" in line
+                    for line in lines) and any(f"'-s', '{serial}', 'exec-out', 'run-as', '{package}'" in line
+                                               for line in lines), f"{name} 设备不符")
+        raw = evidence(name + ".xml")
+        require(device["evidence"] == f"m5/{name}.xml" and "XML=" + base64.b64encode(raw).decode() in lines and
+                {"OK (2 tests)", "INSTRUMENTATION_CODE: -1"} <= set(lines), f"{name} 原始报告不符")
+        cases = junit(directory / device["evidence"])
+        require(len(cases) == 2 and {case.get("name") for case in cases} == M5_CASES and
+                all(case.get("classname") == package + ".MediaDeviceTest" and
+                    "INSTRUMENTATION_STATUS: test=" + case.get("name") in lines for case in cases), name)
+        check_m5_capture(lines)
+    desktop = evidence("desktop.log").decode()
+    require(devices["window"]["evidence"] == "m5/desktop.log" and devices["window"]["name"] and
+            all(s in desktop for s in ("DuskM5 session=Value", "DuskM5 camera=UNAVAILABLE", "DuskM5 complete",
+                                       "DuskM5 playback=ERROR error=UNAVAILABLE", "BUILD SUCCESSFUL")), "桌面降级证据不符")
+    web = json.loads(evidence("browser.json"))
+    require(devices["web"] == dict(name=web["browser"], evidence="m5/browser.json"), "网页宿主不符")
+    check_m5_browser(web, evidence("media-http3.log").decode())
+    for name in ("browser.mjs", "fixture.py", "device.py", "browser3.log", "web-assets/clip.mpd", "web-assets/clip.m3u8"):
+        evidence(name)
+
+
+def check_m5_platform(key, platform, record):
+    module = "camera" if key.startswith("K") else "media"
+    test = module.title() + "ContractTest." + M5_TESTS[key][0]
+    require(record["status"] == ("通" if platform == "Android" else "替") and record["devices"] == M4_HOSTS[platform]
+            and record["limits"] == M5_LIMITS[platform] and set(record["tests"]) == {test}, f"{key} {platform} 证据不符")
+    if platform == "Android":
+        case = "formatsCacheAndBackground" if key.startswith("P") else "captureFramesAndCopies"
+        require(record["deviceTest"] == "MediaDeviceTest." + case, key)
+
+
+def collect_m5(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m5" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
+    modules = ["dusk-media", "dusk-camera"]
+    for name, tasks in {
+        "tests": [":dusk-media:allTests", ":dusk-camera:allTests", ":androidApp:assembleRelease"],
+        "apps": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                 ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+        "abi": [f":{module}:checkKotlinAbi" for module in modules],
+    }.items():
+        trace = evidence(name + ".log").decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, name)
+        for task in tasks:
+            require(any(f"> Task {task}{suffix}" in trace.splitlines()
+                        for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
+    devices = matrix["m5Devices"]
+    check_m5_hosts(evidence, devices, directory)
+    methods = platform_methods(matrix, modules, files)
+    for platform, cases in {
+        "Android": ("AndroidMediaTest.errors", "AndroidCameraTest.rotations"),
+        "Desktop": ("DesktopMediaTest.cacheAndImages", "DesktopCameraTest.absentDevice"),
+        "Wasm": ("BrowserMediaTest.rejectedHeaders", "BrowserCameraTest.tracks"),
+    }.items():
+        for module, case in zip(modules, cases):
+            require((platform, module, "io.github.asasa868.dusk." + module[5:] + "." + case) in methods, case)
     rows = []
-    start = len(IDS) + len(M2_IDS) + len(M3_IDS)
-    for item in matrix["items"][start:start + len(M4_TESTS)]:
+    start = len(IDS) + len(M2_IDS) + len(M3_IDS) + len(M4_TESTS)
+    for item in matrix["items"][start:start + len(M5_TESTS)]:
         key, commit = item["id"], item["commit"]
-        package, test, source = M4_TESTS[key]
-        module = "dusk-" + package.split(".")[0]
+        package = "camera" if key.startswith("K") else "media"
+        module = "dusk-" + package
         namespace = "io.github.asasa868.dusk." + package
         require(item["title"].strip() and item["assertion"].strip() and set(item["platforms"]) == set(TARGETS), key)
-        require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit), key)
+        require(re.fullmatch("[a-f0-9]{40}", commit), key)
         git("merge-base", "--is-ancestor", commit, "HEAD")
-        path = f"{module}/src/commonMain/kotlin/{namespace.replace('.', '/')}/{source}"
+        path = f"{module}/src/commonMain/kotlin/{namespace.replace('.', '/')}/{M5_TESTS[key][1]}"
         require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", path), key)
         for platform, record in item["platforms"].items():
-            check_m4_platform(key, platform, record)
-            require(record["tests"][test] == methods[platform, module, namespace + "." + test], test)
+            check_m5_platform(key, platform, record)
+            for test, xml in record["tests"].items():
+                require(xml == methods[platform, module, namespace + "." + test], test)
             rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
                              hosts=[devices.get(r) or matrix["devices"][r] for r in record["devices"]], **record))
     return rows
@@ -509,6 +659,7 @@ def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
     milestones["M4"] = milestones["M3"] + list(M4_TESTS)
+    milestones["M5"] = milestones["M4"] + list(M5_TESTS)
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
@@ -590,12 +741,14 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through in {"M2", "M3", "M4"}:
+    if through in {"M2", "M3", "M4", "M5"}:
         rows.extend(collect_m2(directory, matrix, files))
-    if through in {"M3", "M4"}:
+    if through in {"M3", "M4", "M5"}:
         rows.extend(collect_m3(directory, matrix, files))
-    if through == "M4":
+    if through in {"M4", "M5"}:
         rows.extend(collect_m4(directory, matrix, files))
+    if through == "M5":
+        rows.extend(collect_m5(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -607,7 +760,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()

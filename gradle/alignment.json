@@ -1,5 +1,5 @@
 {
-  "milestone": "M4",
+  "milestone": "M5",
   "platforms": [
     "Android",
     "Desktop",
@@ -1459,6 +1459,446 @@
           }
         }
       }
+    },
+    {
+      "id": "P01",
+      "title": "播放器与状态机",
+      "assertion": "进度、速率和结束状态可观察，释放后拒绝操作",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.playback": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.playback": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.playback": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "title": "请求头与边播边缓",
+      "assertion": "拒绝非法头，安卓与网页三格式二次播放无新增请求",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.headers": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.headers": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.headers": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "title": "焦点与生命周期",
+      "assertion": "独立控制暂停策略，安卓退后台暂停且返回不自动恢复",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.policies": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.policies": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.policies": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "title": "播放视图",
+      "assertion": "视图离开不释放播放器，最终清理仅执行一次",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "title": "后台会话",
+      "assertion": "已释放播放器不可绑定，重复关闭安全",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.closedSession": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.closedSession": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.closedSession": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "K01",
+      "title": "配置、权限与生命周期",
+      "assertion": "相机和录音分别授权，录音拒绝不关闭相机",
+      "commit": "4f26a925a4a21c30a85517ecfc553c24d944a40b",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.permissions": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "CameraContractTest.permissions": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.permissions": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "K02",
+      "title": "预览与控制",
+      "assertion": "非法对焦坐标、缩放及缺失硬件明确拒绝",
+      "commit": "4f26a925a4a21c30a85517ecfc553c24d944a40b",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.controls": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "CameraContractTest.controls": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.controls": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "K03",
+      "title": "拍照录像与方向",
+      "assertion": "拍照与录像互斥，停止时取消录制并回到空闲",
+      "commit": "4f26a925a4a21c30a85517ecfc553c24d944a40b",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "K04",
+      "title": "无识别库帧分析",
+      "assertion": "解包跨步采样，仅分析最新帧并归还被替换帧与异常帧",
+      "commit": "4f26a925a4a21c30a85517ecfc553c24d944a40b",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X06",
+      "title": "压缩、方向与元数据",
+      "assertion": "长边和质量默认值有效，编码签名匹配，安卓和桌面原图摘要不变",
+      "commit": "9fa54cf7210316c1e375fd37c28fd0372bd50609",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "limits": "模拟器，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.signatures": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          },
+          "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "摄像头与播放运行库不可用",
+          "tests": {
+            "MediaContractTest.signatures": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "模拟摄像头，真实硬件未验证",
+          "tests": {
+            "MediaContractTest.signatures": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+          }
+        }
+      }
     }
   ],
   "devices": {
@@ -1517,6 +1957,28 @@
     "web": {
       "name": "Chrome/158.0.8127.108",
       "evidence": "m4/browser.json"
+    }
+  },
+  "m5Devices": {
+    "api26": {
+      "name": "emulator-5560 / std_api26 / Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m5/api26.xml"
+    },
+    "api34": {
+      "name": "emulator-5558 / std_api34 / google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+      "evidence": "m5/api34.xml"
+    },
+    "api37": {
+      "name": "emulator-5558 / std_api37 / google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m5/api37.xml"
+    },
+    "window": {
+      "name": "MacBook-Pro / AWT / 摄像头与播放运行库不可用",
+      "evidence": "m5/desktop.log"
+    },
+    "web": {
+      "name": "Chrome/158.0.8127.108",
+      "evidence": "m5/browser.json"
     }
   }
 }

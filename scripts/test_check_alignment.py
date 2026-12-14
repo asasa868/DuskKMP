@@ -119,6 +119,56 @@ class AlignmentTest(unittest.TestCase):
             gate.check_m4_hosts(lambda name: b"INSTALL_FAILED_UPDATE_INCOMPATIBLE\nBUILD SUCCESSFUL",
                                 devices, self.report.parent)
 
+    def test_m5_requires_three_devices_and_honest_hardware_limits(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        rows = {row["id"]: row["platforms"] for row in matrix["items"] if row["id"] in gate.M5_TESTS}
+        for key, platform, field, fake in [
+            ("P01", "Android", "devices", ["androidHost"]),
+            ("P02", "Android", "deviceTest", "MediaDeviceTest.captureFramesAndCopies"),
+            ("P03", "Wasm", "status", "通"),
+            ("K02", "Desktop", "limits", "实摄通过"),
+            ("K03", "Wasm", "limits", "实摄通过"),
+            ("X06", "Desktop", "tests", {}),
+        ]:
+            record = rows[key][platform]
+            with self.subTest(key=key, platform=platform):
+                gate.check_m5_platform(key, platform, record)
+                with self.assertRaises(ValueError):
+                    gate.check_m5_platform(key, platform, {**record, field: fake})
+        with self.assertRaisesRegex(ValueError, "设备不符"):
+            gate.check_m5_hosts(lambda name: b"INSTALL_FAILED_UPDATE_INCOMPATIBLE\nBUILD SUCCESSFUL",
+                                matrix["m5Devices"], self.report.parent)
+
+    def test_m5_rejects_stale_counts_changed_original_and_missing_frames(self):
+        events = ["front=Unsupported frames=3", f"photo={'a'*64} after={'a'*64} orientation=6"]
+        events.extend(ext + " first=1 replay=0" for ext in ("mp4", "m3u8", "mpd"))
+        lines = [" I DuskM5 : " + value for value in events]
+        gate.check_m5_capture(lines)
+        for old, new in [("frames=3", "frames=1"), ("after=a", "after=b"), ("first=1", "first=0"),
+                         ("replay=0", "replay=1"), ("m3u8", "mp4")]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                gate.check_m5_capture(lines + [line.replace(old, new) for line in lines])
+
+    def test_m5_requires_two_playbacks_per_format_and_one_download_per_segment(self):
+        events = ["DuskM5 session=Value(value=kotlin.Unit)", "DuskM5 camera=READY",
+                  "DuskM5 image=true type=image/jpeg", "DuskM5 frame=RGBA bytes=307200",
+                  "DuskM5 video=video/webm;codecs=vp8 duration=1800", "DuskM5 playback=ENDED error=null position=1750"]
+        for ext in ("mp4", "m3u8", "mpd"):
+            for i in range(2):
+                events.extend([f"DuskM5 format={ext} round={i}", "DuskM5 playback=ENDED error=null position=3000"])
+        events.append("DuskM5 complete")
+        names = ["clip.mp4", "clip.m3u8", "clip0.ts", "clip1.ts", "clip2.ts", "clip.mpd", "init-stream0.m4s",
+                 "chunk-stream0-00001.m4s", "chunk-stream0-00002.m4s", "chunk-stream0-00003.m4s"]
+        server = "\n".join(f'"GET /{name} HTTP/1.1" 200' for name in names)
+        data = dict(browser="Chrome/158", device="Chrome simulated camera", secure=True, events=events,
+                    network=[("http://127.0.0.1:18953/" + name, 200) for name in names])
+        gate.check_m5_browser(data, server)
+        for change, trace in [({"secure": False}, server), ({"events": events[:9] + events[11:]}, server),
+                              ({"events": events[:-2] + ["DuskM5 playback=ERROR", events[-1]]}, server),
+                              ({"network": []}, server), ({}, server + server), ({}, "")]:
+            with self.assertRaises(ValueError):
+                gate.check_m5_browser({**data, **change}, trace)
+
 
 if __name__ == "__main__":
     unittest.main()
