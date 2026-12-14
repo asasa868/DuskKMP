@@ -56,6 +56,28 @@ public class DuskBuilder internal constructor() {
         }
     }
 
+    /** 仅覆盖已安装的同一个类型化键；替换失败会使整个配置失效。 */
+    public fun <Configuration : Any, Service : DuskService> replace(
+        plugin: DuskPlugin<Configuration, Service>,
+        configuration: Configuration,
+    ) {
+        check(!sealed && !invalid) { "配置收集器已冻结或失效" }
+        if (plugin.key !in registrations) {
+            invalid = true
+            failurePluginName = plugin.key.name
+            error("只能替换已安装的同一个服务键")
+        }
+        registrations.remove(plugin.key)
+        names.remove(plugin.key.name)
+        install(plugin, configuration)
+    }
+
+    /** 禁装已登记服务；未安装时幂等，残留依赖由最终校验明确拒绝。 */
+    public fun disable(key: ServiceKey<*>) {
+        check(!sealed && !invalid) { "配置收集器已冻结或失效" }
+        if (registrations.remove(key) != null) names.remove(key.name)
+    }
+
     internal fun freeze(): List<Registration> {
         check(!sealed && !invalid) { "配置收集器已冻结或失效" }
         sealed = true
