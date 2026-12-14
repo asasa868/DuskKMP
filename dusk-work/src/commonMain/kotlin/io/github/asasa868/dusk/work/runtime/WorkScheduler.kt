@@ -43,6 +43,7 @@ public class DuskWorkRuntime(private val config: WorkConfig, parent: CoroutineSc
     private val handlers = MutableStateFlow<Map<String, DuskOperationHandler>>(emptyMap())
     private val states = MutableStateFlow<Map<String, WorkState>>(emptyMap())
     private val gate = Mutex()
+    private val scheduling = Mutex()
     private val jobs = mutableMapOf<String, Job>()
     private val platform = scheduler(config.host, ::execute)
     public val work: DuskWork = DuskWork(this)
@@ -69,7 +70,8 @@ public class DuskWorkRuntime(private val config: WorkConfig, parent: CoroutineSc
         require(id.isNotBlank() && scope.isActive)
         handlers.update { it + (id to handler) }
     }
-    private suspend fun schedule(entry: DuskPendingOperation) {
+    private suspend fun schedule(entry: DuskPendingOperation) = scheduling.withLock {
+        if (states.value[entry.id] != null || queue.snapshot().none { it.id == entry.id }) return@withLock
         platform.schedule(entry.id, entry.unmetered)
         states.update { if (entry.id in it) it else it + (entry.id to WorkState.PENDING) }
     }
@@ -131,7 +133,7 @@ public class DuskWorkRuntime(private val config: WorkConfig, parent: CoroutineSc
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             for (entry in queue.remove(id)) {
                 gate.withLock { jobs.remove(entry.id)?.cancel() }
-                platform.cancel(entry.id)
+                scheduling.withLock { platform.cancel(entry.id) }
                 state(entry.id, WorkState.CANCELLED)
             }
         }
