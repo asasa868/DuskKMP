@@ -92,6 +92,18 @@ final enum class io.github.asasa868.dusk.core.system/AvailabilityKind : kotlin/E
     final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/AvailabilityKind> // io.github.asasa868.dusk.core.system/AvailabilityKind.values|values#static(){}[0]
 }
 
+final enum class io.github.asasa868.dusk.core.system/DuskThemeMode : kotlin/Enum<io.github.asasa868.dusk.core.system/DuskThemeMode> { // io.github.asasa868.dusk.core.system/DuskThemeMode|null[0]
+    enum entry DARK // io.github.asasa868.dusk.core.system/DuskThemeMode.DARK|null[0]
+    enum entry LIGHT // io.github.asasa868.dusk.core.system/DuskThemeMode.LIGHT|null[0]
+    enum entry SYSTEM // io.github.asasa868.dusk.core.system/DuskThemeMode.SYSTEM|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.system/DuskThemeMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.system/DuskThemeMode> // io.github.asasa868.dusk.core.system/DuskThemeMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.system/DuskThemeMode // io.github.asasa868.dusk.core.system/DuskThemeMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/DuskThemeMode> // io.github.asasa868.dusk.core.system/DuskThemeMode.values|values#static(){}[0]
+}
+
 final enum class io.github.asasa868.dusk.core.system/NetworkType : kotlin/Enum<io.github.asasa868.dusk.core.system/NetworkType> { // io.github.asasa868.dusk.core.system/NetworkType|null[0]
     enum entry CELLULAR // io.github.asasa868.dusk.core.system/NetworkType.CELLULAR|null[0]
     enum entry ETHERNET // io.github.asasa868.dusk.core.system/NetworkType.ETHERNET|null[0]
@@ -592,6 +604,22 @@ final class io.github.asasa868.dusk.core.system/BrowserPermissionRequester : io.
     constructor <init>() // io.github.asasa868.dusk.core.system/BrowserPermissionRequester.<init>|<init>(){}[0]
 }
 
+final class io.github.asasa868.dusk.core.system/DuskAppearanceController { // io.github.asasa868.dusk.core.system/DuskAppearanceController|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/DuskAppearanceController.<init>|<init>(){}[0]
+
+    final val appLocales // io.github.asasa868.dusk.core.system/DuskAppearanceController.appLocales|{}appLocales[0]
+        final fun <get-appLocales>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<kotlin/String>> // io.github.asasa868.dusk.core.system/DuskAppearanceController.appLocales.<get-appLocales>|<get-appLocales>(){}[0]
+    final val themeMode // io.github.asasa868.dusk.core.system/DuskAppearanceController.themeMode|{}themeMode[0]
+        final fun <get-themeMode>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.core.system/DuskThemeMode> // io.github.asasa868.dusk.core.system/DuskAppearanceController.themeMode.<get-themeMode>|<get-themeMode>(){}[0]
+
+    final fun isDark(kotlin/Boolean): kotlin/Boolean // io.github.asasa868.dusk.core.system/DuskAppearanceController.isDark|isDark(kotlin.Boolean){}[0]
+    final fun setAppLocales(kotlin.collections/List<kotlin/String>) // io.github.asasa868.dusk.core.system/DuskAppearanceController.setAppLocales|setAppLocales(kotlin.collections.List<kotlin.String>){}[0]
+    final fun setLocale(kotlin/String?) // io.github.asasa868.dusk.core.system/DuskAppearanceController.setLocale|setLocale(kotlin.String?){}[0]
+    final fun setThemeMode(io.github.asasa868.dusk.core.system/DuskThemeMode) // io.github.asasa868.dusk.core.system/DuskAppearanceController.setThemeMode|setThemeMode(io.github.asasa868.dusk.core.system.DuskThemeMode){}[0]
+    final suspend fun persist(io.github.asasa868.dusk.core/KeyValueStore) // io.github.asasa868.dusk.core.system/DuskAppearanceController.persist|persist(io.github.asasa868.dusk.core.KeyValueStore){}[0]
+    final suspend fun restore(io.github.asasa868.dusk.core/KeyValueStore) // io.github.asasa868.dusk.core.system/DuskAppearanceController.restore|restore(io.github.asasa868.dusk.core.KeyValueStore){}[0]
+}
+
 final class io.github.asasa868.dusk.core.system/TrimEvent { // io.github.asasa868.dusk.core.system/TrimEvent|null[0]
     constructor <init>(kotlin/Int) // io.github.asasa868.dusk.core.system/TrimEvent.<init>|<init>(kotlin.Int){}[0]
 
@@ -796,4 +824,5 @@ final object io.github.asasa868.dusk.core/Dusk { // io.github.asasa868.dusk.core
 }
 
 final fun (io.github.asasa868.dusk.core/DuskEnvironment).io.github.asasa868.dusk.core.util/nowMillis(): kotlin/Long // io.github.asasa868.dusk.core.util/nowMillis|nowMillis@io.github.asasa868.dusk.core.DuskEnvironment(){}[0]
+final fun (kotlin.collections/List<kotlin/String>).io.github.asasa868.dusk.core.system/resolveResource(kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/String): kotlin/String // io.github.asasa868.dusk.core.system/resolveResource|resolveResource@kotlin.collections.List<kotlin.String>(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String){}[0]
 final fun io.github.asasa868.dusk.core.system/platformCapabilities(): io.github.asasa868.dusk.core.system/CapabilityProvider // io.github.asasa868.dusk.core.system/platformCapabilities|platformCapabilities(){}[0]

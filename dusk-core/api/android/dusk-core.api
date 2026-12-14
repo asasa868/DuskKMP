@@ -567,9 +567,34 @@ public abstract interface class io/github/asasa868/dusk/core/system/CapabilityPr
 	public abstract fun status (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/core/system/Availability;
 }
 
+public final class io/github/asasa868/dusk/core/system/DuskAppearanceController {
+	public fun <init> ()V
+	public final fun getAppLocales ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getThemeMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isDark (Z)Z
+	public final fun persist (Lio/github/asasa868/dusk/core/KeyValueStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun restore (Lio/github/asasa868/dusk/core/KeyValueStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setAppLocales (Ljava/util/List;)V
+	public final fun setLocale (Ljava/lang/String;)V
+	public final fun setThemeMode (Lio/github/asasa868/dusk/core/system/DuskThemeMode;)V
+}
+
+public final class io/github/asasa868/dusk/core/system/DuskAppearanceControllerKt {
+	public static final fun resolveResource (Ljava/util/List;Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
+}
+
 public class io/github/asasa868/dusk/core/system/DuskApplication : android/app/Application {
 	public fun <init> ()V
 	public final fun getDuskHost ()Lio/github/asasa868/dusk/core/plugin/DuskHost;
+}
+
+public final class io/github/asasa868/dusk/core/system/DuskThemeMode : java/lang/Enum {
+	public static final field DARK Lio/github/asasa868/dusk/core/system/DuskThemeMode;
+	public static final field LIGHT Lio/github/asasa868/dusk/core/system/DuskThemeMode;
+	public static final field SYSTEM Lio/github/asasa868/dusk/core/system/DuskThemeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/system/DuskThemeMode;
+	public static fun values ()[Lio/github/asasa868/dusk/core/system/DuskThemeMode;
 }
 
 public abstract interface class io/github/asasa868/dusk/core/system/NetworkMonitor {
