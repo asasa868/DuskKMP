@@ -146,11 +146,13 @@ public class DuskRuntime internal constructor(
     public val environment: DuskEnvironment,
     public val scope: CoroutineScope,
     private val job: Job,
-    private val installed: List<Installed>,
+    installed: List<Installed>,
     private val services: Map<ServiceKey<*>, DuskResource>,
     private val lifecycle: DuskLifecycle,
 ) : DuskResource {
     private val closeGate = Mutex()
+    private val installed = installed.toMutableList()
+    private val deferred = MutableStateFlow<Map<ServiceKey<*>, DuskResource>>(emptyMap())
     private val completedClose = CompletableDeferred<List<CloseFailure>>()
     private val state = MutableStateFlow(DuskSnapshot(DuskPhase.READY, installed.map { it.key }, emptyList()))
 
@@ -158,7 +160,42 @@ public class DuskRuntime internal constructor(
     public fun <Service : DuskResource> service(key: ServiceKey<Service>): Service {
         if (lifecycle.phase != DuskPhase.READY) throw DuskLifecycleException(lifecycle.phase)
         @Suppress("UNCHECKED_CAST")
-        return (services[key] ?: error("未安装组件：" + key.name)) as Service
+        return (services[key] ?: deferred.value[key] ?: error("未安装组件：" + key.name)) as Service
+    }
+
+    /** 冻结校验后的延迟阶段插件安装到同一运行时，失败时仅回滚当前批次。 */
+    internal suspend fun installAdditional(registrations: List<Registration>, rolledBack: (String?, List<String>) -> Unit) {
+        closeGate.withLock {
+            lifecycle.ensureActive()
+            val batch = SupervisorJob(job)
+            val batchScope = CoroutineScope(scope.coroutineContext + batch)
+            val pending = mutableListOf<Installed>()
+            val registry = linkedMapOf<ServiceKey<*>, DuskResource>()
+            var installing: String? = null
+            try {
+                for (registration in registrations) {
+                    currentCoroutineContext().ensureActive()
+                    installing = registration.key.name
+                    val context = DuskContext(environment, batchScope, lifecycle, services + registry, registration.dependencies)
+                    val binding = registration.create(context)
+                    pending += Installed(registration.key.name, binding)
+                    (binding.service as DuskService).bind(lifecycle)
+                    registry[registration.key] = binding.service
+                }
+                currentCoroutineContext().ensureActive()
+                installed += pending
+                deferred.value = registry.toMap()
+                state.value = state.value.copy(installedPlugins = installed.map { it.key })
+            } catch (failure: Throwable) {
+                val rollback = withContext(NonCancellable) { shutdown(batch, pending, environment.closeTimeoutMillis) }
+                rolledBack(installing, rollback.map { it.key })
+                if (failure is CancellationException) {
+                    rollback.forEach { failure.addSuppressed(it.cause) }
+                    throw failure
+                }
+                throw DuskInitializationException(InitializationStage.INSTALLATION, installing, rollback.map { it.key }, failure)
+            }
+        }
     }
 
     /** 返回独立的脱敏快照；调用方修改其列表也不会影响内部状态。 */
@@ -226,6 +263,15 @@ public object Dusk {
             lifecycle.transition(DuskPhase.FAILED)
             throw DuskInitializationException(InitializationStage.CONFIGURATION, builder.failurePluginName, emptyList(), failure)
         }
+        return assemble(environment, registrations, lifecycle)
+    }
+
+    internal suspend fun assemble(
+        environment: DuskEnvironment,
+        registrations: List<Registration>,
+        lifecycle: DuskLifecycle = DuskLifecycle(),
+        rolledBack: (String?, List<String>) -> Unit = { _, _ -> },
+    ): DuskRuntime {
         currentCoroutineContext().ensureActive()
         lifecycle.transition(DuskPhase.CREATING)
         val job = SupervisorJob()
@@ -252,6 +298,7 @@ public object Dusk {
             val rollback = withContext(NonCancellable) {
                 shutdown(job, installed, environment.closeTimeoutMillis)
             }
+            rolledBack(installing, rollback.map { it.key })
             if (failure is CancellationException) {
                 rollback.forEach { failure.addSuppressed(it.cause) }
                 throw failure

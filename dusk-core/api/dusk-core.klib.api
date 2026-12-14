@@ -6,6 +6,136 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.asasa868:dusk-core>
+final enum class io.github.asasa868.dusk.core.di/BindingKind : kotlin/Enum<io.github.asasa868.dusk.core.di/BindingKind> { // io.github.asasa868.dusk.core.di/BindingKind|null[0]
+    enum entry FACTORY // io.github.asasa868.dusk.core.di/BindingKind.FACTORY|null[0]
+    enum entry LAZY // io.github.asasa868.dusk.core.di/BindingKind.LAZY|null[0]
+    enum entry SINGLETON // io.github.asasa868.dusk.core.di/BindingKind.SINGLETON|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.di/BindingKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.di/BindingKind> // io.github.asasa868.dusk.core.di/BindingKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.di/BindingKind // io.github.asasa868.dusk.core.di/BindingKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.di/BindingKind> // io.github.asasa868.dusk.core.di/BindingKind.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.plugin/InitStage : kotlin/Enum<io.github.asasa868.dusk.core.plugin/InitStage> { // io.github.asasa868.dusk.core.plugin/InitStage|null[0]
+    enum entry DEFERRED // io.github.asasa868.dusk.core.plugin/InitStage.DEFERRED|null[0]
+    enum entry STARTUP // io.github.asasa868.dusk.core.plugin/InitStage.STARTUP|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/InitStage.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.plugin/InitStage> // io.github.asasa868.dusk.core.plugin/InitStage.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.plugin/InitStage // io.github.asasa868.dusk.core.plugin/InitStage.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.plugin/InitStage> // io.github.asasa868.dusk.core.plugin/InitStage.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.plugin/PluginInstallState : kotlin/Enum<io.github.asasa868.dusk.core.plugin/PluginInstallState> { // io.github.asasa868.dusk.core.plugin/PluginInstallState|null[0]
+    enum entry FAILED // io.github.asasa868.dusk.core.plugin/PluginInstallState.FAILED|null[0]
+    enum entry INSTALLED // io.github.asasa868.dusk.core.plugin/PluginInstallState.INSTALLED|null[0]
+    enum entry PENDING // io.github.asasa868.dusk.core.plugin/PluginInstallState.PENDING|null[0]
+    enum entry ROLLED_BACK // io.github.asasa868.dusk.core.plugin/PluginInstallState.ROLLED_BACK|null[0]
+    enum entry SKIPPED // io.github.asasa868.dusk.core.plugin/PluginInstallState.SKIPPED|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/PluginInstallState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.plugin/PluginInstallState> // io.github.asasa868.dusk.core.plugin/PluginInstallState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.plugin/PluginInstallState // io.github.asasa868.dusk.core.plugin/PluginInstallState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.plugin/PluginInstallState> // io.github.asasa868.dusk.core.plugin/PluginInstallState.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.plugin/PluginSource : kotlin/Enum<io.github.asasa868.dusk.core.plugin/PluginSource> { // io.github.asasa868.dusk.core.plugin/PluginSource|null[0]
+    enum entry BUILT_IN // io.github.asasa868.dusk.core.plugin/PluginSource.BUILT_IN|null[0]
+    enum entry CUSTOM // io.github.asasa868.dusk.core.plugin/PluginSource.CUSTOM|null[0]
+    enum entry REPLACEMENT // io.github.asasa868.dusk.core.plugin/PluginSource.REPLACEMENT|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/PluginSource.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.plugin/PluginSource> // io.github.asasa868.dusk.core.plugin/PluginSource.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.plugin/PluginSource // io.github.asasa868.dusk.core.plugin/PluginSource.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.plugin/PluginSource> // io.github.asasa868.dusk.core.plugin/PluginSource.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.plugin/ProcessPolicy : kotlin/Enum<io.github.asasa868.dusk.core.plugin/ProcessPolicy> { // io.github.asasa868.dusk.core.plugin/ProcessPolicy|null[0]
+    enum entry ALL // io.github.asasa868.dusk.core.plugin/ProcessPolicy.ALL|null[0]
+    enum entry MAIN_ONLY // io.github.asasa868.dusk.core.plugin/ProcessPolicy.MAIN_ONLY|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/ProcessPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.plugin/ProcessPolicy> // io.github.asasa868.dusk.core.plugin/ProcessPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.plugin/ProcessPolicy // io.github.asasa868.dusk.core.plugin/ProcessPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.plugin/ProcessPolicy> // io.github.asasa868.dusk.core.plugin/ProcessPolicy.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.plugin/ProcessRole : kotlin/Enum<io.github.asasa868.dusk.core.plugin/ProcessRole> { // io.github.asasa868.dusk.core.plugin/ProcessRole|null[0]
+    enum entry MAIN // io.github.asasa868.dusk.core.plugin/ProcessRole.MAIN|null[0]
+    enum entry SECONDARY // io.github.asasa868.dusk.core.plugin/ProcessRole.SECONDARY|null[0]
+    enum entry UNKNOWN // io.github.asasa868.dusk.core.plugin/ProcessRole.UNKNOWN|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/ProcessRole.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.plugin/ProcessRole> // io.github.asasa868.dusk.core.plugin/ProcessRole.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.plugin/ProcessRole // io.github.asasa868.dusk.core.plugin/ProcessRole.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.plugin/ProcessRole> // io.github.asasa868.dusk.core.plugin/ProcessRole.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.system/AvailabilityKind : kotlin/Enum<io.github.asasa868.dusk.core.system/AvailabilityKind> { // io.github.asasa868.dusk.core.system/AvailabilityKind|null[0]
+    enum entry NATIVE // io.github.asasa868.dusk.core.system/AvailabilityKind.NATIVE|null[0]
+    enum entry NOT_CONFIGURED // io.github.asasa868.dusk.core.system/AvailabilityKind.NOT_CONFIGURED|null[0]
+    enum entry PERMISSION_REQUIRED // io.github.asasa868.dusk.core.system/AvailabilityKind.PERMISSION_REQUIRED|null[0]
+    enum entry SUBSTITUTE // io.github.asasa868.dusk.core.system/AvailabilityKind.SUBSTITUTE|null[0]
+    enum entry UNSUPPORTED // io.github.asasa868.dusk.core.system/AvailabilityKind.UNSUPPORTED|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.system/AvailabilityKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.system/AvailabilityKind> // io.github.asasa868.dusk.core.system/AvailabilityKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.system/AvailabilityKind // io.github.asasa868.dusk.core.system/AvailabilityKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/AvailabilityKind> // io.github.asasa868.dusk.core.system/AvailabilityKind.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.system/NetworkType : kotlin/Enum<io.github.asasa868.dusk.core.system/NetworkType> { // io.github.asasa868.dusk.core.system/NetworkType|null[0]
+    enum entry CELLULAR // io.github.asasa868.dusk.core.system/NetworkType.CELLULAR|null[0]
+    enum entry ETHERNET // io.github.asasa868.dusk.core.system/NetworkType.ETHERNET|null[0]
+    enum entry NONE // io.github.asasa868.dusk.core.system/NetworkType.NONE|null[0]
+    enum entry OTHER // io.github.asasa868.dusk.core.system/NetworkType.OTHER|null[0]
+    enum entry UNKNOWN // io.github.asasa868.dusk.core.system/NetworkType.UNKNOWN|null[0]
+    enum entry WIFI // io.github.asasa868.dusk.core.system/NetworkType.WIFI|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.system/NetworkType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.system/NetworkType> // io.github.asasa868.dusk.core.system/NetworkType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.system/NetworkType // io.github.asasa868.dusk.core.system/NetworkType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/NetworkType> // io.github.asasa868.dusk.core.system/NetworkType.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.system/Permission : kotlin/Enum<io.github.asasa868.dusk.core.system/Permission> { // io.github.asasa868.dusk.core.system/Permission|null[0]
+    enum entry CAMERA // io.github.asasa868.dusk.core.system/Permission.CAMERA|null[0]
+    enum entry LOCAL_NETWORK // io.github.asasa868.dusk.core.system/Permission.LOCAL_NETWORK|null[0]
+    enum entry MICROPHONE // io.github.asasa868.dusk.core.system/Permission.MICROPHONE|null[0]
+    enum entry NOTIFICATIONS // io.github.asasa868.dusk.core.system/Permission.NOTIFICATIONS|null[0]
+    enum entry READ_FILE // io.github.asasa868.dusk.core.system/Permission.READ_FILE|null[0]
+    enum entry WRITE_FILE // io.github.asasa868.dusk.core.system/Permission.WRITE_FILE|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.system/Permission.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.system/Permission> // io.github.asasa868.dusk.core.system/Permission.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.system/Permission // io.github.asasa868.dusk.core.system/Permission.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/Permission> // io.github.asasa868.dusk.core.system/Permission.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.core.system/PermissionStatus : kotlin/Enum<io.github.asasa868.dusk.core.system/PermissionStatus> { // io.github.asasa868.dusk.core.system/PermissionStatus|null[0]
+    enum entry DENIED // io.github.asasa868.dusk.core.system/PermissionStatus.DENIED|null[0]
+    enum entry GRANTED // io.github.asasa868.dusk.core.system/PermissionStatus.GRANTED|null[0]
+    enum entry PERMANENTLY_DENIED // io.github.asasa868.dusk.core.system/PermissionStatus.PERMANENTLY_DENIED|null[0]
+    enum entry UNKNOWN // io.github.asasa868.dusk.core.system/PermissionStatus.UNKNOWN|null[0]
+    enum entry UNSUPPORTED // io.github.asasa868.dusk.core.system/PermissionStatus.UNSUPPORTED|null[0]
+
+    final val entries // io.github.asasa868.dusk.core.system/PermissionStatus.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.core.system/PermissionStatus> // io.github.asasa868.dusk.core.system/PermissionStatus.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.core.system/PermissionStatus // io.github.asasa868.dusk.core.system/PermissionStatus.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.core.system/PermissionStatus> // io.github.asasa868.dusk.core.system/PermissionStatus.values|values#static(){}[0]
+}
+
 final enum class io.github.asasa868.dusk.core/DuskPhase : kotlin/Enum<io.github.asasa868.dusk.core/DuskPhase> { // io.github.asasa868.dusk.core/DuskPhase|null[0]
     enum entry CLOSED // io.github.asasa868.dusk.core/DuskPhase.CLOSED|null[0]
     enum entry CLOSING // io.github.asasa868.dusk.core/DuskPhase.CLOSING|null[0]
@@ -60,6 +190,14 @@ final enum class io.github.asasa868.dusk.core/ResourceOwnership : kotlin/Enum<io
     final fun values(): kotlin/Array<io.github.asasa868.dusk.core/ResourceOwnership> // io.github.asasa868.dusk.core/ResourceOwnership.values|values#static(){}[0]
 }
 
+abstract fun interface io.github.asasa868.dusk.core.system/CapabilityProvider { // io.github.asasa868.dusk.core.system/CapabilityProvider|null[0]
+    abstract fun status(kotlin/String, kotlin/String): io.github.asasa868.dusk.core.system/Availability // io.github.asasa868.dusk.core.system/CapabilityProvider.status|status(kotlin.String;kotlin.String){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.core.system/UriRouter { // io.github.asasa868.dusk.core.system/UriRouter|null[0]
+    abstract fun handle(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.core.system/UriRouter.handle|handle(kotlin.String){}[0]
+}
+
 abstract interface <#A: kotlin/Any, #B: io.github.asasa868.dusk.core/DuskService> io.github.asasa868.dusk.core/DuskPlugin { // io.github.asasa868.dusk.core/DuskPlugin|null[0]
     abstract val key // io.github.asasa868.dusk.core/DuskPlugin.key|{}key[0]
         abstract fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<#B> // io.github.asasa868.dusk.core/DuskPlugin.key.<get-key>|<get-key>(){}[0]
@@ -69,6 +207,23 @@ abstract interface <#A: kotlin/Any, #B: io.github.asasa868.dusk.core/DuskService
     abstract fun freeze(#A): #A // io.github.asasa868.dusk.core/DuskPlugin.freeze|freeze(1:0){}[0]
     abstract suspend fun create(io.github.asasa868.dusk.core/DuskContext, #A): io.github.asasa868.dusk.core/ResourceBinding<#B> // io.github.asasa868.dusk.core/DuskPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;1:0){}[0]
     open fun validate(#A) // io.github.asasa868.dusk.core/DuskPlugin.validate|validate(1:0){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.core.system/AppEvents : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core.system/AppEvents|null[0]
+    abstract val foreground // io.github.asasa868.dusk.core.system/AppEvents.foreground|{}foreground[0]
+        abstract fun <get-foreground>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // io.github.asasa868.dusk.core.system/AppEvents.foreground.<get-foreground>|<get-foreground>(){}[0]
+    abstract val memoryTrim // io.github.asasa868.dusk.core.system/AppEvents.memoryTrim|{}memoryTrim[0]
+        abstract fun <get-memoryTrim>(): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.core.system/TrimEvent> // io.github.asasa868.dusk.core.system/AppEvents.memoryTrim.<get-memoryTrim>|<get-memoryTrim>(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.core.system/NetworkMonitor { // io.github.asasa868.dusk.core.system/NetworkMonitor|null[0]
+    abstract val isConnected // io.github.asasa868.dusk.core.system/NetworkMonitor.isConnected|{}isConnected[0]
+        abstract fun <get-isConnected>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean?> // io.github.asasa868.dusk.core.system/NetworkMonitor.isConnected.<get-isConnected>|<get-isConnected>(){}[0]
+    abstract val type // io.github.asasa868.dusk.core.system/NetworkMonitor.type|{}type[0]
+        abstract fun <get-type>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.core.system/NetworkType> // io.github.asasa868.dusk.core.system/NetworkMonitor.type.<get-type>|<get-type>(){}[0]
+
+    abstract fun start() // io.github.asasa868.dusk.core.system/NetworkMonitor.start|start(){}[0]
+    abstract fun stop() // io.github.asasa868.dusk.core.system/NetworkMonitor.stop|stop(){}[0]
 }
 
 abstract interface io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core/DuskResource|null[0]
@@ -85,6 +240,83 @@ abstract interface io.github.asasa868.dusk.core/KeyValueStore : io.github.asasa8
     abstract suspend fun get(kotlin/String): kotlin/String? // io.github.asasa868.dusk.core/KeyValueStore.get|get(kotlin.String){}[0]
     abstract suspend fun put(kotlin/String, kotlin/String) // io.github.asasa868.dusk.core/KeyValueStore.put|put(kotlin.String;kotlin.String){}[0]
     abstract suspend fun remove(kotlin/String) // io.github.asasa868.dusk.core/KeyValueStore.remove|remove(kotlin.String){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.core/Outcome { // io.github.asasa868.dusk.core/Outcome|null[0]
+    final class <#A1: kotlin/Any?> Value : io.github.asasa868.dusk.core/Outcome<#A1> { // io.github.asasa868.dusk.core/Outcome.Value|null[0]
+        constructor <init>(#A1) // io.github.asasa868.dusk.core/Outcome.Value.<init>|<init>(1:0){}[0]
+
+        final val value // io.github.asasa868.dusk.core/Outcome.Value.value|{}value[0]
+            final fun <get-value>(): #A1 // io.github.asasa868.dusk.core/Outcome.Value.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // io.github.asasa868.dusk.core/Outcome.Value.component1|component1(){}[0]
+        final fun copy(#A1 = ...): io.github.asasa868.dusk.core/Outcome.Value<#A1> // io.github.asasa868.dusk.core/Outcome.Value.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core/Outcome.Value.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core/Outcome.Value.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Value.toString|toString(){}[0]
+    }
+
+    final class Failure : io.github.asasa868.dusk.core/Outcome<kotlin/Nothing> { // io.github.asasa868.dusk.core/Outcome.Failure|null[0]
+        constructor <init>(io.github.asasa868.dusk.core/DuskFailure) // io.github.asasa868.dusk.core/Outcome.Failure.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure){}[0]
+
+        final val failure // io.github.asasa868.dusk.core/Outcome.Failure.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.core/Outcome.Failure.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.core/Outcome.Failure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.core/DuskFailure = ...): io.github.asasa868.dusk.core/Outcome.Failure // io.github.asasa868.dusk.core/Outcome.Failure.copy|copy(io.github.asasa868.dusk.core.DuskFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core/Outcome.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core/Outcome.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Failure.toString|toString(){}[0]
+    }
+
+    final class Unsupported : io.github.asasa868.dusk.core/Outcome<kotlin/Nothing> { // io.github.asasa868.dusk.core/Outcome.Unsupported|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // io.github.asasa868.dusk.core/Outcome.Unsupported.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val capability // io.github.asasa868.dusk.core/Outcome.Unsupported.capability|{}capability[0]
+            final fun <get-capability>(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Unsupported.capability.<get-capability>|<get-capability>(){}[0]
+        final val failure // io.github.asasa868.dusk.core/Outcome.Unsupported.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.core/Outcome.Unsupported.failure.<get-failure>|<get-failure>(){}[0]
+        final val reason // io.github.asasa868.dusk.core/Outcome.Unsupported.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Unsupported.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Unsupported.component1|component1(){}[0]
+        final fun component2(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Unsupported.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.asasa868.dusk.core/Outcome.Unsupported // io.github.asasa868.dusk.core/Outcome.Unsupported.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core/Outcome.Unsupported.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core/Outcome.Unsupported.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.core/Outcome.Unsupported.toString|toString(){}[0]
+    }
+}
+
+abstract class io.github.asasa868.dusk.core.file/FileAccess { // io.github.asasa868.dusk.core.file/FileAccess|null[0]
+    constructor <init>(kotlin/String) // io.github.asasa868.dusk.core.file/FileAccess.<init>|<init>(kotlin.String){}[0]
+
+    final val owner // io.github.asasa868.dusk.core.file/FileAccess.owner|{}owner[0]
+        final fun <get-owner>(): kotlin/String // io.github.asasa868.dusk.core.file/FileAccess.owner.<get-owner>|<get-owner>(){}[0]
+
+    abstract suspend fun metadata(kotlin/Any): io.github.asasa868.dusk.core.file/FileInfo // io.github.asasa868.dusk.core.file/FileAccess.metadata|metadata(kotlin.Any){}[0]
+    abstract suspend fun transfer(kotlin/Any, kotlin/Any): kotlin/Long // io.github.asasa868.dusk.core.file/FileAccess.transfer|transfer(kotlin.Any;kotlin.Any){}[0]
+    final fun grant(kotlin/Any, kotlin/Long?): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/FileAccess.grant|grant(kotlin.Any;kotlin.Long?){}[0]
+    final suspend fun copyTo(io.github.asasa868.dusk.core.file/FileRef, io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.core/Outcome<kotlin/Long> // io.github.asasa868.dusk.core.file/FileAccess.copyTo|copyTo(io.github.asasa868.dusk.core.file.FileRef;io.github.asasa868.dusk.core.file.FileRef){}[0]
+    final suspend fun stat(io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.core.file/FileInfo // io.github.asasa868.dusk.core.file/FileAccess.stat|stat(io.github.asasa868.dusk.core.file.FileRef){}[0]
+}
+
+abstract class io.github.asasa868.dusk.core.system/PageLauncher { // io.github.asasa868.dusk.core.system/PageLauncher|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/PageLauncher.<init>|<init>(){}[0]
+
+    abstract fun back(): kotlin/Boolean // io.github.asasa868.dusk.core.system/PageLauncher.back|back(){}[0]
+    abstract fun replace(kotlin/String, kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.core.system/PageLauncher.replace|replace(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun launch(kotlin/String, kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/String> // io.github.asasa868.dusk.core.system/PageLauncher.launch|launch(kotlin.String;kotlin.String){}[0]
+    final fun <#A1: kotlin/Any?, #B1: kotlin/Any?> offAll(io.github.asasa868.dusk.core.system/PageContract<#A1, #B1>, #A1): kotlin/Boolean // io.github.asasa868.dusk.core.system/PageLauncher.offAll|offAll(io.github.asasa868.dusk.core.system.PageContract<0:0,0:1>;0:0){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+    final suspend fun <#A1: kotlin/Any?, #B1: kotlin/Any?> to(io.github.asasa868.dusk.core.system/PageContract<#A1, #B1>, #A1): io.github.asasa868.dusk.core/Outcome<#B1> // io.github.asasa868.dusk.core.system/PageLauncher.to|to(io.github.asasa868.dusk.core.system.PageContract<0:0,0:1>;0:0){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+}
+
+abstract class io.github.asasa868.dusk.core.system/PermissionRequester { // io.github.asasa868.dusk.core.system/PermissionRequester|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/PermissionRequester.<init>|<init>(){}[0]
+
+    abstract suspend fun request(io.github.asasa868.dusk.core.system/Permission): io.github.asasa868.dusk.core.system/PermissionStatus // io.github.asasa868.dusk.core.system/PermissionRequester.request|request(io.github.asasa868.dusk.core.system.Permission){}[0]
+    final suspend fun requestAwait(kotlin.collections/List<io.github.asasa868.dusk.core.system/Permission>): kotlin.collections/Map<io.github.asasa868.dusk.core.system/Permission, io.github.asasa868.dusk.core.system/PermissionStatus> // io.github.asasa868.dusk.core.system/PermissionRequester.requestAwait|requestAwait(kotlin.collections.List<io.github.asasa868.dusk.core.system.Permission>){}[0]
+    open fun openSettings(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.core.system/PermissionRequester.openSettings|openSettings(){}[0]
 }
 
 abstract class io.github.asasa868.dusk.core/DuskService : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core/DuskService|null[0]
@@ -116,6 +348,267 @@ final class <#A: io.github.asasa868.dusk.core/DuskResource> io.github.asasa868.d
         final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.core/ServiceKey.name.<get-name>|<get-name>(){}[0]
 
     final fun toString(): kotlin/String // io.github.asasa868.dusk.core/ServiceKey.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any> io.github.asasa868.dusk.core.di/BindingKey { // io.github.asasa868.dusk.core.di/BindingKey|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ..., kotlin/String = ...) // io.github.asasa868.dusk.core.di/BindingKey.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val name // io.github.asasa868.dusk.core.di/BindingKey.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingKey.name.<get-name>|<get-name>(){}[0]
+    final val scope // io.github.asasa868.dusk.core.di/BindingKey.scope|{}scope[0]
+        final fun <get-scope>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingKey.scope.<get-scope>|<get-scope>(){}[0]
+    final val tag // io.github.asasa868.dusk.core.di/BindingKey.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingKey.tag.<get-tag>|<get-tag>(){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> io.github.asasa868.dusk.core.system/PageContract { // io.github.asasa868.dusk.core.system/PageContract|null[0]
+    constructor <init>(kotlin/String, kotlin/Function1<#A, kotlin/String>, kotlin/Function1<kotlin/String, #B>) // io.github.asasa868.dusk.core.system/PageContract.<init>|<init>(kotlin.String;kotlin.Function1<1:0,kotlin.String>;kotlin.Function1<kotlin.String,1:1>){}[0]
+
+    final val decode // io.github.asasa868.dusk.core.system/PageContract.decode|{}decode[0]
+        final fun <get-decode>(): kotlin/Function1<kotlin/String, #B> // io.github.asasa868.dusk.core.system/PageContract.decode.<get-decode>|<get-decode>(){}[0]
+    final val encode // io.github.asasa868.dusk.core.system/PageContract.encode|{}encode[0]
+        final fun <get-encode>(): kotlin/Function1<#A, kotlin/String> // io.github.asasa868.dusk.core.system/PageContract.encode.<get-encode>|<get-encode>(){}[0]
+    final val id // io.github.asasa868.dusk.core.system/PageContract.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.core.system/PageContract.id.<get-id>|<get-id>(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.di/BindingSnapshot { // io.github.asasa868.dusk.core.di/BindingSnapshot|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, io.github.asasa868.dusk.core.di/BindingKind) // io.github.asasa868.dusk.core.di/BindingSnapshot.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;io.github.asasa868.dusk.core.di.BindingKind){}[0]
+
+    final val kind // io.github.asasa868.dusk.core.di/BindingSnapshot.kind|{}kind[0]
+        final fun <get-kind>(): io.github.asasa868.dusk.core.di/BindingKind // io.github.asasa868.dusk.core.di/BindingSnapshot.kind.<get-kind>|<get-kind>(){}[0]
+    final val name // io.github.asasa868.dusk.core.di/BindingSnapshot.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.name.<get-name>|<get-name>(){}[0]
+    final val scope // io.github.asasa868.dusk.core.di/BindingSnapshot.scope|{}scope[0]
+        final fun <get-scope>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.scope.<get-scope>|<get-scope>(){}[0]
+    final val tag // io.github.asasa868.dusk.core.di/BindingSnapshot.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.tag.<get-tag>|<get-tag>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.component3|component3(){}[0]
+    final fun component4(): io.github.asasa868.dusk.core.di/BindingKind // io.github.asasa868.dusk.core.di/BindingSnapshot.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., io.github.asasa868.dusk.core.di/BindingKind = ...): io.github.asasa868.dusk.core.di/BindingSnapshot // io.github.asasa868.dusk.core.di/BindingSnapshot.copy|copy(kotlin.String;kotlin.String;kotlin.String;io.github.asasa868.dusk.core.di.BindingKind){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.di/BindingSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.di/BindingSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.di/BindingSnapshot.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.di/DuskDI { // io.github.asasa868.dusk.core.di/DuskDI|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.di/DuskDI.<init>|<init>(){}[0]
+
+    final fun <#A1: kotlin/Any> factory(io.github.asasa868.dusk.core.di/BindingKey<#A1>, kotlin/Function0<#A1>) // io.github.asasa868.dusk.core.di/DuskDI.factory|factory(io.github.asasa868.dusk.core.di.BindingKey<0:0>;kotlin.Function0<0:0>){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> find(io.github.asasa868.dusk.core.di/BindingKey<#A1>): #A1 // io.github.asasa868.dusk.core.di/DuskDI.find|find(io.github.asasa868.dusk.core.di.BindingKey<0:0>){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> findOrNull(io.github.asasa868.dusk.core.di/BindingKey<#A1>): #A1? // io.github.asasa868.dusk.core.di/DuskDI.findOrNull|findOrNull(io.github.asasa868.dusk.core.di.BindingKey<0:0>){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> lazyPut(io.github.asasa868.dusk.core.di/BindingKey<#A1>, kotlin/Function0<#A1>) // io.github.asasa868.dusk.core.di/DuskDI.lazyPut|lazyPut(io.github.asasa868.dusk.core.di.BindingKey<0:0>;kotlin.Function0<0:0>){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> put(io.github.asasa868.dusk.core.di/BindingKey<#A1>, #A1) // io.github.asasa868.dusk.core.di/DuskDI.put|put(io.github.asasa868.dusk.core.di.BindingKey<0:0>;0:0){0§<kotlin.Any>}[0]
+    final fun clearAll() // io.github.asasa868.dusk.core.di/DuskDI.clearAll|clearAll(){}[0]
+    final fun clearScope(kotlin/String) // io.github.asasa868.dusk.core.di/DuskDI.clearScope|clearScope(kotlin.String){}[0]
+    final fun remove(io.github.asasa868.dusk.core.di/BindingKey<*>): kotlin/Boolean // io.github.asasa868.dusk.core.di/DuskDI.remove|remove(io.github.asasa868.dusk.core.di.BindingKey<*>){}[0]
+    final fun snapshot(): kotlin.collections/List<io.github.asasa868.dusk.core.di/BindingSnapshot> // io.github.asasa868.dusk.core.di/DuskDI.snapshot|snapshot(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.file/BrowserFileAccess : io.github.asasa868.dusk.core.file/FileAccess { // io.github.asasa868.dusk.core.file/BrowserFileAccess|null[0]
+    constructor <init>(kotlin/String) // io.github.asasa868.dusk.core.file/BrowserFileAccess.<init>|<init>(kotlin.String){}[0]
+
+    final fun directory(kotlin/String): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.directory|directory(kotlin.String){}[0]
+    final fun selected(kotlin.js/JsAny, kotlin/Long? = ...): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.selected|selected(kotlin.js.JsAny;kotlin.Long?){}[0]
+}
+
+final class io.github.asasa868.dusk.core.file/FileInfo { // io.github.asasa868.dusk.core.file/FileInfo|null[0]
+    constructor <init>(kotlin/String?, kotlin/Long?, kotlin/String?, kotlin/Long? = ...) // io.github.asasa868.dusk.core.file/FileInfo.<init>|<init>(kotlin.String?;kotlin.Long?;kotlin.String?;kotlin.Long?){}[0]
+
+    final val expiresAtMillis // io.github.asasa868.dusk.core.file/FileInfo.expiresAtMillis|{}expiresAtMillis[0]
+        final fun <get-expiresAtMillis>(): kotlin/Long? // io.github.asasa868.dusk.core.file/FileInfo.expiresAtMillis.<get-expiresAtMillis>|<get-expiresAtMillis>(){}[0]
+    final val mediaType // io.github.asasa868.dusk.core.file/FileInfo.mediaType|{}mediaType[0]
+        final fun <get-mediaType>(): kotlin/String? // io.github.asasa868.dusk.core.file/FileInfo.mediaType.<get-mediaType>|<get-mediaType>(){}[0]
+    final val name // io.github.asasa868.dusk.core.file/FileInfo.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // io.github.asasa868.dusk.core.file/FileInfo.name.<get-name>|<get-name>(){}[0]
+    final val sizeBytes // io.github.asasa868.dusk.core.file/FileInfo.sizeBytes|{}sizeBytes[0]
+        final fun <get-sizeBytes>(): kotlin/Long? // io.github.asasa868.dusk.core.file/FileInfo.sizeBytes.<get-sizeBytes>|<get-sizeBytes>(){}[0]
+
+    final fun component1(): kotlin/String? // io.github.asasa868.dusk.core.file/FileInfo.component1|component1(){}[0]
+    final fun component2(): kotlin/Long? // io.github.asasa868.dusk.core.file/FileInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.core.file/FileInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/Long? // io.github.asasa868.dusk.core.file/FileInfo.component4|component4(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long? = ...): io.github.asasa868.dusk.core.file/FileInfo // io.github.asasa868.dusk.core.file/FileInfo.copy|copy(kotlin.String?;kotlin.Long?;kotlin.String?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.file/FileInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.file/FileInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.file/FileInfo.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.file/FileRef { // io.github.asasa868.dusk.core.file/FileRef|null[0]
+    final val expiresAtMillis // io.github.asasa868.dusk.core.file/FileRef.expiresAtMillis|{}expiresAtMillis[0]
+        final fun <get-expiresAtMillis>(): kotlin/Long? // io.github.asasa868.dusk.core.file/FileRef.expiresAtMillis.<get-expiresAtMillis>|<get-expiresAtMillis>(){}[0]
+    final val owner // io.github.asasa868.dusk.core.file/FileRef.owner|{}owner[0]
+        final fun <get-owner>(): kotlin/String // io.github.asasa868.dusk.core.file/FileRef.owner.<get-owner>|<get-owner>(){}[0]
+
+    final fun requireHandle(): kotlin/Any // io.github.asasa868.dusk.core.file/FileRef.requireHandle|requireHandle(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.plugin/ActivationReport { // io.github.asasa868.dusk.core.plugin/ActivationReport|null[0]
+    constructor <init>(kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/String? = ...) // io.github.asasa868.dusk.core.plugin/ActivationReport.<init>|<init>(kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.String?){}[0]
+
+    final val errorCode // io.github.asasa868.dusk.core.plugin/ActivationReport.errorCode|{}errorCode[0]
+        final fun <get-errorCode>(): kotlin/String? // io.github.asasa868.dusk.core.plugin/ActivationReport.errorCode.<get-errorCode>|<get-errorCode>(){}[0]
+    final val installed // io.github.asasa868.dusk.core.plugin/ActivationReport.installed|{}installed[0]
+        final fun <get-installed>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.core.plugin/ActivationReport.installed.<get-installed>|<get-installed>(){}[0]
+    final val success // io.github.asasa868.dusk.core.plugin/ActivationReport.success|{}success[0]
+        final fun <get-success>(): kotlin/Boolean // io.github.asasa868.dusk.core.plugin/ActivationReport.success.<get-success>|<get-success>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.asasa868.dusk.core.plugin/ActivationReport.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.core.plugin/ActivationReport.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.core.plugin/ActivationReport.component3|component3(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/String? = ...): io.github.asasa868.dusk.core.plugin/ActivationReport // io.github.asasa868.dusk.core.plugin/ActivationReport.copy|copy(kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.plugin/ActivationReport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.plugin/ActivationReport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.plugin/ActivationReport.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.plugin/DuskHost : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core.plugin/DuskHost|null[0]
+    constructor <init>(io.github.asasa868.dusk.core.plugin/ProcessRole) // io.github.asasa868.dusk.core.plugin/DuskHost.<init>|<init>(io.github.asasa868.dusk.core.plugin.ProcessRole){}[0]
+
+    final val role // io.github.asasa868.dusk.core.plugin/DuskHost.role|{}role[0]
+        final fun <get-role>(): io.github.asasa868.dusk.core.plugin/ProcessRole // io.github.asasa868.dusk.core.plugin/DuskHost.role.<get-role>|<get-role>(){}[0]
+
+    final fun <#A1: io.github.asasa868.dusk.core/DuskResource> service(io.github.asasa868.dusk.core/ServiceKey<#A1>): #A1 // io.github.asasa868.dusk.core.plugin/DuskHost.service|service(io.github.asasa868.dusk.core.ServiceKey<0:0>){0§<io.github.asasa868.dusk.core.DuskResource>}[0]
+    final fun initializationSnapshot(): io.github.asasa868.dusk.core.plugin/InitializationReport // io.github.asasa868.dusk.core.plugin/DuskHost.initializationSnapshot|initializationSnapshot(){}[0]
+    final suspend fun activateDeferred(): io.github.asasa868.dusk.core.plugin/ActivationReport // io.github.asasa868.dusk.core.plugin/DuskHost.activateDeferred|activateDeferred(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.core.plugin/DuskHost.close|close(){}[0]
+    final suspend fun initialize(io.github.asasa868.dusk.core/DuskEnvironment = ..., io.github.asasa868.dusk.core.plugin/PluginPlan): io.github.asasa868.dusk.core/DuskRuntime // io.github.asasa868.dusk.core.plugin/DuskHost.initialize|initialize(io.github.asasa868.dusk.core.DuskEnvironment;io.github.asasa868.dusk.core.plugin.PluginPlan){}[0]
+}
+
+final class io.github.asasa868.dusk.core.plugin/InitializationEntry { // io.github.asasa868.dusk.core.plugin/InitializationEntry|null[0]
+    constructor <init>(kotlin/String, io.github.asasa868.dusk.core.plugin/PluginSource, io.github.asasa868.dusk.core.plugin/InitStage = ..., io.github.asasa868.dusk.core.plugin/ProcessPolicy = ..., io.github.asasa868.dusk.core.plugin/PluginInstallState = ..., kotlin/String? = ...) // io.github.asasa868.dusk.core.plugin/InitializationEntry.<init>|<init>(kotlin.String;io.github.asasa868.dusk.core.plugin.PluginSource;io.github.asasa868.dusk.core.plugin.InitStage;io.github.asasa868.dusk.core.plugin.ProcessPolicy;io.github.asasa868.dusk.core.plugin.PluginInstallState;kotlin.String?){}[0]
+
+    final val errorCode // io.github.asasa868.dusk.core.plugin/InitializationEntry.errorCode|{}errorCode[0]
+        final fun <get-errorCode>(): kotlin/String? // io.github.asasa868.dusk.core.plugin/InitializationEntry.errorCode.<get-errorCode>|<get-errorCode>(){}[0]
+    final val key // io.github.asasa868.dusk.core.plugin/InitializationEntry.key|{}key[0]
+        final fun <get-key>(): kotlin/String // io.github.asasa868.dusk.core.plugin/InitializationEntry.key.<get-key>|<get-key>(){}[0]
+    final val process // io.github.asasa868.dusk.core.plugin/InitializationEntry.process|{}process[0]
+        final fun <get-process>(): io.github.asasa868.dusk.core.plugin/ProcessPolicy // io.github.asasa868.dusk.core.plugin/InitializationEntry.process.<get-process>|<get-process>(){}[0]
+    final val source // io.github.asasa868.dusk.core.plugin/InitializationEntry.source|{}source[0]
+        final fun <get-source>(): io.github.asasa868.dusk.core.plugin/PluginSource // io.github.asasa868.dusk.core.plugin/InitializationEntry.source.<get-source>|<get-source>(){}[0]
+    final val stage // io.github.asasa868.dusk.core.plugin/InitializationEntry.stage|{}stage[0]
+        final fun <get-stage>(): io.github.asasa868.dusk.core.plugin/InitStage // io.github.asasa868.dusk.core.plugin/InitializationEntry.stage.<get-stage>|<get-stage>(){}[0]
+    final val state // io.github.asasa868.dusk.core.plugin/InitializationEntry.state|{}state[0]
+        final fun <get-state>(): io.github.asasa868.dusk.core.plugin/PluginInstallState // io.github.asasa868.dusk.core.plugin/InitializationEntry.state.<get-state>|<get-state>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.core.plugin/InitializationEntry.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.core.plugin/PluginSource // io.github.asasa868.dusk.core.plugin/InitializationEntry.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.core.plugin/InitStage // io.github.asasa868.dusk.core.plugin/InitializationEntry.component3|component3(){}[0]
+    final fun component4(): io.github.asasa868.dusk.core.plugin/ProcessPolicy // io.github.asasa868.dusk.core.plugin/InitializationEntry.component4|component4(){}[0]
+    final fun component5(): io.github.asasa868.dusk.core.plugin/PluginInstallState // io.github.asasa868.dusk.core.plugin/InitializationEntry.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // io.github.asasa868.dusk.core.plugin/InitializationEntry.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., io.github.asasa868.dusk.core.plugin/PluginSource = ..., io.github.asasa868.dusk.core.plugin/InitStage = ..., io.github.asasa868.dusk.core.plugin/ProcessPolicy = ..., io.github.asasa868.dusk.core.plugin/PluginInstallState = ..., kotlin/String? = ...): io.github.asasa868.dusk.core.plugin/InitializationEntry // io.github.asasa868.dusk.core.plugin/InitializationEntry.copy|copy(kotlin.String;io.github.asasa868.dusk.core.plugin.PluginSource;io.github.asasa868.dusk.core.plugin.InitStage;io.github.asasa868.dusk.core.plugin.ProcessPolicy;io.github.asasa868.dusk.core.plugin.PluginInstallState;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.plugin/InitializationEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.plugin/InitializationEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.plugin/InitializationEntry.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.plugin/InitializationReport { // io.github.asasa868.dusk.core.plugin/InitializationReport|null[0]
+    constructor <init>(io.github.asasa868.dusk.core/DuskPhase, kotlin.collections/List<io.github.asasa868.dusk.core.plugin/InitializationEntry>, kotlin.collections/List<kotlin/String> = ...) // io.github.asasa868.dusk.core.plugin/InitializationReport.<init>|<init>(io.github.asasa868.dusk.core.DuskPhase;kotlin.collections.List<io.github.asasa868.dusk.core.plugin.InitializationEntry>;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val entries // io.github.asasa868.dusk.core.plugin/InitializationReport.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<io.github.asasa868.dusk.core.plugin/InitializationEntry> // io.github.asasa868.dusk.core.plugin/InitializationReport.entries.<get-entries>|<get-entries>(){}[0]
+    final val phase // io.github.asasa868.dusk.core.plugin/InitializationReport.phase|{}phase[0]
+        final fun <get-phase>(): io.github.asasa868.dusk.core/DuskPhase // io.github.asasa868.dusk.core.plugin/InitializationReport.phase.<get-phase>|<get-phase>(){}[0]
+    final val rollbackFailedKeys // io.github.asasa868.dusk.core.plugin/InitializationReport.rollbackFailedKeys|{}rollbackFailedKeys[0]
+        final fun <get-rollbackFailedKeys>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.core.plugin/InitializationReport.rollbackFailedKeys.<get-rollbackFailedKeys>|<get-rollbackFailedKeys>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.core/DuskPhase // io.github.asasa868.dusk.core.plugin/InitializationReport.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.asasa868.dusk.core.plugin/InitializationEntry> // io.github.asasa868.dusk.core.plugin/InitializationReport.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.core.plugin/InitializationReport.component3|component3(){}[0]
+    final fun copy(io.github.asasa868.dusk.core/DuskPhase = ..., kotlin.collections/List<io.github.asasa868.dusk.core.plugin/InitializationEntry> = ..., kotlin.collections/List<kotlin/String> = ...): io.github.asasa868.dusk.core.plugin/InitializationReport // io.github.asasa868.dusk.core.plugin/InitializationReport.copy|copy(io.github.asasa868.dusk.core.DuskPhase;kotlin.collections.List<io.github.asasa868.dusk.core.plugin.InitializationEntry>;kotlin.collections.List<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.plugin/InitializationReport.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.plugin/InitializationReport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.plugin/InitializationReport.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.plugin/PluginPlan { // io.github.asasa868.dusk.core.plugin/PluginPlan|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.plugin/PluginPlan.<init>|<init>(){}[0]
+
+    final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> install(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core.plugin/PluginPlan.install|install(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
+    final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> preset(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core.plugin/PluginPlan.preset|preset(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
+    final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> replace(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core.plugin/PluginPlan.replace|replace(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
+    final fun disable(io.github.asasa868.dusk.core/ServiceKey<*>) // io.github.asasa868.dusk.core.plugin/PluginPlan.disable|disable(io.github.asasa868.dusk.core.ServiceKey<*>){}[0]
+    final fun stage(io.github.asasa868.dusk.core/ServiceKey<*>, io.github.asasa868.dusk.core.plugin/InitStage, io.github.asasa868.dusk.core.plugin/ProcessPolicy = ...) // io.github.asasa868.dusk.core.plugin/PluginPlan.stage|stage(io.github.asasa868.dusk.core.ServiceKey<*>;io.github.asasa868.dusk.core.plugin.InitStage;io.github.asasa868.dusk.core.plugin.ProcessPolicy){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/Availability { // io.github.asasa868.dusk.core.system/Availability|null[0]
+    constructor <init>(io.github.asasa868.dusk.core.system/AvailabilityKind, kotlin/String? = ...) // io.github.asasa868.dusk.core.system/Availability.<init>|<init>(io.github.asasa868.dusk.core.system.AvailabilityKind;kotlin.String?){}[0]
+
+    final val available // io.github.asasa868.dusk.core.system/Availability.available|{}available[0]
+        final fun <get-available>(): kotlin/Boolean // io.github.asasa868.dusk.core.system/Availability.available.<get-available>|<get-available>(){}[0]
+    final val kind // io.github.asasa868.dusk.core.system/Availability.kind|{}kind[0]
+        final fun <get-kind>(): io.github.asasa868.dusk.core.system/AvailabilityKind // io.github.asasa868.dusk.core.system/Availability.kind.<get-kind>|<get-kind>(){}[0]
+    final val reason // io.github.asasa868.dusk.core.system/Availability.reason|{}reason[0]
+        final fun <get-reason>(): kotlin/String? // io.github.asasa868.dusk.core.system/Availability.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.core.system/AvailabilityKind // io.github.asasa868.dusk.core.system/Availability.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.core.system/Availability.component2|component2(){}[0]
+    final fun copy(io.github.asasa868.dusk.core.system/AvailabilityKind = ..., kotlin/String? = ...): io.github.asasa868.dusk.core.system/Availability // io.github.asasa868.dusk.core.system/Availability.copy|copy(io.github.asasa868.dusk.core.system.AvailabilityKind;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.system/Availability.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.system/Availability.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.system/Availability.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/BrowserHost : io.github.asasa868.dusk.core.system/AppEvents { // io.github.asasa868.dusk.core.system/BrowserHost|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope) // io.github.asasa868.dusk.core.system/BrowserHost.<init>|<init>(kotlinx.coroutines.CoroutineScope){}[0]
+
+    final val foreground // io.github.asasa868.dusk.core.system/BrowserHost.foreground|{}foreground[0]
+        final fun <get-foreground>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // io.github.asasa868.dusk.core.system/BrowserHost.foreground.<get-foreground>|<get-foreground>(){}[0]
+    final val host // io.github.asasa868.dusk.core.system/BrowserHost.host|{}host[0]
+        final fun <get-host>(): io.github.asasa868.dusk.core.plugin/DuskHost // io.github.asasa868.dusk.core.system/BrowserHost.host.<get-host>|<get-host>(){}[0]
+    final val memoryTrim // io.github.asasa868.dusk.core.system/BrowserHost.memoryTrim|{}memoryTrim[0]
+        final fun <get-memoryTrim>(): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.core.system/TrimEvent> // io.github.asasa868.dusk.core.system/BrowserHost.memoryTrim.<get-memoryTrim>|<get-memoryTrim>(){}[0]
+
+    final suspend fun close() // io.github.asasa868.dusk.core.system/BrowserHost.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/BrowserNetworkMonitor : io.github.asasa868.dusk.core.system/NetworkMonitor { // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.<init>|<init>(){}[0]
+
+    final val isConnected // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.isConnected|{}isConnected[0]
+        final fun <get-isConnected>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean?> // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.isConnected.<get-isConnected>|<get-isConnected>(){}[0]
+    final val type // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.type|{}type[0]
+        final fun <get-type>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.core.system/NetworkType> // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.type.<get-type>|<get-type>(){}[0]
+
+    final fun start() // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.start|start(){}[0]
+    final fun stop() // io.github.asasa868.dusk.core.system/BrowserNetworkMonitor.stop|stop(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/BrowserPageLauncher : io.github.asasa868.dusk.core.system/PageLauncher, io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core.system/BrowserPageLauncher|null[0]
+    constructor <init>(kotlin/String, kotlin/Function2<kotlin/String, kotlin/String, kotlin/Unit>) // io.github.asasa868.dusk.core.system/BrowserPageLauncher.<init>|<init>(kotlin.String;kotlin.Function2<kotlin.String,kotlin.String,kotlin.Unit>){}[0]
+
+    final fun back(): kotlin/Boolean // io.github.asasa868.dusk.core.system/BrowserPageLauncher.back|back(){}[0]
+    final fun finish(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.core.system/BrowserPageLauncher.finish|finish(kotlin.String){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.core.system/BrowserPageLauncher.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/BrowserPermissionRequester : io.github.asasa868.dusk.core.system/PermissionRequester { // io.github.asasa868.dusk.core.system/BrowserPermissionRequester|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/BrowserPermissionRequester.<init>|<init>(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/TrimEvent { // io.github.asasa868.dusk.core.system/TrimEvent|null[0]
+    constructor <init>(kotlin/Int) // io.github.asasa868.dusk.core.system/TrimEvent.<init>|<init>(kotlin.Int){}[0]
+
+    final val level // io.github.asasa868.dusk.core.system/TrimEvent.level|{}level[0]
+        final fun <get-level>(): kotlin/Int // io.github.asasa868.dusk.core.system/TrimEvent.level.<get-level>|<get-level>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.core.system/TrimEvent.component1|component1(){}[0]
+    final fun copy(kotlin/Int = ...): io.github.asasa868.dusk.core.system/TrimEvent // io.github.asasa868.dusk.core.system/TrimEvent.copy|copy(kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core.system/TrimEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core.system/TrimEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.core.system/TrimEvent.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core.system/UriRouters { // io.github.asasa868.dusk.core.system/UriRouters|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core.system/UriRouters.<init>|<init>(){}[0]
+
+    final fun dispatch(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.core.system/UriRouters.dispatch|dispatch(kotlin.String){}[0]
+    final fun register(io.github.asasa868.dusk.core.system/UriRouter): io.github.asasa868.dusk.core/DuskResource // io.github.asasa868.dusk.core.system/UriRouters.register|register(io.github.asasa868.dusk.core.system.UriRouter){}[0]
+    final fun size(): kotlin/Int // io.github.asasa868.dusk.core.system/UriRouters.size|size(){}[0]
 }
 
 final class io.github.asasa868.dusk.core/DuskBuilder { // io.github.asasa868.dusk.core/DuskBuilder|null[0]
@@ -292,6 +785,13 @@ final class io.github.asasa868.dusk.core/MemoryKeyValueStore : io.github.asasa86
     final suspend fun remove(kotlin/String) // io.github.asasa868.dusk.core/MemoryKeyValueStore.remove|remove(kotlin.String){}[0]
 }
 
+final object io.github.asasa868.dusk.core.util/DuskVersion { // io.github.asasa868.dusk.core.util/DuskVersion|null[0]
+    final fun current(): kotlin/String // io.github.asasa868.dusk.core.util/DuskVersion.current|current(){}[0]
+}
+
 final object io.github.asasa868.dusk.core/Dusk { // io.github.asasa868.dusk.core/Dusk|null[0]
     final suspend fun create(io.github.asasa868.dusk.core/DuskEnvironment = ..., kotlin/Function1<io.github.asasa868.dusk.core/DuskBuilder, kotlin/Unit> = ...): io.github.asasa868.dusk.core/DuskRuntime // io.github.asasa868.dusk.core/Dusk.create|create(io.github.asasa868.dusk.core.DuskEnvironment;kotlin.Function1<io.github.asasa868.dusk.core.DuskBuilder,kotlin.Unit>){}[0]
 }
+
+final fun (io.github.asasa868.dusk.core/DuskEnvironment).io.github.asasa868.dusk.core.util/nowMillis(): kotlin/Long // io.github.asasa868.dusk.core.util/nowMillis|nowMillis@io.github.asasa868.dusk.core.DuskEnvironment(){}[0]
+final fun io.github.asasa868.dusk.core.system/platformCapabilities(): io.github.asasa868.dusk.core.system/CapabilityProvider // io.github.asasa868.dusk.core.system/platformCapabilities|platformCapabilities(){}[0]
