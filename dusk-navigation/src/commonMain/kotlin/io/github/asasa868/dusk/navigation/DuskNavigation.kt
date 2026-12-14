@@ -29,7 +29,7 @@ public class DuskNavigation(private val scope: CoroutineScope, config: DuskNavig
     /** 创建独立控制器，非法快照恢复到配置的根页。 */
     public fun controller(saved: String? = null): DuskNavController {
         checkOpen()
-        return DuskNavController(scope, options.root, saved) {
+        return DuskNavController(scope, options.root, saved, options.guards, options.redirectLimit) {
             it == options.root || it !is DuskRoute.Page || it.key in options.pages
         }
     }

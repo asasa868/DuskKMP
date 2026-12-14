@@ -8,6 +8,7 @@
 package io.github.asasa868.dusk.navigation.controller
 
 import io.github.asasa868.dusk.navigation.route.DuskRoute
+import io.github.asasa868.dusk.navigation.guard.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.*
@@ -17,7 +18,9 @@ import kotlin.uuid.Uuid
 
 /** 同一路由多次入栈时，标识彼此独立。 */
 @Serializable
-public data class NavEntry internal constructor(public val route: DuskRoute, public val id: String = Uuid.random().toString())
+public data class NavEntry internal constructor(public val route: DuskRoute, public val id: String = Uuid.random().toString(),
+    internal val result: RouteResult? = null,
+)
 
 @Serializable
 private data class Snapshot(val schema: Int, val entries: List<NavEntry>)
@@ -27,8 +30,13 @@ public class DuskNavController(
     private val scope: CoroutineScope,
     root: DuskRoute = DuskRoute.Home,
     saved: String? = null,
+    guards: List<DuskNavGuard> = emptyList(),
+    redirectLimit: Int = 8,
     private val accepts: (DuskRoute) -> Boolean = { true },
-) {
+) : DuskNavResultStore {
+    private val chain = GuardChain(guards, redirectLimit)
+    private val notices = MutableSharedFlow<DuskNavEvent>(replay = 1, extraBufferCapacity = 16)
+    public val events: SharedFlow<DuskNavEvent> = notices.asSharedFlow()
     private val gate = Mutex()
     private val state = MutableStateFlow(restore(saved) ?: listOf(NavEntry(root)))
     public val stack: StateFlow<List<NavEntry>> = state.asStateFlow()
@@ -57,9 +65,27 @@ public class DuskNavController(
 
     private suspend fun push(route: DuskRoute, replace: Boolean): Boolean = gate.withLock {
         val before = state.value
-        if (!accepts(route)) return@withLock false
+        val target = chain.resolve(route) { notices.tryEmit(it) } ?: return@withLock false
+        if (!accepts(target)) return@withLock false
         currentCoroutineContext().ensureActive()
-        state.compareAndSet(before, (if (replace) before.dropLast(1) else before) + NavEntry(route))
+        state.compareAndSet(before, (if (replace) before.dropLast(1) else before) + NavEntry(target))
+    }
+
+    override fun finish(key: String, result: RouteResult) {
+        state.update { entries ->
+            val index = entries.indexOfFirst { it.id == key }
+            require(index >= 0 && index < entries.lastIndex && entries[index].result == null)
+            entries.take(index) + entries[index].copy(result = result)
+        }
+    }
+
+    override suspend fun results(key: String): RouteResult {
+        while (true) {
+            val entries = state.first { list -> list.none { it.id == key && it.result == null } }
+            val receiver = entries.find { it.id == key } ?: throw CancellationException("接收页已离栈")
+            val next = entries.map { if (it.id == key) it.copy(result = null) else it }
+            if (state.compareAndSet(entries, next)) return checkNotNull(receiver.result)
+        }
     }
 
     /** 仅在存在上一页时弹出。 */
