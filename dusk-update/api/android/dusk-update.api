@@ -1,0 +1,109 @@
+public final class io/github/asasa868/dusk/update/DuskUpdate {
+	public fun <init> (Lio/github/asasa868/dusk/update/source/DuskUpdateDownloader;Ljava/lang/Object;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/update/source/DuskUpdateDownloader;Ljava/lang/Object;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun updater (Lio/github/asasa868/dusk/update/source/DuskUpdateSource;)Lio/github/asasa868/dusk/update/install/DuskUpdater;
+}
+
+public final class io/github/asasa868/dusk/update/install/AndroidUpdateHost : io/github/asasa868/dusk/update/install/UpdateHost {
+	public fun <init> (Lio/github/asasa868/dusk/update/install/DuskUpdater;)V
+	public fun apply (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/update/install/DuskUpdateException : java/lang/IllegalStateException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class io/github/asasa868/dusk/update/install/DuskUpdateFileProvider : androidx/core/content/FileProvider {
+	public fun <init> ()V
+}
+
+public final class io/github/asasa868/dusk/update/install/DuskUpdater {
+	public final fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun download (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCheckedAtMillis ()Ljava/lang/Long;
+	public final fun getDownloadedAtMillis ()Ljava/lang/Long;
+	public final fun install (Lio/github/asasa868/dusk/update/install/VerifiedPackage;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun verify (Lio/github/asasa868/dusk/core/file/FileRef;Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/update/install/LaunchState : java/lang/Enum {
+	public static final field USER_CONFIRMATION Lio/github/asasa868/dusk/update/install/LaunchState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/update/install/LaunchState;
+	public static fun values ()[Lio/github/asasa868/dusk/update/install/LaunchState;
+}
+
+public abstract interface class io/github/asasa868/dusk/update/install/UpdateHost {
+	public abstract fun apply (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/update/install/UpdateState : java/lang/Enum {
+	public static final field READY Lio/github/asasa868/dusk/update/install/UpdateState;
+	public static final field REFRESH_REQUIRED Lio/github/asasa868/dusk/update/install/UpdateState;
+	public static final field RELOAD_REQUESTED Lio/github/asasa868/dusk/update/install/UpdateState;
+	public static final field USER_CONFIRMATION Lio/github/asasa868/dusk/update/install/UpdateState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/update/install/UpdateState;
+	public static fun values ()[Lio/github/asasa868/dusk/update/install/UpdateState;
+}
+
+public final class io/github/asasa868/dusk/update/install/VerifiedPackage {
+}
+
+public final class io/github/asasa868/dusk/update/source/DuskOkHttpUpdateDownloader : io/github/asasa868/dusk/core/DuskResource, io/github/asasa868/dusk/update/source/DuskUpdateDownloader {
+	public fun <init> (Landroid/content/Context;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun download (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/update/source/DuskUpdateDownloader {
+	public abstract fun download (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/update/source/DuskUpdateInfo {
+	public static final field Companion Lio/github/asasa868/dusk/update/source/DuskUpdateInfo$Companion;
+	public fun <init> (Ljava/lang/String;JLjava/lang/String;JLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/String;JLjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;JLjava/lang/String;JLjava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;Ljava/lang/String;JLjava/lang/String;JLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLength ()J
+	public final fun getPackageName ()Ljava/lang/String;
+	public final fun getPlatform ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVersionCode ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/update/source/DuskUpdateInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/asasa868/dusk/update/source/DuskUpdateInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/update/source/DuskUpdateInfo;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/update/source/DuskUpdateInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/asasa868/dusk/update/source/DuskUpdateSource {
+	public abstract fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/update/source/ManifestSource : io/github/asasa868/dusk/update/source/DuskUpdateSource {
+	public fun <init> (Lio/ktor/client/HttpClient;Ljava/lang/String;Ljava/lang/String;J)V
+	public fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
