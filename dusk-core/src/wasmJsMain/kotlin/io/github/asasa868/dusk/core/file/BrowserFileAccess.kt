@@ -38,6 +38,8 @@ public class BrowserFileAccess(owner: String) : FileAccess(owner) {
     private class Handle(val file: JsAny)
     /** 授权从浏览器选择器取得。 */
     public fun selected(file: JsAny, expiresAtMillis: Long? = null): FileRef = grant(Handle(file), expiresAtMillis)
+    /** 供同一宿主的分块传输复用文件授权。 */
+    public fun browserHandle(file: FileRef): JsAny = (file.resolve(this) as Handle).file
     /** 日志分区仅限当前来源内的数据库。 */
     public fun directory(name: String): FileRef {
         require(name.isNotBlank())

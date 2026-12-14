@@ -297,6 +297,7 @@ abstract class io.github.asasa868.dusk.core.file/FileAccess { // io.github.asasa
     abstract suspend fun metadata(kotlin/Any): io.github.asasa868.dusk.core.file/FileInfo // io.github.asasa868.dusk.core.file/FileAccess.metadata|metadata(kotlin.Any){}[0]
     abstract suspend fun transfer(kotlin/Any, kotlin/Any): kotlin/Long // io.github.asasa868.dusk.core.file/FileAccess.transfer|transfer(kotlin.Any;kotlin.Any){}[0]
     final fun grant(kotlin/Any, kotlin/Long?): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/FileAccess.grant|grant(kotlin.Any;kotlin.Long?){}[0]
+    final fun requireOwned(io.github.asasa868.dusk.core.file/FileRef) // io.github.asasa868.dusk.core.file/FileAccess.requireOwned|requireOwned(io.github.asasa868.dusk.core.file.FileRef){}[0]
     final suspend fun copyTo(io.github.asasa868.dusk.core.file/FileRef, io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.core/Outcome<kotlin/Long> // io.github.asasa868.dusk.core.file/FileAccess.copyTo|copyTo(io.github.asasa868.dusk.core.file.FileRef;io.github.asasa868.dusk.core.file.FileRef){}[0]
     final suspend fun stat(io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.core.file/FileInfo // io.github.asasa868.dusk.core.file/FileAccess.stat|stat(io.github.asasa868.dusk.core.file.FileRef){}[0]
 }
@@ -411,6 +412,7 @@ final class io.github.asasa868.dusk.core.di/DuskDI { // io.github.asasa868.dusk.
 final class io.github.asasa868.dusk.core.file/BrowserFileAccess : io.github.asasa868.dusk.core.file/FileAccess { // io.github.asasa868.dusk.core.file/BrowserFileAccess|null[0]
     constructor <init>(kotlin/String) // io.github.asasa868.dusk.core.file/BrowserFileAccess.<init>|<init>(kotlin.String){}[0]
 
+    final fun browserHandle(io.github.asasa868.dusk.core.file/FileRef): kotlin.js/JsAny // io.github.asasa868.dusk.core.file/BrowserFileAccess.browserHandle|browserHandle(io.github.asasa868.dusk.core.file.FileRef){}[0]
     final fun directory(kotlin/String): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.directory|directory(kotlin.String){}[0]
     final fun selected(kotlin.js/JsAny, kotlin/Long? = ...): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.selected|selected(kotlin.js.JsAny;kotlin.Long?){}[0]
 }

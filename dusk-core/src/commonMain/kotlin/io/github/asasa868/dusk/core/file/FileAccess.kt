@@ -25,6 +25,8 @@ public abstract class FileAccess(public val owner: String) {
     init { require(owner.isNotBlank()) }
     /** 登记系统或宿主明确选择的资源。 */
     protected fun grant(handle: Any, expiresAtMillis: Long?): FileRef = FileRef(owner, this, handle, expiresAtMillis)
+    /** 验证当前宿主与授权期限，允许目标文件尚未创建。 */
+    public fun requireOwned(file: FileRef) { file.resolve(this) }
     /** 读取元数据，授权过期时抛出异常。 */
     public suspend fun stat(file: FileRef): FileInfo = metadata(file.resolve(this)).copy(expiresAtMillis = file.expiresAtMillis)
     /** 按块复制，失败不返回部分字节数。 */

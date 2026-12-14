@@ -342,6 +342,7 @@ public abstract class io/github/asasa868/dusk/core/file/FileAccess {
 	public final fun getOwner ()Ljava/lang/String;
 	protected final fun grant (Ljava/lang/Object;Ljava/lang/Long;)Lio/github/asasa868/dusk/core/file/FileRef;
 	protected abstract fun metadata (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun requireOwned (Lio/github/asasa868/dusk/core/file/FileRef;)V
 	public final fun stat (Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	protected abstract fun transfer (Ljava/lang/Object;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
