@@ -65,8 +65,8 @@ internal val demoReducer = Reducer<DemoState, DemoAction, DemoEffect> { state, a
 }
 
 /** 展示共享状态、操作归约、异步请求、失败恢复和取消的演示控制器。 */
-internal class DemoPresenter(parentScope: CoroutineScope, repository: ProfileRepository) {
-    private val store = StateStore(DemoState(), parentScope, demoReducer)
+internal class DemoPresenter(parentScope: CoroutineScope, repository: ProfileRepository, attempts: Int = 0) {
+    private val store = StateStore(DemoState(attempts = attempts), parentScope, demoReducer)
     private val task = CoroutineTask<DemoEffect.RunRequest, Profile>(
         parentScope = parentScope,
         execute = { request -> repository.load(if (request.slow) "slow" else if (request.fail) "failure" else "success") },

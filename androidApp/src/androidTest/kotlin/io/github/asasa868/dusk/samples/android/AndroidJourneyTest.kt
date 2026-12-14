@@ -38,7 +38,7 @@ class AndroidJourneyTest {
     private fun metrics(): JSONObject {
         // 独立短连接探针，避免系统 HttpURLConnection 复用跨检查点的过期连接。
         return Socket().use { socket ->
-            socket.connect(InetSocketAddress("10.0.2.2", 18891), 2_000)
+            socket.connect(InetSocketAddress(if (android.os.Build.FINGERPRINT.contains("generic") || android.os.Build.MODEL.contains("sdk")) "10.0.2.2" else "127.0.0.1", 18891), 2_000)
             socket.soTimeout = 2_000
             socket.getOutputStream().write("GET /metrics HTTP/1.0\r\nHost: 10.0.2.2\r\nConnection: close\r\n\r\n".toByteArray())
             socket.getOutputStream().flush()
@@ -96,8 +96,13 @@ class AndroidJourneyTest {
         checkpoint("stop-service", "当前状态：已取消", control = "stop")
         compose.onNodeWithText("加载成功").performClick()
         awaitState("失败")
-        // 模拟器经宿主网关访问已关闭端口时返回连接超时，按实际引擎错误验证。
-        compose.onNodeWithText("连接超时").assertIsDisplayed()
+        // 构建机网关可能立即拒绝连接。由夹具预先指定预期类别，禁止从界面倒推。
+        val expected = when (InstrumentationRegistry.getArguments().getString("disconnectCategory", "TIMEOUT")) {
+            "TIMEOUT" -> "连接超时"
+            "TRANSPORT" -> "网络连接失败"
+            else -> error("未识别的断网模式")
+        }
+        compose.onNodeWithText(expected).assertIsDisplayed()
         checkpoint("disconnected", "当前状态：失败")
         checkpoint("start-service", "当前状态：失败", control = "start")
         compose.onNodeWithText("重试").performClick()

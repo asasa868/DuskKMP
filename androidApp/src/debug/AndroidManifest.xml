@@ -1,3 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:networkSecurityConfig="@xml/fixture_network_security" />
+    <application android:networkSecurityConfig="@xml/fixture_network_security">
+        <activity android:name=".ProbeActivity" android:exported="false" />
+        <activity android:name=".ResultActivity" android:exported="false" />
+        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.probe" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/dusk_probe_paths" />
+        </provider>
+    </application>
 </manifest>

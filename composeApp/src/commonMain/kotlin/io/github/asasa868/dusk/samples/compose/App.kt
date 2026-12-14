@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withContext
-import io.github.asasa868.dusk.core.Dusk
+import io.github.asasa868.dusk.core.plugin.*
 import io.github.asasa868.dusk.logging.Logging
 import io.github.asasa868.dusk.logging.LoggingConfiguration
 import io.github.asasa868.dusk.logging.DuskTelemetry
@@ -44,6 +44,15 @@ import io.github.asasa868.dusk.network.NetworkConfiguration
 
 @Composable
 public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
+    HostedApp(baseUrl = baseUrl)
+}
+
+/** 宿主绑定页面作用域，恢复请求次数，不恢复任务与授权。 */
+@Composable
+public fun HostedApp(
+    baseUrl: String = defaultFixtureBaseUrl(), host: DuskHost? = null,
+    attempts: Int = 0, saveAttempts: (Int) -> Unit = {},
+) {
     val scope = rememberCoroutineScope()
     var presenter by remember { mutableStateOf<DemoPresenter?>(null) }
     var telemetry by remember { mutableStateOf<DuskTelemetry?>(null) }
@@ -54,7 +63,8 @@ public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
         telemetryConsent = false
         telemetryEventCount = 0
         latestTelemetryEvent = "尚无事件"
-        val runtime = Dusk.create {
+        val owner = host ?: DuskHost(ProcessRole.MAIN)
+        val runtime = owner.initialize(plan = PluginPlan().apply {
             install(Logging, LoggingConfiguration(enabled = true))
             install(Network, NetworkConfiguration(baseUrl, allowInsecureHttp = true))
             install(Telemetry, TelemetryConfiguration(
@@ -64,10 +74,10 @@ public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
                     latestTelemetryEvent = event.name
                 },
             ))
-        }
+        })
         val telemetryService = runtime.service(Telemetry.key)
         telemetry = telemetryService
-        val controller = DemoPresenter(this, ProfileRepository(runtime.service(Network.key), runtime.service(Logging.key)))
+        val controller = DemoPresenter(this, ProfileRepository(runtime.service(Network.key), runtime.service(Logging.key)), attempts)
         presenter = controller
         try { awaitCancellation() }
         finally {
@@ -75,7 +85,7 @@ public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
             telemetry = null
             telemetryConsent = false
             withContext(NonCancellable) {
-                try { controller.close() } finally { runtime.close() }
+                try { controller.close() } finally { owner.close() }
             }
         }
     }
@@ -85,6 +95,7 @@ public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
         return
     }
     val state by controller.state.collectAsState()
+    LaunchedEffect(state.attempts) { saveAttempts(state.attempts) }
 
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
