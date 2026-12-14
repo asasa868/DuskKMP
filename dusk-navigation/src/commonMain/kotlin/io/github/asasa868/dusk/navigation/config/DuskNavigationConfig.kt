@@ -1,0 +1,16 @@
+/**
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 00:27"
+ * @version 0.1.0-alpha01
+ * @description 冻结根页与宿主页面许可。
+ */
+package io.github.asasa868.dusk.navigation.config
+
+import io.github.asasa868.dusk.navigation.route.DuskRoute
+
+/** 注册阶段复制所有集合，宿主仍拥有注入的外部服务。 */
+public data class DuskNavigationConfig(
+    public val root: DuskRoute = DuskRoute.Home,
+    public val pages: Set<String> = emptySet(),
+)
