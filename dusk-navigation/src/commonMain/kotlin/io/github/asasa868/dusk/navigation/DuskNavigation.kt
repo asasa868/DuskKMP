@@ -13,7 +13,8 @@ import io.github.asasa868.dusk.navigation.controller.DuskNavController
 import io.github.asasa868.dusk.navigation.plugin.NavigationPlugin
 import io.github.asasa868.dusk.navigation.route.DuskRoute
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import io.github.asasa868.dusk.navigation.guard.DuskNavEvent
+import kotlinx.coroutines.flow.*
 
 /** 获取运行时已安装的导航服务。 */
 public fun DuskRuntime.navigation(): DuskNavigation = service(NavigationPlugin.key)
@@ -44,5 +45,29 @@ public class DuskNavigation(private val scope: CoroutineScope, config: DuskNavig
             override suspend fun close() { active.compareAndSet(entry, null) }
         }
     }
-    override suspend fun close() { closed.value = true; active.value = null }
+    private val notices = MutableSharedFlow<DuskNavEvent>(replay = 1)
+    public val events: SharedFlow<DuskNavEvent> = notices.asSharedFlow()
+    private val registration = options.routers.register { !closed.value && handleDeepLink(it) }
+
+    /** 仅按本地声明的模式解析。 */
+    public fun parseDeepLink(uri: String): DuskRoute? {
+        checkOpen()
+        return options.links.firstNotNullOfOrNull { it.match(uri) }
+    }
+
+    /** 返回真表示已交给当前控制器，最终结果由守卫决定。 */
+    public fun handleDeepLink(uri: String): Boolean = parseDeepLink(uri)?.let(::dispatch) ?: false
+
+    private fun dispatch(route: DuskRoute): Boolean {
+        val controller = active.value?.controller
+        if (controller == null) { notices.tryEmit(DuskNavEvent.NOT_ATTACHED); return false }
+        controller.navigate(route)
+        return true
+    }
+
+    override suspend fun close() {
+        closed.value = true
+        active.value = null
+        registration.close()
+    }
 }

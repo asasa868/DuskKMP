@@ -23,7 +23,10 @@ public class UriRouters {
 
     /** 仅允许带目标的框架链接和安全网页链接。 */
     public fun dispatch(uri: String): Boolean {
-        if (!uri.matches(Regex("(?i)^(dusk|https)://[^/\\s]+[^\\s]*$"))) return false
+        val scheme = uri.substringBefore("://", "").lowercase()
+        if (scheme != "dusk" && scheme != "https") return false
+        val target = uri.substringAfter("://")
+        if (target.isEmpty() || target.first() in "/?#" || target.any { it.isWhitespace() || it.isISOControl() || it == '\\' }) return false
         return routers.value.any { it.router.handle(uri) }
     }
 

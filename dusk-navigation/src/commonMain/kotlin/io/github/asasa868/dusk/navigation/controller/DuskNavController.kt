@@ -18,6 +18,7 @@ import kotlin.uuid.Uuid
 
 /** 同一路由多次入栈时，标识彼此独立。 */
 @Serializable
+@ConsistentCopyVisibility
 public data class NavEntry internal constructor(public val route: DuskRoute, public val id: String = Uuid.random().toString(),
     internal val result: RouteResult? = null,
 )
