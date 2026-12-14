@@ -1,4 +1,9 @@
 import argparse
+import base64
+import hashlib
+import signal
+import struct
+import re
 import json
 import select
 import threading
@@ -10,6 +15,13 @@ from urllib.parse import parse_qs, urlparse
 lock = threading.Lock()
 stats = {"connections": 0, "active": 0, "completed": 0, "cancelled": 0}
 outcomes = {}
+receipts = {}
+content = bytes(range(256)) * 1024
+etag = '"fixture-v1"'
+
+
+class FixtureServer(ThreadingHTTPServer):
+    request_queue_size = 256
 
 
 class FixtureHandler(BaseHTTPRequestHandler):
@@ -17,6 +29,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
 
     def setup(self):
         super().setup()
+        self.connection.settimeout(2)
         with lock:
             stats["connections"] += 1
 
@@ -30,17 +43,21 @@ class FixtureHandler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
-    def send_body(self, status, body, cors=True):
-        data = body.encode("utf-8")
+    def send_body(self, status, body, cors=True, headers=None, mime="application/json; charset=utf-8"):
+        data = body if isinstance(body, bytes) else body.encode("utf-8")
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", mime)
+        for name, value in (headers or {}).items():
+            self.send_header(name, value)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         if cors and self.headers.get("Origin"):
             self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
             self.send_header("Vary", "Origin")
-            self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "X-Request-ID, X-Fixture-Preflight")
+            self.send_header("Access-Control-Allow-Credentials", "true")
+            self.send_header("Access-Control-Expose-Headers", "Content-Range, ETag")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "X-Request-ID, X-Fixture-Preflight, Content-Type, Range, If-Range, Idempotency-Key, Cache-Control, Last-Event-ID, Pragma")
         self.end_headers()
         self.wfile.write(data)
         self.wfile.flush()
@@ -49,6 +66,99 @@ class FixtureHandler(BaseHTTPRequestHandler):
         denied = parse_qs(urlparse(self.path).query).get("cors") == ["deny"]
         self.send_body(403 if denied else 204, "", cors=not denied)
         print(json.dumps({"method": "OPTIONS", "allowed": not denied}), flush=True)
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if self.headers.get("Transfer-Encoding") == "chunked":
+            data = bytearray()
+            while True:
+                size = int(self.rfile.readline().split(b";")[0], 16)
+                if size == 0:
+                    self.rfile.readline()
+                    break
+                data.extend(self.rfile.read(size))
+                self.rfile.read(2)
+        else:
+            data = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if path == "/fixture/session/logout":
+            return self.send_body(204, "", headers={"Set-Cookie": "fixture=; Max-Age=0; HttpOnly; Path=/"})
+        if path == "/fixture/upload":
+            return self.send_body(204 if data == content else 422, "")
+        if path.startswith("/fixture/operations/"):
+            key = self.headers.get("Idempotency-Key")
+            if not key:
+                return self.send_body(400, "{}")
+            digest = hashlib.sha256(data).hexdigest()
+            with lock:
+                saved = receipts.setdefault((path, key), digest)
+            return self.send_body(200 if saved == digest else 409, json.dumps({"receipt": saved}))
+        self.send_body(404, "{}")
+
+    def events(self, query):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Connection", "close")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.close_connection = True
+        with lock:
+            stats["active"] += 1
+        try:
+            self.wfile.write(b"id: 7\nretry: 1500\nevent: item\ndata: one\ndata: two\n\n")
+            self.wfile.flush()
+            for _ in range(500 if "hold" in query else 1):
+                time.sleep(0.02)
+                self.wfile.write(b": tick\n\n")
+                self.wfile.flush()
+            self.wfile.write(b"data: end\n\n")
+        except (ConnectionError, OSError):
+            with lock:
+                stats["cancelled"] += 1
+        finally:
+            with lock:
+                stats["active"] -= 1
+
+    def socket_echo(self):
+        key = self.headers.get("Sec-WebSocket-Key")
+        if not key:
+            return self.send_body(400, "{}")
+        digest = hashlib.sha1((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()
+        self.send_response(101)
+        self.send_header("Upgrade", "websocket")
+        self.send_header("Connection", "Upgrade")
+        self.send_header("Sec-WebSocket-Accept", base64.b64encode(digest).decode())
+        self.end_headers()
+        self.close_connection = True
+        while True:
+            head = self.rfile.read(2)
+            if len(head) != 2 or not head[1] & 128:
+                return
+            opcode, size = head[0] & 15, head[1] & 127
+            if size == 126:
+                size = struct.unpack("!H", self.rfile.read(2))[0]
+            if size > 65535 or size == 127:
+                return
+            mask = self.rfile.read(4)
+            body = bytes(b ^ mask[i % 4] for i, b in enumerate(self.rfile.read(size)))
+            length = bytes([size]) if size < 126 else b"\x7e" + struct.pack("!H", size)
+            self.wfile.write(bytes([128 | (10 if opcode == 9 else opcode)]) + length + body)
+            self.wfile.flush()
+            if opcode == 8:
+                return
+
+    def file_range(self):
+        headers = {"ETag": etag, "Accept-Ranges": "bytes"}
+        size = len(content)
+        value = self.headers.get("Range")
+        if not value or self.headers.get("If-Range", etag) != etag:
+            return self.send_body(200, content, headers=headers, mime="application/octet-stream")
+        match = re.fullmatch(r"bytes=(\d+)-(\d*)", value)
+        start, end = (int(match[1]), min(int(match[2] or size), size - 1)) if match else (size, -1)
+        if start > end:
+            headers["Content-Range"] = f"bytes */{size}"
+            return self.send_body(416, "", headers=headers)
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+        return self.send_body(206, content[start:end+1], headers=headers, mime="application/octet-stream")
 
     def do_GET(self):
         url = urlparse(self.path)
@@ -61,6 +171,22 @@ class FixtureHandler(BaseHTTPRequestHandler):
                     snapshot = {"outcome": outcomes.get(query["requestId"][0], "pending")}
             self.send_body(200, json.dumps(snapshot))
             return
+        if url.path == "/fixture/events":
+            return self.events(query)
+        if url.path == "/fixture/ws":
+            return self.socket_echo()
+        if url.path.startswith("/fixture/file/"):
+            return self.file_range()
+        if url.path == "/fixture/session/start":
+            return self.send_body(200, "{}", headers={"Set-Cookie": "fixture=active; HttpOnly; Path=/"})
+        if url.path == "/fixture/session":
+            return self.send_body(200 if "fixture=active" in self.headers.get("Cookie", "") else 401, "{}")
+        if url.path == "/fixture/routes":
+            return self.send_body(200, json.dumps({"version": 1, "routes": [], "fallback": "home"}))
+        if url.path == "/fixture/flags":
+            return self.send_body(200, json.dumps({"demo": "true"}))
+        if url.path == "/fixture/update":
+            return self.send_body(204, "")
         if url.path != "/v1/profiles/demo":
             self.send_body(404, "{}")
             return
@@ -112,13 +238,16 @@ if __name__ == "__main__":
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--ports", nargs="+", type=int, default=[18891, 18892])
     args = parser.parse_args()
-    servers = [ThreadingHTTPServer((args.host, port), FixtureHandler) for port in args.ports]
+    servers = [FixtureServer((args.host, port), FixtureHandler) for port in args.ports]
     for server in servers:
         threading.Thread(target=server.serve_forever, daemon=True).start()
     print("HTTP-01_READY " + ",".join(str(port) for port in args.ports), flush=True)
+    stopping = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_: stopping.set())
+    signal.signal(signal.SIGINT, lambda *_: stopping.set())
     try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
+        stopping.wait()
+    finally:
         for server in servers:
             server.shutdown()
             server.server_close()
