@@ -1,0 +1,188 @@
+{
+  "milestone": "M1",
+  "platforms": [
+    "Android",
+    "Desktop",
+    "Wasm"
+  ],
+  "items": [
+    {
+      "id": "C01",
+      "title": "应用入口与宿主",
+      "assertion": "重复初始化返回同一实例，末窗关闭和文档退出释放宿主",
+      "tests": [
+        "core/HostActivationTest.hostSharesOnlyItsOwnRuntimeAndActivation"
+      ],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.activityResultPermissionAndNetwork",
+        "Desktop": "core/DesktopPlatformTest.lastWindowClosesHost",
+        "Wasm": "core/BrowserPlatformTest.documentSubscriptionsAndHistory"
+      }
+    },
+    {
+      "id": "C02",
+      "title": "安装、替换、禁装",
+      "assertion": "替换保留来源，禁用必需依赖时拒绝装配",
+      "tests": [
+        "core/HostActivationTest.hostSharesOnlyItsOwnRuntimeAndActivation",
+        "core/HostActivationTest.rejectsInvalidStageAndUnknownRoleBeforeCreation"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "启动和延迟阶段",
+      "assertion": "并发激活只执行一次，拒绝跨阶段依赖与未知角色，次进程跳过主进程插件",
+      "tests": [
+        "core/HostActivationTest.hostSharesOnlyItsOwnRuntimeAndActivation",
+        "core/HostActivationTest.rejectsInvalidStageAndUnknownRoleBeforeCreation",
+        "core/HostActivationTest.secondaryProcessSkipsMainOnlyAndRejectsMissingDependency"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "快照和回滚",
+      "assertion": "取消仅逆序回滚本批，保留失败键并隐藏异常正文",
+      "tests": [
+        "core/HostActivationTest.cancelledActivationRollsBackOnlyNewServices"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "依赖注入",
+      "assertion": "作用域和标签隔离，惰性单例只初始化一次，工厂每次创建",
+      "tests": [
+        "core/HostContractTest.isolatesScopesTagsAndFactories"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "生命周期与内存",
+      "assertion": "前后台随宿主变化，最后窗口关闭，浏览器重载监听数不变",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.activityResultPermissionAndNetwork",
+        "Desktop": "core/DesktopPlatformTest.lastWindowClosesHost",
+        "Wasm": "core/BrowserPlatformTest.documentSubscriptionsAndHistory"
+      }
+    },
+    {
+      "id": "C07",
+      "title": "日志轮转",
+      "assertion": "过期记录删除，日志保留脱敏后的崩溃记录",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.contentCopyRotationAndCrashForwarding",
+        "Desktop": "logging/DesktopLogTest.rotatesAndForwardsRedactedCrash",
+        "Wasm": "logging/BrowserLogTest.rotatesIndexedDbAndUnhooksRejections"
+      }
+    },
+    {
+      "id": "C08",
+      "title": "崩溃转交",
+      "assertion": "前任处理器恢复，网页拒绝事件注销后不再转交",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.contentCopyRotationAndCrashForwarding",
+        "Desktop": "logging/DesktopLogTest.rotatesAndForwardsRedactedCrash",
+        "Wasm": "logging/BrowserLogTest.rotatesIndexedDbAndUnhooksRejections"
+      }
+    },
+    {
+      "id": "C09",
+      "title": "时间与调度",
+      "assertion": "注入时钟、单调时间、调度器和版本均可读",
+      "tests": [
+        "core/HostContractTest.usesInjectedTimeAndDispatcher"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "页面状态与恢复",
+      "assertion": "效果只消费一次，快照按版本读写，坏数据丢弃，恢复不重放请求",
+      "tests": [
+        "state/PageRecoveryTest.restoresStateWithoutReplayingEffects",
+        "state/PageRecoveryTest.discardsCorruptSnapshotAndReportsTaskError",
+        "state/PlatformSnapshotTest.roundTripsVersionAndPayload"
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "分页",
+      "assertion": "并发请求互斥，失败原页重试，短页和关闭后拒绝加载",
+      "tests": [
+        "state/PageRecoveryTest.retriesSamePageStopsOnShortPageAndCloses"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "页面契约与清栈",
+      "assertion": "Activity Result 返回 17，桌面栈回退有界，网页返回值可解码",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.activityResultPermissionAndNetwork",
+        "Desktop": "core/DesktopPlatformTest.lastWindowClosesHost",
+        "Wasm": "core/BrowserPlatformTest.documentSubscriptionsAndHistory"
+      }
+    },
+    {
+      "id": "C13",
+      "title": "权限与设置",
+      "assertion": "串行请求，未授权拒绝，不支持的操作明确返回",
+      "tests": [
+        "core/HostContractTest.routesOnlyWhileRegisteredAndSerializesDenials"
+      ],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.activityResultPermissionAndNetwork",
+        "Desktop": "core/DesktopPlatformTest.lastWindowClosesHost",
+        "Wasm": "core/BrowserPlatformTest.documentSubscriptionsAndHistory"
+      }
+    },
+    {
+      "id": "C14",
+      "title": "网络状态",
+      "assertion": "启动读取实际链路，停止后状态清空",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.activityResultPermissionAndNetwork",
+        "Desktop": "core/DesktopPlatformTest.selectedFilesAndNetwork",
+        "Wasm": "core/BrowserPlatformTest.documentSubscriptionsAndHistory"
+      }
+    },
+    {
+      "id": "C15",
+      "title": "文件元数据与复制",
+      "assertion": "按块复制并校验结果，过期句柄拒绝访问",
+      "tests": [],
+      "platformTests": {
+        "Android": "device/AndroidPlatformTest.contentCopyRotationAndCrashForwarding",
+        "Desktop": "core/DesktopPlatformTest.selectedFilesAndNetwork",
+        "Wasm": "core/BrowserPlatformTest.copiesBrowserFileAndRejectsExpiredHandle"
+      }
+    },
+    {
+      "id": "F01",
+      "title": "离线优先与单飞",
+      "assertion": "到期边界刷新，强刷共享任务，失败回落保留来源和错误",
+      "tests": [
+        "state/OfflineStrategyTest.expiresAtBoundaryAndSharesForcedRefresh",
+        "state/OfflineStrategyTest.networkFallbackAndStaleRefreshKeepSourceAndError"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "指数退避",
+      "assertion": "抖动与延迟有上限，取消直接传播",
+      "tests": [
+        "state/OfflineStrategyTest.capsJitterAndPropagatesCancellation"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "功能开关",
+      "assertion": "覆盖、远端、缓存、内置按顺序合并，写失败不发布新快照",
+      "tests": [
+        "state/FlagsPriorityTest.mergesLayersAndRetainsSnapshotOnWriteFailure"
+      ]
+    }
+  ]
+}
