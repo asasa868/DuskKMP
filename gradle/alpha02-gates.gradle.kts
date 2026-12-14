@@ -4,7 +4,8 @@ import groovy.json.JsonOutput
 tasks.register("checkAlpha02Dependencies") {
     group = "verification"
     description = "校验聚合导出、核心依赖边界与模块无环，并验证拒绝反例。"
-    doLast {
+    // 配置期提取不可序列化的项目模型，执行期只保留稳定值。
+    val report = run {
         val expected = setOf("dusk-core", "dusk-state", "dusk-logging", "dusk-network")
         fun validateStarter(modules: Collection<String>) {
             check(modules.size == expected.size && modules.toSet() == expected) { "聚合导出必须精确等于四个基础模块" }
@@ -53,12 +54,17 @@ tasks.register("checkAlpha02Dependencies") {
                 if (moduleName != "dusk-starter") check(components.none { it.group == "io.ktor" }) { "未选择网络却解析网络依赖" }
             }
         }
-        val output = layout.buildDirectory.file("reports/alpha02/dependency-gates.json").get().asFile
-        output.parentFile.mkdirs()
-        output.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(mapOf(
+        JsonOutput.prettyPrint(JsonOutput.toJson(mapOf(
             "result" to "通过", "starterExports" to starter.sorted(), "graph" to graph, "desktopSources" to desktopModules.map { it.name },
             "resolvedDependencies" to dependencyRows, "negativeOptionalModule" to "已拒绝", "negativeCycle" to "已拒绝",
-        ))))
+        )))
+    }
+    val output = layout.buildDirectory.file("reports/alpha02/dependency-gates.json").get().asFile
+    inputs.property("dependencyReport", report)
+    outputs.file(output)
+    doLast {
+        output.parentFile.mkdirs()
+        output.writeText(report)
         println("ALPHA02_DEPENDENCY_GATES_OK " + output.absolutePath)
     }
 }
