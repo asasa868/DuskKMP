@@ -140,6 +140,7 @@ internal suspend fun createNetwork(
     configuration: NetworkConfiguration,
     failover: DuskFailoverPolicy?,
     retry: RetryPolicy?,
+    install: ((HttpClient) -> Unit)? = null,
 ): ResourceBinding<DuskNetwork> {
     val client = configuration.client ?: (configuration.clientFactory ?: ::createPlatformHttpClient) {
         expectSuccess = false
@@ -153,6 +154,7 @@ internal suspend fun createNetwork(
     }
     if (failover != null) installDomainFailover(client, configuration.baseUrl, failover)
     if (retry != null) installTimeoutRetry(client, retry)
+    install?.invoke(client)
     return ResourceBinding(DuskNetwork(configuration, client, context.environment.closeTimeoutMillis))
 }
 
