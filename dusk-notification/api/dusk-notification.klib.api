@@ -1,0 +1,71 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-notification>
+final enum class io.github.asasa868.dusk.notification.channel/ChannelOutcome : kotlin/Enum<io.github.asasa868.dusk.notification.channel/ChannelOutcome> { // io.github.asasa868.dusk.notification.channel/ChannelOutcome|null[0]
+    enum entry CREATED // io.github.asasa868.dusk.notification.channel/ChannelOutcome.CREATED|null[0]
+    enum entry EXISTING // io.github.asasa868.dusk.notification.channel/ChannelOutcome.EXISTING|null[0]
+    enum entry IMPORTANCE_DIFFERS // io.github.asasa868.dusk.notification.channel/ChannelOutcome.IMPORTANCE_DIFFERS|null[0]
+
+    final val entries // io.github.asasa868.dusk.notification.channel/ChannelOutcome.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.notification.channel/ChannelOutcome> // io.github.asasa868.dusk.notification.channel/ChannelOutcome.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.notification.channel/ChannelOutcome // io.github.asasa868.dusk.notification.channel/ChannelOutcome.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.notification.channel/ChannelOutcome> // io.github.asasa868.dusk.notification.channel/ChannelOutcome.values|values#static(){}[0]
+}
+
+final class io.github.asasa868.dusk.notification.channel/ChannelSnapshot { // io.github.asasa868.dusk.notification.channel/ChannelSnapshot|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/String?) // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.<init>|<init>(kotlin.String;kotlin.Int;kotlin.String?){}[0]
+
+    final val group // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.group|{}group[0]
+        final fun <get-group>(): kotlin/String? // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.group.<get-group>|<get-group>(){}[0]
+    final val id // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.id.<get-id>|<get-id>(){}[0]
+    final val importance // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.importance|{}importance[0]
+        final fun <get-importance>(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.importance.<get-importance>|<get-importance>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Int = ..., kotlin/String? = ...): io.github.asasa868.dusk.notification.channel/ChannelSnapshot // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.copy|copy(kotlin.String;kotlin.Int;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSnapshot.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.notification.channel/ChannelSpec { // io.github.asasa868.dusk.notification.channel/ChannelSpec|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Int, kotlin/String? = ...) // io.github.asasa868.dusk.notification.channel/ChannelSpec.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int;kotlin.String?){}[0]
+
+    final val group // io.github.asasa868.dusk.notification.channel/ChannelSpec.group|{}group[0]
+        final fun <get-group>(): kotlin/String? // io.github.asasa868.dusk.notification.channel/ChannelSpec.group.<get-group>|<get-group>(){}[0]
+    final val id // io.github.asasa868.dusk.notification.channel/ChannelSpec.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSpec.id.<get-id>|<get-id>(){}[0]
+    final val importance // io.github.asasa868.dusk.notification.channel/ChannelSpec.importance|{}importance[0]
+        final fun <get-importance>(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSpec.importance.<get-importance>|<get-importance>(){}[0]
+    final val name // io.github.asasa868.dusk.notification.channel/ChannelSpec.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSpec.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSpec.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSpec.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSpec.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.notification.channel/ChannelSpec.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Int = ..., kotlin/String? = ...): io.github.asasa868.dusk.notification.channel/ChannelSpec // io.github.asasa868.dusk.notification.channel/ChannelSpec.copy|copy(kotlin.String;kotlin.String;kotlin.Int;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.notification.channel/ChannelSpec.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.notification.channel/ChannelSpec.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.notification.channel/ChannelSpec.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.notification.channel/DuskNotificationChannels { // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels|null[0]
+    final fun createGroup(kotlin/String, kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.createGroup|createGroup(kotlin.String;kotlin.String){}[0]
+    final fun delete(kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.delete|delete(kotlin.String){}[0]
+    final fun deleteGroup(kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.deleteGroup|deleteGroup(kotlin.String){}[0]
+    final fun ensure(io.github.asasa868.dusk.notification.channel/ChannelSpec): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.notification.channel/ChannelOutcome> // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.ensure|ensure(io.github.asasa868.dusk.notification.channel.ChannelSpec){}[0]
+    final fun ensureDefaults(): kotlin.collections/Map<kotlin/String, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.notification.channel/ChannelOutcome>> // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.ensureDefaults|ensureDefaults(){}[0]
+    final fun find(kotlin/String): io.github.asasa868.dusk.notification.channel/ChannelSnapshot? // io.github.asasa868.dusk.notification.channel/DuskNotificationChannels.find|find(kotlin.String){}[0]
+}
+
+final fun io.github.asasa868.dusk.notification.channel/notificationChannels(kotlin/Any? = ...): io.github.asasa868.dusk.notification.channel/DuskNotificationChannels // io.github.asasa868.dusk.notification.channel/notificationChannels|notificationChannels(kotlin.Any?){}[0]
