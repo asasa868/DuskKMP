@@ -23,6 +23,10 @@ abstract interface io.github.asasa868.dusk.logging/LogSink : io.github.asasa868.
     abstract fun emit(io.github.asasa868.dusk.logging/LogEvent) // io.github.asasa868.dusk.logging/LogSink.emit|emit(io.github.asasa868.dusk.logging.LogEvent){}[0]
 }
 
+abstract interface io.github.asasa868.dusk.logging/TelemetrySink : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.logging/TelemetrySink|null[0]
+    abstract fun emit(io.github.asasa868.dusk.logging/TelemetryEvent) // io.github.asasa868.dusk.logging/TelemetrySink.emit|emit(io.github.asasa868.dusk.logging.TelemetryEvent){}[0]
+}
+
 final class io.github.asasa868.dusk.logging/BrowserConsoleLogSink : io.github.asasa868.dusk.logging/LogSink { // io.github.asasa868.dusk.logging/BrowserConsoleLogSink|null[0]
     constructor <init>() // io.github.asasa868.dusk.logging/BrowserConsoleLogSink.<init>|<init>(){}[0]
 
@@ -37,11 +41,33 @@ final class io.github.asasa868.dusk.logging/ConsoleLogSink : io.github.asasa868.
     final suspend fun close() // io.github.asasa868.dusk.logging/ConsoleLogSink.close|close(){}[0]
 }
 
+final class io.github.asasa868.dusk.logging/DebugDiagnostics { // io.github.asasa868.dusk.logging/DebugDiagnostics|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Int = ...) // io.github.asasa868.dusk.logging/DebugDiagnostics.<init>|<init>(kotlin.Boolean;kotlin.Int){}[0]
+
+    final val capacity // io.github.asasa868.dusk.logging/DebugDiagnostics.capacity|{}capacity[0]
+        final fun <get-capacity>(): kotlin/Int // io.github.asasa868.dusk.logging/DebugDiagnostics.capacity.<get-capacity>|<get-capacity>(){}[0]
+    final val enabled // io.github.asasa868.dusk.logging/DebugDiagnostics.enabled|{}enabled[0]
+        final fun <get-enabled>(): kotlin/Boolean // io.github.asasa868.dusk.logging/DebugDiagnostics.enabled.<get-enabled>|<get-enabled>(){}[0]
+
+    final fun clear() // io.github.asasa868.dusk.logging/DebugDiagnostics.clear|clear(){}[0]
+    final fun record(io.github.asasa868.dusk.core/DuskDiagnostic) // io.github.asasa868.dusk.logging/DebugDiagnostics.record|record(io.github.asasa868.dusk.core.DuskDiagnostic){}[0]
+    final fun snapshot(): kotlin.collections/List<io.github.asasa868.dusk.core/DuskDiagnostic> // io.github.asasa868.dusk.logging/DebugDiagnostics.snapshot|snapshot(){}[0]
+}
+
 final class io.github.asasa868.dusk.logging/DuskLogger : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.logging/DuskLogger|null[0]
     final fun diagnostic(io.github.asasa868.dusk.core/DuskDiagnostic, kotlin/Throwable? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.diagnostic|diagnostic(io.github.asasa868.dusk.core.DuskDiagnostic;kotlin.Throwable?;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final fun info(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.info|info(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final fun log(io.github.asasa868.dusk.logging/LogLevel, kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskLogger.log|log(io.github.asasa868.dusk.logging.LogLevel;kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
     final suspend fun close() // io.github.asasa868.dusk.logging/DuskLogger.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/DuskTelemetry : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.logging/DuskTelemetry|null[0]
+    final val hasConsent // io.github.asasa868.dusk.logging/DuskTelemetry.hasConsent|{}hasConsent[0]
+        final fun <get-hasConsent>(): kotlin/Boolean // io.github.asasa868.dusk.logging/DuskTelemetry.hasConsent.<get-hasConsent>|<get-hasConsent>(){}[0]
+
+    final suspend fun close() // io.github.asasa868.dusk.logging/DuskTelemetry.close|close(){}[0]
+    final suspend fun setConsent(kotlin/Boolean) // io.github.asasa868.dusk.logging/DuskTelemetry.setConsent|setConsent(kotlin.Boolean){}[0]
+    final suspend fun track(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.logging/DuskTelemetry.track|track(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
 }
 
 final class io.github.asasa868.dusk.logging/LogEvent { // io.github.asasa868.dusk.logging/LogEvent|null[0]
@@ -103,6 +129,53 @@ final class io.github.asasa868.dusk.logging/LoggingConfiguration { // io.github.
     final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/LoggingConfiguration.toString|toString(){}[0]
 }
 
+final class io.github.asasa868.dusk.logging/TelemetryConfiguration { // io.github.asasa868.dusk.logging/TelemetryConfiguration|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.logging/TelemetrySink? = ..., io.github.asasa868.dusk.core/ResourceOwnership = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.logging/TelemetryConfiguration.<init>|<init>(kotlin.Boolean;kotlin.Boolean;io.github.asasa868.dusk.logging.TelemetrySink?;io.github.asasa868.dusk.core.ResourceOwnership;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val consent // io.github.asasa868.dusk.logging/TelemetryConfiguration.consent|{}consent[0]
+        final fun <get-consent>(): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryConfiguration.consent.<get-consent>|<get-consent>(){}[0]
+    final val enabled // io.github.asasa868.dusk.logging/TelemetryConfiguration.enabled|{}enabled[0]
+        final fun <get-enabled>(): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryConfiguration.enabled.<get-enabled>|<get-enabled>(){}[0]
+    final val sensitiveKeys // io.github.asasa868.dusk.logging/TelemetryConfiguration.sensitiveKeys|{}sensitiveKeys[0]
+        final fun <get-sensitiveKeys>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/TelemetryConfiguration.sensitiveKeys.<get-sensitiveKeys>|<get-sensitiveKeys>(){}[0]
+    final val sensitiveValues // io.github.asasa868.dusk.logging/TelemetryConfiguration.sensitiveValues|{}sensitiveValues[0]
+        final fun <get-sensitiveValues>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/TelemetryConfiguration.sensitiveValues.<get-sensitiveValues>|<get-sensitiveValues>(){}[0]
+    final val sink // io.github.asasa868.dusk.logging/TelemetryConfiguration.sink|{}sink[0]
+        final fun <get-sink>(): io.github.asasa868.dusk.logging/TelemetrySink? // io.github.asasa868.dusk.logging/TelemetryConfiguration.sink.<get-sink>|<get-sink>(){}[0]
+    final val sinkOwnership // io.github.asasa868.dusk.logging/TelemetryConfiguration.sinkOwnership|{}sinkOwnership[0]
+        final fun <get-sinkOwnership>(): io.github.asasa868.dusk.core/ResourceOwnership // io.github.asasa868.dusk.logging/TelemetryConfiguration.sinkOwnership.<get-sinkOwnership>|<get-sinkOwnership>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryConfiguration.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryConfiguration.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.logging/TelemetrySink? // io.github.asasa868.dusk.logging/TelemetryConfiguration.component3|component3(){}[0]
+    final fun component4(): io.github.asasa868.dusk.core/ResourceOwnership // io.github.asasa868.dusk.logging/TelemetryConfiguration.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/TelemetryConfiguration.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.logging/TelemetryConfiguration.component6|component6(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.logging/TelemetrySink? = ..., io.github.asasa868.dusk.core/ResourceOwnership = ..., kotlin.collections/Set<kotlin/String> = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.logging/TelemetryConfiguration // io.github.asasa868.dusk.logging/TelemetryConfiguration.copy|copy(kotlin.Boolean;kotlin.Boolean;io.github.asasa868.dusk.logging.TelemetrySink?;io.github.asasa868.dusk.core.ResourceOwnership;kotlin.collections.Set<kotlin.String>;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.logging/TelemetryConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/TelemetryConfiguration.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.logging/TelemetryEvent { // io.github.asasa868.dusk.logging/TelemetryEvent|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.time/Instant) // io.github.asasa868.dusk.logging/TelemetryEvent.<init>|<init>(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.time.Instant){}[0]
+
+    final val name // io.github.asasa868.dusk.logging/TelemetryEvent.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.asasa868.dusk.logging/TelemetryEvent.name.<get-name>|<get-name>(){}[0]
+    final val occurredAt // io.github.asasa868.dusk.logging/TelemetryEvent.occurredAt|{}occurredAt[0]
+        final fun <get-occurredAt>(): kotlin.time/Instant // io.github.asasa868.dusk.logging/TelemetryEvent.occurredAt.<get-occurredAt>|<get-occurredAt>(){}[0]
+    final val properties // io.github.asasa868.dusk.logging/TelemetryEvent.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.logging/TelemetryEvent.properties.<get-properties>|<get-properties>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.logging/TelemetryEvent.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.logging/TelemetryEvent.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Instant // io.github.asasa868.dusk.logging/TelemetryEvent.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.time/Instant = ...): io.github.asasa868.dusk.logging/TelemetryEvent // io.github.asasa868.dusk.logging/TelemetryEvent.copy|copy(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.time.Instant){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.logging/TelemetryEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.logging/TelemetryEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.logging/TelemetryEvent.toString|toString(){}[0]
+}
+
 final object io.github.asasa868.dusk.logging/Logging : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.logging/LoggingConfiguration, io.github.asasa868.dusk.logging/DuskLogger> { // io.github.asasa868.dusk.logging/Logging|null[0]
     final val key // io.github.asasa868.dusk.logging/Logging.key|{}key[0]
         final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.logging/DuskLogger> // io.github.asasa868.dusk.logging/Logging.key.<get-key>|<get-key>(){}[0]
@@ -110,4 +183,13 @@ final object io.github.asasa868.dusk.logging/Logging : io.github.asasa868.dusk.c
     final fun freeze(io.github.asasa868.dusk.logging/LoggingConfiguration): io.github.asasa868.dusk.logging/LoggingConfiguration // io.github.asasa868.dusk.logging/Logging.freeze|freeze(io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
     final fun validate(io.github.asasa868.dusk.logging/LoggingConfiguration) // io.github.asasa868.dusk.logging/Logging.validate|validate(io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
     final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.logging/LoggingConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.logging/DuskLogger> // io.github.asasa868.dusk.logging/Logging.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.logging.LoggingConfiguration){}[0]
+}
+
+final object io.github.asasa868.dusk.logging/Telemetry : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.logging/TelemetryConfiguration, io.github.asasa868.dusk.logging/DuskTelemetry> { // io.github.asasa868.dusk.logging/Telemetry|null[0]
+    final val key // io.github.asasa868.dusk.logging/Telemetry.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.logging/DuskTelemetry> // io.github.asasa868.dusk.logging/Telemetry.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.logging/TelemetryConfiguration): io.github.asasa868.dusk.logging/TelemetryConfiguration // io.github.asasa868.dusk.logging/Telemetry.freeze|freeze(io.github.asasa868.dusk.logging.TelemetryConfiguration){}[0]
+    final fun validate(io.github.asasa868.dusk.logging/TelemetryConfiguration) // io.github.asasa868.dusk.logging/Telemetry.validate|validate(io.github.asasa868.dusk.logging.TelemetryConfiguration){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.logging/TelemetryConfiguration): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.logging/DuskTelemetry> // io.github.asasa868.dusk.logging/Telemetry.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.logging.TelemetryConfiguration){}[0]
 }

@@ -53,6 +53,26 @@ class LoggingTest {
     }
 
     @Test
+    fun defaultDiagnosticsKeepOutputBoundedWhenDetailsAreLarge() = runTest {
+        val sink = RecordingSink()
+        val runtime = Dusk.create {
+            install(Logging, LoggingConfiguration(enabled = true, sink = sink))
+        }
+        val details = (0 until 128).associate { index -> "debugField$index" to "debug-value-$index" }
+
+        runtime.service(Logging.key).diagnostic(
+            DuskDiagnostic("state", "loaded", DuskPhase.READY),
+            details = details,
+        )
+
+        val event = sink.events.single()
+        assertEquals(setOf("category", "code", "phase"), event.fields.keys)
+        assertEquals(3, event.fields.size)
+        assertFalse(event.toString().contains("debug-value-"))
+        runtime.close()
+    }
+
+    @Test
     fun explicitlyTrustedDiagnosticsStillRedactBeforeCustomSink() = runTest {
         val sink = RecordingSink()
         val runtime = Dusk.create {
