@@ -79,6 +79,9 @@
 | C38 KSP 服务注册 | `auto-service-ksp/src/main/java/com/dusk/auto_service_ksp/AutoServiceProcessor.kt:35–88` | D：当前产物为 JVM META-INF/services；Native/Wasm 不自动消费。首期显式配置；未来 KSP 生成 Kotlin 注册函数另立项 | 小项目收益不足以抵消构建复杂度 | P3；不复制处理器 |
 | C39 API 快照与候选消费者 | `dawn/build.gradle.kts:378–405`；`dawn/api/dawn.api:1`；`examples/quick-start/settings.gradle.kts:5–10` | A+C：保留可执行接口差异和仓外消费者门禁；实现应是 KMP 多目标验证 | 防止不可接入的“发布成功” | P0 规划／候选版前落地 |
 | C40 发布与 JitPack | `gradle.properties:27–31`；`dawn/build.gradle.kts:150–162`；`jitpack.yml:12–13` | C：DuskKMP 使用独立模块坐标与 KMP 变体；不复制 AAR＋KSP classifier 的单坐标策略 | 消费者可靠解析 | P0 设计；实际公共发布另行授权 |
+| C41 域名容灾（DuskMVX 2.4） | DuskMVX `docs/dusk-2.4-runtime-capabilities.zh-CN.md` §4 | A+C：现有 Ktor HTTP 与结构化错误已覆盖传输基础，但无备用域名策略；KMP 采用独立 `NetworkWithFailover` 显式列出 HTTPS 来源，仅对可识别超时重放冻结的 GET/HEAD 请求；不支持自动域名发现、软质量切换、跨配置版本重放或任意客户端 | 显式容灾对网络边界有价值，不能隐式转发凭据或降低 TLS | P1 候选；行为门槛与宿主安全授权通过后再定版本 |
+| C42 键值存储与宿主加密装饰（DuskMVX 2.4 对齐） | `dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/KeyValueStore.kt:7–99`：`KeyValueStore`、`MemoryKeyValueStore`、`KeyValueCipher`、`EncryptedKeyValueStore` | B+C：core 先提供字符串键值契约与实例隔离内存实现；持久化后端（DataStore、SQLDelight 等）另立模块并重跑同一契约，不能在当前六模块暗加持久化依赖；加密装饰只收发密文并绑定存储键作为关联数据，算法、密钥、字节编码与密文版本由宿主实现，平台密钥本轮不交付 | 会话、开关与小配置；加密边界显式可控 | P1 候选；持久化与平台密钥通过独立验收后再定版本 |
+| C43 显式遥测与白名单诊断（DuskMVX 2.4 对齐） | `dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/Telemetry.kt:14–112`；`dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/DebugDiagnostics.kt:5–30` | B：默认无同意、无自动采集与回放；只发送宿主显式提交的业务事件，输出端异常向调用方传播；诊断仅保存白名单 `DuskDiagnostic` 且有界，默认禁用，无请求正文、URL 或头部捕获；崩溃 SDK、持久队列与 Android 性能钩子不做 | 隐私门控与联调诊断 | P1 候选；自动采集与平台崩溃集成不进入 |
 
 矩阵没有把 Android 专属实现在新平台“打勾”。P2/P3 能力按平台列出支持面；缺失必须是显式 `Unsupported` 或未发布该变体，禁止空实现假通过。
 

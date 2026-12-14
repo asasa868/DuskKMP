@@ -55,18 +55,18 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 
 | 目标 | 已配置目标 | 验证范围 |
 |---|---|---|
-| Android | Android KMP library，minSdk 24 | Windows 构建机 APK 构建、89 项 host tests 与 API34 模拟器仪器化旅程测试通过（10 个检查点） |
+| Android | Android KMP library，minSdk 24 | 2026-12-14 本机实测 128 项 Android host tests 通过（macOS、JDK 21、Gradle 9.8.1）；Windows 构建机 APK 构建与 API34 模拟器仪器化旅程测试（10 个检查点）为上一轮记录，本轮未复跑 |
 | iOS | arm64 真机与 arm64 模拟器 | 暂未完成验收；模拟器测试、framework 链接、应用构建与交互仍待验证 |
-| Desktop | Kotlin/JVM 11 字节码 | Windows 分发目录构建、92 项 JVM 测试与分发版六场景页面交互通过 |
-| Web | Kotlin/WasmGC 浏览器 | Windows 构建机开发构建、93 项真实 Chrome 浏览器测试，以及成功、失败、重试、取消页面交互通过 |
+| Desktop | Kotlin/JVM 11 字节码 | 2026-12-14 本机实测 131 项 JVM 测试通过（macOS、JDK 21、Gradle 9.8.1）；Windows 分发目录构建与分发版六场景页面交互为上一轮记录，本轮未复跑 |
+| Web | Kotlin/WasmGC 浏览器 | 2026-12-14 本机实测 132 项真实 Chrome 无头浏览器测试通过（macOS、JDK 21、Gradle 9.8.1）；Windows 开发构建与成功、失败、重试、取消页面交互为上一轮记录，本轮未复跑 |
 
-上述 274 次测试执行覆盖 core、state、logging、network、starter 与共享示例；Android 与 Desktop 的页面交互只在 Windows 构建机的模拟器和分发版上各执行一轮，不代表实体设备或其它系统版本。Desktop 的 macOS/Linux 运行与各系统版本兼容性未完整验证。iOS 应用交互与最终验收仍暂停。
+上述 391 次测试执行（JVM 131、Android host 128、WasmGC 浏览器 132）为 2026-12-14 在 macOS、JDK 21、Gradle 9.8.1 下的实测结果，覆盖 core、state、logging、network、starter 与共享示例。上一轮 Windows 构建机记录为 Android host 89、Desktop JVM 92、Chrome 93，合计 274 次，并包含模拟器仪器化旅程与分发版页面交互；该组数字代表上一轮测试集，不与本轮混算。Android 与 Desktop 的页面交互仍只在 Windows 构建机的模拟器和分发版上各执行一轮，不代表实体设备或其它系统版本。Desktop 的 macOS/Linux 运行与各系统版本兼容性未完整验证。iOS 应用交互与最终验收仍暂停。
 
 ## 维护库
 
 ### 固定工具链
 
-本轮受测组合固定 Kotlin 2.5.0、Gradle 9.8.1、AGP 9.4.1、Compose Multiplatform 1.13.0、kotlinx.coroutines 1.11.0、Ktor 3.6.2 与 kotlinx.serialization-json 1.13.0。协程因 Ktor 目标元数据要求从 1.10.2 升级，core/state/logging 已完成 189 项三端回归。Gradle Wrapper 配置官方 distribution 的 SHA-256 校验。
+本轮受测组合固定 Kotlin 2.5.0、Gradle 9.8.1、AGP 9.4.1、Compose Multiplatform 1.13.0、kotlinx.coroutines 1.11.0、Ktor 3.6.2 与 kotlinx.serialization-json 1.13.0。协程因 Ktor 目标元数据要求从 1.10.2 升级；上一轮（2026-12-04）core/state/logging 完成 189 项三端回归，2026-12-14 对齐轮为 261 项（JVM 89、Android host 86、Chrome 86）。Gradle Wrapper 配置官方 distribution 的 SHA-256 校验。
 
 首次运行：
 
