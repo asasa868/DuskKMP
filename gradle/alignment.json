@@ -1,5 +1,5 @@
 {
-  "milestone": "M2",
+  "milestone": "M3",
   "platforms": [
     "Android",
     "Desktop",
@@ -749,6 +749,303 @@
           }
         }
       }
+    },
+    {
+      "id": "R01",
+      "title": "强类型栈与恢复",
+      "commit": "ee717247a8b19e46eee6c65f5092968b6e1b6540",
+      "assertion": "重复入栈分配独立标识，非法快照回退根页",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.intentAndRestore"
+        },
+        "Desktop": {
+          "status": "通",
+          "tests": {
+            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "通",
+          "tests": {
+            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "title": "守卫与一次结果",
+      "commit": "d298ee791583673c36894fd40a8578285df3c1db",
+      "assertion": "重定向有上限，异常发事件，恢复后竞争消费仅成功一次",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.intentAndRestore"
+        },
+        "Desktop": {
+          "status": "通",
+          "tests": {
+            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "通",
+          "tests": {
+            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "title": "无正则匹配与统一分发",
+      "commit": "6ed3956fffb702727cec37d98b469ce3e734974f",
+      "assertion": "未附着和危险协议拒绝，解绑仅注销自身",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "AndroidLinkTest.rejectDangerousScheme": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.AndroidLinkTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.intentAndRestore"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": {
+            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "StartupTest.firstArgument": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.StartupTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": {
+            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "HistoryTest.sameOriginOnly": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.HistoryTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "title": "远端、缓存、内置配置",
+      "commit": "9c96ec75b670c2e7be7447cafe455bd5308369a7",
+      "assertion": "远端降版时复用缓存时间，损坏回退默认，非法规则被拒绝",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.intentAndRestore"
+        },
+        "Desktop": {
+          "status": "通",
+          "tests": {
+            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "通",
+          "tests": {
+            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "title": "页面指令与回退",
+      "commit": "40a07517f61416933722aa28eea3bd720082cf2c",
+      "assertion": "明确区分指令错误，仅主机许可交集可回退网页",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.intentAndRestore"
+        },
+        "Desktop": {
+          "status": "通",
+          "tests": {
+            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "通",
+          "tests": {
+            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A01",
+      "title": "密码与通行密钥",
+      "commit": "cdcfcbd38bef18eb7a4a36108fdec11e686dbbf8",
+      "assertion": "安卓按版本返回不支持或无凭据，桌面注入取消回调，网页实测能力及非法公钥参数",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "AndroidErrorsTest.providerAndCancellation": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AndroidErrorsTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.systemCredentials"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": {
+            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "BrowserTest.cancelCallback": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": {
+            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "BrowserTest.passkeyRequest": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "title": "生物识别与密码学对象",
+      "commit": "30db30e83ab8aa26cf89ccb737107225a39de2c9",
+      "assertion": "安卓设备未录入，锁定只验证系统错误映射，桌面网页均不支持",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": {
+            "PromptTest.validLabels": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "AndroidBiometricTest.lockoutAndEnrollment": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.AndroidBiometricTest.xml"
+          },
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "deviceTest": "AndroidNavigationTest.systemBiometrics"
+        },
+        "Desktop": {
+          "status": "缺",
+          "tests": {
+            "PromptTest.validLabels": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "UnsupportedTest.unsupported": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
+          },
+          "devices": [
+            "desktop"
+          ]
+        },
+        "Wasm": {
+          "status": "缺",
+          "tests": {
+            "PromptTest.validLabels": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "UnsupportedTest.unsupported": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
+          },
+          "devices": [
+            "browser"
+          ]
+        }
+      }
     }
   ],
   "devices": {
@@ -771,6 +1068,20 @@
     "quota": {
       "name": "Chrome/158.0.8127.108",
       "evidence": "m2/quota.json"
+    }
+  },
+  "m3Devices": {
+    "api26": {
+      "name": "emulator-5560 / std_api26 / Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m3/api26.xml"
+    },
+    "api34": {
+      "name": "emulator-5558 / std_api34 / google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+      "evidence": "m3/api34.xml"
+    },
+    "api37": {
+      "name": "emulator-5562 / std_api37 / google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m3/api37.xml"
     }
   }
 }

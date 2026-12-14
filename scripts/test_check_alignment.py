@@ -70,6 +70,27 @@ class AlignmentTest(unittest.TestCase):
             with self.subTest(key=key, field=field), self.assertRaises(ValueError):
                 gate.check_platform(key, platform, {**record, field: fake})
 
+    def test_cache_report_must_match_tasks_and_have_zero_problems(self):
+        command = './gradlew -Pdir="$candidate" :a:test :b:test 2>&1 | tee tests.log'
+        report = dict(requestedTasks=":a:test :b:test", totalProblemCount=0, cacheAction="storing")
+        gate.check_cache_report(json.dumps(report).encode(), command)
+        for field, fake in [("totalProblemCount", 1), ("requestedTasks", ":a:test"), ("cacheAction", "loading")]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.check_cache_report(json.dumps({**report, field: fake}).encode(), command)
+
+    def test_m3_requires_platform_cases_and_all_emulators(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        for key, platform, field, fake in [
+            ("A01", "Android", "devices", ["androidHost"]),
+            ("A02", "Wasm", "status", "通"),
+            ("A02", "Desktop", "tests", {}),
+            ("R02", "Android", "deviceTest", "GuardTest.onceAfterRestore"),
+            ("R03", "Wasm", "tests", {"DispatchTest.detachedAndUnsafe": "fake.xml"}),
+        ]:
+            record = next(row for row in matrix["items"] if row["id"] == key)["platforms"][platform]
+            with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                gate.check_m3_platform(key, platform, {**record, field: fake})
+
 
 if __name__ == "__main__":
     unittest.main()

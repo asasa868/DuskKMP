@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """逐期累计核对原始结果。归档时加 --record，复核时只读归档并重算摘要。"""
 import argparse
+import base64
 import hashlib
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -150,10 +152,27 @@ def check_hosts(evidence, devices):
     require(b"HTTP-01_READY 18891,18892" in evidence("runtime.log"), "夹具未就绪")
     for name in ("full-tests1.log", "apps2.log", "abi-final.log", "external-consumers.log"):
         require(b"BUILD SUCCESSFUL" in evidence(name), name)
-    workflow = read(ROOT / ".github/workflows/ci.yml").decode().splitlines()
+    # 历史阶段的命令须与当时提交的工作流逐字一致。
+    check_ci(evidence, git("show", "fd8b53295944d35d7c4aa80e7c359598d32a35d9:.github/workflows/ci.yml"))
+
+
+def check_cache_report(html, command):
+    # Gradle 把任务列表和问题计数放在报告里，单看构建成功无法排除警告模式。
+    reports = [json.loads(line) for line in html.decode().splitlines()
+               if line.startswith("{") and '"totalProblemCount"' in line]
+    tasks = " ".join(token for token in shlex.split(command) if token.startswith(":"))
+    require(len(reports) == 1 and tasks and reports[0]["requestedTasks"] == tasks
+            and reports[0]["cacheAction"] == "storing" and reports[0]["totalProblemCount"] == 0,
+            f"配置缓存报告与任务不符或存在问题 {tasks}")
+
+
+def check_ci(evidence, source, *, check_reports=False):
+    workflow = source.decode().splitlines()
     for job in ("common-and-wasm", "external-consumers", "android", "desktop"):
         start = workflow.index(f"  {job}:")
         cmd = next((line[line.index("./gradlew "):] for line in workflow[start:] if "./gradlew " in line), None)
+        if check_reports:
+            check_cache_report(evidence(f"cache-reports/ci-{job}-store.html"), cmd)
         for phase, result in (("store", "stored"), ("reuse", "reused")):
             log = evidence(f"ci-{job}-{phase}.log").decode()
             require(log.splitlines()[0] == cmd and "BUILD SUCCESSFUL" in log and "BUILD FAILED" not in log
@@ -210,7 +229,7 @@ def collect_m2(directory, matrix, files):
     require(tests["Android", "AndroidJourneyTest.realControlsRecoverCancelAndReleaseHost"][1]
             == "m2/journey/instrumentation-results.xml", "缺少设备旅程")
     rows = []
-    for item in matrix["items"][len(IDS):]:
+    for item in matrix["items"][len(IDS):len(IDS) + len(M2_IDS)]:
         key, commit = item["id"], item["commit"]
         require(item["assertion"].strip() and item["title"].strip() and set(item["platforms"]) == set(TARGETS), key)
         require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit), key)
@@ -232,11 +251,131 @@ def collect_m2(directory, matrix, files):
     return rows
 
 
+M3_IDS = ["R01", "R02", "R03", "R04", "R05", "A01", "A02"]
+M3_REQUIRED = {
+    "R01": {"StackTest.stackRoundTrip", "StackTest.invalidEntryDropsWholeSnapshot"},
+    "R02": {"GuardTest.boundedRedirect", "GuardTest.onceAfterRestore", "GuardTest.cancelAndError"},
+    "R03": {"DispatchTest.detachedAndUnsafe"},
+    "R04": {"ConfigTest.cacheSurvivesDowngrade", "ConfigTest.invalidRules"},
+    "R05": {"PayloadTest.explicitParams", "PayloadTest.intersectHosts"},
+    "A01": {"AuthTest.separateCapabilities"}, "A02": {"PromptTest.validLabels"},
+}
+M3_ADAPTERS = {
+    "R03": ["AndroidLinkTest.rejectDangerousScheme", "StartupTest.firstArgument", "HistoryTest.sameOriginOnly"],
+    "A01": ["AndroidErrorsTest.providerAndCancellation", "BrowserTest.cancelCallback", "BrowserTest.passkeyRequest"],
+    "A02": ["AndroidBiometricTest.lockoutAndEnrollment", "UnsupportedTest.unsupported", "UnsupportedTest.unsupported"],
+}
+
+
+def check_m3_platform(key, platform, record):
+    expected = "通" if platform == "Android" else {"R03": "替", "A01": "替", "A02": "缺"}.get(key, "通")
+    require(record["status"] == expected, f"{key} {platform} 能力标记错误")
+    required = set(M3_REQUIRED[key])
+    if key in M3_ADAPTERS:
+        required.add(M3_ADAPTERS[key][list(TARGETS).index(platform)])
+    require(required <= record["tests"].keys(), f"{key} {platform} 关键用例不全")
+    runner = {"Android": "androidHost", "Desktop": "desktop", "Wasm": "browser"}[platform]
+    devices = [runner]
+    if platform == "Android":
+        devices.extend(["api26", "api34", "api37"])
+        method = {"A01": "systemCredentials", "A02": "systemBiometrics"}.get(key, "intentAndRestore")
+        require(record["deviceTest"] == "AndroidNavigationTest." + method, "设备断言不符")
+    require(record["devices"] == devices, "执行设备不全")
+    return runner
+
+
+def collect_m3(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m3" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    for filename, tasks in {
+        "tests.log": [":dusk-navigation:allTests", ":dusk-auth:allTests"],
+        "apps.log": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                     ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+        "abi.log": [":dusk-navigation:checkKotlinAbi", ":dusk-auth:checkKotlinAbi"],
+        "apks1.log": [":androidApp:assembleDebug", ":androidApp:assembleDebugAndroidTest"],
+    }.items():
+        trace = evidence(filename).decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, filename)
+        for task in tasks:
+            require(any(f"> Task {task}{suffix}" in trace.splitlines()
+                        for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
+    desktop = evidence("desktop-host.log").decode()
+    require(all(value in desktop for value in ["DuskKMP visible", "DuskM3 desktop depth=2 biometric=Failure(error=UNSUPPORTED)",
+                                               "窗口关闭 CLOSED", "BUILD SUCCESSFUL"]), "桌面宿主事件不完整")
+    browser = json.loads(evidence("browser.json"))
+    require(browser["browser"].startswith("Chrome/") and browser["host"] == dict(secure=True, passkey=True, path="/home")
+            and any("passkey=SUBSTITUTE biometric=Failure(error=UNSUPPORTED)" in line for line in browser["events"])
+            and any(url.endswith(".wasm") and status == 200 for url, status in browser["network"]), "网页宿主不符")
+    devices = matrix["m3Devices"]
+    require(set(devices) == {"api26", "api34", "api37"}, "缺少设备")
+    for name, device in devices.items():
+        serial, avd, fingerprint = device["name"].split(" / ")
+        trace = evidence(name + ".log").decode()
+        require(avd == "std_" + name and serial.startswith("emulator-") and avd in trace.splitlines()
+                and fingerprint in trace.splitlines() and ":" in fingerprint and "/" in fingerprint
+                and f"'-s', '{serial}', 'shell', 'am', 'instrument'" in trace
+                and f"'-s', '{serial}', 'exec-out', 'run-as', 'io.github.asasa868.dusk.samples.android'" in trace
+                and "OK (3 tests)" in trace.splitlines() and "INSTRUMENTATION_CODE: -1" in trace.splitlines(),
+                "模拟器或运行器记录不符")
+        require(device["evidence"] == "m3/" + name + ".xml", "缺少设备原始报告")
+        raw = evidence(name + ".xml")
+        require("XML=" + base64.b64encode(raw).decode() in trace.splitlines(), "设备报告和原始输出不符")
+        cases = junit(directory / device["evidence"])
+        require(len(cases) == 3 and {case.get("name") for case in cases} ==
+                {"intentAndRestore", "systemBiometrics", "systemCredentials"}, name)
+        for case in cases:
+            require(case.get("classname") == "io.github.asasa868.dusk.samples.android.AndroidNavigationTest" and
+                    "INSTRUMENTATION_STATUS: test=" + case.get("name") in trace.splitlines(), name)
+        require("biometric=NOT_ENROLLED" in trace and ("credential=UNSUPPORTED passkey=UNSUPPORTED" if name == "api26"
+                else "credential=NO_CREDENTIAL passkey=NATIVE") in trace, "系统结果未取证")
+    rows = []
+    for item in matrix["items"][-len(M3_IDS):]:
+        key, commit = item["id"], item["commit"]
+        module = "auth" if key.startswith("A") else "navigation"
+        require(set(item["platforms"]) == set(TARGETS) and item["title"].strip() and item["assertion"].strip(), key)
+        require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", f"dusk-{module}/src"), key)
+        for platform, record in item["platforms"].items():
+            runner = check_m3_platform(key, platform, record)
+            folder = ROOT / f"dusk-{module}/build/test-results" / TARGETS[platform]
+            reports = set(folder.glob("TEST-*.xml"))
+            require(reports, folder)
+            files.update(reports)
+            host = matrix["devices"][runner]["name"]
+            methods = {}
+            for path in reports:
+                suite = ET.parse(path).getroot()
+                for case in junit(path):
+                    cls, test = case.get("classname"), case.get("name")
+                    prefix = "wasmJsBrowserTest." if platform == "Wasm" else ""
+                    require(cls.startswith(prefix + "io.github.asasa868.dusk." + module + "."), path)
+                    if platform == "Wasm":
+                        require(host.startswith("Chrome") and f"[wasmJs, browser, {host}," in test, path)
+                    else:
+                        require(suite.get("hostname") == host.split(" / ")[0] and
+                                (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
+                    method = cls.split(".")[-1] + "." + test.split("[")[0]
+                    require(method not in methods, method)
+                    methods[method] = str(path.relative_to(ROOT))
+            for method, path in record["tests"].items():
+                require(methods.get(method) == path, method)
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
+                             hosts=[devices.get(r) or matrix["devices"][r] for r in record["devices"]], **record))
+    return rows
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
-    expected = {"M1": IDS, "M2": IDS + M2_IDS}[matrix["milestone"]]
+    milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
+    expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
-            and (through == "M1" or matrix["milestone"] == through), "编号或平台不全")
+            and len(milestones[through]) <= len(expected), "编号或平台不全")
     files = set()
     tests = {}
     devices = {}
@@ -315,8 +454,10 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through == "M2":
+    if through in {"M2", "M3"}:
         rows.extend(collect_m2(directory, matrix, files))
+    if through == "M3":
+        rows.extend(collect_m3(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -328,7 +469,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()
