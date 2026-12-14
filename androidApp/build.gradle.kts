@@ -24,6 +24,9 @@ dependencies {
     implementation(project(":dusk-state"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4:${libs.versions.compose.multiplatform.get()}")
     debugImplementation(project(":dusk-session"))
+    debugImplementation(project(":dusk-navigation"))
+    debugImplementation(project(":dusk-auth"))
+    debugImplementation(libs.androidx.credentials.provider)
     androidTestAnnotationProcessor(libs.androidx.room.compiler)
     androidTestImplementation("androidx.test:runner:1.7.0")
 }
