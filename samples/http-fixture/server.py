@@ -182,7 +182,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
         if url.path == "/fixture/session":
             return self.send_body(200 if "fixture=active" in self.headers.get("Cookie", "") else 401, "{}")
         if url.path == "/fixture/routes":
-            return self.send_body(200, json.dumps({"version": 1, "routes": [], "fallback": "home"}))
+            return self.send_body(200, json.dumps({"version": 1, "routes": [{"id": "home", "deepLinks": ["dusk://home"]}], "fallback": "home"}))
         if url.path == "/fixture/flags":
             return self.send_body(200, json.dumps({"demo": "true"}))
         if url.path == "/fixture/update":

@@ -15,6 +15,8 @@ import io.github.asasa868.dusk.navigation.route.DuskRoute
 /** 注册阶段复制所有集合，宿主仍拥有注入的外部服务。 */
 public data class DuskNavigationConfig(
     public val root: DuskRoute = DuskRoute.Home,
+    public val resolver: DuskRouteConfigResolver? = null,
+    public val h5Hosts: Set<String> = emptySet(),
     public val routers: UriRouters = UriRouters(),
     public val links: List<DuskDeepLink> = emptyList(),
     public val guards: List<DuskNavGuard> = emptyList(),

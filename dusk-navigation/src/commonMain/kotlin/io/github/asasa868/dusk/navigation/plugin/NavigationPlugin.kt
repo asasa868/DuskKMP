@@ -16,8 +16,9 @@ import io.github.asasa868.dusk.navigation.route.validId
 public object NavigationPlugin : DuskPlugin<DuskNavigationConfig, DuskNavigation> {
     override val key: ServiceKey<DuskNavigation> = ServiceKey("navigation")
     override fun freeze(configuration: DuskNavigationConfig): DuskNavigationConfig =
-        configuration.copy(links = configuration.links.toList(), guards = configuration.guards.toList(), pages = configuration.pages.toSet())
-    override fun validate(configuration: DuskNavigationConfig) { require(configuration.redirectLimit in 0..64)
+        configuration.copy(h5Hosts = configuration.h5Hosts.toSet(), links = configuration.links.toList(), guards = configuration.guards.toList(), pages = configuration.pages.toSet())
+    override fun validate(configuration: DuskNavigationConfig) { require(configuration.h5Hosts.all({ io.github.asasa868.dusk.navigation.h5.validHost(it) }))
+        require(configuration.redirectLimit in 0..64)
         require(configuration.pages.all(::validId)) }
     override suspend fun create(context: DuskContext, configuration: DuskNavigationConfig): ResourceBinding<DuskNavigation> =
         ResourceBinding(DuskNavigation(context.scope, configuration))

@@ -8,7 +8,8 @@
 package io.github.asasa868.dusk.navigation
 
 import io.github.asasa868.dusk.core.*
-import io.github.asasa868.dusk.navigation.config.DuskNavigationConfig
+import io.github.asasa868.dusk.navigation.config.*
+import io.github.asasa868.dusk.navigation.h5.httpsHost
 import io.github.asasa868.dusk.navigation.controller.DuskNavController
 import io.github.asasa868.dusk.navigation.plugin.NavigationPlugin
 import io.github.asasa868.dusk.navigation.route.DuskRoute
@@ -27,12 +28,27 @@ public class DuskNavigation(private val scope: CoroutineScope, config: DuskNavig
     private val closed = MutableStateFlow(false)
     private fun checkOpen() { ensureServiceActive(); check(!closed.value) }
 
+    /** 刷新当前宿主注入的配置仓。 */
+    public suspend fun refreshRouteConfig(): RouteConfigState {
+        checkOpen()
+        return checkNotNull(options.resolver) { "没有配置来源" }.refresh()
+    }
+
+    private val rules get() = options.resolver?.state?.value?.config
+    private fun permitted(route: DuskRoute): Boolean {
+        val config = rules
+        if (route is DuskRoute.Web) {
+            val host = httpsHost(route.url) ?: return false
+            return host in options.h5Hosts && (config == null || config.routes.any { it.enabled && host in it.h5Hosts })
+        }
+        return route == options.root || (route !is DuskRoute.Page || route.key in options.pages) &&
+            (config == null || config.routes.any { it.id == route.key && it.enabled })
+    }
+
     /** 创建独立控制器，非法快照恢复到配置的根页。 */
     public fun controller(saved: String? = null): DuskNavController {
         checkOpen()
-        return DuskNavController(scope, options.root, saved, options.guards, options.redirectLimit) {
-            it == options.root || it !is DuskRoute.Page || it.key in options.pages
-        }
+        return DuskNavController(scope, options.root, saved, options.guards, options.redirectLimit, ::permitted)
     }
 
     /** 附着当前控制器，关闭句柄即解绑。 */
@@ -52,7 +68,12 @@ public class DuskNavigation(private val scope: CoroutineScope, config: DuskNavig
     /** 仅按本地声明的模式解析。 */
     public fun parseDeepLink(uri: String): DuskRoute? {
         checkOpen()
-        return options.links.firstNotNullOfOrNull { it.match(uri) }
+        val config = rules
+        return options.links.firstNotNullOfOrNull { link ->
+            link.match(uri)?.takeIf { route -> permitted(route) && (config == null || config.routes.any {
+                it.enabled && it.id == route.key && link.pattern in it.deepLinks
+            }) }
+        }
     }
 
     /** 返回真表示已交给当前控制器，最终结果由守卫决定。 */
