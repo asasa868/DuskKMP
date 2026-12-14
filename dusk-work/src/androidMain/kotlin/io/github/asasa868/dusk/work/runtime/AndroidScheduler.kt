@@ -8,6 +8,8 @@
 package io.github.asasa868.dusk.work.runtime
 
 import android.content.Context
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import androidx.work.*
 import kotlinx.coroutines.*
 import java.util.concurrent.ConcurrentHashMap
@@ -35,7 +37,12 @@ internal actual fun scheduler(host: Any?, run: suspend (String) -> Unit): Schedu
         override suspend fun schedule(id: String, strict: Boolean) {
             // 进程恢复时重建调度记录，避免沿用已停止进程的等待状态。
             val policy = if (registry.put(id, run) == null) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP
-            val constraints = Constraints.Builder().setRequiredNetworkType(if (strict) NetworkType.UNMETERED else NetworkType.CONNECTED).build()
+            // 局域服务可在公网验证失败时访问，计费限制仍由系统强制执行。
+            val constraints = Constraints.Builder().apply {
+                if (strict) setRequiredNetworkType(NetworkType.UNMETERED)
+                else setRequiredNetworkRequest(NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), NetworkType.CONNECTED)
+            }.build()
             val request = OneTimeWorkRequestBuilder<DuskAndroidWorker>().setConstraints(constraints)
                 .setInputData(workDataOf("key" to id)).build()
             withContext(Dispatchers.IO) { manager.enqueueUniqueWork("dusk.$id", policy, request).result.get() }
