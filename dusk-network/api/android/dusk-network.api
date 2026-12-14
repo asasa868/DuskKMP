@@ -175,3 +175,287 @@ public final class io/github/asasa868/dusk/network/RetryPolicy {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/asasa868/dusk/network/auth/DuskTokenAuthenticator {
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun execute (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getToken ()Ljava/lang/String;
+	public final fun updateToken (Ljava/lang/String;)V
+}
+
+public final class io/github/asasa868/dusk/network/failover/FailoverPlan {
+	public fun <init> (Ljava/util/List;JJILjava/lang/String;ZLjava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/List;JJILjava/lang/String;ZLjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/List;JJILjava/lang/String;ZLjava/util/Set;)Lio/github/asasa868/dusk/network/failover/FailoverPlan;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/failover/FailoverPlan;Ljava/util/List;JJILjava/lang/String;ZLjava/util/Set;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/failover/FailoverPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorizationOrigins ()Ljava/util/Set;
+	public final fun getBackups ()Ljava/util/List;
+	public final fun getCooldownMs ()J
+	public final fun getIdempotencyHeader ()Ljava/lang/String;
+	public final fun getMaxAttempts ()I
+	public final fun getProbeMs ()J
+	public final fun getReplayWrites ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/failover/NetworkWithResilience : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/network/failover/NetworkWithResilience;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/network/failover/ResilienceConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/network/failover/ResilienceConfig;)Lio/github/asasa868/dusk/network/failover/ResilienceConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/network/failover/ResilienceConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/network/failover/ResilienceConfig {
+	public fun <init> (Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/network/failover/FailoverPlan;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/network/failover/FailoverPlan;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public final fun component2 ()Lio/github/asasa868/dusk/network/failover/FailoverPlan;
+	public final fun component3 ()Lkotlin/jvm/functions/Function2;
+	public final fun copy (Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/network/failover/FailoverPlan;Lkotlin/jvm/functions/Function2;)Lio/github/asasa868/dusk/network/failover/ResilienceConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/failover/ResilienceConfig;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/network/failover/FailoverPlan;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/failover/ResilienceConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCookiesFor ()Lkotlin/jvm/functions/Function2;
+	public final fun getNetwork ()Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public final fun getPlan ()Lio/github/asasa868/dusk/network/failover/FailoverPlan;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/EnvelopeCodec {
+	public fun <init> (Ljava/util/Set;Lio/github/asasa868/dusk/network/http/EnvelopeFields;ZLkotlinx/serialization/json/Json;)V
+	public synthetic fun <init> (Ljava/util/Set;Lio/github/asasa868/dusk/network/http/EnvelopeFields;ZLkotlinx/serialization/json/Json;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun decode (Lkotlinx/serialization/json/JsonElement;Lkotlinx/serialization/DeserializationStrategy;)Lio/github/asasa868/dusk/network/http/HttpResult;
+}
+
+public final class io/github/asasa868/dusk/network/http/EnvelopeFields {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/network/http/EnvelopeFields;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/http/EnvelopeFields;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/http/EnvelopeFields;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getData ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/network/http/HttpResult {
+}
+
+public final class io/github/asasa868/dusk/network/http/HttpResult$ApiFailure : io/github/asasa868/dusk/network/http/HttpResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/network/http/HttpResult$ApiFailure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/http/HttpResult$ApiFailure;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/http/HttpResult$ApiFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getFailure ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/HttpResult$NetworkFailure : io/github/asasa868/dusk/network/http/HttpResult {
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskFailure;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public final fun copy (Lio/github/asasa868/dusk/core/DuskFailure;)Lio/github/asasa868/dusk/network/http/HttpResult$NetworkFailure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/http/HttpResult$NetworkFailure;Lio/github/asasa868/dusk/core/DuskFailure;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/http/HttpResult$NetworkFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/HttpResult$SerializationFailure : io/github/asasa868/dusk/network/http/HttpResult {
+	public fun <init> ()V
+	public fun <init> (Lio/github/asasa868/dusk/core/DuskFailure;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/DuskFailure;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public final fun copy (Lio/github/asasa868/dusk/core/DuskFailure;)Lio/github/asasa868/dusk/network/http/HttpResult$SerializationFailure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/http/HttpResult$SerializationFailure;Lio/github/asasa868/dusk/core/DuskFailure;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/http/HttpResult$SerializationFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/HttpResult$Success : io/github/asasa868/dusk/network/http/HttpResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lio/github/asasa868/dusk/network/http/HttpResult$Success;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/http/HttpResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/http/HttpResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/NetworkBuilder {
+	public fun <init> (Lio/github/asasa868/dusk/network/NetworkConfiguration;)V
+	public fun <init> (Ljava/lang/String;)V
+	public final fun build ()Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public final fun getConfiguration ()Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public final fun getObserverFactory ()Lkotlin/jvm/functions/Function0;
+	public final fun setConfiguration (Lio/github/asasa868/dusk/network/NetworkConfiguration;)V
+	public final fun setObserverFactory (Lkotlin/jvm/functions/Function0;)V
+}
+
+public final class io/github/asasa868/dusk/network/http/NetworkBuilderKt {
+	public static final fun execute (Lio/github/asasa868/dusk/network/DuskNetwork;Lio/github/asasa868/dusk/network/http/Request;Lkotlinx/serialization/DeserializationStrategy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/network/http/NetworkObserver {
+	public abstract fun response (Ljava/lang/String;I)V
+}
+
+public final class io/github/asasa868/dusk/network/http/Request {
+	public fun <init> (Ljava/lang/String;Lio/ktor/http/HttpMethod;Lio/ktor/http/Headers;[BLio/github/asasa868/dusk/network/http/EnvelopeCodec;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/ktor/http/HttpMethod;Lio/ktor/http/Headers;[BLio/github/asasa868/dusk/network/http/EnvelopeCodec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBody ()[B
+	public final fun getEnvelope ()Lio/github/asasa868/dusk/network/http/EnvelopeCodec;
+	public final fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getMethod ()Lio/ktor/http/HttpMethod;
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/http/RetrofitFactory {
+	public fun <init> (Lretrofit2/Retrofit;)V
+	public final fun create (Ljava/lang/Class;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/network/stream/DuskSseClient {
+	public fun <init> (Lio/ktor/client/HttpClient;)V
+	public final fun events (Lio/github/asasa868/dusk/network/http/Request;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/asasa868/dusk/network/stream/DuskWebSocketClient : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> (Lio/ktor/client/HttpClient;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun connect (Lio/github/asasa868/dusk/network/http/Request;)Lkotlinx/coroutines/flow/Flow;
+	public final fun send (Lio/ktor/websocket/Frame;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/network/stream/SocketEvent {
+}
+
+public final class io/github/asasa868/dusk/network/stream/SocketEvent$Binary : io/github/asasa868/dusk/network/stream/SocketEvent {
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class io/github/asasa868/dusk/network/stream/SocketEvent$Closed : io/github/asasa868/dusk/network/stream/SocketEvent {
+	public fun <init> (Ljava/lang/Short;)V
+	public final fun component1 ()Ljava/lang/Short;
+	public final fun copy (Ljava/lang/Short;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Closed;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/stream/SocketEvent$Closed;Ljava/lang/Short;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/Short;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/stream/SocketEvent$Failed : io/github/asasa868/dusk/network/stream/SocketEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Failed;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/stream/SocketEvent$Failed;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/stream/SocketEvent$Open : io/github/asasa868/dusk/network/stream/SocketEvent {
+	public static final field INSTANCE Lio/github/asasa868/dusk/network/stream/SocketEvent$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/stream/SocketEvent$Text : io/github/asasa868/dusk/network/stream/SocketEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Text;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/stream/SocketEvent$Text;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/stream/SocketEvent$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/stream/SseEvent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Lio/github/asasa868/dusk/network/stream/SseEvent;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/stream/SseEvent;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/stream/SseEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/String;
+	public final fun getEvent ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getRetry ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/network/transfer/AndroidFiles : io/github/asasa868/dusk/network/transfer/StreamFiles {
+	public fun <init> (Landroid/content/ContentResolver;)V
+}
+
+public final class io/github/asasa868/dusk/network/transfer/DuskFileTransfer {
+	public fun <init> (Lio/ktor/client/HttpClient;Lio/github/asasa868/dusk/core/file/FileAccess;Lio/github/asasa868/dusk/network/transfer/TransferFiles;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lio/ktor/client/HttpClient;Lio/github/asasa868/dusk/core/file/FileAccess;Lio/github/asasa868/dusk/network/transfer/TransferFiles;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun download (Ljava/lang/String;Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun upload (Lio/github/asasa868/dusk/core/file/FileRef;Lio/github/asasa868/dusk/network/http/Request;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/network/transfer/Progress {
+	public fun <init> (JLjava/lang/Long;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (JLjava/lang/Long;)Lio/github/asasa868/dusk/network/transfer/Progress;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/network/transfer/Progress;JLjava/lang/Long;ILjava/lang/Object;)Lio/github/asasa868/dusk/network/transfer/Progress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTotal ()Ljava/lang/Long;
+	public final fun getTransferred ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/asasa868/dusk/network/transfer/StreamFiles : io/github/asasa868/dusk/network/transfer/TransferFiles {
+	public fun <init> ()V
+	public final fun getUploadProgressAvailable ()Z
+	protected abstract fun input (Lio/github/asasa868/dusk/core/file/FileRef;)Ljava/io/InputStream;
+	protected abstract fun output (Lio/github/asasa868/dusk/core/file/FileRef;)Ljava/io/OutputStream;
+	public final fun read (Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/network/transfer/TransferFiles {
+	public abstract fun getUploadProgressAvailable ()Z
+	public abstract fun read (Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun write (Lio/github/asasa868/dusk/core/file/FileRef;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

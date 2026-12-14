@@ -6,6 +6,77 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.asasa868:dusk-network>
+abstract fun interface io.github.asasa868.dusk.network.http/NetworkObserver { // io.github.asasa868.dusk.network.http/NetworkObserver|null[0]
+    abstract fun response(kotlin/String, kotlin/Int) // io.github.asasa868.dusk.network.http/NetworkObserver.response|response(kotlin.String;kotlin.Int){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.network.transfer/TransferFiles { // io.github.asasa868.dusk.network.transfer/TransferFiles|null[0]
+    abstract val uploadProgressAvailable // io.github.asasa868.dusk.network.transfer/TransferFiles.uploadProgressAvailable|{}uploadProgressAvailable[0]
+        abstract fun <get-uploadProgressAvailable>(): kotlin/Boolean // io.github.asasa868.dusk.network.transfer/TransferFiles.uploadProgressAvailable.<get-uploadProgressAvailable>|<get-uploadProgressAvailable>(){}[0]
+
+    abstract suspend fun read(io.github.asasa868.dusk.core.file/FileRef, kotlin.coroutines/SuspendFunction1<kotlin/ByteArray, kotlin/Unit>) // io.github.asasa868.dusk.network.transfer/TransferFiles.read|read(io.github.asasa868.dusk.core.file.FileRef;kotlin.coroutines.SuspendFunction1<kotlin.ByteArray,kotlin.Unit>){}[0]
+    abstract suspend fun write(io.github.asasa868.dusk.core.file/FileRef, kotlin.coroutines/SuspendFunction0<kotlin/ByteArray?>) // io.github.asasa868.dusk.network.transfer/TransferFiles.write|write(io.github.asasa868.dusk.core.file.FileRef;kotlin.coroutines.SuspendFunction0<kotlin.ByteArray?>){}[0]
+}
+
+sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.network.http/HttpResult { // io.github.asasa868.dusk.network.http/HttpResult|null[0]
+    final class <#A1: kotlin/Any?> Success : io.github.asasa868.dusk.network.http/HttpResult<#A1> { // io.github.asasa868.dusk.network.http/HttpResult.Success|null[0]
+        constructor <init>(#A1) // io.github.asasa868.dusk.network.http/HttpResult.Success.<init>|<init>(1:0){}[0]
+
+        final val value // io.github.asasa868.dusk.network.http/HttpResult.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // io.github.asasa868.dusk.network.http/HttpResult.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // io.github.asasa868.dusk.network.http/HttpResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): io.github.asasa868.dusk.network.http/HttpResult.Success<#A1> // io.github.asasa868.dusk.network.http/HttpResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/HttpResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/HttpResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.Success.toString|toString(){}[0]
+    }
+
+    final class ApiFailure : io.github.asasa868.dusk.network.http/HttpResult<kotlin/Nothing> { // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val code // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.code|{}code[0]
+            final fun <get-code>(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.code.<get-code>|<get-code>(){}[0]
+        final val failure // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.failure.<get-failure>|<get-failure>(){}[0]
+        final val message // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.message|{}message[0]
+            final fun <get-message>(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.component1|component1(){}[0]
+        final fun component2(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.asasa868.dusk.network.http/HttpResult.ApiFailure // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.copy|copy(kotlin.String;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.ApiFailure.toString|toString(){}[0]
+    }
+
+    final class NetworkFailure : io.github.asasa868.dusk.network.http/HttpResult<kotlin/Nothing> { // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure|null[0]
+        constructor <init>(io.github.asasa868.dusk.core/DuskFailure) // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure){}[0]
+
+        final val failure // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.core/DuskFailure = ...): io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.copy|copy(io.github.asasa868.dusk.core.DuskFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.NetworkFailure.toString|toString(){}[0]
+    }
+
+    final class SerializationFailure : io.github.asasa868.dusk.network.http/HttpResult<kotlin/Nothing> { // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure|null[0]
+        constructor <init>(io.github.asasa868.dusk.core/DuskFailure = ...) // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.<init>|<init>(io.github.asasa868.dusk.core.DuskFailure){}[0]
+
+        final val failure // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.failure|{}failure[0]
+            final fun <get-failure>(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.failure.<get-failure>|<get-failure>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.core/DuskFailure // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.core/DuskFailure = ...): io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.copy|copy(io.github.asasa868.dusk.core.DuskFailure){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/HttpResult.SerializationFailure.toString|toString(){}[0]
+    }
+}
+
 sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.network/NetworkResult { // io.github.asasa868.dusk.network/NetworkResult|null[0]
     final class <#A1: kotlin/Any?> Success : io.github.asasa868.dusk.network/NetworkResult<#A1> { // io.github.asasa868.dusk.network/NetworkResult.Success|null[0]
         constructor <init>(#A1) // io.github.asasa868.dusk.network/NetworkResult.Success.<init>|<init>(1:0){}[0]
@@ -32,6 +103,243 @@ sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.network/NetworkRe
         final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network/NetworkResult.Failure.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.asasa868.dusk.network/NetworkResult.Failure.toString|toString(){}[0]
     }
+}
+
+sealed interface io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent|null[0]
+    final class Binary : io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent.Binary|null[0]
+        constructor <init>(kotlin/ByteArray) // io.github.asasa868.dusk.network.stream/SocketEvent.Binary.<init>|<init>(kotlin.ByteArray){}[0]
+
+        final val bytes // io.github.asasa868.dusk.network.stream/SocketEvent.Binary.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // io.github.asasa868.dusk.network.stream/SocketEvent.Binary.bytes.<get-bytes>|<get-bytes>(){}[0]
+    }
+
+    final class Closed : io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent.Closed|null[0]
+        constructor <init>(kotlin/Short?) // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.<init>|<init>(kotlin.Short?){}[0]
+
+        final val code // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.code|{}code[0]
+            final fun <get-code>(): kotlin/Short? // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.code.<get-code>|<get-code>(){}[0]
+
+        final fun component1(): kotlin/Short? // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.component1|component1(){}[0]
+        final fun copy(kotlin/Short? = ...): io.github.asasa868.dusk.network.stream/SocketEvent.Closed // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.copy|copy(kotlin.Short?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Closed.toString|toString(){}[0]
+    }
+
+    final class Failed : io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent.Failed|null[0]
+        constructor <init>(kotlin/String) // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.asasa868.dusk.network.stream/SocketEvent.Failed // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class Text : io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent.Text|null[0]
+        constructor <init>(kotlin/String) // io.github.asasa868.dusk.network.stream/SocketEvent.Text.<init>|<init>(kotlin.String){}[0]
+
+        final val value // io.github.asasa868.dusk.network.stream/SocketEvent.Text.value|{}value[0]
+            final fun <get-value>(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Text.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Text.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.asasa868.dusk.network.stream/SocketEvent.Text // io.github.asasa868.dusk.network.stream/SocketEvent.Text.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.stream/SocketEvent.Text.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.stream/SocketEvent.Text.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Text.toString|toString(){}[0]
+    }
+
+    final object Open : io.github.asasa868.dusk.network.stream/SocketEvent { // io.github.asasa868.dusk.network.stream/SocketEvent.Open|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.stream/SocketEvent.Open.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.stream/SocketEvent.Open.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.network.stream/SocketEvent.Open.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator { // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator|null[0]
+    constructor <init>(kotlin/String?, kotlin.coroutines/SuspendFunction1<kotlin/String, kotlin/String?>, kotlin/Function0<kotlin/Unit> = ..., kotlin/Function1<io.github.asasa868.dusk.network.http/HttpResult<*>, kotlin/Boolean> = ...) // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator.<init>|<init>(kotlin.String?;kotlin.coroutines.SuspendFunction1<kotlin.String,kotlin.String?>;kotlin.Function0<kotlin.Unit>;kotlin.Function1<io.github.asasa868.dusk.network.http.HttpResult<*>,kotlin.Boolean>){}[0]
+
+    final val token // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator.token|{}token[0]
+        final fun <get-token>(): kotlin/String? // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator.token.<get-token>|<get-token>(){}[0]
+
+    final fun updateToken(kotlin/String?) // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator.updateToken|updateToken(kotlin.String?){}[0]
+    final suspend fun <#A1: kotlin/Any?> execute(kotlin.coroutines/SuspendFunction0<io.github.asasa868.dusk.network.http/HttpResult<#A1>>): io.github.asasa868.dusk.network.http/HttpResult<#A1> // io.github.asasa868.dusk.network.auth/DuskTokenAuthenticator.execute|execute(kotlin.coroutines.SuspendFunction0<io.github.asasa868.dusk.network.http.HttpResult<0:0>>){0§<kotlin.Any?>}[0]
+}
+
+final class io.github.asasa868.dusk.network.failover/FailoverPlan { // io.github.asasa868.dusk.network.failover/FailoverPlan|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin/Long = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.network.failover/FailoverPlan.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.Long;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val authorizationOrigins // io.github.asasa868.dusk.network.failover/FailoverPlan.authorizationOrigins|{}authorizationOrigins[0]
+        final fun <get-authorizationOrigins>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.network.failover/FailoverPlan.authorizationOrigins.<get-authorizationOrigins>|<get-authorizationOrigins>(){}[0]
+    final val backups // io.github.asasa868.dusk.network.failover/FailoverPlan.backups|{}backups[0]
+        final fun <get-backups>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.network.failover/FailoverPlan.backups.<get-backups>|<get-backups>(){}[0]
+    final val cooldownMs // io.github.asasa868.dusk.network.failover/FailoverPlan.cooldownMs|{}cooldownMs[0]
+        final fun <get-cooldownMs>(): kotlin/Long // io.github.asasa868.dusk.network.failover/FailoverPlan.cooldownMs.<get-cooldownMs>|<get-cooldownMs>(){}[0]
+    final val idempotencyHeader // io.github.asasa868.dusk.network.failover/FailoverPlan.idempotencyHeader|{}idempotencyHeader[0]
+        final fun <get-idempotencyHeader>(): kotlin/String // io.github.asasa868.dusk.network.failover/FailoverPlan.idempotencyHeader.<get-idempotencyHeader>|<get-idempotencyHeader>(){}[0]
+    final val maxAttempts // io.github.asasa868.dusk.network.failover/FailoverPlan.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.asasa868.dusk.network.failover/FailoverPlan.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val probeMs // io.github.asasa868.dusk.network.failover/FailoverPlan.probeMs|{}probeMs[0]
+        final fun <get-probeMs>(): kotlin/Long // io.github.asasa868.dusk.network.failover/FailoverPlan.probeMs.<get-probeMs>|<get-probeMs>(){}[0]
+    final val replayWrites // io.github.asasa868.dusk.network.failover/FailoverPlan.replayWrites|{}replayWrites[0]
+        final fun <get-replayWrites>(): kotlin/Boolean // io.github.asasa868.dusk.network.failover/FailoverPlan.replayWrites.<get-replayWrites>|<get-replayWrites>(){}[0]
+
+    final fun component1(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.network.failover/FailoverPlan.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.network.failover/FailoverPlan.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.asasa868.dusk.network.failover/FailoverPlan.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // io.github.asasa868.dusk.network.failover/FailoverPlan.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.asasa868.dusk.network.failover/FailoverPlan.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean // io.github.asasa868.dusk.network.failover/FailoverPlan.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.network.failover/FailoverPlan.component7|component7(){}[0]
+    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.network.failover/FailoverPlan // io.github.asasa868.dusk.network.failover/FailoverPlan.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.Long;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Boolean;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.failover/FailoverPlan.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.failover/FailoverPlan.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.failover/FailoverPlan.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.failover/ResilienceConfig { // io.github.asasa868.dusk.network.failover/ResilienceConfig|null[0]
+    constructor <init>(io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network.failover/FailoverPlan, kotlin.coroutines/SuspendFunction1<io.ktor.http/Url, kotlin/String?>? = ...) // io.github.asasa868.dusk.network.failover/ResilienceConfig.<init>|<init>(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.failover.FailoverPlan;kotlin.coroutines.SuspendFunction1<io.ktor.http.Url,kotlin.String?>?){}[0]
+
+    final val cookiesFor // io.github.asasa868.dusk.network.failover/ResilienceConfig.cookiesFor|{}cookiesFor[0]
+        final fun <get-cookiesFor>(): kotlin.coroutines/SuspendFunction1<io.ktor.http/Url, kotlin/String?>? // io.github.asasa868.dusk.network.failover/ResilienceConfig.cookiesFor.<get-cookiesFor>|<get-cookiesFor>(){}[0]
+    final val network // io.github.asasa868.dusk.network.failover/ResilienceConfig.network|{}network[0]
+        final fun <get-network>(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network.failover/ResilienceConfig.network.<get-network>|<get-network>(){}[0]
+    final val plan // io.github.asasa868.dusk.network.failover/ResilienceConfig.plan|{}plan[0]
+        final fun <get-plan>(): io.github.asasa868.dusk.network.failover/FailoverPlan // io.github.asasa868.dusk.network.failover/ResilienceConfig.plan.<get-plan>|<get-plan>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network.failover/ResilienceConfig.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.network.failover/FailoverPlan // io.github.asasa868.dusk.network.failover/ResilienceConfig.component2|component2(){}[0]
+    final fun component3(): kotlin.coroutines/SuspendFunction1<io.ktor.http/Url, kotlin/String?>? // io.github.asasa868.dusk.network.failover/ResilienceConfig.component3|component3(){}[0]
+    final fun copy(io.github.asasa868.dusk.network/NetworkConfiguration = ..., io.github.asasa868.dusk.network.failover/FailoverPlan = ..., kotlin.coroutines/SuspendFunction1<io.ktor.http/Url, kotlin/String?>? = ...): io.github.asasa868.dusk.network.failover/ResilienceConfig // io.github.asasa868.dusk.network.failover/ResilienceConfig.copy|copy(io.github.asasa868.dusk.network.NetworkConfiguration;io.github.asasa868.dusk.network.failover.FailoverPlan;kotlin.coroutines.SuspendFunction1<io.ktor.http.Url,kotlin.String?>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.failover/ResilienceConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.failover/ResilienceConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.failover/ResilienceConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/EnvelopeCodec { // io.github.asasa868.dusk.network.http/EnvelopeCodec|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin/String>, io.github.asasa868.dusk.network.http/EnvelopeFields = ..., kotlin/Boolean = ..., kotlinx.serialization.json/Json = ...) // io.github.asasa868.dusk.network.http/EnvelopeCodec.<init>|<init>(kotlin.collections.Set<kotlin.String>;io.github.asasa868.dusk.network.http.EnvelopeFields;kotlin.Boolean;kotlinx.serialization.json.Json){}[0]
+
+    final fun <#A1: kotlin/Any?> decode(kotlinx.serialization.json/JsonElement, kotlinx.serialization/DeserializationStrategy<#A1>): io.github.asasa868.dusk.network.http/HttpResult<#A1> // io.github.asasa868.dusk.network.http/EnvelopeCodec.decode|decode(kotlinx.serialization.json.JsonElement;kotlinx.serialization.DeserializationStrategy<0:0>){0§<kotlin.Any?>}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/EnvelopeFields { // io.github.asasa868.dusk.network.http/EnvelopeFields|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...) // io.github.asasa868.dusk.network.http/EnvelopeFields.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val code // io.github.asasa868.dusk.network.http/EnvelopeFields.code|{}code[0]
+        final fun <get-code>(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.code.<get-code>|<get-code>(){}[0]
+    final val data // io.github.asasa868.dusk.network.http/EnvelopeFields.data|{}data[0]
+        final fun <get-data>(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.data.<get-data>|<get-data>(){}[0]
+    final val message // io.github.asasa868.dusk.network.http/EnvelopeFields.message|{}message[0]
+        final fun <get-message>(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.message.<get-message>|<get-message>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.asasa868.dusk.network.http/EnvelopeFields // io.github.asasa868.dusk.network.http/EnvelopeFields.copy|copy(kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/EnvelopeFields.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/EnvelopeFields.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/EnvelopeFields.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/NetworkBuilder { // io.github.asasa868.dusk.network.http/NetworkBuilder|null[0]
+    constructor <init>(io.github.asasa868.dusk.network/NetworkConfiguration) // io.github.asasa868.dusk.network.http/NetworkBuilder.<init>|<init>(io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
+    constructor <init>(kotlin/String) // io.github.asasa868.dusk.network.http/NetworkBuilder.<init>|<init>(kotlin.String){}[0]
+
+    final var configuration // io.github.asasa868.dusk.network.http/NetworkBuilder.configuration|{}configuration[0]
+        final fun <get-configuration>(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network.http/NetworkBuilder.configuration.<get-configuration>|<get-configuration>(){}[0]
+        final fun <set-configuration>(io.github.asasa868.dusk.network/NetworkConfiguration) // io.github.asasa868.dusk.network.http/NetworkBuilder.configuration.<set-configuration>|<set-configuration>(io.github.asasa868.dusk.network.NetworkConfiguration){}[0]
+    final var observerFactory // io.github.asasa868.dusk.network.http/NetworkBuilder.observerFactory|{}observerFactory[0]
+        final fun <get-observerFactory>(): kotlin/Function0<io.github.asasa868.dusk.network.http/NetworkObserver>? // io.github.asasa868.dusk.network.http/NetworkBuilder.observerFactory.<get-observerFactory>|<get-observerFactory>(){}[0]
+        final fun <set-observerFactory>(kotlin/Function0<io.github.asasa868.dusk.network.http/NetworkObserver>?) // io.github.asasa868.dusk.network.http/NetworkBuilder.observerFactory.<set-observerFactory>|<set-observerFactory>(kotlin.Function0<io.github.asasa868.dusk.network.http.NetworkObserver>?){}[0]
+
+    final fun build(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network.http/NetworkBuilder.build|build(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/Request { // io.github.asasa868.dusk.network.http/Request|null[0]
+    constructor <init>(kotlin/String, io.ktor.http/HttpMethod = ..., io.ktor.http/Headers = ..., kotlin/ByteArray? = ..., io.github.asasa868.dusk.network.http/EnvelopeCodec? = ...) // io.github.asasa868.dusk.network.http/Request.<init>|<init>(kotlin.String;io.ktor.http.HttpMethod;io.ktor.http.Headers;kotlin.ByteArray?;io.github.asasa868.dusk.network.http.EnvelopeCodec?){}[0]
+
+    final val body // io.github.asasa868.dusk.network.http/Request.body|{}body[0]
+        final fun <get-body>(): kotlin/ByteArray? // io.github.asasa868.dusk.network.http/Request.body.<get-body>|<get-body>(){}[0]
+    final val envelope // io.github.asasa868.dusk.network.http/Request.envelope|{}envelope[0]
+        final fun <get-envelope>(): io.github.asasa868.dusk.network.http/EnvelopeCodec? // io.github.asasa868.dusk.network.http/Request.envelope.<get-envelope>|<get-envelope>(){}[0]
+    final val headers // io.github.asasa868.dusk.network.http/Request.headers|{}headers[0]
+        final fun <get-headers>(): io.ktor.http/Headers // io.github.asasa868.dusk.network.http/Request.headers.<get-headers>|<get-headers>(){}[0]
+    final val method // io.github.asasa868.dusk.network.http/Request.method|{}method[0]
+        final fun <get-method>(): io.ktor.http/HttpMethod // io.github.asasa868.dusk.network.http/Request.method.<get-method>|<get-method>(){}[0]
+    final val path // io.github.asasa868.dusk.network.http/Request.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.asasa868.dusk.network.http/Request.path.<get-path>|<get-path>(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.stream/DuskSseClient { // io.github.asasa868.dusk.network.stream/DuskSseClient|null[0]
+    constructor <init>(io.ktor.client/HttpClient) // io.github.asasa868.dusk.network.stream/DuskSseClient.<init>|<init>(io.ktor.client.HttpClient){}[0]
+
+    final fun events(io.github.asasa868.dusk.network.http/Request): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.network.stream/SseEvent> // io.github.asasa868.dusk.network.stream/DuskSseClient.events|events(io.github.asasa868.dusk.network.http.Request){}[0]
+}
+
+final class io.github.asasa868.dusk.network.stream/DuskWebSocketClient : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.network.stream/DuskWebSocketClient|null[0]
+    constructor <init>(io.ktor.client/HttpClient) // io.github.asasa868.dusk.network.stream/DuskWebSocketClient.<init>|<init>(io.ktor.client.HttpClient){}[0]
+
+    final fun connect(io.github.asasa868.dusk.network.http/Request): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.network.stream/SocketEvent> // io.github.asasa868.dusk.network.stream/DuskWebSocketClient.connect|connect(io.github.asasa868.dusk.network.http.Request){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.network.stream/DuskWebSocketClient.close|close(){}[0]
+    final suspend fun send(io.ktor.websocket/Frame): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.network.stream/DuskWebSocketClient.send|send(io.ktor.websocket.Frame){}[0]
+}
+
+final class io.github.asasa868.dusk.network.stream/SseEvent { // io.github.asasa868.dusk.network.stream/SseEvent|null[0]
+    constructor <init>(kotlin/String, kotlin/String?, kotlin/String?, kotlin/Long?) // io.github.asasa868.dusk.network.stream/SseEvent.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.Long?){}[0]
+
+    final val data // io.github.asasa868.dusk.network.stream/SseEvent.data|{}data[0]
+        final fun <get-data>(): kotlin/String // io.github.asasa868.dusk.network.stream/SseEvent.data.<get-data>|<get-data>(){}[0]
+    final val event // io.github.asasa868.dusk.network.stream/SseEvent.event|{}event[0]
+        final fun <get-event>(): kotlin/String? // io.github.asasa868.dusk.network.stream/SseEvent.event.<get-event>|<get-event>(){}[0]
+    final val id // io.github.asasa868.dusk.network.stream/SseEvent.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.asasa868.dusk.network.stream/SseEvent.id.<get-id>|<get-id>(){}[0]
+    final val retry // io.github.asasa868.dusk.network.stream/SseEvent.retry|{}retry[0]
+        final fun <get-retry>(): kotlin/Long? // io.github.asasa868.dusk.network.stream/SseEvent.retry.<get-retry>|<get-retry>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.network.stream/SseEvent.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.network.stream/SseEvent.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.network.stream/SseEvent.component3|component3(){}[0]
+    final fun component4(): kotlin/Long? // io.github.asasa868.dusk.network.stream/SseEvent.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ...): io.github.asasa868.dusk.network.stream/SseEvent // io.github.asasa868.dusk.network.stream/SseEvent.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.stream/SseEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.stream/SseEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.stream/SseEvent.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.transfer/BrowserFiles : io.github.asasa868.dusk.network.transfer/TransferFiles { // io.github.asasa868.dusk.network.transfer/BrowserFiles|null[0]
+    constructor <init>(io.github.asasa868.dusk.core.file/BrowserFileAccess) // io.github.asasa868.dusk.network.transfer/BrowserFiles.<init>|<init>(io.github.asasa868.dusk.core.file.BrowserFileAccess){}[0]
+
+    final val uploadProgressAvailable // io.github.asasa868.dusk.network.transfer/BrowserFiles.uploadProgressAvailable|{}uploadProgressAvailable[0]
+        final fun <get-uploadProgressAvailable>(): kotlin/Boolean // io.github.asasa868.dusk.network.transfer/BrowserFiles.uploadProgressAvailable.<get-uploadProgressAvailable>|<get-uploadProgressAvailable>(){}[0]
+
+    final suspend fun read(io.github.asasa868.dusk.core.file/FileRef, kotlin.coroutines/SuspendFunction1<kotlin/ByteArray, kotlin/Unit>) // io.github.asasa868.dusk.network.transfer/BrowserFiles.read|read(io.github.asasa868.dusk.core.file.FileRef;kotlin.coroutines.SuspendFunction1<kotlin.ByteArray,kotlin.Unit>){}[0]
+    final suspend fun write(io.github.asasa868.dusk.core.file/FileRef, kotlin.coroutines/SuspendFunction0<kotlin/ByteArray?>) // io.github.asasa868.dusk.network.transfer/BrowserFiles.write|write(io.github.asasa868.dusk.core.file.FileRef;kotlin.coroutines.SuspendFunction0<kotlin.ByteArray?>){}[0]
+}
+
+final class io.github.asasa868.dusk.network.transfer/DuskFileTransfer { // io.github.asasa868.dusk.network.transfer/DuskFileTransfer|null[0]
+    constructor <init>(io.ktor.client/HttpClient, io.github.asasa868.dusk.core.file/FileAccess, io.github.asasa868.dusk.network.transfer/TransferFiles, kotlin/Function1<io.github.asasa868.dusk.network.transfer/Progress, kotlin/Unit> = ...) // io.github.asasa868.dusk.network.transfer/DuskFileTransfer.<init>|<init>(io.ktor.client.HttpClient;io.github.asasa868.dusk.core.file.FileAccess;io.github.asasa868.dusk.network.transfer.TransferFiles;kotlin.Function1<io.github.asasa868.dusk.network.transfer.Progress,kotlin.Unit>){}[0]
+
+    final suspend fun download(kotlin/String, io.github.asasa868.dusk.core.file/FileRef, kotlin/Function1<io.github.asasa868.dusk.network.transfer/Progress, kotlin/Unit>): io.github.asasa868.dusk.core/Outcome<kotlin/Long> // io.github.asasa868.dusk.network.transfer/DuskFileTransfer.download|download(kotlin.String;io.github.asasa868.dusk.core.file.FileRef;kotlin.Function1<io.github.asasa868.dusk.network.transfer.Progress,kotlin.Unit>){}[0]
+    final suspend fun upload(io.github.asasa868.dusk.core.file/FileRef, io.github.asasa868.dusk.network.http/Request): io.github.asasa868.dusk.network.http/HttpResult<kotlin/Unit> // io.github.asasa868.dusk.network.transfer/DuskFileTransfer.upload|upload(io.github.asasa868.dusk.core.file.FileRef;io.github.asasa868.dusk.network.http.Request){}[0]
+}
+
+final class io.github.asasa868.dusk.network.transfer/Progress { // io.github.asasa868.dusk.network.transfer/Progress|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long?) // io.github.asasa868.dusk.network.transfer/Progress.<init>|<init>(kotlin.Long;kotlin.Long?){}[0]
+
+    final val total // io.github.asasa868.dusk.network.transfer/Progress.total|{}total[0]
+        final fun <get-total>(): kotlin/Long? // io.github.asasa868.dusk.network.transfer/Progress.total.<get-total>|<get-total>(){}[0]
+    final val transferred // io.github.asasa868.dusk.network.transfer/Progress.transferred|{}transferred[0]
+        final fun <get-transferred>(): kotlin/Long // io.github.asasa868.dusk.network.transfer/Progress.transferred.<get-transferred>|<get-transferred>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.asasa868.dusk.network.transfer/Progress.component1|component1(){}[0]
+    final fun component2(): kotlin/Long? // io.github.asasa868.dusk.network.transfer/Progress.component2|component2(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Long? = ...): io.github.asasa868.dusk.network.transfer/Progress // io.github.asasa868.dusk.network.transfer/Progress.copy|copy(kotlin.Long;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.transfer/Progress.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.transfer/Progress.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.transfer/Progress.toString|toString(){}[0]
 }
 
 final class io.github.asasa868.dusk.network/DuskFailoverPolicy { // io.github.asasa868.dusk.network/DuskFailoverPolicy|null[0]
@@ -162,6 +470,15 @@ final class io.github.asasa868.dusk.network/RetryPolicy { // io.github.asasa868.
     final fun toString(): kotlin/String // io.github.asasa868.dusk.network/RetryPolicy.toString|toString(){}[0]
 }
 
+final object io.github.asasa868.dusk.network.failover/NetworkWithResilience : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network.failover/ResilienceConfig, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network.failover/NetworkWithResilience|null[0]
+    final val key // io.github.asasa868.dusk.network.failover/NetworkWithResilience.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network.failover/NetworkWithResilience.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.network.failover/ResilienceConfig): io.github.asasa868.dusk.network.failover/ResilienceConfig // io.github.asasa868.dusk.network.failover/NetworkWithResilience.freeze|freeze(io.github.asasa868.dusk.network.failover.ResilienceConfig){}[0]
+    final fun validate(io.github.asasa868.dusk.network.failover/ResilienceConfig) // io.github.asasa868.dusk.network.failover/NetworkWithResilience.validate|validate(io.github.asasa868.dusk.network.failover.ResilienceConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.network.failover/ResilienceConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network.failover/NetworkWithResilience.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.network.failover.ResilienceConfig){}[0]
+}
+
 final object io.github.asasa868.dusk.network/Network : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.network/NetworkConfiguration, io.github.asasa868.dusk.network/DuskNetwork> { // io.github.asasa868.dusk.network/Network|null[0]
     final val key // io.github.asasa868.dusk.network/Network.key|{}key[0]
         final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.network/DuskNetwork> // io.github.asasa868.dusk.network/Network.key.<get-key>|<get-key>(){}[0]
@@ -190,5 +507,6 @@ final object io.github.asasa868.dusk.network/NetworkWithRetry : io.github.asasa8
 }
 
 final fun io.github.asasa868.dusk.network/createPlatformHttpClient(kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit> = ...): io.ktor.client/HttpClient // io.github.asasa868.dusk.network/createPlatformHttpClient|createPlatformHttpClient(kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>){}[0]
+final suspend fun <#A: kotlin/Any?> (io.github.asasa868.dusk.network/DuskNetwork).io.github.asasa868.dusk.network.http/execute(io.github.asasa868.dusk.network.http/Request, kotlinx.serialization/DeserializationStrategy<#A>): io.github.asasa868.dusk.network.http/HttpResult<#A> // io.github.asasa868.dusk.network.http/execute|execute@io.github.asasa868.dusk.network.DuskNetwork(io.github.asasa868.dusk.network.http.Request;kotlinx.serialization.DeserializationStrategy<0:0>){0§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?> io.github.asasa868.dusk.network/networkResult(kotlin.coroutines/SuspendFunction0<#A>): io.github.asasa868.dusk.network/NetworkResult<#A> // io.github.asasa868.dusk.network/networkResult|networkResult(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?> io.github.asasa868.dusk.network/retryNetwork(io.github.asasa868.dusk.network/RetryPolicy = ..., kotlin.coroutines/SuspendFunction0<#A>): #A // io.github.asasa868.dusk.network/retryNetwork|retryNetwork(io.github.asasa868.dusk.network.RetryPolicy;kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
