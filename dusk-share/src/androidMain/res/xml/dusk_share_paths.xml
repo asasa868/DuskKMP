@@ -1,0 +1,11 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 06:23"
+ * @version 0.1.0-alpha01
+ * @description 限制文件提供者可见的私有子目录。
+ -->
+<paths>
+    <cache-path name="cache" path="share/" />
+    <files-path name="files" path="share/" />
+</paths>

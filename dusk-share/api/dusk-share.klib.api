@@ -1,0 +1,16 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-share>
+final class io.github.asasa868.dusk.share.file/DuskShare { // io.github.asasa868.dusk.share.file/DuskShare|null[0]
+    constructor <init>(kotlin/Any? = ...) // io.github.asasa868.dusk.share.file/DuskShare.<init>|<init>(kotlin.Any?){}[0]
+
+    final fun revoke(io.github.asasa868.dusk.share.file/ShareGrant): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.share.file/DuskShare.revoke|revoke(io.github.asasa868.dusk.share.file.ShareGrant){}[0]
+    final suspend fun send(kotlin.collections/List<io.github.asasa868.dusk.core.file/FileRef>, kotlin/String, kotlin/String? = ...): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.share.file/ShareGrant> // io.github.asasa868.dusk.share.file/DuskShare.send|send(kotlin.collections.List<io.github.asasa868.dusk.core.file.FileRef>;kotlin.String;kotlin.String?){}[0]
+}
+
+final class io.github.asasa868.dusk.share.file/ShareGrant // io.github.asasa868.dusk.share.file/ShareGrant|null[0]
