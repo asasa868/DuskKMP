@@ -8,7 +8,14 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":dusk-state"))
-            api("org.jetbrains.compose.runtime:runtime:1.13.0")
+            api(project(":dusk-core"))
+            api(libs.compose.foundation)
+            api(libs.compose.material)
+            api(libs.compose.lifecycle)
+        }
+        jvmMain.dependencies { implementation(libs.kotlinx.coroutines.swing) }
+        androidMain.dependencies {
+            api(libs.androidx.activityCompose)
         }
     }
 }
