@@ -34,11 +34,12 @@ import kotlinx.coroutines.withContext
 import io.github.asasa868.dusk.core.plugin.*
 import io.github.asasa868.dusk.logging.Logging
 import io.github.asasa868.dusk.logging.LoggingConfiguration
-import io.github.asasa868.dusk.logging.DuskTelemetry
-import io.github.asasa868.dusk.logging.Telemetry
-import io.github.asasa868.dusk.logging.TelemetryConfiguration
-import io.github.asasa868.dusk.logging.TelemetryEvent
-import io.github.asasa868.dusk.logging.TelemetrySink
+import io.github.asasa868.dusk.compose.theme.*
+import io.github.asasa868.dusk.core.system.resolveResource
+import io.github.asasa868.dusk.storage.plugin.*
+import io.github.asasa868.dusk.telemetry.DuskTelemetry
+import io.github.asasa868.dusk.telemetry.compose.duskExposure
+import io.github.asasa868.dusk.telemetry.event.*
 import io.github.asasa868.dusk.network.Network
 import io.github.asasa868.dusk.network.NetworkConfiguration
 
@@ -53,6 +54,8 @@ public fun HostedApp(
     baseUrl: String = defaultFixtureBaseUrl(), host: DuskHost? = null,
     attempts: Int = 0, saveAttempts: (Int) -> Unit = {},
 ) {
+    val location = appearanceStore()
+    val appearance = remember { Appearance() }
     val scope = rememberCoroutineScope()
     var presenter by remember { mutableStateOf<DemoPresenter?>(null) }
     var telemetry by remember { mutableStateOf<DuskTelemetry?>(null) }
@@ -67,15 +70,19 @@ public fun HostedApp(
         val runtime = owner.initialize(plan = PluginPlan().apply {
             install(Logging, LoggingConfiguration(enabled = true))
             install(Network, NetworkConfiguration(baseUrl, allowInsecureHttp = true))
-            install(Telemetry, TelemetryConfiguration(
-                consent = false,
-                sink = PreviewTelemetrySink { event ->
-                    telemetryEventCount += 1
-                    latestTelemetryEvent = event.name
-                },
-            ))
+            install(StoragePlugin, location)
+            install(TelemetryPlugin, TelemetryConfig(sinks = listOf(AnalyticsSink { event ->
+                telemetryEventCount += 1
+                latestTelemetryEvent = event.name
+            })))
+            stage(TelemetryPlugin.key, InitStage.DEFERRED)
         })
-        val telemetryService = runtime.service(Telemetry.key)
+        val store = runtime.service(StoragePlugin.key).store("appearance")
+        appearance.restore(store)
+        launch { appearance.persist(store) }
+        check(owner.activateDeferred().success)
+        val telemetryService = runtime.service(TelemetryPlugin.key)
+        telemetryService.activate()
         telemetry = telemetryService
         val controller = DemoPresenter(this, ProfileRepository(runtime.service(Network.key), runtime.service(Logging.key)), attempts)
         presenter = controller
@@ -94,16 +101,14 @@ public fun HostedApp(
         Text("正在创建示例服务")
         return
     }
-    val state by controller.state.collectAsState()
-    LaunchedEffect(state.attempts) { saveAttempts(state.attempts) }
-
-    MaterialTheme {
+    DemoHost(appearance, telemetry ?: return, controller) { state, controls ->
+        LaunchedEffect(state.attempts) { saveAttempts(state.attempts) }
         Surface(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("DuskKMP 真实网络示例", style = MaterialTheme.typography.headlineMedium)
+                Text(LocalAppLocales.current.resolveResource(mapOf("ar" to "مثال الشبكة"), "DuskKMP 真实网络示例"), modifier = Modifier.duskExposure("title"), style = MaterialTheme.typography.headlineMedium)
                 Text("共享网络、状态与日志驱动安卓、桌面和浏览器；苹果端仍暂停验证。")
                 Text("当前状态：${stateLabel(state.request)}")
                 Text("请求次数：${state.attempts}")
@@ -154,13 +159,14 @@ public fun HostedApp(
                     enabled = telemetry?.hasConsent == true,
                     onClick = {
                         scope.launch {
-                            telemetry?.track("demo.sample_event", mapOf("action" to "button_press"))
+                            telemetry?.track(AnalyticsEvent("demo.sample_event", mapOf("action" to "button_press")))
                         }
                     },
                 ) {
                     Text("记录匿名示例事件")
                 }
                 Text("本次会话记录数：$telemetryEventCount；最近事件：$latestTelemetryEvent")
+                controls()
                 Spacer(Modifier.height(8.dp))
                 Text("数据来自可控测试服务，请先启动示例服务；日志仅记录编号、耗时与结果类别。")
             }
@@ -174,12 +180,4 @@ private fun stateLabel(state: LoadState<Profile>): String = when (state) {
     is LoadState.Success -> "成功"
     is LoadState.Failure -> "失败"
     LoadState.Cancelled -> "已取消"
-}
-
-private class PreviewTelemetrySink(private val onEvent: (TelemetryEvent) -> Unit) : TelemetrySink {
-    override fun emit(event: TelemetryEvent) {
-        onEvent(event)
-    }
-
-    override suspend fun close() = Unit
 }

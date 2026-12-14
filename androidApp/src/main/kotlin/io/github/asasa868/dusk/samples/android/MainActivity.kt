@@ -3,8 +3,8 @@ package io.github.asasa868.dusk.samples.android
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
+import io.github.asasa868.dusk.compose.activity.DuskComposeActivity
 import androidx.activity.viewModels
 import androidx.lifecycle.SavedStateHandle
 import io.github.asasa868.dusk.samples.compose.HostedApp
@@ -19,17 +19,14 @@ class ReaderModel(handle: SavedStateHandle) : DuskViewModel<Int, Unit>(
     },
 )
 
-class MainActivity : ComponentActivity() {
+class MainActivity : DuskComposeActivity() {
     private val model by viewModels<ReaderModel>()
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        val attempts = model.page.state.value
+    @Composable override fun content() {
+        val attempts = androidx.compose.runtime.remember { model.page.state.value }
         val emulator = Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk")
         val url = if (emulator) "http://10.0.2.2:18891" else "http://127.0.0.1:18891"
         Log.d("DuskPage", "恢复次数=$attempts")
-        setContent {
-            HostedApp(baseUrl = url, attempts = attempts, saveAttempts = { model.page.setState(it) })
-        }
+        HostedApp(baseUrl = url, attempts = attempts, saveAttempts = { model.page.setState(it) })
     }
     override fun onSaveInstanceState(outState: Bundle) {
         if (model.page.saveState()) Log.d("DuskPage", "保存次数=" + model.page.state.value)

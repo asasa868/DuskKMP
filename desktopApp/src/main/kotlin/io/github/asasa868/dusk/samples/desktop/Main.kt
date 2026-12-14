@@ -36,6 +36,19 @@ fun main(args: Array<String>) = application {
                 println("DuskM3 desktop depth=" + controller.stack.value.size + " biometric=" + result)
             }
         }
-        MaterialTheme { HostedApp(host = owner.host) }
+        if ("--journey" in args) {
+            LaunchedEffect(window) {
+                while (!window.isShowing) kotlinx.coroutines.delay(50)
+                println("DuskM4 visible=" + window.isShowing + " focus=" + window.isFocused)
+            }
+            io.github.asasa868.dusk.samples.compose.HostJourney { event ->
+                println("DuskM4 " + event)
+                when (event) {
+                    "theme rtl light callback" -> window.setSize(1100, 760)
+                    "wide" -> window.setSize(550, 760)
+                    "complete" -> window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING))
+                }
+            }
+        } else MaterialTheme { HostedApp(host = owner.host) }
     }
 }

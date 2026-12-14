@@ -34,6 +34,8 @@ public fun main() {
             }
             onDispose { scope.launch(start = CoroutineStart.UNDISPATCHED) { history.close(); navigation.close(); owner.close() } }
         }
-        HostedApp(host = owner.host)
+        if (kotlinx.browser.window.location.search == "?journey") {
+            HostJourney { println("DuskM4 " + it) }
+        } else HostedApp(host = owner.host)
     }
 }

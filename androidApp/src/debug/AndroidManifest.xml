@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:networkSecurityConfig="@xml/fixture_network_security">
+        <activity android:name=".JourneyActivity" android:configChanges="locale|layoutDirection|screenSize|orientation" android:exported="false" />
         <activity android:name=".ProbeActivity" android:exported="false" />
         <activity android:name=".ResultActivity" android:exported="false" />
         <provider android:name="androidx.core.content.FileProvider"
