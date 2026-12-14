@@ -1,0 +1,121 @@
+public final class io/github/asasa868/dusk/storage/crypto/DesktopKeys : io/github/asasa868/dusk/storage/crypto/KeyProvider {
+	public fun <init> (Lio/github/asasa868/dusk/storage/crypto/SystemKeychain;)V
+	public fun cipher (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/crypto/KeyProvider {
+	public abstract fun cipher (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/storage/crypto/SecureStores {
+	public fun <init> (Lio/github/asasa868/dusk/storage/plugin/StorageRuntime;)V
+	public final fun open (Ljava/lang/String;Lio/github/asasa868/dusk/storage/crypto/KeyProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/crypto/SystemKeychain {
+	public abstract fun loadOrCreate (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)[B
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/keyvalue/Codec {
+	public abstract fun decode (Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun encode (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/JsonCodec : io/github/asasa868/dusk/storage/keyvalue/Codec {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public fun decode (Ljava/lang/String;)Ljava/lang/Object;
+	public fun encode (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/KeyValueKey {
+	public fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/storage/keyvalue/Codec;)V
+	public final fun getCodec ()Lio/github/asasa868/dusk/storage/keyvalue/Codec;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/KeyValueStoreFeatureFlagStore : io/github/asasa868/dusk/state/flags/FeatureFlagStore {
+	public fun <init> (Lio/github/asasa868/dusk/core/KeyValueStore;)V
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/MemoryObservableStore : io/github/asasa868/dusk/storage/keyvalue/ObservableStore {
+	public fun <init> ()V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getErrors ()Lkotlinx/coroutines/flow/Flow;
+	public fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun put (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeAll (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/keyvalue/ObservableStore : io/github/asasa868/dusk/core/KeyValueStore {
+	public abstract fun getErrors ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun writeAll (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/ObservableStoreKt {
+	public static final fun read (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/storage/keyvalue/KeyValueKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun remove (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/storage/keyvalue/KeyValueKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun write (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/storage/keyvalue/KeyValueKey;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/storage/keyvalue/StoreCache : io/github/asasa868/dusk/state/offline/OfflineCache {
+	public fun <init> (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/storage/keyvalue/Codec;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/storage/keyvalue/Codec;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Lio/github/asasa868/dusk/state/offline/OfflineValue;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/storage/plugin/DesktopStorageKt {
+	public static final fun desktopStorage (Ljava/io/File;)Lio/github/asasa868/dusk/storage/plugin/StorageLocation;
+}
+
+public final class io/github/asasa868/dusk/storage/plugin/StorageLocation {
+}
+
+public final class io/github/asasa868/dusk/storage/plugin/StoragePlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/storage/plugin/StoragePlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/storage/plugin/StorageLocation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/storage/plugin/StorageLocation;)Lio/github/asasa868/dusk/storage/plugin/StorageLocation;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/storage/plugin/StorageLocation;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/storage/plugin/StorageRuntime : io/github/asasa868/dusk/core/DuskService {
+	public fun <init> (Lio/github/asasa868/dusk/storage/plugin/StorageLocation;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun store (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/room/DatabaseFactory {
+	public abstract fun open (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/storage/room/DatabaseHandle : io/github/asasa868/dusk/core/DuskResource {
+}
+
+public final class io/github/asasa868/dusk/storage/room/DatabaseRegistry : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> ()V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun open (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun register (Ljava/lang/String;Lio/github/asasa868/dusk/storage/room/DatabaseFactory;)V
+}
+
+public final class io/github/asasa868/dusk/storage/room/SqliteFactoryKt {
+	public static final fun sqliteFactory (Ljava/io/File;Ljava/util/List;)Lio/github/asasa868/dusk/storage/room/DatabaseFactory;
+}
+
+public final class io/github/asasa868/dusk/storage/room/SqliteHandle : io/github/asasa868/dusk/storage/room/DatabaseHandle {
+	public fun <init> (Ljava/sql/Connection;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getConnection ()Ljava/sql/Connection;
+}
+
