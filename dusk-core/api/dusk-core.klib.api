@@ -427,6 +427,10 @@ final class io.github.asasa868.dusk.core.file/BrowserFileAccess : io.github.asas
     final fun browserHandle(io.github.asasa868.dusk.core.file/FileRef): kotlin.js/JsAny // io.github.asasa868.dusk.core.file/BrowserFileAccess.browserHandle|browserHandle(io.github.asasa868.dusk.core.file.FileRef){}[0]
     final fun directory(kotlin/String): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.directory|directory(kotlin.String){}[0]
     final fun selected(kotlin.js/JsAny, kotlin/Long? = ...): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.core.file/BrowserFileAccess.selected|selected(kotlin.js.JsAny;kotlin.Long?){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.core.file/BrowserFileAccess.Companion|null[0]
+        final fun blob(io.github.asasa868.dusk.core.file/FileRef): kotlin.js/JsAny // io.github.asasa868.dusk.core.file/BrowserFileAccess.Companion.blob|blob(io.github.asasa868.dusk.core.file.FileRef){}[0]
+    }
 }
 
 final class io.github.asasa868.dusk.core.file/FileInfo { // io.github.asasa868.dusk.core.file/FileInfo|null[0]

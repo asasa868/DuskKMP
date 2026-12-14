@@ -36,6 +36,10 @@ private fun copy(source: JsAny, target: JsAny, active: () -> Boolean, done: (Dou
 /** 接受文件、二进制对象和已授权的文件系统句柄。 */
 public class BrowserFileAccess(owner: String) : FileAccess(owner) {
     private class Handle(val file: JsAny)
+    public companion object {
+        /** 按原授权对象读取二进制资源，保留有效期检查。 */
+        public fun blob(ref: FileRef): JsAny = (ref.host as BrowserFileAccess).browserHandle(ref)
+    }
     /** 授权从浏览器选择器取得。 */
     public fun selected(file: JsAny, expiresAtMillis: Long? = null): FileRef = grant(Handle(file), expiresAtMillis)
     /** 供同一宿主的分块传输复用文件授权。 */
