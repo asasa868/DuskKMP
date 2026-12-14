@@ -92,5 +92,33 @@ class AlignmentTest(unittest.TestCase):
                 gate.check_m3_platform(key, platform, {**record, field: fake})
 
 
+    def test_m4_rejects_missing_devices_and_wrong_cases(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        rows = {item["id"]: item["platforms"] for item in matrix["items"] if item["id"] in gate.M4_TESTS}
+        for key, platform, field, fake in [
+            ("F04", "Android", "devices", ["androidHost", "api34"]),
+            ("R06", "Desktop", "status", "通"),
+            ("U01", "Desktop", "cancel", "原生选择器已实测"),
+            ("U01", "Wasm", "cancel", "系统选择器返回"),
+            ("U02", "Android", "deviceTest", "ThemeTest.localeAndRestart"),
+            ("U05", "Wasm", "tests", {"ExposureTest.continuousOnly": "fake.xml"}),
+            ("X08", "Desktop", "tests", {}),
+            ("X09", "Wasm", "status", "通"),
+        ]:
+            record = rows[key][platform]
+            with self.subTest(key=key, platform=platform, field=field):
+                gate.check_m4_platform(key, platform, record)
+                with self.assertRaises(ValueError):
+                    gate.check_m4_platform(key, platform, {**record, field: fake})
+
+    def test_m4_rejects_gradle_success_without_device_evidence(self):
+        devices = json.loads((gate.ROOT / "gradle/alignment.json").read_text())["m4Devices"]
+        with self.assertRaises(FileNotFoundError):
+            gate.check_m4_hosts(lambda name: (self.report.parent / name).read_bytes(), devices, self.report.parent)
+        with self.assertRaisesRegex(ValueError, "设备不符"):
+            gate.check_m4_hosts(lambda name: b"INSTALL_FAILED_UPDATE_INCOMPATIBLE\nBUILD SUCCESSFUL",
+                                devices, self.report.parent)
+
+
 if __name__ == "__main__":
     unittest.main()

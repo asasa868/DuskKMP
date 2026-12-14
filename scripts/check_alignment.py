@@ -290,7 +290,8 @@ def collect_m3(directory, matrix, files):
         files.add(path)
         return read(path)
 
-    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    check_ci(evidence, git("show", "def69aa3bb50fc8ed067e213fd03d5a5b3e0a484:.github/workflows/ci.yml"),
+             check_reports=True)
     for filename, tasks in {
         "tests.log": [":dusk-navigation:allTests", ":dusk-auth:allTests"],
         "apps.log": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
@@ -334,7 +335,8 @@ def collect_m3(directory, matrix, files):
         require("biometric=NOT_ENROLLED" in trace and ("credential=UNSUPPORTED passkey=UNSUPPORTED" if name == "api26"
                 else "credential=NO_CREDENTIAL passkey=NATIVE") in trace, "系统结果未取证")
     rows = []
-    for item in matrix["items"][-len(M3_IDS):]:
+    start = len(IDS) + len(M2_IDS)
+    for item in matrix["items"][start:start + len(M3_IDS)]:
         key, commit = item["id"], item["commit"]
         module = "auth" if key.startswith("A") else "navigation"
         require(set(item["platforms"]) == set(TARGETS) and item["title"].strip() and item["assertion"].strip(), key)
@@ -370,9 +372,143 @@ def collect_m3(directory, matrix, files):
     return rows
 
 
+M4_TESTS = {
+    "F04": ("compose.overlay", "FeedbackTest.directSwitch", "Feedback.kt"),
+    "R06": ("navigation.host", "HostTest.resizeAndBack", "DuskNavHost.kt"),
+    "U01": ("compose.media", "PickerTest.selectionLimits", "DuskPhotoPicker.kt"),
+    "U02": ("compose.theme", "ThemeTest.localeAndRestart", "DuskAppTheme.kt"),
+    "U03": ("compose.activity", "HostReadyTest.firstReadyOnly", "DuskAppHost.kt"),
+    "U04": ("compose.overlay", "OverlayTest.exclusiveAndFallback", "DuskOverlayHost.kt"),
+    "U05": ("compose.screen", "ScreenTest.deduplicatePage", "DuskScreenHost.kt"),
+    "X07": ("telemetry.event", "AnalyticsTest.privacyAndSinks", "TelemetryPlugin.kt"),
+    "X08": ("telemetry.compose", "ExposureTest.continuousOnly", "DuskExposure.kt"),
+    "X09": ("telemetry.jank", "FrameTest.marksOnce", "FrameMonitor.kt"),
+}
+M4_HOSTS = {"Android": ["androidHost", "api26", "api34", "api37"],
+            "Desktop": ["desktop", "window"], "Wasm": ["browser", "web"]}
+M4_EVENTS = {"fallback", "theme rtl light callback", "privacy exposure dispose first=1", "complete"}
+
+
+def check_m4_platform(key, platform, record):
+    native = platform == "Android" or key in {"U04", "U05", "X07", "X08"}
+    require(record["status"] == ("通" if native else "替") and record["devices"] == M4_HOSTS[platform],
+            f"{key} {platform} 能力或设备不符")
+    require(set(record["tests"]) == {M4_TESTS[key][1]}, f"{key} {platform} 关键用例不符")
+    if platform == "Android":
+        require(record["deviceTest"] == "AndroidHostTest.hostAndCancel", "缺少宿主用例")
+    if key == "U01":
+        require(record["cancel"] == {"Android": "系统选择器返回", "Desktop": "仅空结果单测，原生对话框取消未验证",
+                                     "Wasm": "文件输入模拟取消事件"}[platform], "选图取消证据类型不符")
+
+
+def check_m4_hosts(evidence, devices, directory):
+    require(set(devices) == {"api26", "api34", "api37", "window", "web"}, "宿主不全")
+    for name in M4_HOSTS["Android"][1:]:
+        device = devices[name]
+        serial, avd, fingerprint = device["name"].split(" / ")
+        lines = evidence(name + ".log").decode().splitlines()
+        package = "io.github.asasa868.dusk.samples.android"
+        require(serial.startswith("emulator-") and avd == "std_" + name and avd in lines and
+                fingerprint in lines and ":" in fingerprint and "/" in fingerprint and
+                any(f"'-s', '{serial}', 'shell', 'am', 'instrument'" in line and package + ".AndroidHostTest" in line
+                    for line in lines) and any(f"'-s', '{serial}', 'exec-out', 'run-as', '{package}'" in line
+                                               for line in lines), f"{name} 设备不符")
+        raw = evidence(name + ".xml")
+        require(device["evidence"] == f"m4/{name}.xml" and "XML=" + base64.b64encode(raw).decode() in lines and
+                {"OK (1 test)", "INSTRUMENTATION_CODE: -1", "INSTRUMENTATION_STATUS: test=hostAndCancel"}
+                <= set(lines), f"{name} 原始报告不符")
+        cases = junit(directory / device["evidence"])
+        require(len(cases) == 1 and cases[0].get("classname") == package + ".AndroidHostTest" and
+                cases[0].get("name") == "hostAndCancel", name)
+        # logcat 可能包含旧进程，只采信本次最后一个应用进程的事件。
+        records = [line.split() for line in lines if " I DuskM4 " in line]
+        events = {" ".join(parts[7:]) for parts in records if parts[2] == records[-1][2]}
+        require(M4_EVENTS | {"cancel"} <= events and any(e.startswith("panes=detail") for e in events), name)
+    desktop = evidence("desktop8.log").decode()
+    require(devices["window"]["evidence"] == "m4/desktop8.log" and "锁屏模拟焦点，真实前台交互未验证" in
+            devices["window"]["name"] and "M4 simulated focus event" in desktop and "DuskM4 visible=true" in desktop
+            and "窗口关闭 CLOSED" in desktop and "BUILD SUCCESSFUL" in desktop and "BUILD FAILED" not in desktop,
+            "桌面模拟焦点或关闭证据不符")
+    evidence("WindowProbe.java")
+    web = json.loads(evidence("browser.json"))
+    require(devices["web"] == dict(name=web["browser"], evidence="m4/browser.json") and
+            web["browser"].startswith("Chrome/") and web["host"]["secure"] is True and web["host"]["marks"] == 1 and
+            any(url.endswith(".wasm") and status == 200 for url, status in web["network"]) and
+            "DuskM4 cancel" in web["events"] and b"dispatchEvent(new Event('cancel'))" in evidence("browser.mjs") and
+            evidence("browser.png").startswith(b"\x89PNG\r\n\x1a\n"), "网页宿主不符")
+    for events in (desktop.splitlines(), web["events"]):
+        require({"DuskM4 " + event for event in M4_EVENTS | {"wide", "narrow", "panes=detail,home"}} <= set(events),
+                "缺少窗口事件")
+
+
+def collect_m4(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m4" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
+    modules = ["dusk-compose", "dusk-navigation", "dusk-telemetry", "composeApp"]
+    for name, tasks in {
+        "tests": [f":{module}:allTests" for module in modules],
+        "apps": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                 ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+        "abi": [f":{module}:checkKotlinAbi" for module in modules[:-1] + ["dusk-core"]],
+        "apks": [":androidApp:assembleDebug", ":androidApp:assembleDebugAndroidTest"],
+    }.items():
+        trace = evidence(name + ".log").decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, name)
+        for task in tasks:
+            require(any(f"> Task {task}{suffix}" in trace.splitlines()
+                        for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
+    devices = matrix["m4Devices"]
+    check_m4_hosts(evidence, devices, directory)
+    methods = {}
+    for platform, task in TARGETS.items():
+        runner = matrix["devices"][M4_HOSTS[platform][0]]["name"]
+        for module in modules:
+            folder = ROOT / module / "build/test-results" / task
+            reports = sorted(folder.glob("TEST-*.xml"))
+            require(reports, folder)
+            files.update(reports)
+            for path in reports:
+                host = ET.parse(path).getroot().get("hostname")
+                for case in junit(path):
+                    cls, test = case.get("classname"), case.get("name")
+                    if platform == "Wasm":
+                        require(cls.startswith("wasmJsBrowserTest.") and f"[wasmJs, browser, {runner}," in test, path)
+                        cls = cls[len("wasmJsBrowserTest."):]
+                    else:
+                        require(host == runner.split(" / ")[0] and
+                                (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
+                    method = platform, module, cls + "." + test.split("[")[0]
+                    require(method not in methods, path)
+                    methods[method] = str(path.relative_to(ROOT))
+    rows = []
+    start = len(IDS) + len(M2_IDS) + len(M3_IDS)
+    for item in matrix["items"][start:start + len(M4_TESTS)]:
+        key, commit = item["id"], item["commit"]
+        package, test, source = M4_TESTS[key]
+        module = "dusk-" + package.split(".")[0]
+        namespace = "io.github.asasa868.dusk." + package
+        require(item["title"].strip() and item["assertion"].strip() and set(item["platforms"]) == set(TARGETS), key)
+        require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        path = f"{module}/src/commonMain/kotlin/{namespace.replace('.', '/')}/{source}"
+        require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", path), key)
+        for platform, record in item["platforms"].items():
+            check_m4_platform(key, platform, record)
+            require(record["tests"][test] == methods[platform, module, namespace + "." + test], test)
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
+                             hosts=[devices.get(r) or matrix["devices"][r] for r in record["devices"]], **record))
+    return rows
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
+    milestones["M4"] = milestones["M3"] + list(M4_TESTS)
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
@@ -454,10 +590,12 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through in {"M2", "M3"}:
+    if through in {"M2", "M3", "M4"}:
         rows.extend(collect_m2(directory, matrix, files))
-    if through == "M3":
+    if through in {"M3", "M4"}:
         rows.extend(collect_m3(directory, matrix, files))
+    if through == "M4":
+        rows.extend(collect_m4(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -469,7 +607,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()

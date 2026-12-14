@@ -1,5 +1,5 @@
 {
-  "milestone": "M3",
+  "milestone": "M4",
   "platforms": [
     "Android",
     "Desktop",
@@ -1046,6 +1046,419 @@
           ]
         }
       }
+    },
+    {
+      "id": "F04",
+      "title": "系统提示",
+      "assertion": "直接提示和无订阅降级共用开关，无宿主返回不可用",
+      "commit": "8b1b088efc2cdb9ffd3a8fa38f4d07bd09e4c86d",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "title": "列表详情与返回",
+      "assertion": "839与840宽度切换、重复路由独立、返回只弹同一栈",
+      "commit": "1d5b3afede00f3bf3d58ccb30bae1cb6e4afd1f2",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.host.HostTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "U01",
+      "title": "单选与多选",
+      "assertion": "按数量及媒体类型筛选，取消与空结果不交付文件",
+      "commit": "b1917db5a62efd3fbd485069bccbb83539fd84ba",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "PickerTest.selectionLimits": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel",
+          "cancel": "系统选择器返回"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "PickerTest.selectionLimits": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
+          },
+          "cancel": "仅空结果单测，原生对话框取消未验证"
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "PickerTest.selectionLimits": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.media.PickerTest.xml"
+          },
+          "cancel": "文件输入模拟取消事件"
+        }
+      }
+    },
+    {
+      "id": "U02",
+      "title": "语言列表与主题",
+      "assertion": "语言优先级、跟随系统、明暗、重启恢复与从右到左布局",
+      "commit": "4cb6ef37bfbe6dadb8b53040cebec0dce3b9720e",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "U03",
+      "title": "页面入口与首帧",
+      "assertion": "未就绪等待，重复就绪仅触发一次首帧回调",
+      "commit": "efc00cf7b9b20222a0e63bc2968e282e754f7ebe",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "U04",
+      "title": "浮层与兜底",
+      "assertion": "独占宿主、降级开关、加载清理、确认和卸载取消结果",
+      "commit": "bee2dae177b7332fe00f91880104b7c973232e4b",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "通",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "U05",
+      "title": "生命周期与曝光去重",
+      "assertion": "页面键去重、重组更新回调、退出组合停止收集",
+      "commit": "cf7c35480d9e315fdf2e51bab639530eb795a42f",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "通",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X07",
+      "title": "强类型埋点与崩溃出口",
+      "assertion": "激活及同意前零事件，撤销停采、输出端增删、崩溃回调隔离",
+      "commit": "39cf6179b45ecc487e76fb10d8c868433b01db09",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "通",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X08",
+      "title": "持续可见曝光",
+      "assertion": "持续可见达到阈值只上报一次，离开或撤销中断计时",
+      "commit": "ddb18422e5759853c07a7fe63b0c52216dfa1552",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "通",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X09",
+      "title": "掉帧与首屏",
+      "assertion": "授权且前台才采样，停止解除监听，每实例只标一次首屏",
+      "commit": "815ae71b139a270256225c504f074b1c556609d1",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api34",
+            "api37"
+          ],
+          "tests": {
+            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+          },
+          "deviceTest": "AndroidHostTest.hostAndCancel"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "tests": {
+            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "tests": {
+            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+          }
+        }
+      }
     }
   ],
   "devices": {
@@ -1082,6 +1495,28 @@
     "api37": {
       "name": "emulator-5562 / std_api37 / google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
       "evidence": "m3/api37.xml"
+    }
+  },
+  "m4Devices": {
+    "api26": {
+      "name": "emulator-5560 / std_api26 / Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m4/api26.xml"
+    },
+    "api34": {
+      "name": "emulator-5558 / std_api34 / google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+      "evidence": "m4/api34.xml"
+    },
+    "api37": {
+      "name": "emulator-5560 / std_api37 / google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m4/api37.xml"
+    },
+    "window": {
+      "name": "MacBook-Pro / AWT / 锁屏模拟焦点，真实前台交互未验证",
+      "evidence": "m4/desktop8.log"
+    },
+    "web": {
+      "name": "Chrome/158.0.8127.108",
+      "evidence": "m4/browser.json"
     }
   }
 }
