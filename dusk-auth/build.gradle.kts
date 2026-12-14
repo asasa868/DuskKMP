@@ -7,10 +7,12 @@
  */
 plugins { id("dusk.library") }
 
-kotlin.sourceSets {
-    commonMain.dependencies { api(project(":dusk-core")) }
-    androidMain.dependencies {
-        implementation(libs.androidx.credentials.core)
-        api(libs.androidx.biometric)
+kotlin {
+    sourceSets {
+        commonMain.dependencies { api(project(":dusk-core")) }
+        androidMain.dependencies {
+            implementation(libs.androidx.credentials.core)
+            api(libs.androidx.biometric)
+        }
     }
 }

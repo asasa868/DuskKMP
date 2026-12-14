@@ -10,7 +10,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-kotlin.sourceSets.commonMain.dependencies {
-    api(project(":dusk-core"))
-    api(libs.kotlinx.serialization.json)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(project(":dusk-core"))
+            api(libs.kotlinx.serialization.json)
+        }
+    }
 }
