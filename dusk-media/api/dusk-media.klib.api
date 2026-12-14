@@ -1,0 +1,293 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-media>
+final enum class io.github.asasa868.dusk.media.audio/AudioEvent : kotlin/Enum<io.github.asasa868.dusk.media.audio/AudioEvent> { // io.github.asasa868.dusk.media.audio/AudioEvent|null[0]
+    enum entry BACKGROUND // io.github.asasa868.dusk.media.audio/AudioEvent.BACKGROUND|null[0]
+    enum entry LOST_FOCUS // io.github.asasa868.dusk.media.audio/AudioEvent.LOST_FOCUS|null[0]
+    enum entry UNPLUG // io.github.asasa868.dusk.media.audio/AudioEvent.UNPLUG|null[0]
+
+    final val entries // io.github.asasa868.dusk.media.audio/AudioEvent.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.media.audio/AudioEvent> // io.github.asasa868.dusk.media.audio/AudioEvent.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.media.audio/AudioEvent // io.github.asasa868.dusk.media.audio/AudioEvent.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.media.audio/AudioEvent> // io.github.asasa868.dusk.media.audio/AudioEvent.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.media.image/ImageFormat : kotlin/Enum<io.github.asasa868.dusk.media.image/ImageFormat> { // io.github.asasa868.dusk.media.image/ImageFormat|null[0]
+    enum entry JPEG // io.github.asasa868.dusk.media.image/ImageFormat.JPEG|null[0]
+    enum entry WEBP // io.github.asasa868.dusk.media.image/ImageFormat.WEBP|null[0]
+
+    final val entries // io.github.asasa868.dusk.media.image/ImageFormat.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.media.image/ImageFormat> // io.github.asasa868.dusk.media.image/ImageFormat.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.media.image/ImageFormat // io.github.asasa868.dusk.media.image/ImageFormat.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.media.image/ImageFormat> // io.github.asasa868.dusk.media.image/ImageFormat.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.media.player/DuskMediaError : kotlin/Enum<io.github.asasa868.dusk.media.player/DuskMediaError> { // io.github.asasa868.dusk.media.player/DuskMediaError|null[0]
+    enum entry CACHE // io.github.asasa868.dusk.media.player/DuskMediaError.CACHE|null[0]
+    enum entry DECODE // io.github.asasa868.dusk.media.player/DuskMediaError.DECODE|null[0]
+    enum entry FORMAT // io.github.asasa868.dusk.media.player/DuskMediaError.FORMAT|null[0]
+    enum entry HEADERS // io.github.asasa868.dusk.media.player/DuskMediaError.HEADERS|null[0]
+    enum entry NETWORK // io.github.asasa868.dusk.media.player/DuskMediaError.NETWORK|null[0]
+    enum entry RELEASED // io.github.asasa868.dusk.media.player/DuskMediaError.RELEASED|null[0]
+    enum entry UNAVAILABLE // io.github.asasa868.dusk.media.player/DuskMediaError.UNAVAILABLE|null[0]
+
+    final val entries // io.github.asasa868.dusk.media.player/DuskMediaError.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.media.player/DuskMediaError> // io.github.asasa868.dusk.media.player/DuskMediaError.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.media.player/DuskMediaError // io.github.asasa868.dusk.media.player/DuskMediaError.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.media.player/DuskMediaError> // io.github.asasa868.dusk.media.player/DuskMediaError.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.media.player/DuskPlaybackState : kotlin/Enum<io.github.asasa868.dusk.media.player/DuskPlaybackState> { // io.github.asasa868.dusk.media.player/DuskPlaybackState|null[0]
+    enum entry BUFFERING // io.github.asasa868.dusk.media.player/DuskPlaybackState.BUFFERING|null[0]
+    enum entry ENDED // io.github.asasa868.dusk.media.player/DuskPlaybackState.ENDED|null[0]
+    enum entry ERROR // io.github.asasa868.dusk.media.player/DuskPlaybackState.ERROR|null[0]
+    enum entry IDLE // io.github.asasa868.dusk.media.player/DuskPlaybackState.IDLE|null[0]
+    enum entry READY // io.github.asasa868.dusk.media.player/DuskPlaybackState.READY|null[0]
+    enum entry RELEASED // io.github.asasa868.dusk.media.player/DuskPlaybackState.RELEASED|null[0]
+
+    final val entries // io.github.asasa868.dusk.media.player/DuskPlaybackState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.media.player/DuskPlaybackState> // io.github.asasa868.dusk.media.player/DuskPlaybackState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.media.player/DuskPlaybackState // io.github.asasa868.dusk.media.player/DuskPlaybackState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.media.player/DuskPlaybackState> // io.github.asasa868.dusk.media.player/DuskPlaybackState.values|values#static(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.media.config/MediaTransport // io.github.asasa868.dusk.media.config/MediaTransport|null[0]
+
+abstract interface io.github.asasa868.dusk.media.player/DuskPlayerEngine { // io.github.asasa868.dusk.media.player/DuskPlayerEngine|null[0]
+    abstract fun pause() // io.github.asasa868.dusk.media.player/DuskPlayerEngine.pause|pause(){}[0]
+    abstract fun play() // io.github.asasa868.dusk.media.player/DuskPlayerEngine.play|play(){}[0]
+    abstract fun prepare(io.github.asasa868.dusk.media.player/DuskMediaItem) // io.github.asasa868.dusk.media.player/DuskPlayerEngine.prepare|prepare(io.github.asasa868.dusk.media.player.DuskMediaItem){}[0]
+    abstract fun release() // io.github.asasa868.dusk.media.player/DuskPlayerEngine.release|release(){}[0]
+    abstract fun seekTo(kotlin/Long) // io.github.asasa868.dusk.media.player/DuskPlayerEngine.seekTo|seekTo(kotlin.Long){}[0]
+    abstract fun setSpeed(kotlin/Float) // io.github.asasa868.dusk.media.player/DuskPlayerEngine.setSpeed|setSpeed(kotlin.Float){}[0]
+    abstract fun snapshot(): io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot // io.github.asasa868.dusk.media.player/DuskPlayerEngine.snapshot|snapshot(){}[0]
+    abstract fun stop() // io.github.asasa868.dusk.media.player/DuskPlayerEngine.stop|stop(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.audio/AudioPolicy { // io.github.asasa868.dusk.media.audio/AudioPolicy|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.media.audio/AudioPolicy.<init>|<init>(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val focus // io.github.asasa868.dusk.media.audio/AudioPolicy.focus|{}focus[0]
+        final fun <get-focus>(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.focus.<get-focus>|<get-focus>(){}[0]
+    final val pauseOnBackground // io.github.asasa868.dusk.media.audio/AudioPolicy.pauseOnBackground|{}pauseOnBackground[0]
+        final fun <get-pauseOnBackground>(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.pauseOnBackground.<get-pauseOnBackground>|<get-pauseOnBackground>(){}[0]
+    final val pauseOnUnplug // io.github.asasa868.dusk.media.audio/AudioPolicy.pauseOnUnplug|{}pauseOnUnplug[0]
+        final fun <get-pauseOnUnplug>(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.pauseOnUnplug.<get-pauseOnUnplug>|<get-pauseOnUnplug>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.component3|component3(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.media.audio/AudioPolicy // io.github.asasa868.dusk.media.audio/AudioPolicy.copy|copy(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.audio/AudioPolicy.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.audio/AudioPolicy.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.audio/AudioPolicy.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.audio/DuskAudioFocusController { // io.github.asasa868.dusk.media.audio/DuskAudioFocusController|null[0]
+    constructor <init>(io.github.asasa868.dusk.media.player/DuskPlayer) // io.github.asasa868.dusk.media.audio/DuskAudioFocusController.<init>|<init>(io.github.asasa868.dusk.media.player.DuskPlayer){}[0]
+
+    final fun unplugSupport(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.media.audio/DuskAudioFocusController.unplugSupport|unplugSupport(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.config/DuskMediaConfig { // io.github.asasa868.dusk.media.config/DuskMediaConfig|null[0]
+    constructor <init>(kotlin/Long = ..., io.github.asasa868.dusk.core.file/FileRef? = ..., io.github.asasa868.dusk.media.config/MediaTransport? = ..., io.github.asasa868.dusk.media.audio/AudioPolicy = ...) // io.github.asasa868.dusk.media.config/DuskMediaConfig.<init>|<init>(kotlin.Long;io.github.asasa868.dusk.core.file.FileRef?;io.github.asasa868.dusk.media.config.MediaTransport?;io.github.asasa868.dusk.media.audio.AudioPolicy){}[0]
+
+    final val audio // io.github.asasa868.dusk.media.config/DuskMediaConfig.audio|{}audio[0]
+        final fun <get-audio>(): io.github.asasa868.dusk.media.audio/AudioPolicy // io.github.asasa868.dusk.media.config/DuskMediaConfig.audio.<get-audio>|<get-audio>(){}[0]
+    final val cacheBytes // io.github.asasa868.dusk.media.config/DuskMediaConfig.cacheBytes|{}cacheBytes[0]
+        final fun <get-cacheBytes>(): kotlin/Long // io.github.asasa868.dusk.media.config/DuskMediaConfig.cacheBytes.<get-cacheBytes>|<get-cacheBytes>(){}[0]
+    final val cacheDir // io.github.asasa868.dusk.media.config/DuskMediaConfig.cacheDir|{}cacheDir[0]
+        final fun <get-cacheDir>(): io.github.asasa868.dusk.core.file/FileRef? // io.github.asasa868.dusk.media.config/DuskMediaConfig.cacheDir.<get-cacheDir>|<get-cacheDir>(){}[0]
+    final val transport // io.github.asasa868.dusk.media.config/DuskMediaConfig.transport|{}transport[0]
+        final fun <get-transport>(): io.github.asasa868.dusk.media.config/MediaTransport? // io.github.asasa868.dusk.media.config/DuskMediaConfig.transport.<get-transport>|<get-transport>(){}[0]
+
+    final fun component1(): kotlin/Long // io.github.asasa868.dusk.media.config/DuskMediaConfig.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.core.file/FileRef? // io.github.asasa868.dusk.media.config/DuskMediaConfig.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.media.config/MediaTransport? // io.github.asasa868.dusk.media.config/DuskMediaConfig.component3|component3(){}[0]
+    final fun component4(): io.github.asasa868.dusk.media.audio/AudioPolicy // io.github.asasa868.dusk.media.config/DuskMediaConfig.component4|component4(){}[0]
+    final fun copy(kotlin/Long = ..., io.github.asasa868.dusk.core.file/FileRef? = ..., io.github.asasa868.dusk.media.config/MediaTransport? = ..., io.github.asasa868.dusk.media.audio/AudioPolicy = ...): io.github.asasa868.dusk.media.config/DuskMediaConfig // io.github.asasa868.dusk.media.config/DuskMediaConfig.copy|copy(kotlin.Long;io.github.asasa868.dusk.core.file.FileRef?;io.github.asasa868.dusk.media.config.MediaTransport?;io.github.asasa868.dusk.media.audio.AudioPolicy){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.config/DuskMediaConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.config/DuskMediaConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.config/DuskMediaConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.config/DuskMediaRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.media.config/DuskMediaRuntime|null[0]
+    final fun createPlayer(): io.github.asasa868.dusk.media.player/DuskPlayer // io.github.asasa868.dusk.media.config/DuskMediaRuntime.createPlayer|createPlayer(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.media.config/DuskMediaRuntime.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.image/Exif { // io.github.asasa868.dusk.media.image/Exif|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ...) // io.github.asasa868.dusk.media.image/Exif.<init>|<init>(kotlin.Int;kotlin.Int?;kotlin.Int?;kotlin.String?){}[0]
+
+    final val height // io.github.asasa868.dusk.media.image/Exif.height|{}height[0]
+        final fun <get-height>(): kotlin/Int? // io.github.asasa868.dusk.media.image/Exif.height.<get-height>|<get-height>(){}[0]
+    final val model // io.github.asasa868.dusk.media.image/Exif.model|{}model[0]
+        final fun <get-model>(): kotlin/String? // io.github.asasa868.dusk.media.image/Exif.model.<get-model>|<get-model>(){}[0]
+    final val orientation // io.github.asasa868.dusk.media.image/Exif.orientation|{}orientation[0]
+        final fun <get-orientation>(): kotlin/Int // io.github.asasa868.dusk.media.image/Exif.orientation.<get-orientation>|<get-orientation>(){}[0]
+    final val width // io.github.asasa868.dusk.media.image/Exif.width|{}width[0]
+        final fun <get-width>(): kotlin/Int? // io.github.asasa868.dusk.media.image/Exif.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.media.image/Exif.component1|component1(){}[0]
+    final fun component2(): kotlin/Int? // io.github.asasa868.dusk.media.image/Exif.component2|component2(){}[0]
+    final fun component3(): kotlin/Int? // io.github.asasa868.dusk.media.image/Exif.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.media.image/Exif.component4|component4(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ...): io.github.asasa868.dusk.media.image/Exif // io.github.asasa868.dusk.media.image/Exif.copy|copy(kotlin.Int;kotlin.Int?;kotlin.Int?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.image/Exif.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.image/Exif.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.image/Exif.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.image/ImageOptions { // io.github.asasa868.dusk.media.image/ImageOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., io.github.asasa868.dusk.media.image/ImageFormat = ...) // io.github.asasa868.dusk.media.image/ImageOptions.<init>|<init>(kotlin.Int;kotlin.Int;io.github.asasa868.dusk.media.image.ImageFormat){}[0]
+
+    final val format // io.github.asasa868.dusk.media.image/ImageOptions.format|{}format[0]
+        final fun <get-format>(): io.github.asasa868.dusk.media.image/ImageFormat // io.github.asasa868.dusk.media.image/ImageOptions.format.<get-format>|<get-format>(){}[0]
+    final val longEdge // io.github.asasa868.dusk.media.image/ImageOptions.longEdge|{}longEdge[0]
+        final fun <get-longEdge>(): kotlin/Int // io.github.asasa868.dusk.media.image/ImageOptions.longEdge.<get-longEdge>|<get-longEdge>(){}[0]
+    final val quality // io.github.asasa868.dusk.media.image/ImageOptions.quality|{}quality[0]
+        final fun <get-quality>(): kotlin/Int // io.github.asasa868.dusk.media.image/ImageOptions.quality.<get-quality>|<get-quality>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.media.image/ImageOptions.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // io.github.asasa868.dusk.media.image/ImageOptions.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.media.image/ImageFormat // io.github.asasa868.dusk.media.image/ImageOptions.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ..., io.github.asasa868.dusk.media.image/ImageFormat = ...): io.github.asasa868.dusk.media.image/ImageOptions // io.github.asasa868.dusk.media.image/ImageOptions.copy|copy(kotlin.Int;kotlin.Int;io.github.asasa868.dusk.media.image.ImageFormat){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.image/ImageOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.image/ImageOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.image/ImageOptions.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.player/DuskMediaException : kotlin/IllegalStateException { // io.github.asasa868.dusk.media.player/DuskMediaException|null[0]
+    constructor <init>(io.github.asasa868.dusk.media.player/DuskMediaError) // io.github.asasa868.dusk.media.player/DuskMediaException.<init>|<init>(io.github.asasa868.dusk.media.player.DuskMediaError){}[0]
+
+    final val error // io.github.asasa868.dusk.media.player/DuskMediaException.error|{}error[0]
+        final fun <get-error>(): io.github.asasa868.dusk.media.player/DuskMediaError // io.github.asasa868.dusk.media.player/DuskMediaException.error.<get-error>|<get-error>(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.player/DuskMediaItem { // io.github.asasa868.dusk.media.player/DuskMediaItem|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.media.player/DuskMediaItem.<init>|<init>(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val headers // io.github.asasa868.dusk.media.player/DuskMediaItem.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.media.player/DuskMediaItem.headers.<get-headers>|<get-headers>(){}[0]
+    final val url // io.github.asasa868.dusk.media.player/DuskMediaItem.url|{}url[0]
+        final fun <get-url>(): kotlin/String // io.github.asasa868.dusk.media.player/DuskMediaItem.url.<get-url>|<get-url>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.media.player/DuskMediaItem.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.media.player/DuskMediaItem.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.asasa868.dusk.media.player/DuskMediaItem // io.github.asasa868.dusk.media.player/DuskMediaItem.copy|copy(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.player/DuskMediaItem.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.player/DuskMediaItem.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.player/DuskMediaItem.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot { // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot|null[0]
+    constructor <init>(io.github.asasa868.dusk.media.player/DuskPlaybackState = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/Float = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.media.player/DuskMediaError? = ...) // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.<init>|<init>(io.github.asasa868.dusk.media.player.DuskPlaybackState;kotlin.Long;kotlin.Long?;kotlin.Float;kotlin.Boolean;io.github.asasa868.dusk.media.player.DuskMediaError?){}[0]
+
+    final val durationMs // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.durationMs|{}durationMs[0]
+        final fun <get-durationMs>(): kotlin/Long? // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.durationMs.<get-durationMs>|<get-durationMs>(){}[0]
+    final val error // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.error|{}error[0]
+        final fun <get-error>(): io.github.asasa868.dusk.media.player/DuskMediaError? // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.error.<get-error>|<get-error>(){}[0]
+    final val playing // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.playing|{}playing[0]
+        final fun <get-playing>(): kotlin/Boolean // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.playing.<get-playing>|<get-playing>(){}[0]
+    final val positionMs // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.positionMs|{}positionMs[0]
+        final fun <get-positionMs>(): kotlin/Long // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.positionMs.<get-positionMs>|<get-positionMs>(){}[0]
+    final val speed // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.speed|{}speed[0]
+        final fun <get-speed>(): kotlin/Float // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.speed.<get-speed>|<get-speed>(){}[0]
+    final val state // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.state|{}state[0]
+        final fun <get-state>(): io.github.asasa868.dusk.media.player/DuskPlaybackState // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.state.<get-state>|<get-state>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.media.player/DuskPlaybackState // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component2|component2(){}[0]
+    final fun component3(): kotlin/Long? // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component3|component3(){}[0]
+    final fun component4(): kotlin/Float // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component5|component5(){}[0]
+    final fun component6(): io.github.asasa868.dusk.media.player/DuskMediaError? // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.component6|component6(){}[0]
+    final fun copy(io.github.asasa868.dusk.media.player/DuskPlaybackState = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/Float = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.media.player/DuskMediaError? = ...): io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.copy|copy(io.github.asasa868.dusk.media.player.DuskPlaybackState;kotlin.Long;kotlin.Long?;kotlin.Float;kotlin.Boolean;io.github.asasa868.dusk.media.player.DuskMediaError?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.player/DuskPlayer { // io.github.asasa868.dusk.media.player/DuskPlayer|null[0]
+    final val state // io.github.asasa868.dusk.media.player/DuskPlayer.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.media.player/DuskPlaybackSnapshot> // io.github.asasa868.dusk.media.player/DuskPlayer.state.<get-state>|<get-state>(){}[0]
+
+    final fun pause() // io.github.asasa868.dusk.media.player/DuskPlayer.pause|pause(){}[0]
+    final fun play() // io.github.asasa868.dusk.media.player/DuskPlayer.play|play(){}[0]
+    final fun prepare(io.github.asasa868.dusk.media.player/DuskMediaItem) // io.github.asasa868.dusk.media.player/DuskPlayer.prepare|prepare(io.github.asasa868.dusk.media.player.DuskMediaItem){}[0]
+    final fun release() // io.github.asasa868.dusk.media.player/DuskPlayer.release|release(){}[0]
+    final fun seekTo(kotlin/Long) // io.github.asasa868.dusk.media.player/DuskPlayer.seekTo|seekTo(kotlin.Long){}[0]
+    final fun setSpeed(kotlin/Float) // io.github.asasa868.dusk.media.player/DuskPlayer.setSpeed|setSpeed(kotlin.Float){}[0]
+    final fun stop() // io.github.asasa868.dusk.media.player/DuskPlayer.stop|stop(){}[0]
+}
+
+final class io.github.asasa868.dusk.media.session/PlaybackSession : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.media.session/PlaybackSession|null[0]
+    constructor <init>() // io.github.asasa868.dusk.media.session/PlaybackSession.<init>|<init>(){}[0]
+
+    final suspend fun attach(io.github.asasa868.dusk.media.player/DuskPlayer): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.media.session/PlaybackSession.attach|attach(io.github.asasa868.dusk.media.player.DuskPlayer){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.media.session/PlaybackSession.close|close(){}[0]
+}
+
+final object io.github.asasa868.dusk.media.image/DuskImages { // io.github.asasa868.dusk.media.image/DuskImages|null[0]
+    final suspend fun compress(io.github.asasa868.dusk.core.file/FileRef, io.github.asasa868.dusk.media.image/ImageOptions = ...): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef> // io.github.asasa868.dusk.media.image/DuskImages.compress|compress(io.github.asasa868.dusk.core.file.FileRef;io.github.asasa868.dusk.media.image.ImageOptions){}[0]
+    final suspend fun readExif(io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.media.image/Exif? // io.github.asasa868.dusk.media.image/DuskImages.readExif|readExif(io.github.asasa868.dusk.core.file.FileRef){}[0]
+    final suspend fun rotateByExif(io.github.asasa868.dusk.core.file/FileRef): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef> // io.github.asasa868.dusk.media.image/DuskImages.rotateByExif|rotateByExif(io.github.asasa868.dusk.core.file.FileRef){}[0]
+}
+
+final object io.github.asasa868.dusk.media.player/DuskMediaErrorMapper { // io.github.asasa868.dusk.media.player/DuskMediaErrorMapper|null[0]
+    final fun map(kotlin/Throwable): io.github.asasa868.dusk.media.player/DuskMediaError // io.github.asasa868.dusk.media.player/DuskMediaErrorMapper.map|map(kotlin.Throwable){}[0]
+}
+
+final object io.github.asasa868.dusk.media.plugin/MediaPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.media.config/DuskMediaConfig, io.github.asasa868.dusk.media.config/DuskMediaRuntime> { // io.github.asasa868.dusk.media.plugin/MediaPlugin|null[0]
+    final val key // io.github.asasa868.dusk.media.plugin/MediaPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.media.config/DuskMediaRuntime> // io.github.asasa868.dusk.media.plugin/MediaPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.media.config/DuskMediaConfig): io.github.asasa868.dusk.media.config/DuskMediaConfig // io.github.asasa868.dusk.media.plugin/MediaPlugin.freeze|freeze(io.github.asasa868.dusk.media.config.DuskMediaConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.media.config/DuskMediaConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.media.config/DuskMediaRuntime> // io.github.asasa868.dusk.media.plugin/MediaPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.media.config.DuskMediaConfig){}[0]
+}
+
+final object io.github.asasa868.dusk.media/DuskMedia { // io.github.asasa868.dusk.media/DuskMedia|null[0]
+    final fun createPlayer(io.github.asasa868.dusk.media.config/DuskMediaConfig = ...): io.github.asasa868.dusk.media.player/DuskPlayer // io.github.asasa868.dusk.media/DuskMedia.createPlayer|createPlayer(io.github.asasa868.dusk.media.config.DuskMediaConfig){}[0]
+}
+
+final val io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop // io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop|#static{}io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop[0]
+final val io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop // io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop|#static{}io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop[0]
+final val io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop // io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop|#static{}io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop[0]
+final val io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop // io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop|#static{}io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop[0]
+final val io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_DuskImages$stableprop // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_DuskImages$stableprop|#static{}io_github_asasa868_dusk_media_image_DuskImages$stableprop[0]
+final val io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_Exif$stableprop // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_Exif$stableprop|#static{}io_github_asasa868_dusk_media_image_Exif$stableprop[0]
+final val io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_ImageOptions$stableprop // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_ImageOptions$stableprop|#static{}io_github_asasa868_dusk_media_image_ImageOptions$stableprop[0]
+final val io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop|#static{}io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop[0]
+final val io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaException$stableprop // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaException$stableprop|#static{}io_github_asasa868_dusk_media_player_DuskMediaException$stableprop[0]
+final val io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop|#static{}io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop[0]
+final val io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop|#static{}io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop[0]
+final val io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlayer$stableprop // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlayer$stableprop|#static{}io_github_asasa868_dusk_media_player_DuskPlayer$stableprop[0]
+final val io.github.asasa868.dusk.media.plugin/io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop // io.github.asasa868.dusk.media.plugin/io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop|#static{}io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop[0]
+final val io.github.asasa868.dusk.media.session/io_github_asasa868_dusk_media_session_PlaybackSession$stableprop // io.github.asasa868.dusk.media.session/io_github_asasa868_dusk_media_session_PlaybackSession$stableprop|#static{}io_github_asasa868_dusk_media_session_PlaybackSession$stableprop[0]
+final val io.github.asasa868.dusk.media/io_github_asasa868_dusk_media_DuskMedia$stableprop // io.github.asasa868.dusk.media/io_github_asasa868_dusk_media_DuskMedia$stableprop|#static{}io_github_asasa868_dusk_media_DuskMedia$stableprop[0]
+
+final fun io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop_getter|io_github_asasa868_dusk_media_audio_AudioPolicy$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.audio/io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop_getter|io_github_asasa868_dusk_media_audio_DuskAudioFocusController$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop_getter|io_github_asasa868_dusk_media_config_DuskMediaConfig$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.config/io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop_getter|io_github_asasa868_dusk_media_config_DuskMediaRuntime$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_DuskImages$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_DuskImages$stableprop_getter|io_github_asasa868_dusk_media_image_DuskImages$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_Exif$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_Exif$stableprop_getter|io_github_asasa868_dusk_media_image_Exif$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_ImageOptions$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.image/io_github_asasa868_dusk_media_image_ImageOptions$stableprop_getter|io_github_asasa868_dusk_media_image_ImageOptions$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop_getter|io_github_asasa868_dusk_media_player_DuskMediaErrorMapper$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaException$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaException$stableprop_getter|io_github_asasa868_dusk_media_player_DuskMediaException$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop_getter|io_github_asasa868_dusk_media_player_DuskMediaItem$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop_getter|io_github_asasa868_dusk_media_player_DuskPlaybackSnapshot$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlayer$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.player/io_github_asasa868_dusk_media_player_DuskPlayer$stableprop_getter|io_github_asasa868_dusk_media_player_DuskPlayer$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.plugin/io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.plugin/io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop_getter|io_github_asasa868_dusk_media_plugin_MediaPlugin$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.session/io_github_asasa868_dusk_media_session_PlaybackSession$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media.session/io_github_asasa868_dusk_media_session_PlaybackSession$stableprop_getter|io_github_asasa868_dusk_media_session_PlaybackSession$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.media.ui/DuskPlayerSurface(io.github.asasa868.dusk.media.player/DuskPlayer, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.asasa868.dusk.media.ui/DuskPlayerSurface|DuskPlayerSurface(io.github.asasa868.dusk.media.player.DuskPlayer;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.asasa868.dusk.media/io_github_asasa868_dusk_media_DuskMedia$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.media/io_github_asasa868_dusk_media_DuskMedia$stableprop_getter|io_github_asasa868_dusk_media_DuskMedia$stableprop_getter(){}[0]

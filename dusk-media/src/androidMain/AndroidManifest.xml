@@ -1,0 +1,17 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 05:25"
+ * @version 0.1.0-alpha01
+ * @description 仅初始化应用上下文，后台服务由宿主声明。
+ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+            <meta-data android:name="io.github.asasa868.dusk.media.config.MediaInitializer" android:value="androidx.startup" />
+        </provider>
+        <provider android:name="io.github.asasa868.dusk.media.image.ImageProvider" android:authorities="${applicationId}.dusk.images" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/dusk_images" />
+        </provider>
+    </application>
+</manifest>
