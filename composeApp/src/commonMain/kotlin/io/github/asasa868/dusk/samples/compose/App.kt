@@ -13,6 +13,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +22,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.asasa868.dusk.state.LoadState
@@ -32,6 +34,11 @@ import kotlinx.coroutines.withContext
 import io.github.asasa868.dusk.core.Dusk
 import io.github.asasa868.dusk.logging.Logging
 import io.github.asasa868.dusk.logging.LoggingConfiguration
+import io.github.asasa868.dusk.logging.DuskTelemetry
+import io.github.asasa868.dusk.logging.Telemetry
+import io.github.asasa868.dusk.logging.TelemetryConfiguration
+import io.github.asasa868.dusk.logging.TelemetryEvent
+import io.github.asasa868.dusk.logging.TelemetrySink
 import io.github.asasa868.dusk.network.Network
 import io.github.asasa868.dusk.network.NetworkConfiguration
 
@@ -39,16 +46,34 @@ import io.github.asasa868.dusk.network.NetworkConfiguration
 public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
     val scope = rememberCoroutineScope()
     var presenter by remember { mutableStateOf<DemoPresenter?>(null) }
+    var telemetry by remember { mutableStateOf<DuskTelemetry?>(null) }
+    var telemetryConsent by remember { mutableStateOf(false) }
+    var telemetryEventCount by remember { mutableStateOf(0) }
+    var latestTelemetryEvent by remember { mutableStateOf("尚无事件") }
     LaunchedEffect(baseUrl) {
+        telemetryConsent = false
+        telemetryEventCount = 0
+        latestTelemetryEvent = "尚无事件"
         val runtime = Dusk.create {
             install(Logging, LoggingConfiguration(enabled = true))
             install(Network, NetworkConfiguration(baseUrl, allowInsecureHttp = true))
+            install(Telemetry, TelemetryConfiguration(
+                consent = false,
+                sink = PreviewTelemetrySink { event ->
+                    telemetryEventCount += 1
+                    latestTelemetryEvent = event.name
+                },
+            ))
         }
+        val telemetryService = runtime.service(Telemetry.key)
+        telemetry = telemetryService
         val controller = DemoPresenter(this, ProfileRepository(runtime.service(Network.key), runtime.service(Logging.key)))
         presenter = controller
         try { awaitCancellation() }
         finally {
             presenter = null
+            telemetry = null
+            telemetryConsent = false
             withContext(NonCancellable) {
                 try { controller.close() } finally { runtime.close() }
             }
@@ -100,6 +125,31 @@ public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
                         Text("取消")
                     }
                 }
+                Text("匿名遥测示例", style = MaterialTheme.typography.titleMedium)
+                Text("默认关闭。开启后，按钮只记录固定的示例事件到本地内存，不读取请求、档案或设备信息。")
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (telemetryConsent) "已同意记录示例事件" else "示例事件记录已关闭")
+                    Switch(
+                        checked = telemetryConsent,
+                        onCheckedChange = { granted ->
+                            scope.launch {
+                                telemetry?.setConsent(granted)
+                                telemetryConsent = telemetry?.hasConsent == true
+                            }
+                        },
+                    )
+                }
+                Button(
+                    enabled = telemetry?.hasConsent == true,
+                    onClick = {
+                        scope.launch {
+                            telemetry?.track("demo.sample_event", mapOf("action" to "button_press"))
+                        }
+                    },
+                ) {
+                    Text("记录匿名示例事件")
+                }
+                Text("本次会话记录数：$telemetryEventCount；最近事件：$latestTelemetryEvent")
                 Spacer(Modifier.height(8.dp))
                 Text("数据来自可控测试服务，请先启动示例服务；日志仅记录编号、耗时与结果类别。")
             }
@@ -113,4 +163,12 @@ private fun stateLabel(state: LoadState<Profile>): String = when (state) {
     is LoadState.Success -> "成功"
     is LoadState.Failure -> "失败"
     LoadState.Cancelled -> "已取消"
+}
+
+private class PreviewTelemetrySink(private val onEvent: (TelemetryEvent) -> Unit) : TelemetrySink {
+    override fun emit(event: TelemetryEvent) {
+        onEvent(event)
+    }
+
+    override suspend fun close() = Unit
 }
