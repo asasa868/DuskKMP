@@ -46,6 +46,30 @@ class AlignmentTest(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 gate.verify(record, {**record, key: "changed"})
 
+    def test_quota_requires_real_restriction_and_preserved_value(self):
+        sample = dict(browser="Chrome/158", host=dict(secure=True, canvas=1),
+                      origin="http://127.0.0.1:8080", network=[["http://127.0.0.1:8080/app.wasm", 200]],
+                      before=dict(quota=100), restricted=dict(quota=30, overrideActive=True),
+                      probe=dict(error="QuotaExceededError", retained=True))
+        gate.check_quota(sample)
+        for field, fake in [("browser", "mock"), ("restricted", dict(quota=100, overrideActive=True)),
+                            ("probe", dict(error="QuotaExceededError", retained=False)), ("network", [])]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.check_quota({**sample, field: fake})
+
+    def test_host_cannot_replace_device_and_web_cannot_claim_cookie_access(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        for key, platform, field, fake in [
+            ("N05", "Android", "devices", ["androidHost"]),
+            ("S03", "Android", "tests", {"AndroidSessionTest.deviceCipherAndRestart": "host.xml"}),
+            ("S02", "Wasm", "devices", ["browser"]),
+            ("X02", "Wasm", "status", "通"),
+            ("X02", "Wasm", "tests", {}),
+        ]:
+            record = next(row for row in matrix["items"] if row["id"] == key)["platforms"][platform]
+            with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                gate.check_platform(key, platform, {**record, field: fake})
+
 
 if __name__ == "__main__":
     unittest.main()
