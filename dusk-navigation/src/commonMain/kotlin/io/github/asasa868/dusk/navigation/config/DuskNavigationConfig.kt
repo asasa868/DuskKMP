@@ -7,6 +7,7 @@
  */
 package io.github.asasa868.dusk.navigation.config
 
+import io.github.asasa868.dusk.navigation.payload.DuskRouteRegistry
 import io.github.asasa868.dusk.core.system.UriRouters
 import io.github.asasa868.dusk.navigation.deeplink.DuskDeepLink
 import io.github.asasa868.dusk.navigation.guard.DuskNavGuard
@@ -15,6 +16,7 @@ import io.github.asasa868.dusk.navigation.route.DuskRoute
 /** 注册阶段复制所有集合，宿主仍拥有注入的外部服务。 */
 public data class DuskNavigationConfig(
     public val root: DuskRoute = DuskRoute.Home,
+    public val registry: DuskRouteRegistry = DuskRouteRegistry(),
     public val resolver: DuskRouteConfigResolver? = null,
     public val h5Hosts: Set<String> = emptySet(),
     public val routers: UriRouters = UriRouters(),

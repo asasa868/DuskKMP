@@ -7,6 +7,7 @@
  */
 package io.github.asasa868.dusk.navigation
 
+import io.github.asasa868.dusk.navigation.payload.*
 import io.github.asasa868.dusk.core.*
 import io.github.asasa868.dusk.navigation.config.*
 import io.github.asasa868.dusk.navigation.h5.httpsHost
@@ -78,6 +79,14 @@ public class DuskNavigation(private val scope: CoroutineScope, config: DuskNavig
 
     /** 返回真表示已交给当前控制器，最终结果由守卫决定。 */
     public fun handleDeepLink(uri: String): Boolean = parseDeepLink(uri)?.let(::dispatch) ?: false
+
+    /** 显式解析页面指令，按当前配置回退，未绑定时返回忽略。 */
+    public fun navigateByPayload(json: String): RouteResolution {
+        checkOpen()
+        val resolution = options.registry.decode(json).fallback(rules?.fallback, ::permitted)
+        if (resolution is RouteResolution.Success && !dispatch(resolution.route)) return RouteResolution.Ignored()
+        return resolution
+    }
 
     private fun dispatch(route: DuskRoute): Boolean {
         val controller = active.value?.controller
