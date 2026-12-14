@@ -33,7 +33,7 @@ kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     sourceSets {
-        if (project.name in setOf("dusk-core", "dusk-state", "dusk-logging", "dusk-network", "dusk-storage", "dusk-session")) {
+        if (project.name in setOf("dusk-core", "dusk-state", "dusk-logging", "dusk-network", "dusk-storage", "dusk-session", "dusk-navigation", "dusk-auth")) {
             getByName("jvmMain").kotlin.srcDir("src/desktopMain/kotlin")
             for (name in listOf("jvmMain", "androidMain")) {
                 getByName(name).kotlin.srcDir("src/jvmAndAndroidMain/kotlin")
