@@ -14,6 +14,8 @@ import io.github.asasa868.dusk.navigation.config.DuskNavigationConfig
 import io.github.asasa868.dusk.navigation.deeplink.*
 import io.github.asasa868.dusk.navigation.route.DuskRoute
 
+private fun movieUrl(blob: JsAny): String = js("URL.createObjectURL(blob)")
+private fun releaseUrl(url: String): Unit = js("URL.revokeObjectURL(url)")
 public fun main() {
     ComposeViewport(document.body!!) {
         val scope = rememberCoroutineScope()
@@ -34,7 +36,10 @@ public fun main() {
             }
             onDispose { scope.launch(start = CoroutineStart.UNDISPATCHED) { history.close(); navigation.close(); owner.close() } }
         }
-        if (kotlinx.browser.window.location.search == "?journey") {
+        if (kotlinx.browser.window.location.search == "?media") {
+            MediaJourney(io.github.asasa868.dusk.core.system.BrowserPermissionRequester(), "http://127.0.0.1:18953",
+                { movieUrl(io.github.asasa868.dusk.core.file.BrowserFileAccess.blob(it)) }, ::releaseUrl) {}
+        } else if (kotlinx.browser.window.location.search == "?journey") {
             HostJourney { println("DuskM4 " + it) }
         } else HostedApp(host = owner.host)
     }

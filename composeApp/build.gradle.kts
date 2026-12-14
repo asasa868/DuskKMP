@@ -42,6 +42,8 @@ kotlin {
             api(project(":dusk-navigation"))
             api(project(":dusk-auth"))
             api(project(":dusk-compose"))
+            api(project(":dusk-media"))
+            api(project(":dusk-camera"))
             api(project(":dusk-telemetry"))
             api(project(":dusk-logging"))
             api(project(":dusk-network"))

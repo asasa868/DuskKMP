@@ -36,7 +36,12 @@ fun main(args: Array<String>) = application {
                 println("DuskM3 desktop depth=" + controller.stack.value.size + " biometric=" + result)
             }
         }
-        if ("--journey" in args) {
+        if ("--media" in args) {
+            io.github.asasa868.dusk.samples.compose.MediaJourney(
+                io.github.asasa868.dusk.core.system.DesktopPermissionRequester(window) {}, null,
+                { (it.requireHandle() as java.io.File).toURI().toString() }, {},
+            ) { window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING)) }
+        } else if ("--journey" in args) {
             LaunchedEffect(window) {
                 while (!window.isShowing) kotlinx.coroutines.delay(50)
                 println("DuskM4 visible=" + window.isShowing + " focus=" + window.isFocused)
