@@ -75,6 +75,18 @@ abstract interface io.github.asasa868.dusk.core/DuskResource { // io.github.asas
     abstract suspend fun close() // io.github.asasa868.dusk.core/DuskResource.close|close(){}[0]
 }
 
+abstract interface io.github.asasa868.dusk.core/KeyValueCipher { // io.github.asasa868.dusk.core/KeyValueCipher|null[0]
+    abstract suspend fun decrypt(kotlin/String, kotlin/String): kotlin/String // io.github.asasa868.dusk.core/KeyValueCipher.decrypt|decrypt(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun encrypt(kotlin/String, kotlin/String): kotlin/String // io.github.asasa868.dusk.core/KeyValueCipher.encrypt|encrypt(kotlin.String;kotlin.String){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.core/KeyValueStore : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core/KeyValueStore|null[0]
+    abstract suspend fun clear() // io.github.asasa868.dusk.core/KeyValueStore.clear|clear(){}[0]
+    abstract suspend fun get(kotlin/String): kotlin/String? // io.github.asasa868.dusk.core/KeyValueStore.get|get(kotlin.String){}[0]
+    abstract suspend fun put(kotlin/String, kotlin/String) // io.github.asasa868.dusk.core/KeyValueStore.put|put(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun remove(kotlin/String) // io.github.asasa868.dusk.core/KeyValueStore.remove|remove(kotlin.String){}[0]
+}
+
 abstract class io.github.asasa868.dusk.core/DuskService : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.core/DuskService|null[0]
     constructor <init>() // io.github.asasa868.dusk.core/DuskService.<init>|<init>(){}[0]
 
@@ -108,6 +120,8 @@ final class <#A: io.github.asasa868.dusk.core/DuskResource> io.github.asasa868.d
 
 final class io.github.asasa868.dusk.core/DuskBuilder { // io.github.asasa868.dusk.core/DuskBuilder|null[0]
     final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> install(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core/DuskBuilder.install|install(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
+    final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> replace(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core/DuskBuilder.replace|replace(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
+    final fun disable(io.github.asasa868.dusk.core/ServiceKey<*>) // io.github.asasa868.dusk.core/DuskBuilder.disable|disable(io.github.asasa868.dusk.core.ServiceKey<*>){}[0]
 }
 
 final class io.github.asasa868.dusk.core/DuskCloseException : kotlin/IllegalStateException { // io.github.asasa868.dusk.core/DuskCloseException|null[0]
@@ -256,6 +270,26 @@ final class io.github.asasa868.dusk.core/DuskSnapshot { // io.github.asasa868.du
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.core/DuskSnapshot.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.core/DuskSnapshot.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.asasa868.dusk.core/DuskSnapshot.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.core/EncryptedKeyValueStore : io.github.asasa868.dusk.core/KeyValueStore { // io.github.asasa868.dusk.core/EncryptedKeyValueStore|null[0]
+    constructor <init>(io.github.asasa868.dusk.core/KeyValueStore, io.github.asasa868.dusk.core/KeyValueCipher, io.github.asasa868.dusk.core/ResourceOwnership = ..., kotlin/String = ...) // io.github.asasa868.dusk.core/EncryptedKeyValueStore.<init>|<init>(io.github.asasa868.dusk.core.KeyValueStore;io.github.asasa868.dusk.core.KeyValueCipher;io.github.asasa868.dusk.core.ResourceOwnership;kotlin.String){}[0]
+
+    final suspend fun clear() // io.github.asasa868.dusk.core/EncryptedKeyValueStore.clear|clear(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.core/EncryptedKeyValueStore.close|close(){}[0]
+    final suspend fun get(kotlin/String): kotlin/String? // io.github.asasa868.dusk.core/EncryptedKeyValueStore.get|get(kotlin.String){}[0]
+    final suspend fun put(kotlin/String, kotlin/String) // io.github.asasa868.dusk.core/EncryptedKeyValueStore.put|put(kotlin.String;kotlin.String){}[0]
+    final suspend fun remove(kotlin/String) // io.github.asasa868.dusk.core/EncryptedKeyValueStore.remove|remove(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.core/MemoryKeyValueStore : io.github.asasa868.dusk.core/KeyValueStore { // io.github.asasa868.dusk.core/MemoryKeyValueStore|null[0]
+    constructor <init>() // io.github.asasa868.dusk.core/MemoryKeyValueStore.<init>|<init>(){}[0]
+
+    final suspend fun clear() // io.github.asasa868.dusk.core/MemoryKeyValueStore.clear|clear(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.core/MemoryKeyValueStore.close|close(){}[0]
+    final suspend fun get(kotlin/String): kotlin/String? // io.github.asasa868.dusk.core/MemoryKeyValueStore.get|get(kotlin.String){}[0]
+    final suspend fun put(kotlin/String, kotlin/String) // io.github.asasa868.dusk.core/MemoryKeyValueStore.put|put(kotlin.String;kotlin.String){}[0]
+    final suspend fun remove(kotlin/String) // io.github.asasa868.dusk.core/MemoryKeyValueStore.remove|remove(kotlin.String){}[0]
 }
 
 final object io.github.asasa868.dusk.core/Dusk { // io.github.asasa868.dusk.core/Dusk|null[0]

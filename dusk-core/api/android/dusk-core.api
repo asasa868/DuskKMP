@@ -5,7 +5,9 @@ public final class io/github/asasa868/dusk/core/Dusk {
 }
 
 public final class io/github/asasa868/dusk/core/DuskBuilder {
+	public final fun disable (Lio/github/asasa868/dusk/core/ServiceKey;)V
 	public final fun install (Lio/github/asasa868/dusk/core/DuskPlugin;Ljava/lang/Object;)V
+	public final fun replace (Lio/github/asasa868/dusk/core/DuskPlugin;Ljava/lang/Object;)V
 }
 
 public final class io/github/asasa868/dusk/core/DuskCloseException : java/lang/IllegalStateException {
@@ -161,6 +163,16 @@ public final class io/github/asasa868/dusk/core/DuskSnapshot {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/asasa868/dusk/core/EncryptedKeyValueStore : io/github/asasa868/dusk/core/KeyValueStore {
+	public fun <init> (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/core/KeyValueCipher;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/core/KeyValueStore;Lio/github/asasa868/dusk/core/KeyValueCipher;Lio/github/asasa868/dusk/core/ResourceOwnership;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun put (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class io/github/asasa868/dusk/core/FailureCategory : java/lang/Enum {
 	public static final field BUSINESS Lio/github/asasa868/dusk/core/FailureCategory;
 	public static final field DECODING Lio/github/asasa868/dusk/core/FailureCategory;
@@ -180,6 +192,27 @@ public final class io/github/asasa868/dusk/core/InitializationStage : java/lang/
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/core/InitializationStage;
 	public static fun values ()[Lio/github/asasa868/dusk/core/InitializationStage;
+}
+
+public abstract interface class io/github/asasa868/dusk/core/KeyValueCipher {
+	public abstract fun decrypt (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun encrypt (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/core/KeyValueStore : io/github/asasa868/dusk/core/DuskResource {
+	public abstract fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun put (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/core/MemoryKeyValueStore : io/github/asasa868/dusk/core/KeyValueStore {
+	public fun <init> ()V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun put (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class io/github/asasa868/dusk/core/ResourceBinding {
