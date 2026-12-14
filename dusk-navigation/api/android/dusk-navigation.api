@@ -1,4 +1,5 @@
 public final class io/github/asasa868/dusk/navigation/DuskNavigation : io/github/asasa868/dusk/core/DuskService {
+	public static final field $stable I
 	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;)V
 	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun attach (Lio/github/asasa868/dusk/navigation/controller/DuskNavController;)Lio/github/asasa868/dusk/core/DuskResource;
@@ -17,6 +18,7 @@ public final class io/github/asasa868/dusk/navigation/DuskNavigationKt {
 }
 
 public final class io/github/asasa868/dusk/navigation/config/DuskNavigationConfig {
+	public static final field $stable I
 	public fun <init> ()V
 	public fun <init> (Lio/github/asasa868/dusk/navigation/route/DuskRoute;Lio/github/asasa868/dusk/navigation/payload/DuskRouteRegistry;Lio/github/asasa868/dusk/navigation/config/DuskRouteConfigResolver;Ljava/util/Set;Lio/github/asasa868/dusk/core/system/UriRouters;Ljava/util/List;Ljava/util/List;ILjava/util/Set;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/navigation/route/DuskRoute;Lio/github/asasa868/dusk/navigation/payload/DuskRouteRegistry;Lio/github/asasa868/dusk/navigation/config/DuskRouteConfigResolver;Ljava/util/Set;Lio/github/asasa868/dusk/core/system/UriRouters;Ljava/util/List;Ljava/util/List;ILjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -46,6 +48,7 @@ public final class io/github/asasa868/dusk/navigation/config/DuskNavigationConfi
 }
 
 public final class io/github/asasa868/dusk/navigation/config/DuskRouteConfigResolver {
+	public static final field $stable I
 	public fun <init> (Lio/github/asasa868/dusk/navigation/config/RouteConfig;Lio/github/asasa868/dusk/navigation/config/RouteConfigSource;Lio/github/asasa868/dusk/core/KeyValueStore;ILkotlin/time/Clock;Ljava/lang/String;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/navigation/config/RouteConfig;Lio/github/asasa868/dusk/navigation/config/RouteConfigSource;Lio/github/asasa868/dusk/core/KeyValueStore;ILkotlin/time/Clock;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
@@ -53,6 +56,7 @@ public final class io/github/asasa868/dusk/navigation/config/DuskRouteConfigReso
 }
 
 public final class io/github/asasa868/dusk/navigation/config/RouteConfig {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/config/RouteConfig$Companion;
 	public fun <init> (ILjava/util/List;Ljava/lang/String;)V
 	public synthetic fun <init> (ILjava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -70,6 +74,7 @@ public final class io/github/asasa868/dusk/navigation/config/RouteConfig {
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/config/RouteConfig$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/config/RouteConfig$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/config/RouteConfig;
@@ -89,6 +94,7 @@ public abstract interface class io/github/asasa868/dusk/navigation/config/RouteC
 }
 
 public final class io/github/asasa868/dusk/navigation/config/RouteConfigState {
+	public static final field $stable I
 	public fun <init> (Lio/github/asasa868/dusk/navigation/config/RouteConfig;Lio/github/asasa868/dusk/navigation/config/RouteOrigin;JLjava/lang/String;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/navigation/config/RouteConfig;Lio/github/asasa868/dusk/navigation/config/RouteOrigin;JLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/asasa868/dusk/navigation/config/RouteConfig;
@@ -116,6 +122,7 @@ public final class io/github/asasa868/dusk/navigation/config/RouteOrigin : java/
 }
 
 public final class io/github/asasa868/dusk/navigation/config/RouteRule {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/config/RouteRule$Companion;
 	public fun <init> (Ljava/lang/String;ZILjava/util/List;Ljava/util/List;)V
 	public synthetic fun <init> (Ljava/lang/String;ZILjava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -137,6 +144,7 @@ public final class io/github/asasa868/dusk/navigation/config/RouteRule {
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/config/RouteRule$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/config/RouteRule$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/config/RouteRule;
@@ -152,6 +160,7 @@ public final class io/github/asasa868/dusk/navigation/config/RouteRule$Companion
 }
 
 public final class io/github/asasa868/dusk/navigation/controller/DuskNavController : io/github/asasa868/dusk/navigation/guard/DuskNavResultStore {
+	public static final field $stable I
 	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lio/github/asasa868/dusk/navigation/route/DuskRoute;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/functions/Function1;)V
 	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lio/github/asasa868/dusk/navigation/route/DuskRoute;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun finish (Ljava/lang/String;Lio/github/asasa868/dusk/navigation/guard/RouteResult;)V
@@ -169,6 +178,7 @@ public final class io/github/asasa868/dusk/navigation/controller/DuskNavControll
 }
 
 public final class io/github/asasa868/dusk/navigation/controller/NavEntry {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/controller/NavEntry$Companion;
 	public final fun component1 ()Lio/github/asasa868/dusk/navigation/route/DuskRoute;
 	public final fun component2 ()Ljava/lang/String;
@@ -180,6 +190,7 @@ public final class io/github/asasa868/dusk/navigation/controller/NavEntry {
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/controller/NavEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/controller/NavEntry$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/controller/NavEntry;
@@ -195,6 +206,7 @@ public final class io/github/asasa868/dusk/navigation/controller/NavEntry$Compan
 }
 
 public final class io/github/asasa868/dusk/navigation/deeplink/DuskDeepLink {
+	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public final fun getPattern ()Ljava/lang/String;
 	public final fun match (Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/route/DuskRoute;
@@ -208,6 +220,7 @@ public abstract interface class io/github/asasa868/dusk/navigation/guard/Decisio
 }
 
 public final class io/github/asasa868/dusk/navigation/guard/Decision$Allow : io/github/asasa868/dusk/navigation/guard/Decision {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/guard/Decision$Allow;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -215,6 +228,7 @@ public final class io/github/asasa868/dusk/navigation/guard/Decision$Allow : io/
 }
 
 public final class io/github/asasa868/dusk/navigation/guard/Decision$Cancel : io/github/asasa868/dusk/navigation/guard/Decision {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/guard/Decision$Cancel;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -222,6 +236,7 @@ public final class io/github/asasa868/dusk/navigation/guard/Decision$Cancel : io
 }
 
 public final class io/github/asasa868/dusk/navigation/guard/Decision$Redirect : io/github/asasa868/dusk/navigation/guard/Decision {
+	public static final field $stable I
 	public fun <init> (Lio/github/asasa868/dusk/navigation/route/DuskRoute;)V
 	public final fun component1 ()Lio/github/asasa868/dusk/navigation/route/DuskRoute;
 	public final fun copy (Lio/github/asasa868/dusk/navigation/route/DuskRoute;)Lio/github/asasa868/dusk/navigation/guard/Decision$Redirect;
@@ -251,6 +266,7 @@ public abstract interface class io/github/asasa868/dusk/navigation/guard/DuskNav
 }
 
 public final class io/github/asasa868/dusk/navigation/guard/RouteResult {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/guard/RouteResult$Companion;
 	public fun <init> (Lkotlinx/serialization/json/JsonElement;)V
 	public final fun component1 ()Lkotlinx/serialization/json/JsonElement;
@@ -263,6 +279,7 @@ public final class io/github/asasa868/dusk/navigation/guard/RouteResult {
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/guard/RouteResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/guard/RouteResult$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/guard/RouteResult;
@@ -285,7 +302,13 @@ public final class io/github/asasa868/dusk/navigation/h5/ExternalPolicy : java/l
 	public static fun values ()[Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;
 }
 
+public final class io/github/asasa868/dusk/navigation/host/DuskNavHostKt {
+	public static final fun DuskNavHost (Lio/github/asasa868/dusk/navigation/controller/DuskNavController;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V
+	public static final fun rememberDuskNavController (Lio/github/asasa868/dusk/navigation/route/DuskRoute;Landroidx/compose/runtime/Composer;I)Lio/github/asasa868/dusk/navigation/controller/DuskNavController;
+}
+
 public final class io/github/asasa868/dusk/navigation/payload/DuskRouteRegistry {
+	public static final field $stable I
 	public fun <init> ()V
 	public final fun decode (Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/payload/RouteResolution;
 	public final fun register (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
@@ -294,6 +317,7 @@ public final class io/github/asasa868/dusk/navigation/payload/DuskRouteRegistry 
 }
 
 public final class io/github/asasa868/dusk/navigation/payload/RoutePayload {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/payload/RoutePayload$Companion;
 	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
 	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -309,6 +333,7 @@ public final class io/github/asasa868/dusk/navigation/payload/RoutePayload {
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/payload/RoutePayload$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/payload/RoutePayload$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/payload/RoutePayload;
@@ -327,6 +352,7 @@ public abstract interface class io/github/asasa868/dusk/navigation/payload/Route
 }
 
 public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$Ignored : io/github/asasa868/dusk/navigation/payload/RouteResolution {
+	public static final field $stable I
 	public fun <init> ()V
 	public fun <init> (Lio/github/asasa868/dusk/navigation/payload/RouteResolution;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/navigation/payload/RouteResolution;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -340,6 +366,7 @@ public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$Ig
 }
 
 public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$InvalidParams : io/github/asasa868/dusk/navigation/payload/RouteResolution {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/payload/RouteResolution$InvalidParams;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -347,6 +374,7 @@ public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$In
 }
 
 public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$Success : io/github/asasa868/dusk/navigation/payload/RouteResolution {
+	public static final field $stable I
 	public fun <init> (Lio/github/asasa868/dusk/navigation/route/DuskRoute;Lio/github/asasa868/dusk/navigation/payload/RouteResolution;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/navigation/route/DuskRoute;Lio/github/asasa868/dusk/navigation/payload/RouteResolution;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/asasa868/dusk/navigation/route/DuskRoute;
@@ -361,6 +389,7 @@ public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$Su
 }
 
 public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$UnknownPage : io/github/asasa868/dusk/navigation/payload/RouteResolution {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/payload/RouteResolution$UnknownPage;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -368,6 +397,7 @@ public final class io/github/asasa868/dusk/navigation/payload/RouteResolution$Un
 }
 
 public final class io/github/asasa868/dusk/navigation/plugin/NavigationPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/plugin/NavigationPlugin;
 	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -380,6 +410,7 @@ public final class io/github/asasa868/dusk/navigation/plugin/NavigationPlugin : 
 }
 
 public abstract class io/github/asasa868/dusk/navigation/route/DuskRoute {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/route/DuskRoute$Companion;
 	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
 	public abstract fun getKey ()Ljava/lang/String;
@@ -391,6 +422,7 @@ public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Companion 
 }
 
 public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Home : io/github/asasa868/dusk/navigation/route/DuskRoute {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/route/DuskRoute$Home;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getKey ()Ljava/lang/String;
@@ -400,6 +432,7 @@ public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Home : io/
 }
 
 public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Page : io/github/asasa868/dusk/navigation/route/DuskRoute {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/route/DuskRoute$Page$Companion;
 	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
 	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -415,6 +448,7 @@ public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Page : io/
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/route/DuskRoute$Page$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/route/DuskRoute$Page$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/route/DuskRoute$Page;
@@ -430,6 +464,7 @@ public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Page$Compa
 }
 
 public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Web : io/github/asasa868/dusk/navigation/route/DuskRoute {
+	public static final field $stable I
 	public static final field Companion Lio/github/asasa868/dusk/navigation/route/DuskRoute$Web$Companion;
 	public fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -445,6 +480,7 @@ public final class io/github/asasa868/dusk/navigation/route/DuskRoute$Web : io/g
 }
 
 public final synthetic class io/github/asasa868/dusk/navigation/route/DuskRoute$Web$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/route/DuskRoute$Web$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/navigation/route/DuskRoute$Web;
