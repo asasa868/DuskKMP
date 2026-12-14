@@ -1,0 +1,32 @@
+public abstract interface class io/github/asasa868/dusk/session/cookie/CookieSession {
+	public abstract fun loadForRequest (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun saveFromResponse (Ljava/lang/String;Ljava/util/List;)V
+}
+
+public final class io/github/asasa868/dusk/session/cookie/DesktopCookiesKt {
+	public static final fun cookiesStorage (Lio/github/asasa868/dusk/session/cookie/CookieSession;)Lio/ktor/client/plugins/cookies/CookiesStorage;
+}
+
+public final class io/github/asasa868/dusk/session/cookie/DuskSession : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> ()V
+	public fun <init> (Lio/github/asasa868/dusk/storage/crypto/SecureStores;Lio/github/asasa868/dusk/storage/crypto/KeyProvider;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/storage/crypto/SecureStores;Lio/github/asasa868/dusk/storage/crypto/KeyProvider;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun encrypted (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun managedSession ()Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public abstract interface class io/github/asasa868/dusk/session/cookie/ManagedSession {
+	public abstract fun clear (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clear$default (Lio/github/asasa868/dusk/session/cookie/ManagedSession;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/session/cookie/ManagedSession$DefaultImpls {
+	public static synthetic fun clear$default (Lio/github/asasa868/dusk/session/cookie/ManagedSession;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/session/cookie/SessionStore : io/github/asasa868/dusk/core/DuskResource, io/github/asasa868/dusk/session/cookie/CookieSession, io/github/asasa868/dusk/session/cookie/ManagedSession {
+	public abstract fun hydrate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

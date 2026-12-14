@@ -1,0 +1,29 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-session>
+abstract interface io.github.asasa868.dusk.session.cookie/CookieSession { // io.github.asasa868.dusk.session.cookie/CookieSession|null[0]
+    abstract fun loadForRequest(kotlin/String): kotlin.collections/List<io.ktor.http/Cookie> // io.github.asasa868.dusk.session.cookie/CookieSession.loadForRequest|loadForRequest(kotlin.String){}[0]
+    abstract fun saveFromResponse(kotlin/String, kotlin.collections/List<io.ktor.http/Cookie>) // io.github.asasa868.dusk.session.cookie/CookieSession.saveFromResponse|saveFromResponse(kotlin.String;kotlin.collections.List<io.ktor.http.Cookie>){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.session.cookie/ManagedSession { // io.github.asasa868.dusk.session.cookie/ManagedSession|null[0]
+    abstract suspend fun clear(kotlin/String? = ...): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.session.cookie/ManagedSession.clear|clear(kotlin.String?){}[0]
+    abstract suspend fun flush(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.session.cookie/ManagedSession.flush|flush(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.session.cookie/SessionStore : io.github.asasa868.dusk.core/DuskResource, io.github.asasa868.dusk.session.cookie/CookieSession, io.github.asasa868.dusk.session.cookie/ManagedSession { // io.github.asasa868.dusk.session.cookie/SessionStore|null[0]
+    abstract suspend fun hydrate(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.session.cookie/SessionStore.hydrate|hydrate(){}[0]
+}
+
+final class io.github.asasa868.dusk.session.cookie/DuskSession : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.session.cookie/DuskSession|null[0]
+    constructor <init>(io.github.asasa868.dusk.storage.crypto/SecureStores? = ..., io.github.asasa868.dusk.storage.crypto/KeyProvider? = ..., kotlin/String = ...) // io.github.asasa868.dusk.session.cookie/DuskSession.<init>|<init>(io.github.asasa868.dusk.storage.crypto.SecureStores?;io.github.asasa868.dusk.storage.crypto.KeyProvider?;kotlin.String){}[0]
+
+    final fun managedSession(): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.session.cookie/ManagedSession> // io.github.asasa868.dusk.session.cookie/DuskSession.managedSession|managedSession(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.session.cookie/DuskSession.close|close(){}[0]
+    final suspend fun encrypted(kotlin/String): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.session.cookie/SessionStore> // io.github.asasa868.dusk.session.cookie/DuskSession.encrypted|encrypted(kotlin.String){}[0]
+}
