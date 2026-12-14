@@ -1,0 +1,184 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-auth>
+final enum class io.github.asasa868.dusk.auth.biometric/BiometricError : kotlin/Enum<io.github.asasa868.dusk.auth.biometric/BiometricError> { // io.github.asasa868.dusk.auth.biometric/BiometricError|null[0]
+    enum entry FAILED // io.github.asasa868.dusk.auth.biometric/BiometricError.FAILED|null[0]
+    enum entry LOCKED // io.github.asasa868.dusk.auth.biometric/BiometricError.LOCKED|null[0]
+    enum entry NOT_ENROLLED // io.github.asasa868.dusk.auth.biometric/BiometricError.NOT_ENROLLED|null[0]
+    enum entry NO_HOST // io.github.asasa868.dusk.auth.biometric/BiometricError.NO_HOST|null[0]
+    enum entry PERMANENTLY_LOCKED // io.github.asasa868.dusk.auth.biometric/BiometricError.PERMANENTLY_LOCKED|null[0]
+    enum entry SECURITY_UPDATE_REQUIRED // io.github.asasa868.dusk.auth.biometric/BiometricError.SECURITY_UPDATE_REQUIRED|null[0]
+    enum entry UNSUPPORTED // io.github.asasa868.dusk.auth.biometric/BiometricError.UNSUPPORTED|null[0]
+
+    final val entries // io.github.asasa868.dusk.auth.biometric/BiometricError.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.auth.biometric/BiometricError> // io.github.asasa868.dusk.auth.biometric/BiometricError.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.auth.biometric/BiometricError // io.github.asasa868.dusk.auth.biometric/BiometricError.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.auth.biometric/BiometricError> // io.github.asasa868.dusk.auth.biometric/BiometricError.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.auth.model/AuthError : kotlin/Enum<io.github.asasa868.dusk.auth.model/AuthError> { // io.github.asasa868.dusk.auth.model/AuthError|null[0]
+    enum entry FAILED // io.github.asasa868.dusk.auth.model/AuthError.FAILED|null[0]
+    enum entry INVALID_REQUEST // io.github.asasa868.dusk.auth.model/AuthError.INVALID_REQUEST|null[0]
+    enum entry NO_CREDENTIAL // io.github.asasa868.dusk.auth.model/AuthError.NO_CREDENTIAL|null[0]
+    enum entry NO_PROVIDER // io.github.asasa868.dusk.auth.model/AuthError.NO_PROVIDER|null[0]
+    enum entry SECURITY_UPDATE_REQUIRED // io.github.asasa868.dusk.auth.model/AuthError.SECURITY_UPDATE_REQUIRED|null[0]
+    enum entry UNSUPPORTED // io.github.asasa868.dusk.auth.model/AuthError.UNSUPPORTED|null[0]
+
+    final val entries // io.github.asasa868.dusk.auth.model/AuthError.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.auth.model/AuthError> // io.github.asasa868.dusk.auth.model/AuthError.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.auth.model/AuthError // io.github.asasa868.dusk.auth.model/AuthError.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.auth.model/AuthError> // io.github.asasa868.dusk.auth.model/AuthError.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.auth.model/CredentialType : kotlin/Enum<io.github.asasa868.dusk.auth.model/CredentialType> { // io.github.asasa868.dusk.auth.model/CredentialType|null[0]
+    enum entry PASSKEY // io.github.asasa868.dusk.auth.model/CredentialType.PASSKEY|null[0]
+    enum entry PASSWORD // io.github.asasa868.dusk.auth.model/CredentialType.PASSWORD|null[0]
+
+    final val entries // io.github.asasa868.dusk.auth.model/CredentialType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.auth.model/CredentialType> // io.github.asasa868.dusk.auth.model/CredentialType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.auth.model/CredentialType // io.github.asasa868.dusk.auth.model/CredentialType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.auth.model/CredentialType> // io.github.asasa868.dusk.auth.model/CredentialType.values|values#static(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.auth.biometric/DuskBiometric { // io.github.asasa868.dusk.auth.biometric/DuskBiometric|null[0]
+    abstract fun canAuthenticate(): io.github.asasa868.dusk.core.system/Availability // io.github.asasa868.dusk.auth.biometric/DuskBiometric.canAuthenticate|canAuthenticate(){}[0]
+    abstract suspend fun authenticate(io.github.asasa868.dusk.auth.biometric/Prompt): io.github.asasa868.dusk.auth.biometric/BiometricResult // io.github.asasa868.dusk.auth.biometric/DuskBiometric.authenticate|authenticate(io.github.asasa868.dusk.auth.biometric.Prompt){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.auth.credential/DuskAuthGateway { // io.github.asasa868.dusk.auth.credential/DuskAuthGateway|null[0]
+    abstract fun availability(io.github.asasa868.dusk.auth.model/CredentialType): io.github.asasa868.dusk.core.system/Availability // io.github.asasa868.dusk.auth.credential/DuskAuthGateway.availability|availability(io.github.asasa868.dusk.auth.model.CredentialType){}[0]
+    abstract suspend fun signIn(io.github.asasa868.dusk.auth.model/SignInRequest): io.github.asasa868.dusk.auth.model/AuthResult // io.github.asasa868.dusk.auth.credential/DuskAuthGateway.signIn|signIn(io.github.asasa868.dusk.auth.model.SignInRequest){}[0]
+}
+
+sealed interface io.github.asasa868.dusk.auth.biometric/BiometricResult { // io.github.asasa868.dusk.auth.biometric/BiometricResult|null[0]
+    final class Failure : io.github.asasa868.dusk.auth.biometric/BiometricResult { // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure|null[0]
+        constructor <init>(io.github.asasa868.dusk.auth.biometric/BiometricError) // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.<init>|<init>(io.github.asasa868.dusk.auth.biometric.BiometricError){}[0]
+
+        final val error // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.error|{}error[0]
+            final fun <get-error>(): io.github.asasa868.dusk.auth.biometric/BiometricError // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.auth.biometric/BiometricError // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.auth.biometric/BiometricError = ...): io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.copy|copy(io.github.asasa868.dusk.auth.biometric.BiometricError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.auth.biometric/BiometricResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Success : io.github.asasa868.dusk.auth.biometric/BiometricResult { // io.github.asasa868.dusk.auth.biometric/BiometricResult.Success|null[0]
+        constructor <init>(kotlin/Any?) // io.github.asasa868.dusk.auth.biometric/BiometricResult.Success.<init>|<init>(kotlin.Any?){}[0]
+
+        final val crypto // io.github.asasa868.dusk.auth.biometric/BiometricResult.Success.crypto|{}crypto[0]
+            final fun <get-crypto>(): kotlin/Any? // io.github.asasa868.dusk.auth.biometric/BiometricResult.Success.crypto.<get-crypto>|<get-crypto>(){}[0]
+    }
+
+    final object Canceled : io.github.asasa868.dusk.auth.biometric/BiometricResult { // io.github.asasa868.dusk.auth.biometric/BiometricResult.Canceled|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.auth.biometric/BiometricResult.Canceled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.auth.biometric/BiometricResult.Canceled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.auth.biometric/BiometricResult.Canceled.toString|toString(){}[0]
+    }
+}
+
+sealed interface io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult|null[0]
+    final class AuthorizationCode : io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult.AuthorizationCode|null[0]
+        constructor <init>(kotlin/String) // io.github.asasa868.dusk.auth.model/AuthResult.AuthorizationCode.<init>|<init>(kotlin.String){}[0]
+
+        final val code // io.github.asasa868.dusk.auth.model/AuthResult.AuthorizationCode.code|{}code[0]
+            final fun <get-code>(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.AuthorizationCode.code.<get-code>|<get-code>(){}[0]
+    }
+
+    final class Failure : io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult.Failure|null[0]
+        constructor <init>(io.github.asasa868.dusk.auth.model/AuthError) // io.github.asasa868.dusk.auth.model/AuthResult.Failure.<init>|<init>(io.github.asasa868.dusk.auth.model.AuthError){}[0]
+
+        final val error // io.github.asasa868.dusk.auth.model/AuthResult.Failure.error|{}error[0]
+            final fun <get-error>(): io.github.asasa868.dusk.auth.model/AuthError // io.github.asasa868.dusk.auth.model/AuthResult.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.auth.model/AuthError // io.github.asasa868.dusk.auth.model/AuthResult.Failure.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.auth.model/AuthError = ...): io.github.asasa868.dusk.auth.model/AuthResult.Failure // io.github.asasa868.dusk.auth.model/AuthResult.Failure.copy|copy(io.github.asasa868.dusk.auth.model.AuthError){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.auth.model/AuthResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.auth.model/AuthResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Passkey : io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult.Passkey|null[0]
+        constructor <init>(kotlin/String) // io.github.asasa868.dusk.auth.model/AuthResult.Passkey.<init>|<init>(kotlin.String){}[0]
+
+        final val assertionJson // io.github.asasa868.dusk.auth.model/AuthResult.Passkey.assertionJson|{}assertionJson[0]
+            final fun <get-assertionJson>(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.Passkey.assertionJson.<get-assertionJson>|<get-assertionJson>(){}[0]
+    }
+
+    final class Password : io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult.Password|null[0]
+        constructor <init>(kotlin/String, kotlin/String) // io.github.asasa868.dusk.auth.model/AuthResult.Password.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+        final val id // io.github.asasa868.dusk.auth.model/AuthResult.Password.id|{}id[0]
+            final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.Password.id.<get-id>|<get-id>(){}[0]
+        final val password // io.github.asasa868.dusk.auth.model/AuthResult.Password.password|{}password[0]
+            final fun <get-password>(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.Password.password.<get-password>|<get-password>(){}[0]
+    }
+
+    final object Canceled : io.github.asasa868.dusk.auth.model/AuthResult { // io.github.asasa868.dusk.auth.model/AuthResult.Canceled|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.auth.model/AuthResult.Canceled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.auth.model/AuthResult.Canceled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.auth.model/AuthResult.Canceled.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.auth.biometric/Prompt { // io.github.asasa868.dusk.auth.biometric/Prompt|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ..., kotlin/Any? = ...) // io.github.asasa868.dusk.auth.biometric/Prompt.<init>|<init>(kotlin.String;kotlin.String;kotlin.Any?){}[0]
+
+    final val cancel // io.github.asasa868.dusk.auth.biometric/Prompt.cancel|{}cancel[0]
+        final fun <get-cancel>(): kotlin/String // io.github.asasa868.dusk.auth.biometric/Prompt.cancel.<get-cancel>|<get-cancel>(){}[0]
+    final val crypto // io.github.asasa868.dusk.auth.biometric/Prompt.crypto|{}crypto[0]
+        final fun <get-crypto>(): kotlin/Any? // io.github.asasa868.dusk.auth.biometric/Prompt.crypto.<get-crypto>|<get-crypto>(){}[0]
+    final val title // io.github.asasa868.dusk.auth.biometric/Prompt.title|{}title[0]
+        final fun <get-title>(): kotlin/String // io.github.asasa868.dusk.auth.biometric/Prompt.title.<get-title>|<get-title>(){}[0]
+}
+
+final class io.github.asasa868.dusk.auth.credential/DuskAuthConfig { // io.github.asasa868.dusk.auth.credential/DuskAuthConfig|null[0]
+    constructor <init>(io.github.asasa868.dusk.auth.credential/DuskAuthGateway) // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.<init>|<init>(io.github.asasa868.dusk.auth.credential.DuskAuthGateway){}[0]
+
+    final val gateway // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.gateway|{}gateway[0]
+        final fun <get-gateway>(): io.github.asasa868.dusk.auth.credential/DuskAuthGateway // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.gateway.<get-gateway>|<get-gateway>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.auth.credential/DuskAuthGateway // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.component1|component1(){}[0]
+    final fun copy(io.github.asasa868.dusk.auth.credential/DuskAuthGateway = ...): io.github.asasa868.dusk.auth.credential/DuskAuthConfig // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.copy|copy(io.github.asasa868.dusk.auth.credential.DuskAuthGateway){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.auth.credential/DuskAuthConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.auth.model/SignInRequest { // io.github.asasa868.dusk.auth.model/SignInRequest|null[0]
+    constructor <init>(io.github.asasa868.dusk.auth.model/CredentialType, kotlin/String? = ...) // io.github.asasa868.dusk.auth.model/SignInRequest.<init>|<init>(io.github.asasa868.dusk.auth.model.CredentialType;kotlin.String?){}[0]
+
+    final val requestJson // io.github.asasa868.dusk.auth.model/SignInRequest.requestJson|{}requestJson[0]
+        final fun <get-requestJson>(): kotlin/String? // io.github.asasa868.dusk.auth.model/SignInRequest.requestJson.<get-requestJson>|<get-requestJson>(){}[0]
+    final val type // io.github.asasa868.dusk.auth.model/SignInRequest.type|{}type[0]
+        final fun <get-type>(): io.github.asasa868.dusk.auth.model/CredentialType // io.github.asasa868.dusk.auth.model/SignInRequest.type.<get-type>|<get-type>(){}[0]
+}
+
+final class io.github.asasa868.dusk.auth/DuskAuth : io.github.asasa868.dusk.auth.credential/DuskAuthGateway, io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.auth/DuskAuth|null[0]
+    constructor <init>(io.github.asasa868.dusk.auth.credential/DuskAuthGateway) // io.github.asasa868.dusk.auth/DuskAuth.<init>|<init>(io.github.asasa868.dusk.auth.credential.DuskAuthGateway){}[0]
+
+    final fun availability(io.github.asasa868.dusk.auth.model/CredentialType): io.github.asasa868.dusk.core.system/Availability // io.github.asasa868.dusk.auth/DuskAuth.availability|availability(io.github.asasa868.dusk.auth.model.CredentialType){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.auth/DuskAuth.close|close(){}[0]
+    final suspend fun signIn(io.github.asasa868.dusk.auth.model/SignInRequest): io.github.asasa868.dusk.auth.model/AuthResult // io.github.asasa868.dusk.auth/DuskAuth.signIn|signIn(io.github.asasa868.dusk.auth.model.SignInRequest){}[0]
+}
+
+final object io.github.asasa868.dusk.auth.plugin/AuthPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.auth.credential/DuskAuthConfig, io.github.asasa868.dusk.auth/DuskAuth> { // io.github.asasa868.dusk.auth.plugin/AuthPlugin|null[0]
+    final val key // io.github.asasa868.dusk.auth.plugin/AuthPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.auth/DuskAuth> // io.github.asasa868.dusk.auth.plugin/AuthPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.auth.credential/DuskAuthConfig): io.github.asasa868.dusk.auth.credential/DuskAuthConfig // io.github.asasa868.dusk.auth.plugin/AuthPlugin.freeze|freeze(io.github.asasa868.dusk.auth.credential.DuskAuthConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.auth.credential/DuskAuthConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.auth/DuskAuth> // io.github.asasa868.dusk.auth.plugin/AuthPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.auth.credential.DuskAuthConfig){}[0]
+}
+
+final fun (io.github.asasa868.dusk.core/DuskRuntime).io.github.asasa868.dusk.auth/auth(): io.github.asasa868.dusk.auth/DuskAuth // io.github.asasa868.dusk.auth/auth|auth@io.github.asasa868.dusk.core.DuskRuntime(){}[0]
+final fun io.github.asasa868.dusk.auth.biometric/platformBiometric(kotlin/Any? = ...): io.github.asasa868.dusk.auth.biometric/DuskBiometric // io.github.asasa868.dusk.auth.biometric/platformBiometric|platformBiometric(kotlin.Any?){}[0]
+final fun io.github.asasa868.dusk.auth.credential/platformCredentials(kotlin/Any? = ...): io.github.asasa868.dusk.auth.credential/DuskAuthGateway // io.github.asasa868.dusk.auth.credential/platformCredentials|platformCredentials(kotlin.Any?){}[0]

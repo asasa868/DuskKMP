@@ -1,0 +1,499 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-navigation>
+final enum class io.github.asasa868.dusk.navigation.config/RouteOrigin : kotlin/Enum<io.github.asasa868.dusk.navigation.config/RouteOrigin> { // io.github.asasa868.dusk.navigation.config/RouteOrigin|null[0]
+    enum entry CACHE // io.github.asasa868.dusk.navigation.config/RouteOrigin.CACHE|null[0]
+    enum entry DEFAULT // io.github.asasa868.dusk.navigation.config/RouteOrigin.DEFAULT|null[0]
+    enum entry REMOTE // io.github.asasa868.dusk.navigation.config/RouteOrigin.REMOTE|null[0]
+
+    final val entries // io.github.asasa868.dusk.navigation.config/RouteOrigin.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.navigation.config/RouteOrigin> // io.github.asasa868.dusk.navigation.config/RouteOrigin.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.navigation.config/RouteOrigin // io.github.asasa868.dusk.navigation.config/RouteOrigin.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.navigation.config/RouteOrigin> // io.github.asasa868.dusk.navigation.config/RouteOrigin.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.navigation.guard/DuskNavEvent : kotlin/Enum<io.github.asasa868.dusk.navigation.guard/DuskNavEvent> { // io.github.asasa868.dusk.navigation.guard/DuskNavEvent|null[0]
+    enum entry GUARD_FAILED // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.GUARD_FAILED|null[0]
+    enum entry NOT_ATTACHED // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.NOT_ATTACHED|null[0]
+    enum entry REDIRECT_LIMIT // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.REDIRECT_LIMIT|null[0]
+
+    final val entries // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.navigation.guard/DuskNavEvent> // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.navigation.guard/DuskNavEvent // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.navigation.guard/DuskNavEvent> // io.github.asasa868.dusk.navigation.guard/DuskNavEvent.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.navigation.h5/ExternalPolicy : kotlin/Enum<io.github.asasa868.dusk.navigation.h5/ExternalPolicy> { // io.github.asasa868.dusk.navigation.h5/ExternalPolicy|null[0]
+    enum entry BLOCK // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.BLOCK|null[0]
+    enum entry OPEN_EXTERNAL // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.OPEN_EXTERNAL|null[0]
+
+    final val entries // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.navigation.h5/ExternalPolicy> // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.navigation.h5/ExternalPolicy // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.navigation.h5/ExternalPolicy> // io.github.asasa868.dusk.navigation.h5/ExternalPolicy.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.navigation.config/RouteConfigSource { // io.github.asasa868.dusk.navigation.config/RouteConfigSource|null[0]
+    abstract suspend fun fetch(): kotlin/String? // io.github.asasa868.dusk.navigation.config/RouteConfigSource.fetch|fetch(){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.navigation.guard/DuskNavGuard { // io.github.asasa868.dusk.navigation.guard/DuskNavGuard|null[0]
+    abstract suspend fun intercept(io.github.asasa868.dusk.navigation.route/DuskRoute): io.github.asasa868.dusk.navigation.guard/Decision // io.github.asasa868.dusk.navigation.guard/DuskNavGuard.intercept|intercept(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.navigation.guard/DuskNavResultStore { // io.github.asasa868.dusk.navigation.guard/DuskNavResultStore|null[0]
+    abstract fun finish(kotlin/String, io.github.asasa868.dusk.navigation.guard/RouteResult) // io.github.asasa868.dusk.navigation.guard/DuskNavResultStore.finish|finish(kotlin.String;io.github.asasa868.dusk.navigation.guard.RouteResult){}[0]
+    abstract suspend fun results(kotlin/String): io.github.asasa868.dusk.navigation.guard/RouteResult // io.github.asasa868.dusk.navigation.guard/DuskNavResultStore.results|results(kotlin.String){}[0]
+}
+
+sealed interface io.github.asasa868.dusk.navigation.guard/Decision { // io.github.asasa868.dusk.navigation.guard/Decision|null[0]
+    final class Redirect : io.github.asasa868.dusk.navigation.guard/Decision { // io.github.asasa868.dusk.navigation.guard/Decision.Redirect|null[0]
+        constructor <init>(io.github.asasa868.dusk.navigation.route/DuskRoute) // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.<init>|<init>(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+
+        final val route // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.route|{}route[0]
+            final fun <get-route>(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.route.<get-route>|<get-route>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.navigation.route/DuskRoute = ...): io.github.asasa868.dusk.navigation.guard/Decision.Redirect // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.copy|copy(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.guard/Decision.Redirect.toString|toString(){}[0]
+    }
+
+    final object Allow : io.github.asasa868.dusk.navigation.guard/Decision { // io.github.asasa868.dusk.navigation.guard/Decision.Allow|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.guard/Decision.Allow.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.guard/Decision.Allow.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.guard/Decision.Allow.toString|toString(){}[0]
+    }
+
+    final object Cancel : io.github.asasa868.dusk.navigation.guard/Decision { // io.github.asasa868.dusk.navigation.guard/Decision.Cancel|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.guard/Decision.Cancel.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.guard/Decision.Cancel.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.guard/Decision.Cancel.toString|toString(){}[0]
+    }
+}
+
+sealed interface io.github.asasa868.dusk.navigation.payload/RouteResolution { // io.github.asasa868.dusk.navigation.payload/RouteResolution|null[0]
+    final class Ignored : io.github.asasa868.dusk.navigation.payload/RouteResolution { // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored|null[0]
+        constructor <init>(io.github.asasa868.dusk.navigation.payload/RouteResolution? = ...) // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.<init>|<init>(io.github.asasa868.dusk.navigation.payload.RouteResolution?){}[0]
+
+        final val reason // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.reason|{}reason[0]
+            final fun <get-reason>(): io.github.asasa868.dusk.navigation.payload/RouteResolution? // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.navigation.payload/RouteResolution? // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.component1|component1(){}[0]
+        final fun copy(io.github.asasa868.dusk.navigation.payload/RouteResolution? = ...): io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.copy|copy(io.github.asasa868.dusk.navigation.payload.RouteResolution?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RouteResolution.Ignored.toString|toString(){}[0]
+    }
+
+    final class Success : io.github.asasa868.dusk.navigation.payload/RouteResolution { // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success|null[0]
+        constructor <init>(io.github.asasa868.dusk.navigation.route/DuskRoute, io.github.asasa868.dusk.navigation.payload/RouteResolution? = ...) // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.<init>|<init>(io.github.asasa868.dusk.navigation.route.DuskRoute;io.github.asasa868.dusk.navigation.payload.RouteResolution?){}[0]
+
+        final val fallbackFrom // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.fallbackFrom|{}fallbackFrom[0]
+            final fun <get-fallbackFrom>(): io.github.asasa868.dusk.navigation.payload/RouteResolution? // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.fallbackFrom.<get-fallbackFrom>|<get-fallbackFrom>(){}[0]
+        final val route // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.route|{}route[0]
+            final fun <get-route>(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.route.<get-route>|<get-route>(){}[0]
+
+        final fun component1(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.component1|component1(){}[0]
+        final fun component2(): io.github.asasa868.dusk.navigation.payload/RouteResolution? // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.component2|component2(){}[0]
+        final fun copy(io.github.asasa868.dusk.navigation.route/DuskRoute = ..., io.github.asasa868.dusk.navigation.payload/RouteResolution? = ...): io.github.asasa868.dusk.navigation.payload/RouteResolution.Success // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.copy|copy(io.github.asasa868.dusk.navigation.route.DuskRoute;io.github.asasa868.dusk.navigation.payload.RouteResolution?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RouteResolution.Success.toString|toString(){}[0]
+    }
+
+    final object InvalidParams : io.github.asasa868.dusk.navigation.payload/RouteResolution { // io.github.asasa868.dusk.navigation.payload/RouteResolution.InvalidParams|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.payload/RouteResolution.InvalidParams.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.payload/RouteResolution.InvalidParams.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RouteResolution.InvalidParams.toString|toString(){}[0]
+    }
+
+    final object UnknownPage : io.github.asasa868.dusk.navigation.payload/RouteResolution { // io.github.asasa868.dusk.navigation.payload/RouteResolution.UnknownPage|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.payload/RouteResolution.UnknownPage.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.payload/RouteResolution.UnknownPage.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RouteResolution.UnknownPage.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation.config/DuskNavigationConfig { // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig|null[0]
+    constructor <init>(io.github.asasa868.dusk.navigation.route/DuskRoute = ..., io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry = ..., io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver? = ..., kotlin.collections/Set<kotlin/String> = ..., io.github.asasa868.dusk.core.system/UriRouters = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink> = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.guard/DuskNavGuard> = ..., kotlin/Int = ..., kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.<init>|<init>(io.github.asasa868.dusk.navigation.route.DuskRoute;io.github.asasa868.dusk.navigation.payload.DuskRouteRegistry;io.github.asasa868.dusk.navigation.config.DuskRouteConfigResolver?;kotlin.collections.Set<kotlin.String>;io.github.asasa868.dusk.core.system.UriRouters;kotlin.collections.List<io.github.asasa868.dusk.navigation.deeplink.DuskDeepLink>;kotlin.collections.List<io.github.asasa868.dusk.navigation.guard.DuskNavGuard>;kotlin.Int;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val guards // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.guards|{}guards[0]
+        final fun <get-guards>(): kotlin.collections/List<io.github.asasa868.dusk.navigation.guard/DuskNavGuard> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.guards.<get-guards>|<get-guards>(){}[0]
+    final val h5Hosts // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.h5Hosts|{}h5Hosts[0]
+        final fun <get-h5Hosts>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.h5Hosts.<get-h5Hosts>|<get-h5Hosts>(){}[0]
+    final val links // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.links|{}links[0]
+        final fun <get-links>(): kotlin.collections/List<io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.links.<get-links>|<get-links>(){}[0]
+    final val pages // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.pages|{}pages[0]
+        final fun <get-pages>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.pages.<get-pages>|<get-pages>(){}[0]
+    final val redirectLimit // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.redirectLimit|{}redirectLimit[0]
+        final fun <get-redirectLimit>(): kotlin/Int // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.redirectLimit.<get-redirectLimit>|<get-redirectLimit>(){}[0]
+    final val registry // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.registry|{}registry[0]
+        final fun <get-registry>(): io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.registry.<get-registry>|<get-registry>(){}[0]
+    final val resolver // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.resolver|{}resolver[0]
+        final fun <get-resolver>(): io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver? // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.resolver.<get-resolver>|<get-resolver>(){}[0]
+    final val root // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.root|{}root[0]
+        final fun <get-root>(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.root.<get-root>|<get-root>(){}[0]
+    final val routers // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.routers|{}routers[0]
+        final fun <get-routers>(): io.github.asasa868.dusk.core.system/UriRouters // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.routers.<get-routers>|<get-routers>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver? // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component4|component4(){}[0]
+    final fun component5(): io.github.asasa868.dusk.core.system/UriRouters // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/List<io.github.asasa868.dusk.navigation.guard/DuskNavGuard> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component7|component7(){}[0]
+    final fun component8(): kotlin/Int // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component8|component8(){}[0]
+    final fun component9(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.component9|component9(){}[0]
+    final fun copy(io.github.asasa868.dusk.navigation.route/DuskRoute = ..., io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry = ..., io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver? = ..., kotlin.collections/Set<kotlin/String> = ..., io.github.asasa868.dusk.core.system/UriRouters = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink> = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.guard/DuskNavGuard> = ..., kotlin/Int = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.navigation.config/DuskNavigationConfig // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.copy|copy(io.github.asasa868.dusk.navigation.route.DuskRoute;io.github.asasa868.dusk.navigation.payload.DuskRouteRegistry;io.github.asasa868.dusk.navigation.config.DuskRouteConfigResolver?;kotlin.collections.Set<kotlin.String>;io.github.asasa868.dusk.core.system.UriRouters;kotlin.collections.List<io.github.asasa868.dusk.navigation.deeplink.DuskDeepLink>;kotlin.collections.List<io.github.asasa868.dusk.navigation.guard.DuskNavGuard>;kotlin.Int;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.config/DuskNavigationConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver { // io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver|null[0]
+    constructor <init>(io.github.asasa868.dusk.navigation.config/RouteConfig, io.github.asasa868.dusk.navigation.config/RouteConfigSource, io.github.asasa868.dusk.core/KeyValueStore, kotlin/Int, kotlin.time/Clock = ..., kotlin/String = ...) // io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver.<init>|<init>(io.github.asasa868.dusk.navigation.config.RouteConfig;io.github.asasa868.dusk.navigation.config.RouteConfigSource;io.github.asasa868.dusk.core.KeyValueStore;kotlin.Int;kotlin.time.Clock;kotlin.String){}[0]
+
+    final val state // io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.navigation.config/RouteConfigState> // io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver.state.<get-state>|<get-state>(){}[0]
+
+    final suspend fun refresh(): io.github.asasa868.dusk.navigation.config/RouteConfigState // io.github.asasa868.dusk.navigation.config/DuskRouteConfigResolver.refresh|refresh(){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.config/RouteConfig { // io.github.asasa868.dusk.navigation.config/RouteConfig|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/List<io.github.asasa868.dusk.navigation.config/RouteRule>, kotlin/String = ...) // io.github.asasa868.dusk.navigation.config/RouteConfig.<init>|<init>(kotlin.Int;kotlin.collections.List<io.github.asasa868.dusk.navigation.config.RouteRule>;kotlin.String){}[0]
+
+    final val fallback // io.github.asasa868.dusk.navigation.config/RouteConfig.fallback|{}fallback[0]
+        final fun <get-fallback>(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteConfig.fallback.<get-fallback>|<get-fallback>(){}[0]
+    final val routes // io.github.asasa868.dusk.navigation.config/RouteConfig.routes|{}routes[0]
+        final fun <get-routes>(): kotlin.collections/List<io.github.asasa868.dusk.navigation.config/RouteRule> // io.github.asasa868.dusk.navigation.config/RouteConfig.routes.<get-routes>|<get-routes>(){}[0]
+    final val version // io.github.asasa868.dusk.navigation.config/RouteConfig.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteConfig.version.<get-version>|<get-version>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteConfig.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.asasa868.dusk.navigation.config/RouteRule> // io.github.asasa868.dusk.navigation.config/RouteConfig.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteConfig.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.config/RouteRule> = ..., kotlin/String = ...): io.github.asasa868.dusk.navigation.config/RouteConfig // io.github.asasa868.dusk.navigation.config/RouteConfig.copy|copy(kotlin.Int;kotlin.collections.List<io.github.asasa868.dusk.navigation.config.RouteRule>;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/RouteConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteConfig.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.config/RouteConfig> { // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.config/RouteConfig // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.config/RouteConfig) // io.github.asasa868.dusk.navigation.config/RouteConfig.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.config.RouteConfig){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.navigation.config/RouteConfig.Companion|null[0]
+        final val $childSerializers // io.github.asasa868.dusk.navigation.config/RouteConfig.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.config/RouteConfig> // io.github.asasa868.dusk.navigation.config/RouteConfig.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation.config/RouteConfigState { // io.github.asasa868.dusk.navigation.config/RouteConfigState|null[0]
+    constructor <init>(io.github.asasa868.dusk.navigation.config/RouteConfig, io.github.asasa868.dusk.navigation.config/RouteOrigin, kotlin/Long, kotlin/String? = ...) // io.github.asasa868.dusk.navigation.config/RouteConfigState.<init>|<init>(io.github.asasa868.dusk.navigation.config.RouteConfig;io.github.asasa868.dusk.navigation.config.RouteOrigin;kotlin.Long;kotlin.String?){}[0]
+
+    final val config // io.github.asasa868.dusk.navigation.config/RouteConfigState.config|{}config[0]
+        final fun <get-config>(): io.github.asasa868.dusk.navigation.config/RouteConfig // io.github.asasa868.dusk.navigation.config/RouteConfigState.config.<get-config>|<get-config>(){}[0]
+    final val error // io.github.asasa868.dusk.navigation.config/RouteConfigState.error|{}error[0]
+        final fun <get-error>(): kotlin/String? // io.github.asasa868.dusk.navigation.config/RouteConfigState.error.<get-error>|<get-error>(){}[0]
+    final val origin // io.github.asasa868.dusk.navigation.config/RouteConfigState.origin|{}origin[0]
+        final fun <get-origin>(): io.github.asasa868.dusk.navigation.config/RouteOrigin // io.github.asasa868.dusk.navigation.config/RouteConfigState.origin.<get-origin>|<get-origin>(){}[0]
+    final val updatedAtMillis // io.github.asasa868.dusk.navigation.config/RouteConfigState.updatedAtMillis|{}updatedAtMillis[0]
+        final fun <get-updatedAtMillis>(): kotlin/Long // io.github.asasa868.dusk.navigation.config/RouteConfigState.updatedAtMillis.<get-updatedAtMillis>|<get-updatedAtMillis>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.navigation.config/RouteConfig // io.github.asasa868.dusk.navigation.config/RouteConfigState.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.navigation.config/RouteOrigin // io.github.asasa868.dusk.navigation.config/RouteConfigState.component2|component2(){}[0]
+    final fun component3(): kotlin/Long // io.github.asasa868.dusk.navigation.config/RouteConfigState.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.navigation.config/RouteConfigState.component4|component4(){}[0]
+    final fun copy(io.github.asasa868.dusk.navigation.config/RouteConfig = ..., io.github.asasa868.dusk.navigation.config/RouteOrigin = ..., kotlin/Long = ..., kotlin/String? = ...): io.github.asasa868.dusk.navigation.config/RouteConfigState // io.github.asasa868.dusk.navigation.config/RouteConfigState.copy|copy(io.github.asasa868.dusk.navigation.config.RouteConfig;io.github.asasa868.dusk.navigation.config.RouteOrigin;kotlin.Long;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/RouteConfigState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteConfigState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteConfigState.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.config/RouteRule { // io.github.asasa868.dusk.navigation.config/RouteRule|null[0]
+    constructor <init>(kotlin/String, kotlin/Boolean = ..., kotlin/Int = ..., kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String> = ...) // io.github.asasa868.dusk.navigation.config/RouteRule.<init>|<init>(kotlin.String;kotlin.Boolean;kotlin.Int;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val deepLinks // io.github.asasa868.dusk.navigation.config/RouteRule.deepLinks|{}deepLinks[0]
+        final fun <get-deepLinks>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.navigation.config/RouteRule.deepLinks.<get-deepLinks>|<get-deepLinks>(){}[0]
+    final val enabled // io.github.asasa868.dusk.navigation.config/RouteRule.enabled|{}enabled[0]
+        final fun <get-enabled>(): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/RouteRule.enabled.<get-enabled>|<get-enabled>(){}[0]
+    final val h5Hosts // io.github.asasa868.dusk.navigation.config/RouteRule.h5Hosts|{}h5Hosts[0]
+        final fun <get-h5Hosts>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.navigation.config/RouteRule.h5Hosts.<get-h5Hosts>|<get-h5Hosts>(){}[0]
+    final val id // io.github.asasa868.dusk.navigation.config/RouteRule.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteRule.id.<get-id>|<get-id>(){}[0]
+    final val minAppVersion // io.github.asasa868.dusk.navigation.config/RouteRule.minAppVersion|{}minAppVersion[0]
+        final fun <get-minAppVersion>(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteRule.minAppVersion.<get-minAppVersion>|<get-minAppVersion>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteRule.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/RouteRule.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteRule.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.navigation.config/RouteRule.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.navigation.config/RouteRule.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Boolean = ..., kotlin/Int = ..., kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String> = ...): io.github.asasa868.dusk.navigation.config/RouteRule // io.github.asasa868.dusk.navigation.config/RouteRule.copy|copy(kotlin.String;kotlin.Boolean;kotlin.Int;kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.config/RouteRule.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.config/RouteRule.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.config/RouteRule.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.config/RouteRule> { // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.config/RouteRule // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.config/RouteRule) // io.github.asasa868.dusk.navigation.config/RouteRule.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.config.RouteRule){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.navigation.config/RouteRule.Companion|null[0]
+        final val $childSerializers // io.github.asasa868.dusk.navigation.config/RouteRule.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.config/RouteRule> // io.github.asasa868.dusk.navigation.config/RouteRule.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation.controller/DuskNavController : io.github.asasa868.dusk.navigation.guard/DuskNavResultStore { // io.github.asasa868.dusk.navigation.controller/DuskNavController|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, io.github.asasa868.dusk.navigation.route/DuskRoute = ..., kotlin/String? = ..., kotlin.collections/List<io.github.asasa868.dusk.navigation.guard/DuskNavGuard> = ..., kotlin/Int = ..., kotlin/Function1<io.github.asasa868.dusk.navigation.route/DuskRoute, kotlin/Boolean> = ...) // io.github.asasa868.dusk.navigation.controller/DuskNavController.<init>|<init>(kotlinx.coroutines.CoroutineScope;io.github.asasa868.dusk.navigation.route.DuskRoute;kotlin.String?;kotlin.collections.List<io.github.asasa868.dusk.navigation.guard.DuskNavGuard>;kotlin.Int;kotlin.Function1<io.github.asasa868.dusk.navigation.route.DuskRoute,kotlin.Boolean>){}[0]
+
+    final val events // io.github.asasa868.dusk.navigation.controller/DuskNavController.events|{}events[0]
+        final fun <get-events>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.navigation.guard/DuskNavEvent> // io.github.asasa868.dusk.navigation.controller/DuskNavController.events.<get-events>|<get-events>(){}[0]
+    final val stack // io.github.asasa868.dusk.navigation.controller/DuskNavController.stack|{}stack[0]
+        final fun <get-stack>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<io.github.asasa868.dusk.navigation.controller/NavEntry>> // io.github.asasa868.dusk.navigation.controller/DuskNavController.stack.<get-stack>|<get-stack>(){}[0]
+
+    final fun finish(kotlin/String, io.github.asasa868.dusk.navigation.guard/RouteResult) // io.github.asasa868.dusk.navigation.controller/DuskNavController.finish|finish(kotlin.String;io.github.asasa868.dusk.navigation.guard.RouteResult){}[0]
+    final fun navigate(io.github.asasa868.dusk.navigation.route/DuskRoute): kotlinx.coroutines/Job // io.github.asasa868.dusk.navigation.controller/DuskNavController.navigate|navigate(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+    final fun pop(): kotlin/Boolean // io.github.asasa868.dusk.navigation.controller/DuskNavController.pop|pop(){}[0]
+    final fun popTo(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.navigation.controller/DuskNavController.popTo|popTo(kotlin.String){}[0]
+    final fun replace(io.github.asasa868.dusk.navigation.route/DuskRoute): kotlinx.coroutines/Job // io.github.asasa868.dusk.navigation.controller/DuskNavController.replace|replace(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+    final fun reset(io.github.asasa868.dusk.navigation.route/DuskRoute) // io.github.asasa868.dusk.navigation.controller/DuskNavController.reset|reset(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+    final fun save(): kotlin/String // io.github.asasa868.dusk.navigation.controller/DuskNavController.save|save(){}[0]
+    final suspend fun navigateAndAwait(io.github.asasa868.dusk.navigation.route/DuskRoute): kotlin/Boolean // io.github.asasa868.dusk.navigation.controller/DuskNavController.navigateAndAwait|navigateAndAwait(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+    final suspend fun replaceAndAwait(io.github.asasa868.dusk.navigation.route/DuskRoute): kotlin/Boolean // io.github.asasa868.dusk.navigation.controller/DuskNavController.replaceAndAwait|replaceAndAwait(io.github.asasa868.dusk.navigation.route.DuskRoute){}[0]
+    final suspend fun results(kotlin/String): io.github.asasa868.dusk.navigation.guard/RouteResult // io.github.asasa868.dusk.navigation.controller/DuskNavController.results|results(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.controller/NavEntry { // io.github.asasa868.dusk.navigation.controller/NavEntry|null[0]
+    final val id // io.github.asasa868.dusk.navigation.controller/NavEntry.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.navigation.controller/NavEntry.id.<get-id>|<get-id>(){}[0]
+    final val route // io.github.asasa868.dusk.navigation.controller/NavEntry.route|{}route[0]
+        final fun <get-route>(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.controller/NavEntry.route.<get-route>|<get-route>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.navigation.route/DuskRoute // io.github.asasa868.dusk.navigation.controller/NavEntry.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.navigation.controller/NavEntry.component2|component2(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.controller/NavEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.controller/NavEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.controller/NavEntry.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.controller/NavEntry> { // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.controller/NavEntry // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.controller/NavEntry) // io.github.asasa868.dusk.navigation.controller/NavEntry.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.controller.NavEntry){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.navigation.controller/NavEntry.Companion|null[0]
+        final val $childSerializers // io.github.asasa868.dusk.navigation.controller/NavEntry.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.controller/NavEntry> // io.github.asasa868.dusk.navigation.controller/NavEntry.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink { // io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink|null[0]
+    constructor <init>(kotlin/String, kotlin/Function1<kotlin.collections/Map<kotlin/String, kotlin/String>, io.github.asasa868.dusk.navigation.route/DuskRoute>) // io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink.<init>|<init>(kotlin.String;kotlin.Function1<kotlin.collections.Map<kotlin.String,kotlin.String>,io.github.asasa868.dusk.navigation.route.DuskRoute>){}[0]
+
+    final val pattern // io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink.pattern|{}pattern[0]
+        final fun <get-pattern>(): kotlin/String // io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink.pattern.<get-pattern>|<get-pattern>(){}[0]
+
+    final fun match(kotlin/String): io.github.asasa868.dusk.navigation.route/DuskRoute? // io.github.asasa868.dusk.navigation.deeplink/DuskDeepLink.match|match(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.guard/RouteResult { // io.github.asasa868.dusk.navigation.guard/RouteResult|null[0]
+    constructor <init>(kotlinx.serialization.json/JsonElement) // io.github.asasa868.dusk.navigation.guard/RouteResult.<init>|<init>(kotlinx.serialization.json.JsonElement){}[0]
+
+    final val payload // io.github.asasa868.dusk.navigation.guard/RouteResult.payload|{}payload[0]
+        final fun <get-payload>(): kotlinx.serialization.json/JsonElement // io.github.asasa868.dusk.navigation.guard/RouteResult.payload.<get-payload>|<get-payload>(){}[0]
+
+    final fun component1(): kotlinx.serialization.json/JsonElement // io.github.asasa868.dusk.navigation.guard/RouteResult.component1|component1(){}[0]
+    final fun copy(kotlinx.serialization.json/JsonElement = ...): io.github.asasa868.dusk.navigation.guard/RouteResult // io.github.asasa868.dusk.navigation.guard/RouteResult.copy|copy(kotlinx.serialization.json.JsonElement){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.guard/RouteResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.guard/RouteResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.guard/RouteResult.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.guard/RouteResult> { // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.guard/RouteResult // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.guard/RouteResult) // io.github.asasa868.dusk.navigation.guard/RouteResult.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.guard.RouteResult){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.navigation.guard/RouteResult.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.guard/RouteResult> // io.github.asasa868.dusk.navigation.guard/RouteResult.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry { // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry|null[0]
+    constructor <init>() // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry.<init>|<init>(){}[0]
+
+    final fun decode(kotlin/String): io.github.asasa868.dusk.navigation.payload/RouteResolution // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry.decode|decode(kotlin.String){}[0]
+    final fun register(kotlin/String, kotlin/Function1<kotlinx.serialization.json/JsonObject?, io.github.asasa868.dusk.navigation.route/DuskRoute>) // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry.register|register(kotlin.String;kotlin.Function1<kotlinx.serialization.json.JsonObject?,io.github.asasa868.dusk.navigation.route.DuskRoute>){}[0]
+    final fun resolve(io.github.asasa868.dusk.navigation.payload/RoutePayload): io.github.asasa868.dusk.navigation.payload/RouteResolution // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry.resolve|resolve(io.github.asasa868.dusk.navigation.payload.RoutePayload){}[0]
+    final fun unregister(kotlin/String) // io.github.asasa868.dusk.navigation.payload/DuskRouteRegistry.unregister|unregister(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.navigation.payload/RoutePayload { // io.github.asasa868.dusk.navigation.payload/RoutePayload|null[0]
+    constructor <init>(kotlin/String, kotlinx.serialization.json/JsonObject? = ...) // io.github.asasa868.dusk.navigation.payload/RoutePayload.<init>|<init>(kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val page // io.github.asasa868.dusk.navigation.payload/RoutePayload.page|{}page[0]
+        final fun <get-page>(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RoutePayload.page.<get-page>|<get-page>(){}[0]
+    final val params // io.github.asasa868.dusk.navigation.payload/RoutePayload.params|{}params[0]
+        final fun <get-params>(): kotlinx.serialization.json/JsonObject? // io.github.asasa868.dusk.navigation.payload/RoutePayload.params.<get-params>|<get-params>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RoutePayload.component1|component1(){}[0]
+    final fun component2(): kotlinx.serialization.json/JsonObject? // io.github.asasa868.dusk.navigation.payload/RoutePayload.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlinx.serialization.json/JsonObject? = ...): io.github.asasa868.dusk.navigation.payload/RoutePayload // io.github.asasa868.dusk.navigation.payload/RoutePayload.copy|copy(kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.payload/RoutePayload.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.payload/RoutePayload.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.payload/RoutePayload.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.payload/RoutePayload> { // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.payload/RoutePayload // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.payload/RoutePayload) // io.github.asasa868.dusk.navigation.payload/RoutePayload.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.payload.RoutePayload){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.navigation.payload/RoutePayload.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.payload/RoutePayload> // io.github.asasa868.dusk.navigation.payload/RoutePayload.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.navigation/DuskNavigation : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.navigation/DuskNavigation|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, io.github.asasa868.dusk.navigation.config/DuskNavigationConfig = ...) // io.github.asasa868.dusk.navigation/DuskNavigation.<init>|<init>(kotlinx.coroutines.CoroutineScope;io.github.asasa868.dusk.navigation.config.DuskNavigationConfig){}[0]
+
+    final val events // io.github.asasa868.dusk.navigation/DuskNavigation.events|{}events[0]
+        final fun <get-events>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.navigation.guard/DuskNavEvent> // io.github.asasa868.dusk.navigation/DuskNavigation.events.<get-events>|<get-events>(){}[0]
+
+    final fun attach(io.github.asasa868.dusk.navigation.controller/DuskNavController): io.github.asasa868.dusk.core/DuskResource // io.github.asasa868.dusk.navigation/DuskNavigation.attach|attach(io.github.asasa868.dusk.navigation.controller.DuskNavController){}[0]
+    final fun controller(kotlin/String? = ...): io.github.asasa868.dusk.navigation.controller/DuskNavController // io.github.asasa868.dusk.navigation/DuskNavigation.controller|controller(kotlin.String?){}[0]
+    final fun handleDeepLink(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.navigation/DuskNavigation.handleDeepLink|handleDeepLink(kotlin.String){}[0]
+    final fun navigateByPayload(kotlin/String): io.github.asasa868.dusk.navigation.payload/RouteResolution // io.github.asasa868.dusk.navigation/DuskNavigation.navigateByPayload|navigateByPayload(kotlin.String){}[0]
+    final fun parseDeepLink(kotlin/String): io.github.asasa868.dusk.navigation.route/DuskRoute? // io.github.asasa868.dusk.navigation/DuskNavigation.parseDeepLink|parseDeepLink(kotlin.String){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.navigation/DuskNavigation.close|close(){}[0]
+    final suspend fun refreshRouteConfig(): io.github.asasa868.dusk.navigation.config/RouteConfigState // io.github.asasa868.dusk.navigation/DuskNavigation.refreshRouteConfig|refreshRouteConfig(){}[0]
+}
+
+sealed class io.github.asasa868.dusk.navigation.route/DuskRoute { // io.github.asasa868.dusk.navigation.route/DuskRoute|null[0]
+    abstract val key // io.github.asasa868.dusk.navigation.route/DuskRoute.key|{}key[0]
+        abstract fun <get-key>(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.key.<get-key>|<get-key>(){}[0]
+
+    final class Page : io.github.asasa868.dusk.navigation.route/DuskRoute { // io.github.asasa868.dusk.navigation.route/DuskRoute.Page|null[0]
+        constructor <init>(kotlin/String, kotlinx.serialization.json/JsonObject? = ...) // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.<init>|<init>(kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+
+        final val key // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.key|{}key[0]
+            final fun <get-key>(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.key.<get-key>|<get-key>(){}[0]
+        final val params // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.params|{}params[0]
+            final fun <get-params>(): kotlinx.serialization.json/JsonObject? // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.params.<get-params>|<get-params>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.component1|component1(){}[0]
+        final fun component2(): kotlinx.serialization.json/JsonObject? // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlinx.serialization.json/JsonObject? = ...): io.github.asasa868.dusk.navigation.route/DuskRoute.Page // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.copy|copy(kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute.Page> { // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer|null[0]
+            final val descriptor // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.route/DuskRoute.Page // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.route/DuskRoute.Page) // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.route.DuskRoute.Page){}[0]
+        }
+
+        final object Companion { // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.Companion|null[0]
+            final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute.Page> // io.github.asasa868.dusk.navigation.route/DuskRoute.Page.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final class Web : io.github.asasa868.dusk.navigation.route/DuskRoute { // io.github.asasa868.dusk.navigation.route/DuskRoute.Web|null[0]
+        constructor <init>(kotlin/String, io.github.asasa868.dusk.navigation.h5/ExternalPolicy) // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.<init>|<init>(kotlin.String;io.github.asasa868.dusk.navigation.h5.ExternalPolicy){}[0]
+
+        final val key // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.key|{}key[0]
+            final fun <get-key>(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.key.<get-key>|<get-key>(){}[0]
+        final val policy // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.policy|{}policy[0]
+            final fun <get-policy>(): io.github.asasa868.dusk.navigation.h5/ExternalPolicy // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.policy.<get-policy>|<get-policy>(){}[0]
+        final val url // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.url|{}url[0]
+            final fun <get-url>(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.url.<get-url>|<get-url>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.component1|component1(){}[0]
+        final fun component2(): io.github.asasa868.dusk.navigation.h5/ExternalPolicy // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., io.github.asasa868.dusk.navigation.h5/ExternalPolicy = ...): io.github.asasa868.dusk.navigation.route/DuskRoute.Web // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.copy|copy(kotlin.String;io.github.asasa868.dusk.navigation.h5.ExternalPolicy){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.toString|toString(){}[0]
+
+        final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute.Web> { // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer|null[0]
+            final val descriptor // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer.descriptor|{}descriptor[0]
+                final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+            final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer.childSerializers|childSerializers(){}[0]
+            final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.navigation.route/DuskRoute.Web // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+            final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.navigation.route/DuskRoute.Web) // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.navigation.route.DuskRoute.Web){}[0]
+        }
+
+        final object Companion { // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.Companion|null[0]
+            final val $childSerializers // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.Companion.$childSerializers|{}$childSerializers[0]
+
+            final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute.Web> // io.github.asasa868.dusk.navigation.route/DuskRoute.Web.Companion.serializer|serializer(){}[0]
+        }
+    }
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // io.github.asasa868.dusk.navigation.route/DuskRoute.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute> // io.github.asasa868.dusk.navigation.route/DuskRoute.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // io.github.asasa868.dusk.navigation.route/DuskRoute.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+
+    final object Home : io.github.asasa868.dusk.navigation.route/DuskRoute, kotlinx.serialization.internal/SerializerFactory { // io.github.asasa868.dusk.navigation.route/DuskRoute.Home|null[0]
+        final val key // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.key|{}key[0]
+            final fun <get-key>(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.key.<get-key>|<get-key>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.hashCode|hashCode(){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.navigation.route/DuskRoute.Home> // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.navigation.route/DuskRoute.Home.toString|toString(){}[0]
+    }
+}
+
+final object io.github.asasa868.dusk.navigation.plugin/NavigationPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.navigation.config/DuskNavigationConfig, io.github.asasa868.dusk.navigation/DuskNavigation> { // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin|null[0]
+    final val key // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.navigation/DuskNavigation> // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.navigation.config/DuskNavigationConfig): io.github.asasa868.dusk.navigation.config/DuskNavigationConfig // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin.freeze|freeze(io.github.asasa868.dusk.navigation.config.DuskNavigationConfig){}[0]
+    final fun validate(io.github.asasa868.dusk.navigation.config/DuskNavigationConfig) // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin.validate|validate(io.github.asasa868.dusk.navigation.config.DuskNavigationConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.navigation.config/DuskNavigationConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.navigation/DuskNavigation> // io.github.asasa868.dusk.navigation.plugin/NavigationPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.navigation.config.DuskNavigationConfig){}[0]
+}
+
+final fun (io.github.asasa868.dusk.core.system/UriRouters).io.github.asasa868.dusk.navigation.deeplink/bindHistory(): io.github.asasa868.dusk.core/DuskResource // io.github.asasa868.dusk.navigation.deeplink/bindHistory|bindHistory@io.github.asasa868.dusk.core.system.UriRouters(){}[0]
+final fun (io.github.asasa868.dusk.core.system/UriRouters).io.github.asasa868.dusk.navigation.deeplink/openPath(kotlin/String, kotlin/Boolean = ...): kotlin/Boolean // io.github.asasa868.dusk.navigation.deeplink/openPath|openPath@io.github.asasa868.dusk.core.system.UriRouters(kotlin.String;kotlin.Boolean){}[0]
+final fun (io.github.asasa868.dusk.core/DuskRuntime).io.github.asasa868.dusk.navigation/navigation(): io.github.asasa868.dusk.navigation/DuskNavigation // io.github.asasa868.dusk.navigation/navigation|navigation@io.github.asasa868.dusk.core.DuskRuntime(){}[0]

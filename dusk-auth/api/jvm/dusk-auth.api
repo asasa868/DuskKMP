@@ -1,0 +1,173 @@
+public final class io/github/asasa868/dusk/auth/DuskAuth : io/github/asasa868/dusk/core/DuskService, io/github/asasa868/dusk/auth/credential/DuskAuthGateway {
+	public fun <init> (Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;)V
+	public fun availability (Lio/github/asasa868/dusk/auth/model/CredentialType;)Lio/github/asasa868/dusk/core/system/Availability;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun signIn (Lio/github/asasa868/dusk/auth/model/SignInRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/auth/DuskAuthKt {
+	public static final fun auth (Lio/github/asasa868/dusk/core/DuskRuntime;)Lio/github/asasa868/dusk/auth/DuskAuth;
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/BiometricError : java/lang/Enum {
+	public static final field FAILED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field LOCKED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field NOT_ENROLLED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field NO_HOST Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field PERMANENTLY_LOCKED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field SECURITY_UPDATE_REQUIRED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static final field UNSUPPORTED Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public static fun values ()[Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+}
+
+public abstract interface class io/github/asasa868/dusk/auth/biometric/BiometricResult {
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/BiometricResult$Canceled : io/github/asasa868/dusk/auth/biometric/BiometricResult {
+	public static final field INSTANCE Lio/github/asasa868/dusk/auth/biometric/BiometricResult$Canceled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/BiometricResult$Failure : io/github/asasa868/dusk/auth/biometric/BiometricResult {
+	public fun <init> (Lio/github/asasa868/dusk/auth/biometric/BiometricError;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public final fun copy (Lio/github/asasa868/dusk/auth/biometric/BiometricError;)Lio/github/asasa868/dusk/auth/biometric/BiometricResult$Failure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/auth/biometric/BiometricResult$Failure;Lio/github/asasa868/dusk/auth/biometric/BiometricError;ILjava/lang/Object;)Lio/github/asasa868/dusk/auth/biometric/BiometricResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lio/github/asasa868/dusk/auth/biometric/BiometricError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/BiometricResult$Success : io/github/asasa868/dusk/auth/biometric/BiometricResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun getCrypto ()Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/auth/biometric/DuskBiometric {
+	public abstract fun authenticate (Lio/github/asasa868/dusk/auth/biometric/Prompt;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun canAuthenticate ()Lio/github/asasa868/dusk/core/system/Availability;
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/Prompt {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCancel ()Ljava/lang/String;
+	public final fun getCrypto ()Ljava/lang/Object;
+	public final fun getTitle ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/biometric/UnsupportedKt {
+	public static final fun platformBiometric (Ljava/lang/Object;)Lio/github/asasa868/dusk/auth/biometric/DuskBiometric;
+	public static synthetic fun platformBiometric$default (Ljava/lang/Object;ILjava/lang/Object;)Lio/github/asasa868/dusk/auth/biometric/DuskBiometric;
+}
+
+public final class io/github/asasa868/dusk/auth/credential/BrowserAuthorization : io/github/asasa868/dusk/auth/credential/DuskAuthGateway {
+	public fun <init> (Ljava/net/URI;Ljava/util/Set;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/net/URI;Ljava/util/Set;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun availability (Lio/github/asasa868/dusk/auth/model/CredentialType;)Lio/github/asasa868/dusk/core/system/Availability;
+	public final fun complete (Ljava/net/URI;)Z
+	public fun signIn (Lio/github/asasa868/dusk/auth/model/SignInRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/auth/credential/DesktopCredentialsKt {
+	public static final fun platformCredentials (Ljava/lang/Object;)Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;
+	public static synthetic fun platformCredentials$default (Ljava/lang/Object;ILjava/lang/Object;)Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;
+}
+
+public final class io/github/asasa868/dusk/auth/credential/DuskAuthConfig {
+	public fun <init> (Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;
+	public final fun copy (Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;)Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;ILjava/lang/Object;)Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGateway ()Lio/github/asasa868/dusk/auth/credential/DuskAuthGateway;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/auth/credential/DuskAuthGateway {
+	public abstract fun availability (Lio/github/asasa868/dusk/auth/model/CredentialType;)Lio/github/asasa868/dusk/core/system/Availability;
+	public abstract fun signIn (Lio/github/asasa868/dusk/auth/model/SignInRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthError : java/lang/Enum {
+	public static final field FAILED Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static final field INVALID_REQUEST Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static final field NO_CREDENTIAL Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static final field NO_PROVIDER Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static final field SECURITY_UPDATE_REQUIRED Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static final field UNSUPPORTED Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/auth/model/AuthError;
+	public static fun values ()[Lio/github/asasa868/dusk/auth/model/AuthError;
+}
+
+public abstract interface class io/github/asasa868/dusk/auth/model/AuthResult {
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthResult$AuthorizationCode : io/github/asasa868/dusk/auth/model/AuthResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getCode ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthResult$Canceled : io/github/asasa868/dusk/auth/model/AuthResult {
+	public static final field INSTANCE Lio/github/asasa868/dusk/auth/model/AuthResult$Canceled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthResult$Failure : io/github/asasa868/dusk/auth/model/AuthResult {
+	public fun <init> (Lio/github/asasa868/dusk/auth/model/AuthError;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/auth/model/AuthError;
+	public final fun copy (Lio/github/asasa868/dusk/auth/model/AuthError;)Lio/github/asasa868/dusk/auth/model/AuthResult$Failure;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/auth/model/AuthResult$Failure;Lio/github/asasa868/dusk/auth/model/AuthError;ILjava/lang/Object;)Lio/github/asasa868/dusk/auth/model/AuthResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lio/github/asasa868/dusk/auth/model/AuthError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthResult$Passkey : io/github/asasa868/dusk/auth/model/AuthResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getAssertionJson ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/model/AuthResult$Password : io/github/asasa868/dusk/auth/model/AuthResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/auth/model/CredentialType : java/lang/Enum {
+	public static final field PASSKEY Lio/github/asasa868/dusk/auth/model/CredentialType;
+	public static final field PASSWORD Lio/github/asasa868/dusk/auth/model/CredentialType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/auth/model/CredentialType;
+	public static fun values ()[Lio/github/asasa868/dusk/auth/model/CredentialType;
+}
+
+public final class io/github/asasa868/dusk/auth/model/SignInRequest {
+	public fun <init> (Lio/github/asasa868/dusk/auth/model/CredentialType;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/auth/model/CredentialType;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getRequestJson ()Ljava/lang/String;
+	public final fun getType ()Lio/github/asasa868/dusk/auth/model/CredentialType;
+}
+
+public final class io/github/asasa868/dusk/auth/plugin/AuthPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/auth/plugin/AuthPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;)Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
