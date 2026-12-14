@@ -38,6 +38,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":dusk-state"))
+            api(project(":dusk-navigation"))
+            api(project(":dusk-auth"))
             api(project(":dusk-logging"))
             api(project(":dusk-network"))
             api("org.jetbrains.compose.runtime:runtime:1.13.0")

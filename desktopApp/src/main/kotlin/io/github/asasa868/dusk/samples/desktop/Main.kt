@@ -7,19 +7,35 @@ import androidx.compose.ui.window.application
 import io.github.asasa868.dusk.core.system.DesktopHost
 import io.github.asasa868.dusk.samples.compose.HostedApp
 import kotlinx.coroutines.launch
+import io.github.asasa868.dusk.auth.biometric.*
+import io.github.asasa868.dusk.navigation.*
+import io.github.asasa868.dusk.navigation.config.DuskNavigationConfig
+import io.github.asasa868.dusk.navigation.deeplink.*
+import io.github.asasa868.dusk.navigation.route.DuskRoute
 
-fun main() = application {
+fun main(args: Array<String>) = application {
     val scope = rememberCoroutineScope()
     val owner = remember { DesktopHost(scope) }
+    val config = remember { DuskNavigationConfig(links = listOf(DuskDeepLink("dusk://home") { DuskRoute.Home })) }
+    val navigation = remember { DuskNavigation(scope, config) }
     Window(onCloseRequest = {
         scope.launch {
+            navigation.close()
             owner.close()
             println("DuskKMP 窗口关闭 " + owner.host.initializationSnapshot().phase)
             exitApplication()
         }
     }, title = "DuskKMP") {
         // 窗口由 Compose 释放，宿主只登记生命周期监听。
-        LaunchedEffect(window) { owner.attach(window) }
+        LaunchedEffect(window) {
+            owner.attach(window)
+            val controller = navigation.controller()
+            navigation.attach(controller)
+            if (config.routers.handleArguments(args)) {
+                val result = platformBiometric().authenticate(Prompt("验证"))
+                println("DuskM3 desktop depth=" + controller.stack.value.size + " biometric=" + result)
+            }
+        }
         MaterialTheme { HostedApp(host = owner.host) }
     }
 }

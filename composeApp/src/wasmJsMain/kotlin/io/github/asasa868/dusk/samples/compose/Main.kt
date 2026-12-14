@@ -5,13 +5,34 @@ import androidx.compose.ui.window.ComposeViewport
 import io.github.asasa868.dusk.core.system.BrowserHost
 import kotlinx.browser.document
 import kotlinx.coroutines.*
+import io.github.asasa868.dusk.auth.DuskAuth
+import io.github.asasa868.dusk.auth.biometric.*
+import io.github.asasa868.dusk.auth.credential.platformCredentials
+import io.github.asasa868.dusk.auth.model.*
+import io.github.asasa868.dusk.navigation.*
+import io.github.asasa868.dusk.navigation.config.DuskNavigationConfig
+import io.github.asasa868.dusk.navigation.deeplink.*
+import io.github.asasa868.dusk.navigation.route.DuskRoute
 
 public fun main() {
     ComposeViewport(document.body!!) {
         val scope = rememberCoroutineScope()
         val owner = remember { BrowserHost(scope) }
+        val config = remember { DuskNavigationConfig(links = listOf(DuskDeepLink("dusk://home") { DuskRoute.Home })) }
+        val navigation = remember { DuskNavigation(scope, config) }
         DisposableEffect(owner) {
-            onDispose { scope.launch(start = CoroutineStart.UNDISPATCHED) { owner.close() } }
+            val controller = navigation.controller()
+            navigation.attach(controller)
+            val history = config.routers.bindHistory()
+            scope.launch {
+                val auth = DuskAuth(platformCredentials())
+                try {
+                    val status = auth.availability(CredentialType.PASSKEY)
+                    val result = platformBiometric().authenticate(Prompt("验证"))
+                    println("DuskM3 browser depth=" + controller.stack.value.size + " passkey=" + status.kind + " biometric=" + result)
+                } finally { auth.close() }
+            }
+            onDispose { scope.launch(start = CoroutineStart.UNDISPATCHED) { history.close(); navigation.close(); owner.close() } }
         }
         HostedApp(host = owner.host)
     }
