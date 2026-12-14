@@ -81,3 +81,181 @@ public final class io/github/asasa868/dusk/state/StoreUpdate {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class io/github/asasa868/dusk/state/flags/FeatureFlagSource {
+	public abstract fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/state/flags/FeatureFlagStore {
+	public abstract fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun write (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/state/flags/FeatureFlags {
+	public fun <init> (Lio/github/asasa868/dusk/state/flags/FeatureFlagSource;Lio/github/asasa868/dusk/state/flags/FeatureFlagStore;Ljava/util/Map;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/state/flags/FeatureFlagSource;Lio/github/asasa868/dusk/state/flags/FeatureFlagStore;Ljava/util/Map;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun boolean (Ljava/lang/String;Z)Z
+	public final fun getLastRefreshMillis ()Ljava/lang/Long;
+	public final fun getValues ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun load (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun override (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun refresh (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun string (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/state/offline/OfflineCache {
+	public abstract fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun write (Lio/github/asasa868/dusk/state/offline/OfflineValue;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/state/offline/OfflineFirstResource {
+	public fun <init> (Lio/github/asasa868/dusk/state/offline/OfflineCache;Lio/github/asasa868/dusk/state/offline/OfflineStrategy;JLkotlin/jvm/functions/Function0;JLkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/state/offline/OfflineCache;Lio/github/asasa868/dusk/state/offline/OfflineStrategy;JLkotlin/jvm/functions/Function0;JLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun refresh (Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/Job;
+	public final fun start (Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/Job;
+}
+
+public final class io/github/asasa868/dusk/state/offline/OfflineOrigin : java/lang/Enum {
+	public static final field CACHE Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+	public static final field NETWORK Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+	public static fun values ()[Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+}
+
+public final class io/github/asasa868/dusk/state/offline/OfflineState {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/state/offline/OfflineOrigin;Ljava/lang/Long;ZLio/github/asasa868/dusk/core/DuskFailure;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/state/offline/OfflineOrigin;Ljava/lang/Long;ZLio/github/asasa868/dusk/core/DuskFailure;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Z
+	public final fun component5 ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public final fun copy (Ljava/lang/Object;Lio/github/asasa868/dusk/state/offline/OfflineOrigin;Ljava/lang/Long;ZLio/github/asasa868/dusk/core/DuskFailure;)Lio/github/asasa868/dusk/state/offline/OfflineState;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/state/offline/OfflineState;Ljava/lang/Object;Lio/github/asasa868/dusk/state/offline/OfflineOrigin;Ljava/lang/Long;ZLio/github/asasa868/dusk/core/DuskFailure;ILjava/lang/Object;)Lio/github/asasa868/dusk/state/offline/OfflineState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getError ()Lio/github/asasa868/dusk/core/DuskFailure;
+	public final fun getSource ()Lio/github/asasa868/dusk/state/offline/OfflineOrigin;
+	public final fun getUpdatedAtMillis ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public final fun isRefreshing ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/state/offline/OfflineStrategy : java/lang/Enum {
+	public static final field CACHE_FIRST Lio/github/asasa868/dusk/state/offline/OfflineStrategy;
+	public static final field NETWORK_FIRST Lio/github/asasa868/dusk/state/offline/OfflineStrategy;
+	public static final field STALE_WHILE_REVALIDATE Lio/github/asasa868/dusk/state/offline/OfflineStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/state/offline/OfflineStrategy;
+	public static fun values ()[Lio/github/asasa868/dusk/state/offline/OfflineStrategy;
+}
+
+public final class io/github/asasa868/dusk/state/offline/OfflineValue {
+	public fun <init> (Ljava/lang/Object;J)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/Object;J)Lio/github/asasa868/dusk/state/offline/OfflineValue;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/state/offline/OfflineValue;Ljava/lang/Object;JILjava/lang/Object;)Lio/github/asasa868/dusk/state/offline/OfflineValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getUpdatedAtMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/state/page/DesktopPageStore : io/github/asasa868/dusk/state/page/PageSnapshotStore {
+	public fun <init> (Ljava/util/prefs/Preferences;)V
+	public fun read (Ljava/lang/String;)Lio/github/asasa868/dusk/state/page/PageSnapshot;
+	public fun remove (Ljava/lang/String;)V
+	public fun write (Lio/github/asasa868/dusk/state/page/PageSnapshot;)V
+}
+
+public final class io/github/asasa868/dusk/state/page/PageController : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> (Ljava/lang/Object;Lkotlinx/coroutines/CoroutineScope;ILio/github/asasa868/dusk/state/page/PageRecovery;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lkotlinx/coroutines/CoroutineScope;ILio/github/asasa868/dusk/state/page/PageRecovery;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun emitEffect (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getEffects ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun launchTask (Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Job;
+	public final fun saveState ()Z
+	public final fun setState (Ljava/lang/Object;)V
+	public final fun tryEmitEffect (Ljava/lang/Object;)Z
+	public final fun updateState (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class io/github/asasa868/dusk/state/page/PageListController : io/github/asasa868/dusk/core/DuskResource {
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;ILkotlin/jvm/functions/Function2;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun loadMore ()Lkotlinx/coroutines/Job;
+	public final fun refresh ()Lkotlinx/coroutines/Job;
+	public final fun retry ()Lkotlinx/coroutines/Job;
+}
+
+public final class io/github/asasa868/dusk/state/page/PageListState {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;IZZLjava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/util/List;IZZLjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/Throwable;
+	public final fun copy (Ljava/util/List;IZZLjava/lang/Throwable;)Lio/github/asasa868/dusk/state/page/PageListState;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/state/page/PageListState;Ljava/util/List;IZZLjava/lang/Throwable;ILjava/lang/Object;)Lio/github/asasa868/dusk/state/page/PageListState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndReached ()Z
+	public final fun getError ()Ljava/lang/Throwable;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLoading ()Z
+	public final fun getPage ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/state/page/PageRecovery {
+	public fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/state/page/StateCodec;Lio/github/asasa868/dusk/state/page/PageSnapshotStore;I)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/state/page/StateCodec;Lio/github/asasa868/dusk/state/page/PageSnapshotStore;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCodec ()Lio/github/asasa868/dusk/state/page/StateCodec;
+	public final fun getPageKey ()Ljava/lang/String;
+	public final fun getSchema ()I
+	public final fun getStore ()Lio/github/asasa868/dusk/state/page/PageSnapshotStore;
+}
+
+public final class io/github/asasa868/dusk/state/page/PageSnapshot {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/state/page/PageSnapshot;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/state/page/PageSnapshot;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/state/page/PageSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPageKey ()Ljava/lang/String;
+	public final fun getPayload ()Ljava/lang/String;
+	public final fun getSchema ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/state/page/PageSnapshotStore {
+	public abstract fun read (Ljava/lang/String;)Lio/github/asasa868/dusk/state/page/PageSnapshot;
+	public abstract fun remove (Ljava/lang/String;)V
+	public abstract fun write (Lio/github/asasa868/dusk/state/page/PageSnapshot;)V
+}
+
+public abstract interface class io/github/asasa868/dusk/state/page/StateCodec {
+	public abstract fun decode (Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun encode (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/state/retry/BackoffPolicy {
+	public fun <init> ()V
+	public fun <init> (IJJDDLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (IJJDDLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun execute (Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

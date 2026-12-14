@@ -6,8 +6,56 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.asasa868:dusk-state>
+final enum class io.github.asasa868.dusk.state.offline/OfflineOrigin : kotlin/Enum<io.github.asasa868.dusk.state.offline/OfflineOrigin> { // io.github.asasa868.dusk.state.offline/OfflineOrigin|null[0]
+    enum entry CACHE // io.github.asasa868.dusk.state.offline/OfflineOrigin.CACHE|null[0]
+    enum entry NETWORK // io.github.asasa868.dusk.state.offline/OfflineOrigin.NETWORK|null[0]
+
+    final val entries // io.github.asasa868.dusk.state.offline/OfflineOrigin.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.state.offline/OfflineOrigin> // io.github.asasa868.dusk.state.offline/OfflineOrigin.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.state.offline/OfflineOrigin // io.github.asasa868.dusk.state.offline/OfflineOrigin.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.state.offline/OfflineOrigin> // io.github.asasa868.dusk.state.offline/OfflineOrigin.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.state.offline/OfflineStrategy : kotlin/Enum<io.github.asasa868.dusk.state.offline/OfflineStrategy> { // io.github.asasa868.dusk.state.offline/OfflineStrategy|null[0]
+    enum entry CACHE_FIRST // io.github.asasa868.dusk.state.offline/OfflineStrategy.CACHE_FIRST|null[0]
+    enum entry NETWORK_FIRST // io.github.asasa868.dusk.state.offline/OfflineStrategy.NETWORK_FIRST|null[0]
+    enum entry STALE_WHILE_REVALIDATE // io.github.asasa868.dusk.state.offline/OfflineStrategy.STALE_WHILE_REVALIDATE|null[0]
+
+    final val entries // io.github.asasa868.dusk.state.offline/OfflineStrategy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.state.offline/OfflineStrategy> // io.github.asasa868.dusk.state.offline/OfflineStrategy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.state.offline/OfflineStrategy // io.github.asasa868.dusk.state.offline/OfflineStrategy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.state.offline/OfflineStrategy> // io.github.asasa868.dusk.state.offline/OfflineStrategy.values|values#static(){}[0]
+}
+
 abstract fun interface <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> io.github.asasa868.dusk.state/Reducer { // io.github.asasa868.dusk.state/Reducer|null[0]
     abstract fun reduce(#A, #B): io.github.asasa868.dusk.state/StoreUpdate<#A, #C> // io.github.asasa868.dusk.state/Reducer.reduce|reduce(1:0;1:1){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.state.flags/FeatureFlagSource { // io.github.asasa868.dusk.state.flags/FeatureFlagSource|null[0]
+    abstract suspend fun load(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.state.flags/FeatureFlagSource.load|load(){}[0]
+}
+
+abstract interface <#A: kotlin/Any?> io.github.asasa868.dusk.state.offline/OfflineCache { // io.github.asasa868.dusk.state.offline/OfflineCache|null[0]
+    abstract suspend fun read(): io.github.asasa868.dusk.state.offline/OfflineValue<#A>? // io.github.asasa868.dusk.state.offline/OfflineCache.read|read(){}[0]
+    abstract suspend fun write(io.github.asasa868.dusk.state.offline/OfflineValue<#A>) // io.github.asasa868.dusk.state.offline/OfflineCache.write|write(io.github.asasa868.dusk.state.offline.OfflineValue<1:0>){}[0]
+}
+
+abstract interface <#A: kotlin/Any?> io.github.asasa868.dusk.state.page/StateCodec { // io.github.asasa868.dusk.state.page/StateCodec|null[0]
+    abstract fun decode(kotlin/String): #A // io.github.asasa868.dusk.state.page/StateCodec.decode|decode(kotlin.String){}[0]
+    abstract fun encode(#A): kotlin/String // io.github.asasa868.dusk.state.page/StateCodec.encode|encode(1:0){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.state.flags/FeatureFlagStore { // io.github.asasa868.dusk.state.flags/FeatureFlagStore|null[0]
+    abstract suspend fun read(): kotlin.collections/Map<kotlin/String, kotlin/String>? // io.github.asasa868.dusk.state.flags/FeatureFlagStore.read|read(){}[0]
+    abstract suspend fun write(kotlin.collections/Map<kotlin/String, kotlin/String>) // io.github.asasa868.dusk.state.flags/FeatureFlagStore.write|write(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.state.page/PageSnapshotStore { // io.github.asasa868.dusk.state.page/PageSnapshotStore|null[0]
+    abstract fun read(kotlin/String): io.github.asasa868.dusk.state.page/PageSnapshot? // io.github.asasa868.dusk.state.page/PageSnapshotStore.read|read(kotlin.String){}[0]
+    abstract fun remove(kotlin/String) // io.github.asasa868.dusk.state.page/PageSnapshotStore.remove|remove(kotlin.String){}[0]
+    abstract fun write(io.github.asasa868.dusk.state.page/PageSnapshot) // io.github.asasa868.dusk.state.page/PageSnapshotStore.write|write(io.github.asasa868.dusk.state.page.PageSnapshot){}[0]
 }
 
 sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.state/LoadState { // io.github.asasa868.dusk.state/LoadState|null[0]
@@ -56,6 +104,33 @@ sealed interface <#A: out kotlin/Any?> io.github.asasa868.dusk.state/LoadState {
     }
 }
 
+final class <#A: kotlin/Any, #B: kotlin/Any> io.github.asasa868.dusk.state.page/PageController : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.state.page/PageController|null[0]
+    constructor <init>(#A, kotlinx.coroutines/CoroutineScope, kotlin/Int = ..., io.github.asasa868.dusk.state.page/PageRecovery<#A>? = ..., kotlin/Function1<kotlin/Throwable, kotlin/Unit> = ...) // io.github.asasa868.dusk.state.page/PageController.<init>|<init>(1:0;kotlinx.coroutines.CoroutineScope;kotlin.Int;io.github.asasa868.dusk.state.page.PageRecovery<1:0>?;kotlin.Function1<kotlin.Throwable,kotlin.Unit>){}[0]
+
+    final val effects // io.github.asasa868.dusk.state.page/PageController.effects|{}effects[0]
+        final fun <get-effects>(): kotlinx.coroutines.flow/Flow<#B> // io.github.asasa868.dusk.state.page/PageController.effects.<get-effects>|<get-effects>(){}[0]
+    final val state // io.github.asasa868.dusk.state.page/PageController.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<#A> // io.github.asasa868.dusk.state.page/PageController.state.<get-state>|<get-state>(){}[0]
+
+    final fun launchTask(kotlin.coroutines/SuspendFunction0<kotlin/Unit>): kotlinx.coroutines/Job // io.github.asasa868.dusk.state.page/PageController.launchTask|launchTask(kotlin.coroutines.SuspendFunction0<kotlin.Unit>){}[0]
+    final fun saveState(): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageController.saveState|saveState(){}[0]
+    final fun setState(#A) // io.github.asasa868.dusk.state.page/PageController.setState|setState(1:0){}[0]
+    final fun tryEmitEffect(#B): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageController.tryEmitEffect|tryEmitEffect(1:1){}[0]
+    final fun updateState(kotlin/Function1<#A, #A>) // io.github.asasa868.dusk.state.page/PageController.updateState|updateState(kotlin.Function1<1:0,1:0>){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.state.page/PageController.close|close(){}[0]
+    final suspend fun emitEffect(#B) // io.github.asasa868.dusk.state.page/PageController.emitEffect|emitEffect(1:1){}[0]
+}
+
+final class <#A: kotlin/Any> io.github.asasa868.dusk.state.offline/OfflineFirstResource { // io.github.asasa868.dusk.state.offline/OfflineFirstResource|null[0]
+    constructor <init>(io.github.asasa868.dusk.state.offline/OfflineCache<#A>, io.github.asasa868.dusk.state.offline/OfflineStrategy = ..., kotlin/Long = ..., kotlin/Function0<kotlin/Long> = ..., kotlin/Long = ..., kotlin.coroutines/SuspendFunction0<#A>) // io.github.asasa868.dusk.state.offline/OfflineFirstResource.<init>|<init>(io.github.asasa868.dusk.state.offline.OfflineCache<1:0>;io.github.asasa868.dusk.state.offline.OfflineStrategy;kotlin.Long;kotlin.Function0<kotlin.Long>;kotlin.Long;kotlin.coroutines.SuspendFunction0<1:0>){}[0]
+
+    final val state // io.github.asasa868.dusk.state.offline/OfflineFirstResource.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.state.offline/OfflineState<#A>> // io.github.asasa868.dusk.state.offline/OfflineFirstResource.state.<get-state>|<get-state>(){}[0]
+
+    final fun refresh(kotlinx.coroutines/CoroutineScope): kotlinx.coroutines/Job // io.github.asasa868.dusk.state.offline/OfflineFirstResource.refresh|refresh(kotlinx.coroutines.CoroutineScope){}[0]
+    final fun start(kotlinx.coroutines/CoroutineScope): kotlinx.coroutines/Job // io.github.asasa868.dusk.state.offline/OfflineFirstResource.start|start(kotlinx.coroutines.CoroutineScope){}[0]
+}
+
 final class <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> io.github.asasa868.dusk.state/StateStore : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.state/StateStore|null[0]
     constructor <init>(#A, kotlinx.coroutines/CoroutineScope, io.github.asasa868.dusk.state/Reducer<#A, #B, #C>, kotlin/Int = ...) // io.github.asasa868.dusk.state/StateStore.<init>|<init>(1:0;kotlinx.coroutines.CoroutineScope;io.github.asasa868.dusk.state.Reducer<1:0,1:1,1:2>;kotlin.Int){}[0]
 
@@ -95,4 +170,143 @@ final class <#A: kotlin/Any?, #B: kotlin/Any?> io.github.asasa868.dusk.state/Sto
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state/StoreUpdate.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state/StoreUpdate.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.asasa868.dusk.state/StoreUpdate.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.state.offline/OfflineState { // io.github.asasa868.dusk.state.offline/OfflineState|null[0]
+    constructor <init>(#A? = ..., io.github.asasa868.dusk.state.offline/OfflineOrigin? = ..., kotlin/Long? = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.core/DuskFailure? = ...) // io.github.asasa868.dusk.state.offline/OfflineState.<init>|<init>(1:0?;io.github.asasa868.dusk.state.offline.OfflineOrigin?;kotlin.Long?;kotlin.Boolean;io.github.asasa868.dusk.core.DuskFailure?){}[0]
+
+    final val data // io.github.asasa868.dusk.state.offline/OfflineState.data|{}data[0]
+        final fun <get-data>(): #A? // io.github.asasa868.dusk.state.offline/OfflineState.data.<get-data>|<get-data>(){}[0]
+    final val error // io.github.asasa868.dusk.state.offline/OfflineState.error|{}error[0]
+        final fun <get-error>(): io.github.asasa868.dusk.core/DuskFailure? // io.github.asasa868.dusk.state.offline/OfflineState.error.<get-error>|<get-error>(){}[0]
+    final val isRefreshing // io.github.asasa868.dusk.state.offline/OfflineState.isRefreshing|{}isRefreshing[0]
+        final fun <get-isRefreshing>(): kotlin/Boolean // io.github.asasa868.dusk.state.offline/OfflineState.isRefreshing.<get-isRefreshing>|<get-isRefreshing>(){}[0]
+    final val source // io.github.asasa868.dusk.state.offline/OfflineState.source|{}source[0]
+        final fun <get-source>(): io.github.asasa868.dusk.state.offline/OfflineOrigin? // io.github.asasa868.dusk.state.offline/OfflineState.source.<get-source>|<get-source>(){}[0]
+    final val updatedAtMillis // io.github.asasa868.dusk.state.offline/OfflineState.updatedAtMillis|{}updatedAtMillis[0]
+        final fun <get-updatedAtMillis>(): kotlin/Long? // io.github.asasa868.dusk.state.offline/OfflineState.updatedAtMillis.<get-updatedAtMillis>|<get-updatedAtMillis>(){}[0]
+
+    final fun component1(): #A? // io.github.asasa868.dusk.state.offline/OfflineState.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.state.offline/OfflineOrigin? // io.github.asasa868.dusk.state.offline/OfflineState.component2|component2(){}[0]
+    final fun component3(): kotlin/Long? // io.github.asasa868.dusk.state.offline/OfflineState.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // io.github.asasa868.dusk.state.offline/OfflineState.component4|component4(){}[0]
+    final fun component5(): io.github.asasa868.dusk.core/DuskFailure? // io.github.asasa868.dusk.state.offline/OfflineState.component5|component5(){}[0]
+    final fun copy(#A? = ..., io.github.asasa868.dusk.state.offline/OfflineOrigin? = ..., kotlin/Long? = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.core/DuskFailure? = ...): io.github.asasa868.dusk.state.offline/OfflineState<#A> // io.github.asasa868.dusk.state.offline/OfflineState.copy|copy(1:0?;io.github.asasa868.dusk.state.offline.OfflineOrigin?;kotlin.Long?;kotlin.Boolean;io.github.asasa868.dusk.core.DuskFailure?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state.offline/OfflineState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state.offline/OfflineState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.state.offline/OfflineState.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.state.offline/OfflineValue { // io.github.asasa868.dusk.state.offline/OfflineValue|null[0]
+    constructor <init>(#A, kotlin/Long) // io.github.asasa868.dusk.state.offline/OfflineValue.<init>|<init>(1:0;kotlin.Long){}[0]
+
+    final val data // io.github.asasa868.dusk.state.offline/OfflineValue.data|{}data[0]
+        final fun <get-data>(): #A // io.github.asasa868.dusk.state.offline/OfflineValue.data.<get-data>|<get-data>(){}[0]
+    final val updatedAtMillis // io.github.asasa868.dusk.state.offline/OfflineValue.updatedAtMillis|{}updatedAtMillis[0]
+        final fun <get-updatedAtMillis>(): kotlin/Long // io.github.asasa868.dusk.state.offline/OfflineValue.updatedAtMillis.<get-updatedAtMillis>|<get-updatedAtMillis>(){}[0]
+
+    final fun component1(): #A // io.github.asasa868.dusk.state.offline/OfflineValue.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.state.offline/OfflineValue.component2|component2(){}[0]
+    final fun copy(#A = ..., kotlin/Long = ...): io.github.asasa868.dusk.state.offline/OfflineValue<#A> // io.github.asasa868.dusk.state.offline/OfflineValue.copy|copy(1:0;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state.offline/OfflineValue.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state.offline/OfflineValue.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.state.offline/OfflineValue.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.state.page/PageListController : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.state.page/PageListController|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, kotlin/Int, kotlin.coroutines/SuspendFunction1<kotlin/Int, kotlin.collections/List<#A>>) // io.github.asasa868.dusk.state.page/PageListController.<init>|<init>(kotlinx.coroutines.CoroutineScope;kotlin.Int;kotlin.coroutines.SuspendFunction1<kotlin.Int,kotlin.collections.List<1:0>>){}[0]
+
+    final val state // io.github.asasa868.dusk.state.page/PageListController.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.state.page/PageListState<#A>> // io.github.asasa868.dusk.state.page/PageListController.state.<get-state>|<get-state>(){}[0]
+
+    final fun loadMore(): kotlinx.coroutines/Job? // io.github.asasa868.dusk.state.page/PageListController.loadMore|loadMore(){}[0]
+    final fun refresh(): kotlinx.coroutines/Job? // io.github.asasa868.dusk.state.page/PageListController.refresh|refresh(){}[0]
+    final fun retry(): kotlinx.coroutines/Job? // io.github.asasa868.dusk.state.page/PageListController.retry|retry(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.state.page/PageListController.close|close(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.state.page/PageListState { // io.github.asasa868.dusk.state.page/PageListState|null[0]
+    constructor <init>(kotlin.collections/List<#A> = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Throwable? = ...) // io.github.asasa868.dusk.state.page/PageListState.<init>|<init>(kotlin.collections.List<1:0>;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Throwable?){}[0]
+
+    final val endReached // io.github.asasa868.dusk.state.page/PageListState.endReached|{}endReached[0]
+        final fun <get-endReached>(): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageListState.endReached.<get-endReached>|<get-endReached>(){}[0]
+    final val error // io.github.asasa868.dusk.state.page/PageListState.error|{}error[0]
+        final fun <get-error>(): kotlin/Throwable? // io.github.asasa868.dusk.state.page/PageListState.error.<get-error>|<get-error>(){}[0]
+    final val items // io.github.asasa868.dusk.state.page/PageListState.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<#A> // io.github.asasa868.dusk.state.page/PageListState.items.<get-items>|<get-items>(){}[0]
+    final val loading // io.github.asasa868.dusk.state.page/PageListState.loading|{}loading[0]
+        final fun <get-loading>(): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageListState.loading.<get-loading>|<get-loading>(){}[0]
+    final val page // io.github.asasa868.dusk.state.page/PageListState.page|{}page[0]
+        final fun <get-page>(): kotlin/Int // io.github.asasa868.dusk.state.page/PageListState.page.<get-page>|<get-page>(){}[0]
+
+    final fun component1(): kotlin.collections/List<#A> // io.github.asasa868.dusk.state.page/PageListState.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // io.github.asasa868.dusk.state.page/PageListState.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageListState.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageListState.component4|component4(){}[0]
+    final fun component5(): kotlin/Throwable? // io.github.asasa868.dusk.state.page/PageListState.component5|component5(){}[0]
+    final fun copy(kotlin.collections/List<#A> = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Throwable? = ...): io.github.asasa868.dusk.state.page/PageListState<#A> // io.github.asasa868.dusk.state.page/PageListState.copy|copy(kotlin.collections.List<1:0>;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Throwable?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageListState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state.page/PageListState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.state.page/PageListState.toString|toString(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.state.page/PageRecovery { // io.github.asasa868.dusk.state.page/PageRecovery|null[0]
+    constructor <init>(kotlin/String, io.github.asasa868.dusk.state.page/StateCodec<#A>, io.github.asasa868.dusk.state.page/PageSnapshotStore, kotlin/Int = ...) // io.github.asasa868.dusk.state.page/PageRecovery.<init>|<init>(kotlin.String;io.github.asasa868.dusk.state.page.StateCodec<1:0>;io.github.asasa868.dusk.state.page.PageSnapshotStore;kotlin.Int){}[0]
+
+    final val codec // io.github.asasa868.dusk.state.page/PageRecovery.codec|{}codec[0]
+        final fun <get-codec>(): io.github.asasa868.dusk.state.page/StateCodec<#A> // io.github.asasa868.dusk.state.page/PageRecovery.codec.<get-codec>|<get-codec>(){}[0]
+    final val pageKey // io.github.asasa868.dusk.state.page/PageRecovery.pageKey|{}pageKey[0]
+        final fun <get-pageKey>(): kotlin/String // io.github.asasa868.dusk.state.page/PageRecovery.pageKey.<get-pageKey>|<get-pageKey>(){}[0]
+    final val schema // io.github.asasa868.dusk.state.page/PageRecovery.schema|{}schema[0]
+        final fun <get-schema>(): kotlin/Int // io.github.asasa868.dusk.state.page/PageRecovery.schema.<get-schema>|<get-schema>(){}[0]
+    final val store // io.github.asasa868.dusk.state.page/PageRecovery.store|{}store[0]
+        final fun <get-store>(): io.github.asasa868.dusk.state.page/PageSnapshotStore // io.github.asasa868.dusk.state.page/PageRecovery.store.<get-store>|<get-store>(){}[0]
+}
+
+final class io.github.asasa868.dusk.state.flags/FeatureFlags { // io.github.asasa868.dusk.state.flags/FeatureFlags|null[0]
+    constructor <init>(io.github.asasa868.dusk.state.flags/FeatureFlagSource, io.github.asasa868.dusk.state.flags/FeatureFlagStore? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Function0<kotlin/Long> = ...) // io.github.asasa868.dusk.state.flags/FeatureFlags.<init>|<init>(io.github.asasa868.dusk.state.flags.FeatureFlagSource;io.github.asasa868.dusk.state.flags.FeatureFlagStore?;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Function0<kotlin.Long>){}[0]
+
+    final val lastRefreshMillis // io.github.asasa868.dusk.state.flags/FeatureFlags.lastRefreshMillis|{}lastRefreshMillis[0]
+        final fun <get-lastRefreshMillis>(): kotlin/Long? // io.github.asasa868.dusk.state.flags/FeatureFlags.lastRefreshMillis.<get-lastRefreshMillis>|<get-lastRefreshMillis>(){}[0]
+    final val values // io.github.asasa868.dusk.state.flags/FeatureFlags.values|{}values[0]
+        final fun <get-values>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<kotlin/String, kotlin/String>> // io.github.asasa868.dusk.state.flags/FeatureFlags.values.<get-values>|<get-values>(){}[0]
+
+    final fun boolean(kotlin/String, kotlin/Boolean): kotlin/Boolean // io.github.asasa868.dusk.state.flags/FeatureFlags.boolean|boolean(kotlin.String;kotlin.Boolean){}[0]
+    final fun override(kotlin/String, kotlin/String?) // io.github.asasa868.dusk.state.flags/FeatureFlags.override|override(kotlin.String;kotlin.String?){}[0]
+    final fun string(kotlin/String): kotlin/String? // io.github.asasa868.dusk.state.flags/FeatureFlags.string|string(kotlin.String){}[0]
+    final suspend fun load() // io.github.asasa868.dusk.state.flags/FeatureFlags.load|load(){}[0]
+    final suspend fun refresh(): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.state.flags/FeatureFlags.refresh|refresh(){}[0]
+}
+
+final class io.github.asasa868.dusk.state.page/BrowserPageStore : io.github.asasa868.dusk.state.page/PageSnapshotStore { // io.github.asasa868.dusk.state.page/BrowserPageStore|null[0]
+    constructor <init>(kotlin/String = ...) // io.github.asasa868.dusk.state.page/BrowserPageStore.<init>|<init>(kotlin.String){}[0]
+
+    final fun read(kotlin/String): io.github.asasa868.dusk.state.page/PageSnapshot? // io.github.asasa868.dusk.state.page/BrowserPageStore.read|read(kotlin.String){}[0]
+    final fun remove(kotlin/String) // io.github.asasa868.dusk.state.page/BrowserPageStore.remove|remove(kotlin.String){}[0]
+    final fun write(io.github.asasa868.dusk.state.page/PageSnapshot) // io.github.asasa868.dusk.state.page/BrowserPageStore.write|write(io.github.asasa868.dusk.state.page.PageSnapshot){}[0]
+}
+
+final class io.github.asasa868.dusk.state.page/PageSnapshot { // io.github.asasa868.dusk.state.page/PageSnapshot|null[0]
+    constructor <init>(kotlin/Int, kotlin/String, kotlin/String) // io.github.asasa868.dusk.state.page/PageSnapshot.<init>|<init>(kotlin.Int;kotlin.String;kotlin.String){}[0]
+
+    final val pageKey // io.github.asasa868.dusk.state.page/PageSnapshot.pageKey|{}pageKey[0]
+        final fun <get-pageKey>(): kotlin/String // io.github.asasa868.dusk.state.page/PageSnapshot.pageKey.<get-pageKey>|<get-pageKey>(){}[0]
+    final val payload // io.github.asasa868.dusk.state.page/PageSnapshot.payload|{}payload[0]
+        final fun <get-payload>(): kotlin/String // io.github.asasa868.dusk.state.page/PageSnapshot.payload.<get-payload>|<get-payload>(){}[0]
+    final val schema // io.github.asasa868.dusk.state.page/PageSnapshot.schema|{}schema[0]
+        final fun <get-schema>(): kotlin/Int // io.github.asasa868.dusk.state.page/PageSnapshot.schema.<get-schema>|<get-schema>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.state.page/PageSnapshot.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.state.page/PageSnapshot.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.state.page/PageSnapshot.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/String = ..., kotlin/String = ...): io.github.asasa868.dusk.state.page/PageSnapshot // io.github.asasa868.dusk.state.page/PageSnapshot.copy|copy(kotlin.Int;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.state.page/PageSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.state.page/PageSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.state.page/PageSnapshot.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.state.retry/BackoffPolicy { // io.github.asasa868.dusk.state.retry/BackoffPolicy|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Function0<kotlin/Double> = ..., kotlin/Function1<kotlin/Throwable, kotlin/Boolean> = ..., kotlin.coroutines/SuspendFunction1<kotlin/Long, kotlin/Unit> = ...) // io.github.asasa868.dusk.state.retry/BackoffPolicy.<init>|<init>(kotlin.Int;kotlin.Long;kotlin.Long;kotlin.Double;kotlin.Double;kotlin.Function0<kotlin.Double>;kotlin.Function1<kotlin.Throwable,kotlin.Boolean>;kotlin.coroutines.SuspendFunction1<kotlin.Long,kotlin.Unit>){}[0]
+
+    final suspend fun <#A1: kotlin/Any?> execute(kotlin.coroutines/SuspendFunction1<kotlin/Int, #A1>): #A1 // io.github.asasa868.dusk.state.retry/BackoffPolicy.execute|execute(kotlin.coroutines.SuspendFunction1<kotlin.Int,0:0>){0§<kotlin.Any?>}[0]
 }
