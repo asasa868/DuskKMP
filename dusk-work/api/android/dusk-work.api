@@ -1,0 +1,224 @@
+public final class io/github/asasa868/dusk/work/DuskWork {
+	public final fun cancel (Ljava/lang/String;)V
+	public final fun cancelAll ()V
+	public final fun enqueueDownload (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun enqueueOperation (Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getPendingOperations ()Lkotlinx/coroutines/flow/Flow;
+	public final fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public final fun registerHandler (Ljava/lang/String;Lio/github/asasa868/dusk/work/operation/DuskOperationHandler;)V
+}
+
+public abstract interface class io/github/asasa868/dusk/work/download/DownloadParts {
+	public abstract fun append (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deliver (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun digest (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun offset (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun reset (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/download/DuskDownloadEngine {
+	public fun <init> (Lio/ktor/client/HttpClient;Lio/github/asasa868/dusk/work/download/DownloadParts;)V
+	public final fun download (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun download$default (Lio/github/asasa868/dusk/work/download/DuskDownloadEngine;Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/download/DuskDownloadRequest {
+	public static final field Companion Lio/github/asasa868/dusk/work/download/DuskDownloadRequest$Companion;
+	public fun <init> (Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLength ()J
+	public final fun getPartId ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getUnmetered ()Z
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getValidator ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/work/download/DuskDownloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/asasa868/dusk/work/download/DuskDownloadRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/download/DuskDownloadRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/download/DuskDownloadWorker {
+	public fun <init> (Lio/github/asasa868/dusk/work/download/DuskDownloadEngine;)V
+	public final fun run (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun run$default (Lio/github/asasa868/dusk/work/download/DuskDownloadWorker;Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/download/FileParts : io/github/asasa868/dusk/work/download/DownloadParts {
+	public fun <init> (Ljava/io/File;Lkotlin/jvm/functions/Function1;)V
+	public fun append (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deliver (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun digest (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun offset (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun reset (Lio/github/asasa868/dusk/work/download/DuskDownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/notification/DuskForegroundServiceType : java/lang/Enum {
+	public static final field DATA_SYNC Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;
+	public static final field MEDIA_PLAYBACK Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;
+	public static fun values ()[Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;
+}
+
+public final class io/github/asasa868/dusk/work/notification/DuskWorkNotifications : io/github/asasa868/dusk/work/notification/ProgressNotifier {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/work/notification/DuskForegroundServiceType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun cancel (Ljava/lang/String;)V
+	public fun show (Ljava/lang/String;Lio/github/asasa868/dusk/network/transfer/Progress;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/work/notification/ProgressNotifier {
+	public abstract fun cancel (Ljava/lang/String;)V
+	public abstract fun show (Ljava/lang/String;Lio/github/asasa868/dusk/network/transfer/Progress;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/asasa868/dusk/work/operation/DuskOperationHandler {
+	public abstract fun execute (Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/operation/DuskOperationRequest {
+	public static final field Companion Lio/github/asasa868/dusk/work/operation/DuskOperationRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHandler ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getMaxAttempts ()I
+	public final fun getPayload ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/work/operation/DuskOperationRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/asasa868/dusk/work/operation/DuskOperationRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/operation/DuskOperationRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/operation/DuskOperationWorker {
+	public fun <init> (Lio/github/asasa868/dusk/work/operation/DuskOperationHandler;)V
+	public final fun run (Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/operation/DuskPendingOperation {
+	public static final field Companion Lio/github/asasa868/dusk/work/operation/DuskPendingOperation$Companion;
+	public fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;IJZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;IJZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;IJZZ)Lio/github/asasa868/dusk/work/operation/DuskPendingOperation;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/work/operation/DuskPendingOperation;Ljava/lang/String;Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;IJZZILjava/lang/Object;)Lio/github/asasa868/dusk/work/operation/DuskPendingOperation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempts ()I
+	public final fun getDueMillis ()J
+	public final fun getId ()Ljava/lang/String;
+	public final fun getRequest ()Lio/github/asasa868/dusk/work/operation/DuskOperationRequest;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/work/operation/DuskPendingOperation$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/asasa868/dusk/work/operation/DuskPendingOperation$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/work/operation/DuskPendingOperation;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/work/operation/DuskPendingOperation;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/operation/DuskPendingOperation$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/work/plugin/WorkPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/work/plugin/WorkPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/work/runtime/WorkConfig;)Lio/github/asasa868/dusk/work/runtime/WorkConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/work/runtime/WorkConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/work/runtime/DuskAndroidWorker : androidx/work/CoroutineWorker {
+	public fun <init> (Landroid/content/Context;Landroidx/work/WorkerParameters;)V
+	public fun doWork (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/work/runtime/DuskWorkException : java/lang/IllegalStateException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class io/github/asasa868/dusk/work/runtime/DuskWorkRuntime : io/github/asasa868/dusk/core/DuskService {
+	public fun <init> (Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lkotlinx/coroutines/CoroutineScope;)V
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getWork ()Lio/github/asasa868/dusk/work/DuskWork;
+}
+
+public final class io/github/asasa868/dusk/work/runtime/WorkConfig {
+	public fun <init> (Lio/github/asasa868/dusk/storage/keyvalue/ObservableStore;Lkotlinx/coroutines/flow/StateFlow;Ljava/lang/Object;Lio/github/asasa868/dusk/work/download/DuskDownloadEngine;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/storage/keyvalue/ObservableStore;Lkotlinx/coroutines/flow/StateFlow;Ljava/lang/Object;Lio/github/asasa868/dusk/work/download/DuskDownloadEngine;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDelivered ()Lkotlin/jvm/functions/Function3;
+	public final fun getEngine ()Lio/github/asasa868/dusk/work/download/DuskDownloadEngine;
+	public final fun getHost ()Ljava/lang/Object;
+	public final fun getOnline ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getStore ()Lio/github/asasa868/dusk/storage/keyvalue/ObservableStore;
+}
+
+public final class io/github/asasa868/dusk/work/runtime/WorkState : java/lang/Enum {
+	public static final field CANCELLED Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static final field FAILED Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static final field PENDING Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static final field RUNNING Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static final field SUCCEEDED Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static final field UNKNOWN Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/work/runtime/WorkState;
+	public static fun values ()[Lio/github/asasa868/dusk/work/runtime/WorkState;
+}
+

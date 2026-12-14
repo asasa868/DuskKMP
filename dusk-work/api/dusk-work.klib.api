@@ -1,0 +1,244 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-work>
+final enum class io.github.asasa868.dusk.work.notification/DuskForegroundServiceType : kotlin/Enum<io.github.asasa868.dusk.work.notification/DuskForegroundServiceType> { // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType|null[0]
+    enum entry DATA_SYNC // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.DATA_SYNC|null[0]
+    enum entry MEDIA_PLAYBACK // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.MEDIA_PLAYBACK|null[0]
+
+    final val entries // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.work.notification/DuskForegroundServiceType> // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.work.notification/DuskForegroundServiceType // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.work.notification/DuskForegroundServiceType> // io.github.asasa868.dusk.work.notification/DuskForegroundServiceType.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.work.runtime/WorkState : kotlin/Enum<io.github.asasa868.dusk.work.runtime/WorkState> { // io.github.asasa868.dusk.work.runtime/WorkState|null[0]
+    enum entry CANCELLED // io.github.asasa868.dusk.work.runtime/WorkState.CANCELLED|null[0]
+    enum entry FAILED // io.github.asasa868.dusk.work.runtime/WorkState.FAILED|null[0]
+    enum entry PENDING // io.github.asasa868.dusk.work.runtime/WorkState.PENDING|null[0]
+    enum entry RUNNING // io.github.asasa868.dusk.work.runtime/WorkState.RUNNING|null[0]
+    enum entry SUCCEEDED // io.github.asasa868.dusk.work.runtime/WorkState.SUCCEEDED|null[0]
+    enum entry UNKNOWN // io.github.asasa868.dusk.work.runtime/WorkState.UNKNOWN|null[0]
+
+    final val entries // io.github.asasa868.dusk.work.runtime/WorkState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.work.runtime/WorkState> // io.github.asasa868.dusk.work.runtime/WorkState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.work.runtime/WorkState // io.github.asasa868.dusk.work.runtime/WorkState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.work.runtime/WorkState> // io.github.asasa868.dusk.work.runtime/WorkState.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.work.operation/DuskOperationHandler { // io.github.asasa868.dusk.work.operation/DuskOperationHandler|null[0]
+    abstract suspend fun execute(io.github.asasa868.dusk.work.operation/DuskOperationRequest): kotlin/Boolean // io.github.asasa868.dusk.work.operation/DuskOperationHandler.execute|execute(io.github.asasa868.dusk.work.operation.DuskOperationRequest){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.work.download/DownloadParts { // io.github.asasa868.dusk.work.download/DownloadParts|null[0]
+    abstract suspend fun append(io.github.asasa868.dusk.work.download/DuskDownloadRequest, kotlin/ByteArray) // io.github.asasa868.dusk.work.download/DownloadParts.append|append(io.github.asasa868.dusk.work.download.DuskDownloadRequest;kotlin.ByteArray){}[0]
+    abstract suspend fun deliver(io.github.asasa868.dusk.work.download/DuskDownloadRequest): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.work.download/DownloadParts.deliver|deliver(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    abstract suspend fun digest(io.github.asasa868.dusk.work.download/DuskDownloadRequest): kotlin/String // io.github.asasa868.dusk.work.download/DownloadParts.digest|digest(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    abstract suspend fun offset(io.github.asasa868.dusk.work.download/DuskDownloadRequest): kotlin/Long // io.github.asasa868.dusk.work.download/DownloadParts.offset|offset(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    abstract suspend fun reset(io.github.asasa868.dusk.work.download/DuskDownloadRequest) // io.github.asasa868.dusk.work.download/DownloadParts.reset|reset(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.work.notification/ProgressNotifier { // io.github.asasa868.dusk.work.notification/ProgressNotifier|null[0]
+    abstract fun cancel(kotlin/String) // io.github.asasa868.dusk.work.notification/ProgressNotifier.cancel|cancel(kotlin.String){}[0]
+    abstract suspend fun show(kotlin/String, io.github.asasa868.dusk.network.transfer/Progress): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.work.notification/ProgressNotifier.show|show(kotlin.String;io.github.asasa868.dusk.network.transfer.Progress){}[0]
+}
+
+final class io.github.asasa868.dusk.work.download/BrowserParts : io.github.asasa868.dusk.work.download/DownloadParts { // io.github.asasa868.dusk.work.download/BrowserParts|null[0]
+    constructor <init>(io.github.asasa868.dusk.core.file/BrowserFileAccess) // io.github.asasa868.dusk.work.download/BrowserParts.<init>|<init>(io.github.asasa868.dusk.core.file.BrowserFileAccess){}[0]
+
+    final suspend fun append(io.github.asasa868.dusk.work.download/DuskDownloadRequest, kotlin/ByteArray) // io.github.asasa868.dusk.work.download/BrowserParts.append|append(io.github.asasa868.dusk.work.download.DuskDownloadRequest;kotlin.ByteArray){}[0]
+    final suspend fun deliver(io.github.asasa868.dusk.work.download/DuskDownloadRequest): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.work.download/BrowserParts.deliver|deliver(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    final suspend fun digest(io.github.asasa868.dusk.work.download/DuskDownloadRequest): kotlin/String // io.github.asasa868.dusk.work.download/BrowserParts.digest|digest(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    final suspend fun offset(io.github.asasa868.dusk.work.download/DuskDownloadRequest): kotlin/Long // io.github.asasa868.dusk.work.download/BrowserParts.offset|offset(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    final suspend fun reset(io.github.asasa868.dusk.work.download/DuskDownloadRequest) // io.github.asasa868.dusk.work.download/BrowserParts.reset|reset(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+}
+
+final class io.github.asasa868.dusk.work.download/DuskDownloadEngine { // io.github.asasa868.dusk.work.download/DuskDownloadEngine|null[0]
+    constructor <init>(io.ktor.client/HttpClient, io.github.asasa868.dusk.work.download/DownloadParts) // io.github.asasa868.dusk.work.download/DuskDownloadEngine.<init>|<init>(io.ktor.client.HttpClient;io.github.asasa868.dusk.work.download.DownloadParts){}[0]
+
+    final suspend fun download(io.github.asasa868.dusk.work.download/DuskDownloadRequest, kotlin/Function1<io.github.asasa868.dusk.network.transfer/Progress, kotlin/Unit> = ...): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.work.download/DuskDownloadEngine.download|download(io.github.asasa868.dusk.work.download.DuskDownloadRequest;kotlin.Function1<io.github.asasa868.dusk.network.transfer.Progress,kotlin.Unit>){}[0]
+}
+
+final class io.github.asasa868.dusk.work.download/DuskDownloadRequest { // io.github.asasa868.dusk.work.download/DuskDownloadRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/Long, kotlin/String, kotlin/String, kotlin/String = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.work.download/DuskDownloadRequest.<init>|<init>(kotlin.String;kotlin.Long;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean){}[0]
+
+    final val length // io.github.asasa868.dusk.work.download/DuskDownloadRequest.length|{}length[0]
+        final fun <get-length>(): kotlin/Long // io.github.asasa868.dusk.work.download/DuskDownloadRequest.length.<get-length>|<get-length>(){}[0]
+    final val partId // io.github.asasa868.dusk.work.download/DuskDownloadRequest.partId|{}partId[0]
+        final fun <get-partId>(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.partId.<get-partId>|<get-partId>(){}[0]
+    final val sha256 // io.github.asasa868.dusk.work.download/DuskDownloadRequest.sha256|{}sha256[0]
+        final fun <get-sha256>(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.sha256.<get-sha256>|<get-sha256>(){}[0]
+    final val unmetered // io.github.asasa868.dusk.work.download/DuskDownloadRequest.unmetered|{}unmetered[0]
+        final fun <get-unmetered>(): kotlin/Boolean // io.github.asasa868.dusk.work.download/DuskDownloadRequest.unmetered.<get-unmetered>|<get-unmetered>(){}[0]
+    final val url // io.github.asasa868.dusk.work.download/DuskDownloadRequest.url|{}url[0]
+        final fun <get-url>(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.url.<get-url>|<get-url>(){}[0]
+    final val validator // io.github.asasa868.dusk.work.download/DuskDownloadRequest.validator|{}validator[0]
+        final fun <get-validator>(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.validator.<get-validator>|<get-validator>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean // io.github.asasa868.dusk.work.download/DuskDownloadRequest.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Long = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.work.download/DuskDownloadRequest // io.github.asasa868.dusk.work.download/DuskDownloadRequest.copy|copy(kotlin.String;kotlin.Long;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.work.download/DuskDownloadRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.work.download/DuskDownloadRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.work.download/DuskDownloadRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.work.download/DuskDownloadRequest> { // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.work.download/DuskDownloadRequest // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.work.download/DuskDownloadRequest) // io.github.asasa868.dusk.work.download/DuskDownloadRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.work.download/DuskDownloadRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.work.download/DuskDownloadRequest> // io.github.asasa868.dusk.work.download/DuskDownloadRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.work.download/DuskDownloadWorker { // io.github.asasa868.dusk.work.download/DuskDownloadWorker|null[0]
+    constructor <init>(io.github.asasa868.dusk.work.download/DuskDownloadEngine) // io.github.asasa868.dusk.work.download/DuskDownloadWorker.<init>|<init>(io.github.asasa868.dusk.work.download.DuskDownloadEngine){}[0]
+
+    final suspend fun run(io.github.asasa868.dusk.work.download/DuskDownloadRequest, kotlin/Function1<io.github.asasa868.dusk.network.transfer/Progress, kotlin/Unit> = ...): io.github.asasa868.dusk.core.file/FileRef // io.github.asasa868.dusk.work.download/DuskDownloadWorker.run|run(io.github.asasa868.dusk.work.download.DuskDownloadRequest;kotlin.Function1<io.github.asasa868.dusk.network.transfer.Progress,kotlin.Unit>){}[0]
+}
+
+final class io.github.asasa868.dusk.work.notification/DuskWorkNotifications : io.github.asasa868.dusk.work.notification/ProgressNotifier { // io.github.asasa868.dusk.work.notification/DuskWorkNotifications|null[0]
+    constructor <init>(kotlin/Any? = ..., io.github.asasa868.dusk.work.notification/DuskForegroundServiceType = ...) // io.github.asasa868.dusk.work.notification/DuskWorkNotifications.<init>|<init>(kotlin.Any?;io.github.asasa868.dusk.work.notification.DuskForegroundServiceType){}[0]
+
+    final fun cancel(kotlin/String) // io.github.asasa868.dusk.work.notification/DuskWorkNotifications.cancel|cancel(kotlin.String){}[0]
+    final suspend fun show(kotlin/String, io.github.asasa868.dusk.network.transfer/Progress): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.work.notification/DuskWorkNotifications.show|show(kotlin.String;io.github.asasa868.dusk.network.transfer.Progress){}[0]
+}
+
+final class io.github.asasa868.dusk.work.operation/DuskOperationRequest { // io.github.asasa868.dusk.work.operation/DuskOperationRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/Int = ...) // io.github.asasa868.dusk.work.operation/DuskOperationRequest.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.Int){}[0]
+
+    final val handler // io.github.asasa868.dusk.work.operation/DuskOperationRequest.handler|{}handler[0]
+        final fun <get-handler>(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.handler.<get-handler>|<get-handler>(){}[0]
+    final val key // io.github.asasa868.dusk.work.operation/DuskOperationRequest.key|{}key[0]
+        final fun <get-key>(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.key.<get-key>|<get-key>(){}[0]
+    final val maxAttempts // io.github.asasa868.dusk.work.operation/DuskOperationRequest.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskOperationRequest.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val payload // io.github.asasa868.dusk.work.operation/DuskOperationRequest.payload|{}payload[0]
+        final fun <get-payload>(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.payload.<get-payload>|<get-payload>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskOperationRequest.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Int = ...): io.github.asasa868.dusk.work.operation/DuskOperationRequest // io.github.asasa868.dusk.work.operation/DuskOperationRequest.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.work.operation/DuskOperationRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskOperationRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskOperationRequest.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.work.operation/DuskOperationRequest> { // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.work.operation/DuskOperationRequest // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.work.operation/DuskOperationRequest) // io.github.asasa868.dusk.work.operation/DuskOperationRequest.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.work.operation.DuskOperationRequest){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.work.operation/DuskOperationRequest.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.work.operation/DuskOperationRequest> // io.github.asasa868.dusk.work.operation/DuskOperationRequest.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.work.operation/DuskOperationWorker { // io.github.asasa868.dusk.work.operation/DuskOperationWorker|null[0]
+    constructor <init>(io.github.asasa868.dusk.work.operation/DuskOperationHandler) // io.github.asasa868.dusk.work.operation/DuskOperationWorker.<init>|<init>(io.github.asasa868.dusk.work.operation.DuskOperationHandler){}[0]
+
+    final suspend fun run(io.github.asasa868.dusk.work.operation/DuskOperationRequest): kotlin/Boolean // io.github.asasa868.dusk.work.operation/DuskOperationWorker.run|run(io.github.asasa868.dusk.work.operation.DuskOperationRequest){}[0]
+}
+
+final class io.github.asasa868.dusk.work.operation/DuskPendingOperation { // io.github.asasa868.dusk.work.operation/DuskPendingOperation|null[0]
+    constructor <init>(kotlin/String, io.github.asasa868.dusk.work.operation/DuskOperationRequest, kotlin/Int = ..., kotlin/Long = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.work.operation/DuskPendingOperation.<init>|<init>(kotlin.String;io.github.asasa868.dusk.work.operation.DuskOperationRequest;kotlin.Int;kotlin.Long;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val attempts // io.github.asasa868.dusk.work.operation/DuskPendingOperation.attempts|{}attempts[0]
+        final fun <get-attempts>(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskPendingOperation.attempts.<get-attempts>|<get-attempts>(){}[0]
+    final val dueMillis // io.github.asasa868.dusk.work.operation/DuskPendingOperation.dueMillis|{}dueMillis[0]
+        final fun <get-dueMillis>(): kotlin/Long // io.github.asasa868.dusk.work.operation/DuskPendingOperation.dueMillis.<get-dueMillis>|<get-dueMillis>(){}[0]
+    final val id // io.github.asasa868.dusk.work.operation/DuskPendingOperation.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskPendingOperation.id.<get-id>|<get-id>(){}[0]
+    final val request // io.github.asasa868.dusk.work.operation/DuskPendingOperation.request|{}request[0]
+        final fun <get-request>(): io.github.asasa868.dusk.work.operation/DuskOperationRequest // io.github.asasa868.dusk.work.operation/DuskPendingOperation.request.<get-request>|<get-request>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskPendingOperation.component1|component1(){}[0]
+    final fun component2(): io.github.asasa868.dusk.work.operation/DuskOperationRequest // io.github.asasa868.dusk.work.operation/DuskPendingOperation.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskPendingOperation.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.asasa868.dusk.work.operation/DuskPendingOperation.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., io.github.asasa868.dusk.work.operation/DuskOperationRequest = ..., kotlin/Int = ..., kotlin/Long = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.work.operation/DuskPendingOperation // io.github.asasa868.dusk.work.operation/DuskPendingOperation.copy|copy(kotlin.String;io.github.asasa868.dusk.work.operation.DuskOperationRequest;kotlin.Int;kotlin.Long;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.work.operation/DuskPendingOperation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.work.operation/DuskPendingOperation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.work.operation/DuskPendingOperation.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.work.operation/DuskPendingOperation> { // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.work.operation/DuskPendingOperation // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.work.operation/DuskPendingOperation) // io.github.asasa868.dusk.work.operation/DuskPendingOperation.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.work.operation.DuskPendingOperation){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.work.operation/DuskPendingOperation.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.work.operation/DuskPendingOperation> // io.github.asasa868.dusk.work.operation/DuskPendingOperation.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.work.runtime/DuskWorkException : kotlin/IllegalStateException { // io.github.asasa868.dusk.work.runtime/DuskWorkException|null[0]
+    constructor <init>(kotlin/String) // io.github.asasa868.dusk.work.runtime/DuskWorkException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.work.runtime/DuskWorkRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.work.runtime/DuskWorkRuntime|null[0]
+    constructor <init>(io.github.asasa868.dusk.work.runtime/WorkConfig, kotlinx.coroutines/CoroutineScope) // io.github.asasa868.dusk.work.runtime/DuskWorkRuntime.<init>|<init>(io.github.asasa868.dusk.work.runtime.WorkConfig;kotlinx.coroutines.CoroutineScope){}[0]
+
+    final val work // io.github.asasa868.dusk.work.runtime/DuskWorkRuntime.work|{}work[0]
+        final fun <get-work>(): io.github.asasa868.dusk.work/DuskWork // io.github.asasa868.dusk.work.runtime/DuskWorkRuntime.work.<get-work>|<get-work>(){}[0]
+
+    final suspend fun close() // io.github.asasa868.dusk.work.runtime/DuskWorkRuntime.close|close(){}[0]
+}
+
+final class io.github.asasa868.dusk.work.runtime/WorkConfig { // io.github.asasa868.dusk.work.runtime/WorkConfig|null[0]
+    constructor <init>(io.github.asasa868.dusk.storage.keyvalue/ObservableStore, kotlinx.coroutines.flow/StateFlow<kotlin/Boolean?>, kotlin/Any? = ..., io.github.asasa868.dusk.work.download/DuskDownloadEngine? = ..., kotlin.coroutines/SuspendFunction2<kotlin/String, io.github.asasa868.dusk.core.file/FileRef, kotlin/Unit> = ...) // io.github.asasa868.dusk.work.runtime/WorkConfig.<init>|<init>(io.github.asasa868.dusk.storage.keyvalue.ObservableStore;kotlinx.coroutines.flow.StateFlow<kotlin.Boolean?>;kotlin.Any?;io.github.asasa868.dusk.work.download.DuskDownloadEngine?;kotlin.coroutines.SuspendFunction2<kotlin.String,io.github.asasa868.dusk.core.file.FileRef,kotlin.Unit>){}[0]
+
+    final val delivered // io.github.asasa868.dusk.work.runtime/WorkConfig.delivered|{}delivered[0]
+        final fun <get-delivered>(): kotlin.coroutines/SuspendFunction2<kotlin/String, io.github.asasa868.dusk.core.file/FileRef, kotlin/Unit> // io.github.asasa868.dusk.work.runtime/WorkConfig.delivered.<get-delivered>|<get-delivered>(){}[0]
+    final val engine // io.github.asasa868.dusk.work.runtime/WorkConfig.engine|{}engine[0]
+        final fun <get-engine>(): io.github.asasa868.dusk.work.download/DuskDownloadEngine? // io.github.asasa868.dusk.work.runtime/WorkConfig.engine.<get-engine>|<get-engine>(){}[0]
+    final val host // io.github.asasa868.dusk.work.runtime/WorkConfig.host|{}host[0]
+        final fun <get-host>(): kotlin/Any? // io.github.asasa868.dusk.work.runtime/WorkConfig.host.<get-host>|<get-host>(){}[0]
+    final val online // io.github.asasa868.dusk.work.runtime/WorkConfig.online|{}online[0]
+        final fun <get-online>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean?> // io.github.asasa868.dusk.work.runtime/WorkConfig.online.<get-online>|<get-online>(){}[0]
+    final val store // io.github.asasa868.dusk.work.runtime/WorkConfig.store|{}store[0]
+        final fun <get-store>(): io.github.asasa868.dusk.storage.keyvalue/ObservableStore // io.github.asasa868.dusk.work.runtime/WorkConfig.store.<get-store>|<get-store>(){}[0]
+}
+
+final class io.github.asasa868.dusk.work/DuskWork { // io.github.asasa868.dusk.work/DuskWork|null[0]
+    final val pendingOperations // io.github.asasa868.dusk.work/DuskWork.pendingOperations|{}pendingOperations[0]
+        final fun <get-pendingOperations>(): kotlinx.coroutines.flow/Flow<kotlin.collections/List<io.github.asasa868.dusk.work.operation/DuskPendingOperation>> // io.github.asasa868.dusk.work/DuskWork.pendingOperations.<get-pendingOperations>|<get-pendingOperations>(){}[0]
+
+    final fun cancel(kotlin/String) // io.github.asasa868.dusk.work/DuskWork.cancel|cancel(kotlin.String){}[0]
+    final fun cancelAll() // io.github.asasa868.dusk.work/DuskWork.cancelAll|cancelAll(){}[0]
+    final fun observe(kotlin/String): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.work.runtime/WorkState> // io.github.asasa868.dusk.work/DuskWork.observe|observe(kotlin.String){}[0]
+    final fun registerHandler(kotlin/String, io.github.asasa868.dusk.work.operation/DuskOperationHandler) // io.github.asasa868.dusk.work/DuskWork.registerHandler|registerHandler(kotlin.String;io.github.asasa868.dusk.work.operation.DuskOperationHandler){}[0]
+    final suspend fun enqueueDownload(io.github.asasa868.dusk.work.download/DuskDownloadRequest): io.github.asasa868.dusk.core/Outcome<kotlin/String> // io.github.asasa868.dusk.work/DuskWork.enqueueDownload|enqueueDownload(io.github.asasa868.dusk.work.download.DuskDownloadRequest){}[0]
+    final suspend fun enqueueOperation(io.github.asasa868.dusk.work.operation/DuskOperationRequest): io.github.asasa868.dusk.core/Outcome<kotlin/String> // io.github.asasa868.dusk.work/DuskWork.enqueueOperation|enqueueOperation(io.github.asasa868.dusk.work.operation.DuskOperationRequest){}[0]
+}
+
+final object io.github.asasa868.dusk.work.plugin/WorkPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.work.runtime/WorkConfig, io.github.asasa868.dusk.work.runtime/DuskWorkRuntime> { // io.github.asasa868.dusk.work.plugin/WorkPlugin|null[0]
+    final val key // io.github.asasa868.dusk.work.plugin/WorkPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.work.runtime/DuskWorkRuntime> // io.github.asasa868.dusk.work.plugin/WorkPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.work.runtime/WorkConfig): io.github.asasa868.dusk.work.runtime/WorkConfig // io.github.asasa868.dusk.work.plugin/WorkPlugin.freeze|freeze(io.github.asasa868.dusk.work.runtime.WorkConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.work.runtime/WorkConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.work.runtime/DuskWorkRuntime> // io.github.asasa868.dusk.work.plugin/WorkPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.work.runtime.WorkConfig){}[0]
+}
