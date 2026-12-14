@@ -16,6 +16,10 @@ kotlin {
             api(project(":dusk-storage"))
             api(project(":dusk-network"))
         }
-        androidMain.dependencies { api(libs.okhttp) }
+        androidMain.dependencies {
+            api(libs.okhttp)
+            implementation(libs.guava.domain)
+        }
+        jvmMain.dependencies { implementation(libs.guava.domain) }
     }
 }
