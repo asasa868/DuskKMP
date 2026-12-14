@@ -16,6 +16,11 @@ tasks.register("checkAlpha02Dependencies") {
         check(runCatching { validateStarter(starter + "dusk-compose") }.isFailure) { "门禁未拒绝额外可选模块" }
         check(runCatching { validateStarter(starter - "dusk-network") }.isFailure) { "门禁未拒绝缺失模块" }
         val libraries = subprojects.filter { it.name.startsWith("dusk-") }
+        val desktopModules = libraries.filter { it.file("src/desktopMain/kotlin").isDirectory }
+        desktopModules.forEach { module ->
+            val sources = module.extensions.extraProperties["duskDesktopSource"] as Set<*>
+            check(module.file("src/desktopMain/kotlin") in sources) { "桌面源码未纳入虚拟机目标" }
+        }
         val productionConfigurations = setOf("commonMainApi", "commonMainImplementation", "androidMainApi", "androidMainImplementation",
             "jvmMainApi", "jvmMainImplementation", "wasmJsMainApi", "wasmJsMainImplementation")
         val graph = libraries.associate { module -> module.name to module.configurations.filter { it.name in productionConfigurations }.flatMap { configuration ->
@@ -51,7 +56,7 @@ tasks.register("checkAlpha02Dependencies") {
         val output = layout.buildDirectory.file("reports/alpha02/dependency-gates.json").get().asFile
         output.parentFile.mkdirs()
         output.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(mapOf(
-            "result" to "通过", "starterExports" to starter.sorted(), "graph" to graph,
+            "result" to "通过", "starterExports" to starter.sorted(), "graph" to graph, "desktopSources" to desktopModules.map { it.name },
             "resolvedDependencies" to dependencyRows, "negativeOptionalModule" to "已拒绝", "negativeCycle" to "已拒绝",
         ))))
         println("ALPHA02_DEPENDENCY_GATES_OK " + output.absolutePath)

@@ -33,6 +33,13 @@ kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     sourceSets {
+        if (project.name in setOf("dusk-core", "dusk-state", "dusk-logging")) {
+            getByName("jvmMain").kotlin.srcDir("src/desktopMain/kotlin")
+            for (name in listOf("jvmMain", "androidMain")) {
+                getByName(name).kotlin.srcDir("src/jvmAndAndroidMain/kotlin")
+            }
+            project.extensions.extraProperties["duskDesktopSource"] = getByName("jvmMain").kotlin.srcDirs
+        }
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libraries.findLibrary("kotlinx-coroutines-test").get())

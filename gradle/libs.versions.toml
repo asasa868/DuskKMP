@@ -7,6 +7,8 @@ ktor = "3.6.2"
 serialization = "1.13.0"
 
 [libraries]
+androidx-activity = { module = "androidx.activity:activity", version = "1.8.2" }
+androidx-savedstate = { module = "androidx.lifecycle:lifecycle-viewmodel-savedstate", version = "2.7.0" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
