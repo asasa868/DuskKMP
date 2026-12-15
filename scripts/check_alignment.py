@@ -48,6 +48,11 @@ def revision():
     return {"commit": git("rev-parse", "HEAD").decode(), "sources": tree.hexdigest()}
 
 
+def test_results(module):
+    directory = "modules" if module.startswith("dusk-") else "apps"
+    return ROOT / directory / module / "build/test-results"
+
+
 def junit(path):
     suite = ET.fromstring(read(path))
     cases = suite.findall("testcase")
@@ -194,7 +199,7 @@ def collect_m2(directory, matrix, files):
     tests = {}
     for platform, task in TARGETS.items():
         for module in ("network", "storage", "session"):
-            folder = ROOT / f"dusk-{module}/build/test-results" / task
+            folder = test_results(f"dusk-{module}") / task
             reports = sorted(folder.glob("TEST-*.xml"))
             require(reports, folder)
             for path in reports:
@@ -215,7 +220,7 @@ def collect_m2(directory, matrix, files):
                         require(host == device and "[" not in name, path)
                     key = cls.split(".")[-1] + "." + name.split("[")[0]
                     require((platform, key) not in tests, f"重复用例 {key}")
-                    tests[platform, key] = (runner, str(path.relative_to(ROOT)))
+                    tests[platform, key] = (runner, path.relative_to(ROOT).as_posix())
     for name in ("device.xml", "journey/instrumentation-results.xml"):
         path = directory / "m2" / name
         files.add(path)
@@ -245,7 +250,7 @@ def collect_m2(directory, matrix, files):
             runners = set()
             for test, report in record["tests"].items():
                 runner, actual = tests[platform, test]
-                require(report == actual and (runner == "androidDevice" or report.startswith(f"dusk-{module}/")), test)
+                require(report == actual and (runner == "androidDevice" or report.startswith(f"modules/dusk-{module}/")), test)
                 runners.add(runner)
             if platform == "Wasm" and key == "S02":
                 runners.add("quota")
@@ -349,7 +354,7 @@ def collect_m3(directory, matrix, files):
         require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", f"dusk-{module}/src"), key)
         for platform, record in item["platforms"].items():
             runner = check_m3_platform(key, platform, record)
-            folder = ROOT / f"dusk-{module}/build/test-results" / TARGETS[platform]
+            folder = test_results(f"dusk-{module}") / TARGETS[platform]
             reports = set(folder.glob("TEST-*.xml"))
             require(reports, folder)
             files.update(reports)
@@ -372,7 +377,7 @@ def collect_m3(directory, matrix, files):
                                 (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
                     method = cls.split(".")[-1] + "." + test.split("[")[0]
                     require(method not in methods, method)
-                    methods[method] = str(path.relative_to(ROOT))
+                    methods[method] = path.relative_to(ROOT).as_posix()
             for method, path in record["tests"].items():
                 require(methods.get(method) == path, method)
             rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
@@ -505,7 +510,7 @@ def platform_methods(matrix, modules, files, browser_runners=None, host_names=No
             if platform == "Wasm" and browser_runners is not None:
                 runner = browser_runners[module]
                 require(runner.startswith("ChromeHeadless"), runner)
-            folder = ROOT / module / "build/test-results" / task
+            folder = test_results(module) / task
             reports = sorted(folder.glob("TEST-*.xml"))
             require(reports, folder)
             files.update(reports)
@@ -521,7 +526,7 @@ def platform_methods(matrix, modules, files, browser_runners=None, host_names=No
                                 (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
                     method = platform, module, cls + "." + test.split("[")[0]
                     require(method not in methods, path)
-                    methods[method] = str(path.relative_to(ROOT))
+                    methods[method] = path.relative_to(ROOT).as_posix()
     return methods
 
 
@@ -910,6 +915,7 @@ M7_REQUIRED = {
                  "PushBrowserTest.browserCapabilitiesDescribed"},
     },
 }
+# 历史提交按当时的源码目录核对，不能套用当前目录映射。
 M7_COMMITS = {
     "V01": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/core/DuskSafeWebView.kt"],
     "V02": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/bridge/DuskJsBridge.kt"],
@@ -1115,9 +1121,9 @@ def collect_m7(directory, matrix, files):
                         for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
     devices = matrix["m7Devices"]
     check_m7_devices(evidence, devices, directory)
-    sw = ROOT / "composeApp/src/wasmJsMain/resources/service-worker.js"
+    sw = ROOT / "apps/composeApp/src/wasmJsMain/resources/service-worker.js"
     require(sw.is_file() and b"dusk.click" in read(sw) and b"notificationclick" in read(sw)
-            and git("ls-files", "--", "composeApp/src/wasmJsMain/resources/service-worker.js"), "缺少服务工作线程")
+            and git("ls-files", "--", sw.relative_to(ROOT).as_posix()), "缺少服务工作线程")
     modules = ["dusk-webview", "dusk-push", "dusk-navigation"]
     methods = platform_methods(matrix, modules, files, devices["browserRunners"],
                                host_names={"Android": devices["androidHost"]["name"],
@@ -1266,7 +1272,7 @@ def collect(directory, through="M1"):
     runners = {}
     for platform, task in TARGETS.items():
         for module in ("core", "state", "logging", "starter"):
-            folder = ROOT / f"dusk-{module}/build/test-results" / task
+            folder = test_results(f"dusk-{module}") / task
             reports = sorted(folder.glob("TEST-*.xml"))
             require(reports, folder)
             for path in reports:
@@ -1317,16 +1323,16 @@ def collect(directory, through="M1"):
             graph["negativeOptionalModule"] == graph["negativeCycle"] == "已拒绝" and
             set(graph["starterExports"]) == {"dusk-core", "dusk-state", "dusk-network", "dusk-logging"}, dependency)
     files.add(dependency)
-    web = ROOT / "composeApp/build/kotlin-webpack/wasmJs/developmentExecutable"
+    web = ROOT / "apps/composeApp/build/kotlin-webpack/wasmJs/developmentExecutable"
     wasm = list(web.glob("*.wasm"))
     require(wasm and all(read(path).startswith(b"\0asm") for path in wasm), web)
     files.update(wasm)
-    jars = list((ROOT / "desktopApp/build/install/desktopApp/lib").glob("desktopApp-*.jar"))
+    jars = list((ROOT / "apps/desktopApp/build/install/desktopApp/lib").glob("desktopApp-*.jar"))
     require(len(jars) == 1 and read(jars[0]).startswith(b"PK"), "桌面发行包缺失或有歧义")
     files.update(jars)
-    files.update([web / "composeApp.js", ROOT / "desktopApp/build/install/desktopApp/bin/desktopApp",
-                  ROOT / "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
-                  ROOT / "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk"])
+    files.update([web / "composeApp.js", ROOT / "apps/desktopApp/build/install/desktopApp/bin/desktopApp",
+                  ROOT / "apps/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+                  ROOT / "apps/androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk"])
     rows = []
     for item in matrix["items"][:len(IDS)]:
         require(item["assertion"].strip() and item["title"].strip(), item["id"])
@@ -1335,7 +1341,7 @@ def collect(directory, through="M1"):
             if "platformTests" in item:
                 names.append(item["platformTests"][platform])
             require(names and devices[platform].strip(), item["id"])
-            evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
+            evidence = {name: tests[platform, name].relative_to(ROOT).as_posix() for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
     if through in {"M2", "M3", "M4", "M5", "M6", "M7", "M8"}:
@@ -1353,7 +1359,7 @@ def collect(directory, through="M1"):
     if through == "M8":
         rows.extend(collect_m8(directory, matrix, files))
     return {**revision(), "rows": rows,
-            "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
+            "files": {path.relative_to(ROOT).as_posix(): digest(read(path)) for path in sorted(files)}}
 
 
 def verify(expected, current):

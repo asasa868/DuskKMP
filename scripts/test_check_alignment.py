@@ -12,6 +12,18 @@ class AlignmentTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.report = Path(directory.name) / "TEST-example.xml"
 
+    def test_matrix_reports_match_project_directories(self):
+        self.assertEqual(gate.test_results("composeApp"), gate.ROOT / "apps/composeApp/build/test-results")
+        self.assertEqual(gate.test_results("dusk-core"), gate.ROOT / "modules/dusk-core/build/test-results")
+        matrix = (gate.ROOT / "gradle/alignment.json").read_text(encoding="utf-8")
+        reports = [value for value in matrix.split('"') if "/build/test-results/" in value]
+        self.assertTrue(reports)
+        for report in reports:
+            with self.subTest(report=report):
+                folder, module, _ = report.split("/", 2)
+                self.assertEqual((gate.ROOT / report).parents[1], gate.test_results(module))
+                self.assertTrue((gate.ROOT / folder / module / "build.gradle.kts").is_file())
+
     def test_missing_or_empty_report_fails(self):
         with self.assertRaises(FileNotFoundError):
             gate.junit(self.report)

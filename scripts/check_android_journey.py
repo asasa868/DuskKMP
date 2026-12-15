@@ -135,7 +135,7 @@ def run(args):
                 process.wait(15)
     if process.returncode or (args.case == 'journey-final' and tuple(seen) != PHASES):
         raise RuntimeError(logfile)
-    results = ROOT / 'androidApp/build/outputs/androidTest-results/connected/debug'
+    results = ROOT / 'apps/androidApp/build/outputs/androidTest-results/connected/debug'
     report, = [p for p in results.rglob('TEST-*.xml') if p.stat().st_mtime >= started]
     raw = report.read_bytes()
     verify_report(raw, args.case, args.serial)

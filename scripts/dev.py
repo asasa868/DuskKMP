@@ -151,12 +151,12 @@ def run(target):
         if code:
             return code
         if target == "web":
-            runtime = ROOT / "composeApp/build/kotlin-webpack/wasmJs/developmentExecutable"
+            runtime = ROOT / "apps/composeApp/build/kotlin-webpack/wasmJs/developmentExecutable"
             web = children.start([sys.executable, "-u", "samples/http-fixture/web.py", "--root", str(runtime), "--port", str(web_port)])
             print("浏览器打开 http://127.0.0.1:" + str(web_port) + "；按 Ctrl+C 退出并释放本次服务。", flush=True)
             return web.wait()
         if target == "desktop":
-            executable = ROOT / "desktopApp/build/install/desktopApp/bin/desktopApp"
+            executable = ROOT / "apps/desktopApp/build/install/desktopApp/bin/desktopApp"
             command = ["cmd", "/c", str(executable) + ".bat"] if os.name == "nt" else [str(executable)]
             return children.start(command).wait()
         adb = require_command("adb")

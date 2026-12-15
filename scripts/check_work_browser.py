@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 from check_alignment import check_m6_journey
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / 'composeApp/build'
+BUILD = ROOT / 'apps/composeApp/build'
 BUNDLE = BUILD / 'kotlin-webpack/wasmJs/developmentExecutable'
 RESOURCES = BUILD / 'processedResources/wasmJs/main'
 OUTPUT = ROOT / 'build/reports/alignment/m6/browser.json'
