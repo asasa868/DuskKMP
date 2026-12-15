@@ -7,8 +7,11 @@
  */
 package io.github.asasa868.dusk.storage.room
 
+import android.database.Cursor
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 public class RoomOptions(
     public val version: Int, migrations: List<Migration> = emptyList(),
@@ -34,5 +37,40 @@ public fun <T : RoomDatabase> configureRoom(builder: RoomDatabase.Builder<T>, op
     return builder
 }
 public class RoomHandle<T : RoomDatabase>(public val database: T) : DatabaseHandle {
+    override val kind: String get() = "room"
+    override fun tables(): List<String> {
+        val db = database.openHelper.readableDatabase
+        return db.query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' " +
+            "AND name NOT IN ('android_metadata','room_master_table') ORDER BY name").use { cursor ->
+            buildList { while (cursor.moveToNext()) { cursor.getString(0)?.let { add(it) } } }
+        }
+    }
+    override suspend fun rows(table: String, limit: Int): DatabaseTable? = withContext(Dispatchers.IO) {
+        val allowed = tables()
+        if (table !in allowed) return@withContext null
+        val count = limit.coerceIn(0, 500)
+        val quoted = table.replace("\"", "\"\"")
+        database.openHelper.readableDatabase.query("SELECT * FROM \"$quoted\" LIMIT $count").use { cursor ->
+            val columns = cursor.columnNames.toList()
+            val binary = mutableSetOf<String>()
+            val rows = ArrayList<List<String?>>()
+            while (cursor.moveToNext()) {
+                rows += columns.indices.map { index ->
+                    when (cursor.getType(index)) {
+                        Cursor.FIELD_TYPE_NULL -> null
+                        Cursor.FIELD_TYPE_BLOB -> {
+                            binary += columns[index]
+                            val size = cursor.getBlob(index)?.size ?: 0
+                            "<binary:" + size + " bytes>"
+                        }
+                        Cursor.FIELD_TYPE_INTEGER -> cursor.getLong(index).toString()
+                        Cursor.FIELD_TYPE_FLOAT -> cursor.getDouble(index).toString()
+                        else -> cursor.getString(index)
+                    }
+                }
+            }
+            DatabaseTable(columns, rows, binary)
+        }
+    }
     override suspend fun close() { database.close() }
 }

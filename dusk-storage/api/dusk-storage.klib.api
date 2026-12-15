@@ -27,7 +27,13 @@ abstract interface io.github.asasa868.dusk.storage.keyvalue/ObservableStore : io
     abstract suspend fun writeAll(kotlin.collections/Map<kotlin/String, kotlin/String>) // io.github.asasa868.dusk.storage.keyvalue/ObservableStore.writeAll|writeAll(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
 }
 
-abstract interface io.github.asasa868.dusk.storage.room/DatabaseHandle : io.github.asasa868.dusk.core/DuskResource // io.github.asasa868.dusk.storage.room/DatabaseHandle|null[0]
+abstract interface io.github.asasa868.dusk.storage.room/DatabaseHandle : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.storage.room/DatabaseHandle|null[0]
+    open val kind // io.github.asasa868.dusk.storage.room/DatabaseHandle.kind|{}kind[0]
+        open fun <get-kind>(): kotlin/String // io.github.asasa868.dusk.storage.room/DatabaseHandle.kind.<get-kind>|<get-kind>(){}[0]
+
+    open fun tables(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseHandle.tables|tables(){}[0]
+    open suspend fun rows(kotlin/String, kotlin/Int): io.github.asasa868.dusk.storage.room/DatabaseTable? // io.github.asasa868.dusk.storage.room/DatabaseHandle.rows|rows(kotlin.String;kotlin.Int){}[0]
+}
 
 final class <#A: kotlin/Any?> io.github.asasa868.dusk.storage.keyvalue/JsonCodec : io.github.asasa868.dusk.storage.keyvalue/Codec<#A> { // io.github.asasa868.dusk.storage.keyvalue/JsonCodec|null[0]
     constructor <init>(kotlinx.serialization/KSerializer<#A>) // io.github.asasa868.dusk.storage.keyvalue/JsonCodec.<init>|<init>(kotlinx.serialization.KSerializer<1:0>){}[0]
@@ -91,6 +97,8 @@ final class io.github.asasa868.dusk.storage.plugin/StorageLocation // io.github.
 final class io.github.asasa868.dusk.storage.plugin/StorageRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.storage.plugin/StorageRuntime|null[0]
     constructor <init>(io.github.asasa868.dusk.storage.plugin/StorageLocation) // io.github.asasa868.dusk.storage.plugin/StorageRuntime.<init>|<init>(io.github.asasa868.dusk.storage.plugin.StorageLocation){}[0]
 
+    final fun names(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.plugin/StorageRuntime.names|names(){}[0]
+    final fun snapshot(kotlin/String): kotlin.collections/Map<kotlin/String, kotlin/String>? // io.github.asasa868.dusk.storage.plugin/StorageRuntime.snapshot|snapshot(kotlin.String){}[0]
     final suspend fun close() // io.github.asasa868.dusk.storage.plugin/StorageRuntime.close|close(){}[0]
     final suspend fun store(kotlin/String): io.github.asasa868.dusk.storage.keyvalue/ObservableStore // io.github.asasa868.dusk.storage.plugin/StorageRuntime.store|store(kotlin.String){}[0]
 }
@@ -98,9 +106,30 @@ final class io.github.asasa868.dusk.storage.plugin/StorageRuntime : io.github.as
 final class io.github.asasa868.dusk.storage.room/DatabaseRegistry : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.storage.room/DatabaseRegistry|null[0]
     constructor <init>() // io.github.asasa868.dusk.storage.room/DatabaseRegistry.<init>|<init>(){}[0]
 
+    final fun names(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseRegistry.names|names(){}[0]
+    final fun opened(kotlin/String): io.github.asasa868.dusk.storage.room/DatabaseHandle? // io.github.asasa868.dusk.storage.room/DatabaseRegistry.opened|opened(kotlin.String){}[0]
     final fun register(kotlin/String, io.github.asasa868.dusk.storage.room/DatabaseFactory) // io.github.asasa868.dusk.storage.room/DatabaseRegistry.register|register(kotlin.String;io.github.asasa868.dusk.storage.room.DatabaseFactory){}[0]
     final suspend fun close() // io.github.asasa868.dusk.storage.room/DatabaseRegistry.close|close(){}[0]
     final suspend fun open(kotlin/String): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.storage.room/DatabaseHandle> // io.github.asasa868.dusk.storage.room/DatabaseRegistry.open|open(kotlin.String){}[0]
+}
+
+final class io.github.asasa868.dusk.storage.room/DatabaseTable { // io.github.asasa868.dusk.storage.room/DatabaseTable|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlin.collections/List<kotlin/String?>>, kotlin.collections/Set<kotlin/String> = ...) // io.github.asasa868.dusk.storage.room/DatabaseTable.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.collections.List<kotlin.String?>>;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val binaryColumns // io.github.asasa868.dusk.storage.room/DatabaseTable.binaryColumns|{}binaryColumns[0]
+        final fun <get-binaryColumns>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseTable.binaryColumns.<get-binaryColumns>|<get-binaryColumns>(){}[0]
+    final val columns // io.github.asasa868.dusk.storage.room/DatabaseTable.columns|{}columns[0]
+        final fun <get-columns>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseTable.columns.<get-columns>|<get-columns>(){}[0]
+    final val rows // io.github.asasa868.dusk.storage.room/DatabaseTable.rows|{}rows[0]
+        final fun <get-rows>(): kotlin.collections/List<kotlin.collections/List<kotlin/String?>> // io.github.asasa868.dusk.storage.room/DatabaseTable.rows.<get-rows>|<get-rows>(){}[0]
+
+    final fun component1(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseTable.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<kotlin.collections/List<kotlin/String?>> // io.github.asasa868.dusk.storage.room/DatabaseTable.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.storage.room/DatabaseTable.component3|component3(){}[0]
+    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin.collections/List<kotlin/String?>> = ..., kotlin.collections/Set<kotlin/String> = ...): io.github.asasa868.dusk.storage.room/DatabaseTable // io.github.asasa868.dusk.storage.room/DatabaseTable.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.collections.List<kotlin.String?>>;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.storage.room/DatabaseTable.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.storage.room/DatabaseTable.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.storage.room/DatabaseTable.toString|toString(){}[0]
 }
 
 final class io.github.asasa868.dusk.storage.room/IndexedHandle : io.github.asasa868.dusk.storage.room/DatabaseHandle { // io.github.asasa868.dusk.storage.room/IndexedHandle|null[0]
@@ -108,8 +137,12 @@ final class io.github.asasa868.dusk.storage.room/IndexedHandle : io.github.asasa
 
     final val database // io.github.asasa868.dusk.storage.room/IndexedHandle.database|{}database[0]
         final fun <get-database>(): kotlin.js/JsAny // io.github.asasa868.dusk.storage.room/IndexedHandle.database.<get-database>|<get-database>(){}[0]
+    final val kind // io.github.asasa868.dusk.storage.room/IndexedHandle.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/String // io.github.asasa868.dusk.storage.room/IndexedHandle.kind.<get-kind>|<get-kind>(){}[0]
 
+    final fun tables(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.storage.room/IndexedHandle.tables|tables(){}[0]
     final suspend fun close() // io.github.asasa868.dusk.storage.room/IndexedHandle.close|close(){}[0]
+    final suspend fun rows(kotlin/String, kotlin/Int): io.github.asasa868.dusk.storage.room/DatabaseTable? // io.github.asasa868.dusk.storage.room/IndexedHandle.rows|rows(kotlin.String;kotlin.Int){}[0]
 }
 
 final object io.github.asasa868.dusk.storage.plugin/StoragePlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.storage.plugin/StorageLocation, io.github.asasa868.dusk.storage.plugin/StorageRuntime> { // io.github.asasa868.dusk.storage.plugin/StoragePlugin|null[0]
@@ -121,6 +154,7 @@ final object io.github.asasa868.dusk.storage.plugin/StoragePlugin : io.github.as
 }
 
 final fun io.github.asasa868.dusk.storage.plugin/browserStorage(kotlin/String): io.github.asasa868.dusk.storage.plugin/StorageLocation // io.github.asasa868.dusk.storage.plugin/browserStorage|browserStorage(kotlin.String){}[0]
+final fun io.github.asasa868.dusk.storage.plugin/memoryStorage(kotlin.collections/Map<kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>> = ...): io.github.asasa868.dusk.storage.plugin/StorageLocation // io.github.asasa868.dusk.storage.plugin/memoryStorage|memoryStorage(kotlin.collections.Map<kotlin.String,kotlin.collections.Map<kotlin.String,kotlin.String>>){}[0]
 final fun io.github.asasa868.dusk.storage.room/indexedFactory(kotlin/String, kotlin.collections/List<kotlin/Function1<kotlin.js/JsAny, kotlin/Unit>>): io.github.asasa868.dusk.storage.room/DatabaseFactory // io.github.asasa868.dusk.storage.room/indexedFactory|indexedFactory(kotlin.String;kotlin.collections.List<kotlin.Function1<kotlin.js.JsAny,kotlin.Unit>>){}[0]
 final suspend fun <#A: kotlin/Any?> (io.github.asasa868.dusk.core/KeyValueStore).io.github.asasa868.dusk.storage.keyvalue/read(io.github.asasa868.dusk.storage.keyvalue/KeyValueKey<#A>): #A? // io.github.asasa868.dusk.storage.keyvalue/read|read@io.github.asasa868.dusk.core.KeyValueStore(io.github.asasa868.dusk.storage.keyvalue.KeyValueKey<0:0>){0§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?> (io.github.asasa868.dusk.core/KeyValueStore).io.github.asasa868.dusk.storage.keyvalue/remove(io.github.asasa868.dusk.storage.keyvalue/KeyValueKey<#A>) // io.github.asasa868.dusk.storage.keyvalue/remove|remove@io.github.asasa868.dusk.core.KeyValueStore(io.github.asasa868.dusk.storage.keyvalue.KeyValueKey<0:0>){0§<kotlin.Any?>}[0]

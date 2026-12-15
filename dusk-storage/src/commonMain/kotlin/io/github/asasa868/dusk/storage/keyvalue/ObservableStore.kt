@@ -55,6 +55,7 @@ internal class SnapshotStore(private val backend: Backend?, initial: Map<String,
         require(key.isNotBlank())
         return snapshot()[key]
     }
+    internal fun currentSnapshot(): Map<String, String>? = state.value?.toMap()
     private suspend fun change(transform: (Map<String, String>) -> Map<String, String>) = gate.withLock {
         val next = transform(snapshot())
         currentCoroutineContext().ensureActive()
