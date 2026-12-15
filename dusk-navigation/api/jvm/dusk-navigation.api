@@ -294,12 +294,131 @@ public final class io/github/asasa868/dusk/navigation/guard/RouteResult$Companio
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Access {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/navigation/h5/DuskH5Access;
+	public final fun decide (Ljava/lang/String;Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;Ljava/util/Set;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+	public final fun effectiveHosts (Ljava/util/Set;Ljava/util/Set;)Ljava/util/Set;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Bridge {
+	public static final field $stable I
+	public static final field Companion Lio/github/asasa868/dusk/navigation/h5/DuskH5Bridge$Companion;
+	public static final field MESSAGE_FINISH Ljava/lang/String;
+	public static final field MESSAGE_NAVIGATE Ljava/lang/String;
+	public final fun finish (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun handleMessage (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun navigate (Ljava/lang/String;)Z
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Bridge$Companion {
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Decision : java/lang/Enum {
+	public static final field ALLOW Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+	public static final field BLOCKED Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+	public static final field OPEN_EXTERNAL Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+	public static fun values ()[Lio/github/asasa868/dusk/navigation/h5/DuskH5Decision;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5DestinationKt {
+	public static final fun DuskH5Destination (Lio/github/asasa868/dusk/navigation/route/DuskRoute$Web;Lio/github/asasa868/dusk/navigation/h5/WebHost;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Blocked : io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Blocked;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Blocked;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Blocked;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Bridged : io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Bridged;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Bridged;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Bridged;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccepted ()Z
+	public final fun getPayload ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome$ExternalOpened : io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lio/github/asasa868/dusk/core/Outcome;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/asasa868/dusk/core/Outcome;
+	public final fun copy (Ljava/lang/String;Lio/github/asasa868/dusk/core/Outcome;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$ExternalOpened;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$ExternalOpened;Ljava/lang/String;Lio/github/asasa868/dusk/core/Outcome;ILjava/lang/Object;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$ExternalOpened;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResult ()Lio/github/asasa868/dusk/core/Outcome;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Finished : io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Finished;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Finished;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Finished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccepted ()Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Ignored : io/github/asasa868/dusk/navigation/h5/DuskH5Outcome {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Ignored;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Ignored;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome$Ignored;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/asasa868/dusk/navigation/h5/ExternalPolicy : java/lang/Enum {
 	public static final field BLOCK Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;
 	public static final field OPEN_EXTERNAL Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;
 	public static fun values ()[Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;
+}
+
+public abstract interface class io/github/asasa868/dusk/navigation/h5/WebHost {
+	public abstract fun WebContent (Ljava/lang/String;Lio/github/asasa868/dusk/navigation/h5/ExternalPolicy;Ljava/util/Set;Lio/github/asasa868/dusk/navigation/h5/DuskH5Bridge;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun finish (Ljava/lang/String;Ljava/lang/String;)Z
+	public abstract fun getLocalHosts ()Ljava/util/Set;
+	public fun getRemoteHosts ()Ljava/util/Set;
+	public abstract fun navigateByPayload (Ljava/lang/String;)Z
+	public fun onOutcome (Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome;)V
+	public abstract fun openExternal (Ljava/lang/String;)Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public final class io/github/asasa868/dusk/navigation/h5/WebHost$DefaultImpls {
+	public static fun getRemoteHosts (Lio/github/asasa868/dusk/navigation/h5/WebHost;)Ljava/util/Set;
+	public static fun onOutcome (Lio/github/asasa868/dusk/navigation/h5/WebHost;Lio/github/asasa868/dusk/navigation/h5/DuskH5Outcome;)V
 }
 
 public final class io/github/asasa868/dusk/navigation/host/DuskNavHostKt {
@@ -403,6 +522,7 @@ public final class io/github/asasa868/dusk/navigation/plugin/NavigationPlugin : 
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;)Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;)V
