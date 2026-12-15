@@ -48,6 +48,8 @@ kotlin {
             api(project(":dusk-update"))
             api(project(":dusk-notification"))
             api(project(":dusk-share"))
+            api(project(":dusk-webview"))
+            api(project(":dusk-push"))
             api(project(":dusk-telemetry"))
             api(project(":dusk-logging"))
             api(project(":dusk-network"))

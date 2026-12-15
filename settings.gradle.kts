@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "DuskKMP"
-include(":dusk-core", ":dusk-state", ":dusk-logging", ":dusk-network", ":dusk-starter", ":dusk-storage", ":dusk-session", ":dusk-navigation", ":dusk-auth", ":dusk-compose", ":dusk-telemetry", ":dusk-media", ":dusk-camera", ":dusk-notification", ":dusk-share", ":dusk-work", ":dusk-update", ":composeApp", ":androidApp", ":desktopApp")
+include(":dusk-core", ":dusk-state", ":dusk-logging", ":dusk-network", ":dusk-starter", ":dusk-storage", ":dusk-session", ":dusk-navigation", ":dusk-auth", ":dusk-compose", ":dusk-telemetry", ":dusk-media", ":dusk-camera", ":dusk-notification", ":dusk-share", ":dusk-work", ":dusk-update", ":dusk-webview", ":dusk-push", ":composeApp", ":androidApp", ":desktopApp")

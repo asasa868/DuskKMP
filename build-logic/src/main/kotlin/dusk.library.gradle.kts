@@ -25,7 +25,7 @@ kotlin {
     wasmJs {
         browser { testTask { useKarma { useChromeHeadless() } } }
         binaries.library()
-        if (project.name in setOf("dusk-navigation", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update")) {
+        if (project.name in setOf("dusk-navigation", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update", "dusk-webview", "dusk-push")) {
             binaries.executable()
         }
     }
@@ -36,7 +36,7 @@ kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
     sourceSets {
-        if (project.name in setOf("dusk-core", "dusk-state", "dusk-logging", "dusk-network", "dusk-storage", "dusk-session", "dusk-navigation", "dusk-auth", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update")) {
+        if (project.name in setOf("dusk-core", "dusk-state", "dusk-logging", "dusk-network", "dusk-storage", "dusk-session", "dusk-navigation", "dusk-auth", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update", "dusk-webview", "dusk-push")) {
             getByName("jvmMain").kotlin.srcDir("src/desktopMain/kotlin")
             for (name in listOf("jvmMain", "androidMain")) {
                 getByName(name).kotlin.srcDir("src/jvmAndAndroidMain/kotlin")
