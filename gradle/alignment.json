@@ -1,5 +1,5 @@
 {
-  "milestone": "M7",
+  "milestone": "M8",
   "platforms": [
     "Android",
     "Desktop",
@@ -2665,6 +2665,210 @@
           }
         }
       }
+    },
+    {
+      "id": "T01",
+      "title": "逐例隔离",
+      "assertion": "并行容器、网页策略与重置隔离，重复关闭后无遗留任务并检出泄漏",
+      "commit": "0023ec2e0969827340bef416f1a60d04f974f7f3",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "安卓主机测试及三台模拟器，未测物理机",
+          "tests": {
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "limits": "桌面窗口与公共断言，未测人工交互",
+          "tests": {
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "limits": "浏览器安全上下文与公共断言，未测其他内核",
+          "tests": {
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "title": "可控替身",
+      "assertion": "时钟推进、权限取消、断网恢复和键值订阅相互独立",
+      "commit": "0023ec2e0969827340bef416f1a60d04f974f7f3",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
+          "tests": {
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
+          "tests": {
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
+          "tests": {
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "title": "事件顺序与等待",
+      "assertion": "虚拟时间超时、快照顺序、清空和规则失败清理",
+      "commit": "0023ec2e0969827340bef416f1a60d04f974f7f3",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "安卓主机测试及三台模拟器，未测物理机",
+          "tests": {
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "JUnitRuleAndroidHostTest.ruleCleansUpOnFailure": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleAndroidHostTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "limits": "桌面窗口与公共断言，未测人工交互",
+          "tests": {
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "JUnitRuleDesktopTest.ruleCleansUpOnFailure": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "limits": "浏览器安全上下文与公共断言，未测其他内核",
+          "tests": {
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "WasmTestingTest.browserRecorderUsesSharedAssertions": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.WasmTestingTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X12",
+      "title": "调试观察与有界记录",
+      "assertion": "仅框架请求，迟装无效，环形淘汰，非文本与超限只留脱敏元数据",
+      "commit": "5250772e47f91bcbfb712ec3855eeb8c3a4c50b5",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "安卓主机测试及三台模拟器，未测物理机",
+          "tests": {
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "limits": "桌面窗口与公共断言，未测人工交互",
+          "tests": {
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "limits": "仅捕获浏览器可见响应，跨域拒绝已实测",
+          "tests": {
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X13",
+      "title": "开关、地址与注入面板",
+      "assertion": "应用并撤销开关，许可地址只影响后续请求，面板显示初始化与绑定",
+      "commit": "5250772e47f91bcbfb712ec3855eeb8c3a4c50b5",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "安卓主机测试及三台模拟器，未测物理机",
+          "tests": {
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "limits": "桌面窗口与公共断言，未测人工交互",
+          "tests": {
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "limits": "浏览器安全上下文与公共断言，未测其他内核",
+          "tests": {
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X14",
+      "title": "本地数据与诊断导出",
+      "assertion": "只读登记数据，排除系统表，最多五百行，掩码敏感列，导出不含原值并实查发布隔离",
+      "commit": "5250772e47f91bcbfb712ec3855eeb8c3a4c50b5",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "limits": "安卓持久化与发布包验证",
+          "tests": {
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugAndroidHostTest.debugLifecycleDetachesOnClose": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugAndroidHostTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "limits": "桌面使用独立 SQLite 数据库",
+          "tests": {
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugDesktopDataTest.sqliteRowsLimitsMasksAndExport": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugDesktopDataTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "limits": "网页使用 IndexedDB 对象仓",
+          "tests": {
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugBrowserDataTest.indexedDbRowsMaskingLimitAndExport": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugBrowserDataTest.xml"
+          }
+        }
+      }
     }
   ],
   "devices": {
@@ -2808,6 +3012,25 @@
       "dusk-webview": "ChromeHeadless159.0.0.0",
       "dusk-push": "ChromeHeadless159.0.0.0",
       "dusk-navigation": "ChromeHeadless159.0.0.0"
+    }
+  },
+  "m8Devices": {
+    "host": "DESKTOP-SQ9F419",
+    "browser": "ChromeHeadless159.0.0.0",
+    "api26": {
+      "serial": "emulator-5560",
+      "fingerprint": "Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m8/api26.xml"
+    },
+    "api33": {
+      "serial": "emulator-5560",
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+      "evidence": "m8/api33.xml"
+    },
+    "api37": {
+      "serial": "emulator-5560",
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m8/api37.xml"
     }
   }
 }

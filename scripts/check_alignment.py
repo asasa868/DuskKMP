@@ -1098,7 +1098,7 @@ def collect_m7(directory, matrix, files):
         files.add(path)
         return read(path)
 
-    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    check_ci(evidence, git("show", "2674c655c3341082e3f9c50e76eb042dd6592d68:.github/workflows/ci.yml"), check_reports=True)
     require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
     for name, tasks in {
         "tests": [":dusk-webview:allTests", ":dusk-push:allTests", ":dusk-navigation:allTests"],
@@ -1145,6 +1145,110 @@ def collect_m7(directory, matrix, files):
     return rows
 
 
+M8_TESTS = {
+    "T01": ("harness/DuskTestHarness.kt", "dualHarnessesAreIsolatedAndCloseReliably harnessResetAndCloseNoResidual parallelWebPoliciesStayWithTheirHosts harnessRejectsLeakedActiveRuntimeTaskAtClose"),
+    "T02": ("fakes/FakeDuskClock.kt", "fakeClockPermissionNetworkAndStore resetDetachesOldReferencesAndClosesObservers"),
+    "T03": ("harness/DuskEventRecorder.kt", "eventRecorderVirtualTimeOrderAndTimeout"),
+    "X12": ("network/RecordBuffer.kt", "capturesFrameworkTextAndRedactsBeforeBuffer ringBufferEvictsOldestAndClearResetsIds lateInstallAndReleaseDisableCapture metadataKindsAndPreviewBounds directRawClientIsNotObservedAndDisabledConfigSkipsHooks"),
+    "X13": ("panel/DuskDebugPanel.kt", "flagsBaseUrlBindingsSnapshotAndFactoryRewrite"),
+    "X14": ("data/LocalData.kt", "localDataLimitsMasksAndExportOmitsSecrets"),
+}
+M8_EXTRA = {
+    "T03": ("JUnitRuleAndroidHostTest.ruleCleansUpOnFailure", "JUnitRuleDesktopTest.ruleCleansUpOnFailure",
+            "WasmTestingTest.browserRecorderUsesSharedAssertions"),
+    "X14": ("DebugAndroidHostTest.debugLifecycleDetachesOnClose", "DebugDesktopDataTest.sqliteRowsLimitsMasksAndExport",
+            "DebugBrowserDataTest.indexedDbRowsMaskingLimitAndExport"),
+}
+M8_PANEL = "DuskM8 panel=true ring=2 late=blocked ports=18891,18892,18891 export=clean"
+
+
+def check_m8_device(raw, serial, log):
+    root = ET.fromstring(raw)
+    suite, = root.findall("testsuite")
+    cls = "io.github.asasa868.dusk.samples.android.M8DeviceTest"
+    require(root.tag == "testsuites" and suite.get("name") == cls and
+            suite.find("./properties/property[@name='device']").get("value") == serial, serial)
+    for node in (root, suite):
+        require(node.get("tests") == "3" and all(node.get(k) == "0" for k in ("failures", "errors", "skipped")), cls)
+    cases = suite.findall("testcase")
+    require(len(cases) == 3 and all(c.get("classname") == cls and not list(c) for c in cases) and
+            {c.get("name") for c in cases} == {"harnessAndFakes", "debugNetworkControlPanel", "localDataAndReleaseDisabled"}, cls)
+    for event in ("harness dual=true reset=true closes=2 residual=0", "fakes clock=250 net=online permission=cancelled storeObserved=3",
+                  "device network kinds=text,over_limit,binary,event_stream,compressed baseUrl=18892 late=blocked ring=2",
+                  "local rows=500 masked=true binary=true exportClean=true releaseDisabled=true"):
+        require("DuskM8 " + event in log, event)
+    require(re.search(r"DuskM8 panel mounted=true image=[1-9][0-9]+", log), "面板截图缺失")
+
+
+def check_m8_browser(web):
+    require(web["secure"] is True and "HeadlessChrome/" in web["browser"] and web["url"].endswith("/?m8")
+            and web["events"] == ["DuskM8 cors=blocked", M8_PANEL], "浏览器安全上下文或跨域断言缺失")
+    expected = [(18891, "host"), (18892, "host"), (18891, "host"), (18891, "no-cors"), (18891, "text")]
+    require(web["requests"] == [f"http://127.0.0.1:{port}/fixture/debug/{route}" for port, route in expected], "地址切换顺序错误")
+
+
+def collect_m8(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m8" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log") and
+            json.loads(evidence("dependency-gates.json"))["result"] == "通过", "消费者或依赖门禁失败")
+    for name, tasks in {
+        "tests": [":dusk-testing:allTests", ":dusk-debug:allTests", ":androidApp:assembleRelease",
+                  ":composeApp:wasmJsBrowserProductionWebpack", ":desktopApp:installDist"],
+        "apps": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                 ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+        "abi": [f":dusk-{m}:checkKotlinAbi" for m in ("core", "network", "storage", "webview", "testing", "debug")],
+        "desktop": [":desktopApp:run", ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+    }.items():
+        trace = evidence(name + ".log").decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, name)
+        for task in tasks:
+            require(any(f"> Task {task}{suffix}" in trace.splitlines() for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
+    desktop = evidence("desktop.log").decode()
+    require(M8_PANEL in desktop and "DuskM8 window visible=true" in desktop, "缺桌面窗口记录")
+    check_m8_browser(json.loads(evidence("browser.json")))
+    require(evidence("browser.png").startswith(b"\x89PNG\r\n\x1a\n"), "缺网页截图")
+    release = evidence("release.log").decode()
+    require("panel=absent hooks=absent records=absent" in release and "Status: ok" in release and
+            "force=true recordLogs=0 debugActivity=absent" in release and "does not exist" in release, "缺发布包实查")
+    devices = matrix["m8Devices"]
+    for api in (26, 33, 37):
+        device = devices[f"api{api}"]
+        trace = evidence(f"device{api}.log").decode()
+        require(device["fingerprint"] == trace.splitlines()[0] and f"std_api{api}(AVD)" in trace
+                and "BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, api)
+        check_m8_device(evidence(f"api{api}.xml"), device["serial"], evidence(f"api{api}.log").decode("utf-16"))
+    modules = ["dusk-testing", "dusk-debug"]
+    methods = platform_methods(matrix, modules, files, dict.fromkeys(modules, devices["browser"]),
+                               dict.fromkeys(("Android", "Desktop"), devices["host"]))
+    rows = []
+    for item in (row for row in matrix["items"] if row["id"] in M8_TESTS):
+        key, commit = item["id"], item["commit"]
+        path, names = M8_TESTS[key]
+        module, cls = ("testing", "TestingContractTest") if key.startswith("T") else ("debug", "DebugContractTest")
+        source = f"dusk-{module}/src/commonMain/kotlin/io/github/asasa868/dusk/{module}/{path}"
+        require(re.fullmatch(r"[a-f0-9]{40}", commit) and item["title"].strip() and item["assertion"].strip(), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", source), source)
+        require(set(item["platforms"]) == set(TARGETS), key)
+        for index, platform in enumerate(TARGETS):
+            tests = [cls + "." + name for name in names.split()]
+            if key in M8_EXTRA:
+                tests.append(M8_EXTRA[key][index])
+            status = {"X12": "通通替", "X14": "通替替"}.get(key, "通通通")[index]
+            record = item["platforms"][platform]
+            expected = {test: methods[platform, "dusk-" + module, f"io.github.asasa868.dusk.{module}.{test}"] for test in tests}
+            require(record["status"] == status and record["tests"] == expected and record["limits"].strip(), key)
+            hosts = ([devices[f"api{api}"] for api in (26, 33, 37)] if platform == "Android" else
+                     [devices["host" if platform == "Desktop" else "browser"]])
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"], hosts=hosts, **record))
+    return rows
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
@@ -1152,6 +1256,7 @@ def collect(directory, through="M1"):
     milestones["M5"] = milestones["M4"] + list(M5_TESTS)
     milestones["M6"] = milestones["M5"] + list(M6_TESTS)
     milestones["M7"] = milestones["M6"] + list(M7_TESTS)
+    milestones["M8"] = milestones["M7"] + list(M8_TESTS)
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
@@ -1233,18 +1338,20 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through in {"M2", "M3", "M4", "M5", "M6", "M7"}:
+    if through in {"M2", "M3", "M4", "M5", "M6", "M7", "M8"}:
         rows.extend(collect_m2(directory, matrix, files))
-    if through in {"M3", "M4", "M5", "M6", "M7"}:
+    if through in {"M3", "M4", "M5", "M6", "M7", "M8"}:
         rows.extend(collect_m3(directory, matrix, files))
-    if through in {"M4", "M5", "M6", "M7"}:
+    if through in {"M4", "M5", "M6", "M7", "M8"}:
         rows.extend(collect_m4(directory, matrix, files))
-    if through in {"M5", "M6", "M7"}:
+    if through in {"M5", "M6", "M7", "M8"}:
         rows.extend(collect_m5(directory, matrix, files))
-    if through in {"M6", "M7"}:
+    if through in {"M6", "M7", "M8"}:
         rows.extend(collect_m6(directory, matrix, files))
-    if through == "M7":
+    if through in {"M7", "M8"}:
         rows.extend(collect_m7(directory, matrix, files))
+    if through == "M8":
+        rows.extend(collect_m8(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -1256,7 +1363,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6", "M7"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()

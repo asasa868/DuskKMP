@@ -331,5 +331,28 @@ class AlignmentTest(unittest.TestCase):
                     gate.check_m7_devices(changed.__getitem__, devices, self.report.parent)
 
 
+    def test_m8_rejects_missing_panel_or_fake_browser(self):
+        web = dict(secure=True, browser="HeadlessChrome/159", url="http://localhost/?m8",
+                   events=["DuskM8 cors=blocked", gate.M8_PANEL], requests=[
+                       f"http://127.0.0.1:{port}/fixture/debug/{route}" for port, route in
+                       [(18891, "host"), (18892, "host"), (18891, "host"), (18891, "no-cors"), (18891, "text")]])
+        gate.check_m8_browser(web)
+        for change in (dict(secure=False), dict(browser="mock"), dict(events=[gate.M8_PANEL]),
+                       dict(events=[]), dict(requests=web["requests"][1:])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.check_m8_browser({**web, **change})
+
+    def test_m8_device_counters_cannot_hide_skips(self):
+        cls = "io.github.asasa868.dusk.samples.android.M8DeviceTest"
+        totals = 'tests="3" failures="0" errors="0" skipped="0"'
+        cases = ''.join(f'<testcase classname="{cls}" name="{name}"><skipped/></testcase>' for name in
+                        ("harnessAndFakes", "debugNetworkControlPanel", "localDataAndReleaseDisabled"))
+        report = (f'<testsuites {totals}><testsuite name="{cls}" {totals}>'
+                  f'<properties><property name="device" value="emulator-5560"/></properties>'
+                  f'{cases}</testsuite></testsuites>')
+        with self.assertRaisesRegex(ValueError, "M8DeviceTest"):
+            gate.check_m8_device(report, "emulator-5560", "")
+
+
 if __name__ == "__main__":
     unittest.main()
