@@ -7,7 +7,7 @@ plugins {
 }
 kotlin { jvmToolchain(21) }
 dependencies {
-    implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")
-    implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
+    implementation("io.github.asasa868:dusk-starter:" + providers.gradleProperty("duskCandidateVersion").get())
+    implementation("org.jetbrains.compose.runtime:runtime:" + libs.versions.compose.multiplatform.get())
 }
 application { mainClass.set("consumer.ComposeConsumerKt") }

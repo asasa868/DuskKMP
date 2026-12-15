@@ -6,7 +6,7 @@ plugins {
 
 kotlin { jvmToolchain(21) }
 dependencies {
-    implementation("io.github.asasa868:dusk-starter:" + providers.gradleProperty("duskCandidateVersion").getOrElse("0.1.0-alpha01"))
+    implementation("io.github.asasa868:dusk-starter:" + providers.gradleProperty("duskCandidateVersion").get())
     testImplementation(kotlin("test"))
 }
 application { mainClass.set("consumer.PlainKt") }

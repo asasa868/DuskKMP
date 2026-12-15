@@ -8,10 +8,10 @@ kotlin {
     jvmToolchain(21)
 }
 dependencies {
-    implementation("io.github.asasa868:dusk-core:0.1.0-alpha01")
-    implementation("io.github.asasa868:dusk-state:0.1.0-alpha01")
-    implementation("io.github.asasa868:dusk-logging:0.1.0-alpha01")
-    implementation("io.github.asasa868:dusk-network:0.1.0-alpha01")
+    implementation("io.github.asasa868:dusk-core:" + providers.gradleProperty("duskCandidateVersion").get())
+    implementation("io.github.asasa868:dusk-state:" + providers.gradleProperty("duskCandidateVersion").get())
+    implementation("io.github.asasa868:dusk-logging:" + providers.gradleProperty("duskCandidateVersion").get())
+    implementation("io.github.asasa868:dusk-network:" + providers.gradleProperty("duskCandidateVersion").get())
 }
 application { mainClass.set("consumer.PerModuleKt") }
 
