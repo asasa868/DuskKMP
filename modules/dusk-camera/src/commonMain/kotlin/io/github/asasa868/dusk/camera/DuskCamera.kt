@@ -60,9 +60,9 @@ public class DuskCamera internal constructor(private val config: DuskCameraConfi
     public suspend fun startWithPermission(requester: PermissionRequester): Outcome<Unit> = runAction(DuskCameraState.IDLE) {
         status.value = DuskCameraState.STARTING
         if (!allowed(requester, Permission.CAMERA)) return@runAction fail(DuskCameraError.DENIED)
-        if (status.value != DuskCameraState.STARTING) throw CancellationException()
+        if (status.value != DuskCameraState.STARTING) throw CancellationException("采集状态已变更")
         backend.start()
-        if (status.value != DuskCameraState.STARTING) throw CancellationException()
+        if (status.value != DuskCameraState.STARTING) throw CancellationException("采集状态已变更")
         this.requester = requester
         status.value = DuskCameraState.READY
         Outcome.Value(Unit)
@@ -81,7 +81,7 @@ public class DuskCamera internal constructor(private val config: DuskCameraConfi
         if (config.audio && !allowed(checkNotNull(requester), Permission.MICROPHONE)) {
             return@runAction Outcome.Failure(DuskFailure("录音授权被拒绝", "microphone_denied"))
         }
-        if (state.value != DuskCameraState.READY) throw CancellationException()
+        if (state.value != DuskCameraState.READY) throw CancellationException("采集状态已变更")
         val result = backend.record(config.audio)
         if (result is Outcome.Value && state.value == DuskCameraState.READY) {
             status.value = DuskCameraState.RECORDING
