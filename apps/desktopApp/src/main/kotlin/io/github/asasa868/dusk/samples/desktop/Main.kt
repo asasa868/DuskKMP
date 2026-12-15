@@ -44,6 +44,20 @@ fun main(args: Array<String>) = application {
         // 窗口由 Compose 释放，宿主只登记生命周期监听。
         LaunchedEffect(window) {
             owner.attach(window)
+            if (args.firstOrNull() == "--m9") {
+                while (!window.isShowing) withFrameNanos { }
+                withFrameNanos { }
+                val sample = io.github.asasa868.dusk.benchmark.profile.StartupScenario {
+                    java.lang.management.ManagementFactory.getRuntimeMXBean().uptime.toDouble()
+                }.measureColdStart()
+                println("M9_START " + sample.elapsedMs)
+                val directory = java.io.File(args[1])
+                val location = io.github.asasa868.dusk.storage.plugin.desktopStorage(directory)
+                val report = io.github.asasa868.dusk.benchmark.storage.StoreBenchmark.measure("SQLite", location)
+                println("M9_STORE " + report)
+                window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING))
+                return@LaunchedEffect
+            }
             val controller = navigation.controller()
             navigation.attach(controller)
             if (config.routers.handleArguments(args)) {

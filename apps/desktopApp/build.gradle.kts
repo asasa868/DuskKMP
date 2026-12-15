@@ -46,7 +46,11 @@ distributions.named("main") {
     contents.eachFile(NameDesktopJars())
 }
 
+kotlin.sourceSets.getByName("main").kotlin.srcDir(rootProject.file("samples/benchmark/src/shared/kotlin"))
+
 dependencies {
+    implementation(project(":dusk-storage"))
+    testImplementation(kotlin("test"))
     implementation(project(":composeApp"))
     implementation(compose.desktop.currentOs)
 }

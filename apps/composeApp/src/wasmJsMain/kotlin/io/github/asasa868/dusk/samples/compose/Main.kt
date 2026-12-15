@@ -19,6 +19,19 @@ private fun releaseUrl(url: String): Unit = js("URL.revokeObjectURL(url)")
 public fun main() {
     ComposeViewport(document.body!!) {
         val phase = kotlinx.browser.window.location.search
+        if (phase == "?m9") {
+            LaunchedEffect(Unit) {
+                withFrameNanos { }
+                withFrameNanos { }
+                val sample = io.github.asasa868.dusk.benchmark.profile.StartupScenario {
+                    kotlinx.browser.window.performance.now()
+                }.measureColdStart()
+                val location = io.github.asasa868.dusk.storage.plugin.browserStorage("m9_benchmark")
+                val report = io.github.asasa868.dusk.benchmark.storage.StoreBenchmark.measure("IndexedDB", location)
+                document.body!!.setAttribute("data-m9-start", sample.elapsedMs.toString())
+                document.body!!.setAttribute("data-m9-store", report.toString())
+            }
+        }
         if ((phase == "?m8" || phase == "?debug-panel") && debugHostPanel(true) {}) return@ComposeViewport
         if (phase == "?work-save" || phase == "?work-restore") {
             LaunchedEffect(phase) {

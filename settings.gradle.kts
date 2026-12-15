@@ -24,3 +24,5 @@ rootProject.children.forEach { module ->
 }
 
 include(":samples:recipes", ":samples:recipes:hilt-demo")
+
+include(":samples:benchmark")

@@ -1,0 +1,12 @@
+<!--
+@projectName DuskKMP
+@author Lzq
+@date 2026/12/15
+@version 0.1.0-alpha02
+@description 仅允许基准进程查询被测宿主。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="io.github.asasa868.dusk.samples.android" />
+    </queries>
+</manifest>
