@@ -7,6 +7,7 @@ import androidx.compose.ui.window.application
 import io.github.asasa868.dusk.core.system.DesktopHost
 import io.github.asasa868.dusk.samples.compose.HostedApp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import io.github.asasa868.dusk.auth.biometric.*
 import io.github.asasa868.dusk.navigation.*
 import io.github.asasa868.dusk.navigation.config.DuskNavigationConfig
@@ -50,7 +51,58 @@ fun main(args: Array<String>) = application {
                 println("DuskM3 desktop depth=" + controller.stack.value.size + " biometric=" + result)
             }
         }
-        if ("--media" in args) {
+        if ("--m7" in args) {
+            var probeDone by remember { mutableStateOf(false) }
+            var journeyDone by remember { mutableStateOf(false) }
+            LaunchedEffect(window) {
+                try {
+                    while (!window.isShowing) kotlinx.coroutines.delay(50)
+                    println("DuskM7 window visible=" + window.isShowing + " pid=" + ProcessHandle.current().pid())
+                    io.github.asasa868.dusk.samples.compose.m7HostJourney({ println(it) }, null)
+                    val host = io.github.asasa868.dusk.push.platform.DesktopPushHost()
+                    val tray = host.trayAvailable()
+                    val message = io.github.asasa868.dusk.push.event.DuskPushMessage(
+                        "desktop-real", title = "M7 桌面推送", body = "托盘通知", clickUri = "dusk://push/tray")
+                    val notify = host.showNotification(message) { uri ->
+                        println("DuskM7 real desktop trayClick=" + uri)
+                    }
+                    var connectionText = "fixture_unavailable"
+                    val base = "http://127.0.0.1:18891"
+                    try {
+                        val enqueue = (java.net.URL(base + "/fixture/push/enqueue").openConnection() as java.net.HttpURLConnection).apply {
+                            requestMethod = "POST"; doOutput = true; connectTimeout = 2000; readTimeout = 3000
+                            setRequestProperty("Content-Type", "application/json")
+                        }
+                        enqueue.outputStream.use { it.write("{\"title\":\"M7\",\"body\":\"desktop\",\"clickUri\":\"dusk://push/stream\"}".toByteArray()) }
+                        enqueue.responseCode
+                        enqueue.disconnect()
+                        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+                        val adapter = io.github.asasa868.dusk.push.platform.DesktopPushConnection(
+                            "desktop-real", base + "/fixture/push/stream", scope)
+                        try {
+                            adapter.register()
+                            val received = kotlinx.coroutines.withTimeoutOrNull(4000) { adapter.messages.first() }
+                            connectionText = if (received != null) "1" else "0"
+                        } finally {
+                            adapter.unregister()
+                            scope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
+                        }
+                    } catch (_: Throwable) {
+                        connectionText = "fixture_unavailable"
+                    }
+                    println("DuskM7 real desktop tray=$tray notification=" + notify + " connection=$connectionText")
+                } finally {
+                    journeyDone = true
+                }
+            }
+            io.github.asasa868.dusk.samples.compose.M7H5Probe(log = { println(it) }, onComplete = { probeDone = true })
+            LaunchedEffect(probeDone, journeyDone) {
+                if (probeDone && journeyDone) {
+                    println("DuskM7 complete")
+                    window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING))
+                }
+            }
+        } else if ("--media" in args) {
             io.github.asasa868.dusk.samples.compose.MediaJourney(
                 io.github.asasa868.dusk.core.system.DesktopPermissionRequester(window) {}, null,
                 { (it.requireHandle() as java.io.File).toURI().toString() }, {},

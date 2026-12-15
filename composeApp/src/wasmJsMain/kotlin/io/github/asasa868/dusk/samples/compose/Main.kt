@@ -48,6 +48,50 @@ public fun main() {
             }
             onDispose { scope.launch(start = CoroutineStart.UNDISPATCHED) { history.close(); navigation.close(); owner.close() } }
         }
+        if (kotlinx.browser.window.location.search == "?m7") {
+            var probeDone by remember { mutableStateOf(false) }
+            var journeyDone by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                try {
+                    io.github.asasa868.dusk.samples.compose.m7HostJourney({ println(it) }, null)
+                    val sw = io.github.asasa868.dusk.push.platform.BrowserPush.registerServiceWorker()
+                    val describe = io.github.asasa868.dusk.push.platform.BrowserPush.describe()
+                    val opener = io.github.asasa868.dusk.webview.tabs.DuskCustomTabs(
+                        policy = io.github.asasa868.dusk.webview.core.DuskWebViewPolicy(allowedSchemes = setOf("https")),
+                    )
+                    val noGesture = opener.open("https://example.com")
+                    val noGestureCode = when (noGesture) {
+                        is io.github.asasa868.dusk.core.Outcome.Failure -> noGesture.failure.code
+                        is io.github.asasa868.dusk.core.Outcome.Unsupported -> noGesture.reason
+                        else -> "opened"
+                    }
+                    println("DuskM7 real web externalNoGesture=" + noGestureCode)
+                    val adapter = io.github.asasa868.dusk.push.platform.BrowserPushAdapter(
+                        id = "browser-real",
+                        workerUrl = "/service-worker.js",
+                        backendUrl = "http://127.0.0.1:18891/fixture/push/subscribe",
+                        applicationServerKey = "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXO4x0tsm8U",
+                    )
+                    var realPush = "unknown"
+                    try {
+                        adapter.register()
+                        realPush = "registered"
+                    } catch (error: Throwable) {
+                        realPush = "failed:" + (error.message ?: "unknown")
+                    }
+                    val outcome = adapter.lastOutcome?.toString() ?: "none"
+                    adapter.unregister()
+                    println("DuskM7 real web sw=" + sw + " describe=" + describe + " push=" + realPush + " outcome=" + outcome)
+                } finally {
+                    journeyDone = true
+                }
+            }
+            io.github.asasa868.dusk.samples.compose.M7H5Probe(log = { println(it) }, onComplete = { probeDone = true })
+            LaunchedEffect(probeDone, journeyDone) {
+                if (probeDone && journeyDone) println("DuskM7 complete")
+            }
+            return@ComposeViewport
+        }
         if (kotlinx.browser.window.location.search == "?media") {
             MediaJourney(io.github.asasa868.dusk.core.system.BrowserPermissionRequester(), "http://127.0.0.1:18953",
                 { movieUrl(io.github.asasa868.dusk.core.file.BrowserFileAccess.blob(it)) }, ::releaseUrl) {}

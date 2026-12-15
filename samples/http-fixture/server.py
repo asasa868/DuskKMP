@@ -16,9 +16,43 @@ lock = threading.Lock()
 stats = {"connections": 0, "active": 0, "completed": 0, "cancelled": 0}
 outcomes = {}
 receipts = {}
+web_logs = []
+push_subscriptions = []
+push_events = []
 content = bytes(range(256)) * 1024
 etag = '"fixture-v1"'
 
+
+WEBVIEW_MAIN = """<!doctype html><html><head><meta charset="utf-8"><title>Dusk WebView</title></head>
+<body><h1 id="title">Dusk WebView 夹具</h1>
+<iframe id="cross" src="__FRAME__" width="240" height="120"></iframe>
+<input id="file" type="file" accept="image/*" style="position:absolute;left:-9999px">
+<a id="download" href="/fixture/file/m6" download="fixture.bin">下载</a>
+<script>
+function log(event) { fetch('/fixture/web/log?event=' + encodeURIComponent(event)).catch(function(){}); }
+log('main-loaded');
+window.addEventListener('dusk:message', function(e) {
+  var t = e.detail && e.detail.type ? e.detail.type : 'unknown';
+  log('main-received-' + t);
+});
+setTimeout(function() {
+  var has = !!(window.DuskNative && typeof window.DuskNative.postMessage === 'function');
+  log('main-bridge=' + has);
+  if (has) window.DuskNative.postMessage(JSON.stringify({type: 'ping', payload: 'main'}));
+}, 150);
+</script></body></html>"""
+
+WEBVIEW_FRAME = """<!doctype html><html><head><meta charset="utf-8"><title>Dusk Frame</title></head>
+<body><p>frame</p><script>
+function log(event) { fetch('/fixture/web/log?event=' + encodeURIComponent(event)).catch(function(){}); }
+log('frame-loaded');
+var has = !!(window.DuskNative && typeof window.DuskNative.postMessage === 'function');
+log('frame-bridge=' + has);
+try {
+  if (has) window.DuskNative.postMessage(JSON.stringify({type: 'ping', payload: 'iframe'}));
+  else if (window.parent && window.parent !== window) window.parent.postMessage('{"type":"ping","payload":"iframe-parent"}', '*');
+} catch (e) {}
+</script></body></html>"""
 
 class FixtureServer(ThreadingHTTPServer):
     request_queue_size = 256
@@ -84,6 +118,18 @@ class FixtureHandler(BaseHTTPRequestHandler):
             return self.send_body(204, "", headers={"Set-Cookie": "fixture=; Max-Age=0; HttpOnly; Path=/"})
         if path == "/fixture/upload":
             return self.send_body(204 if data == content else 422, "")
+        if path == "/fixture/web/log":
+            with lock:
+                web_logs.append(data.decode("utf-8", "replace"))
+            return self.send_body(204, "")
+        if path == "/fixture/push/subscribe":
+            with lock:
+                push_subscriptions.append(data.decode("utf-8", "replace"))
+            return self.send_body(200, "{}")
+        if path == "/fixture/push/enqueue":
+            with lock:
+                push_events.append(data.decode("utf-8", "replace"))
+            return self.send_body(200, "{}")
         if path.startswith("/fixture/operations/"):
             key = self.headers.get("Idempotency-Key")
             if not key:
@@ -187,6 +233,37 @@ class FixtureHandler(BaseHTTPRequestHandler):
             return self.send_body(200, json.dumps({"demo": "true"}))
         if url.path == "/fixture/update":
             return self.send_body(204, "")
+        if url.path == "/fixture/web/view":
+            host = self.headers.get("Host", "127.0.0.1:18891").split(":")[0]
+            frame = "http://" + host + ":18892/fixture/web/frame"
+            return self.send_body(200, WEBVIEW_MAIN.replace("__FRAME__", frame), cors=False, mime="text/html; charset=utf-8")
+        if url.path == "/fixture/web/frame":
+            return self.send_body(200, WEBVIEW_FRAME, cors=False, mime="text/html; charset=utf-8")
+        if url.path == "/fixture/web/deny-frame":
+            return self.send_body(200, "<!doctype html><html><body>denied</body></html>", cors=False,
+                                  mime="text/html; charset=utf-8", headers={"X-Frame-Options": "DENY"})
+        if url.path == "/fixture/web/hang":
+            delay = float(query.get("seconds", ["5"])[0])
+            time.sleep(min(max(delay, 0.1), 10.0))
+            return self.send_body(200, "<!doctype html><html><body>slow</body></html>", cors=False, mime="text/html; charset=utf-8")
+        if url.path == "/fixture/web/log":
+            with lock:
+                if "event" in query:
+                    web_logs.append(query["event"][0])
+                events = list(web_logs)
+                if query.get("reset") == ["1"]:
+                    web_logs.clear()
+            return self.send_body(200, json.dumps({"events": events}))
+        if url.path == "/fixture/push/subscriptions":
+            with lock:
+                items = list(push_subscriptions)
+            return self.send_body(200, json.dumps({"subscriptions": items}))
+        if url.path == "/fixture/push/stream":
+            with lock:
+                after = int(query.get("after", ["0"])[0])
+                items = push_events[max(after, 0):]
+            body = "\n".join(items) + ("\n" if items else "")
+            return self.send_body(200, body, cors=False, mime="application/x-ndjson")
         if url.path != "/v1/profiles/demo":
             self.send_body(404, "{}")
             return
