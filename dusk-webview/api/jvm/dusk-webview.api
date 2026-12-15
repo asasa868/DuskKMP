@@ -1,0 +1,414 @@
+public final class io/github/asasa868/dusk/webview/DuskWebView {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/webview/DuskWebView;
+	public final fun kernelInitializations ()I
+	public final fun policy ()Lio/github/asasa868/dusk/webview/core/DuskWebViewPolicy;
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/bridge/BridgeResult {
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/BridgeResult$Handled : io/github/asasa868/dusk/webview/bridge/BridgeResult {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Handled;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Handled;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Handled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponse ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/BridgeResult$Malformed : io/github/asasa868/dusk/webview/bridge/BridgeResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Malformed;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Malformed;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$Malformed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/BridgeResult$RejectedOrigin : io/github/asasa868/dusk/webview/bridge/BridgeResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$RejectedOrigin;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/bridge/BridgeResult$RejectedOrigin;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult$RejectedOrigin;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOrigin ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/DuskJsBridge {
+	public static final field $stable I
+	public static final field Companion Lio/github/asasa868/dusk/webview/bridge/DuskJsBridge$Companion;
+	public static final field MAX_MESSAGE_LENGTH I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun attachTransport (Lio/github/asasa868/dusk/webview/core/DuskJsBridgeTransport;)V
+	public final fun close ()V
+	public final fun getAllowedOrigins ()Ljava/util/Set;
+	public final fun isClosed ()Z
+	public final fun onMessage-GztGHdk (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/BridgeResult;
+	public final fun send (Lio/github/asasa868/dusk/webview/bridge/WebMessage;)Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/DuskJsBridge$Companion {
+	public final fun normalizeOrigin (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/Origin {
+	public static final field Companion Lio/github/asasa868/dusk/webview/bridge/Origin$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/Origin;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/Origin$Companion {
+	public final fun parse-pTlTtAE (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/WebMessage {
+	public static final field $stable I
+	public static final field Companion Lio/github/asasa868/dusk/webview/bridge/WebMessage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/webview/bridge/WebMessage;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/bridge/WebMessage;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/bridge/WebMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPayload ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/webview/bridge/WebMessage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/webview/bridge/WebMessage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/webview/bridge/WebMessage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/webview/bridge/WebMessage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/webview/bridge/WebMessage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DownloadRequest {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Lio/github/asasa868/dusk/webview/core/DownloadRequest;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/core/DownloadRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/DownloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentDisposition ()Ljava/lang/String;
+	public final fun getContentLength ()J
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getUserAgent ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/DuskJsBridgeTransport {
+	public abstract fun send (Lio/github/asasa868/dusk/webview/bridge/WebMessage;)Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskSslDecision : java/lang/Enum {
+	public static final field CANCEL Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+	public static final field PROCEED Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+	public static fun values ()[Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewController : io/github/asasa868/dusk/webview/core/WebController {
+	public static final field $stable I
+	public static final field BLANK_PAGE Ljava/lang/String;
+	public static final field Companion Lio/github/asasa868/dusk/webview/core/DuskWebViewController$Companion;
+	public static final field DEFAULT_MAX_RECOVERIES I
+	public fun <init> (Lio/github/asasa868/dusk/webview/core/WebViewHost;Lio/github/asasa868/dusk/webview/core/WebPolicy;Lkotlin/jvm/functions/Function0;I)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/webview/core/WebViewHost;Lio/github/asasa868/dusk/webview/core/WebPolicy;Lkotlin/jvm/functions/Function0;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getRecoveryCount ()I
+	public final fun isReleased ()Z
+	public final fun onPageFinished ()V
+	public final fun onPageStarted (Ljava/lang/String;)V
+	public fun onRenderProcessGone ()Lio/github/asasa868/dusk/webview/core/Recovery;
+	public final fun onSslError (Ljava/lang/String;I)Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+	public fun onTimeout ()Lio/github/asasa868/dusk/webview/core/Recovery;
+	public fun release ()V
+	public final fun shouldInterceptNavigation (Ljava/lang/String;)Z
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewController$Companion {
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewDarkMode : java/lang/Enum {
+	public static final field ALGORITHMIC Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public static final field NONE Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public static fun values ()[Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewHooks : io/github/asasa868/dusk/webview/core/WebHooks {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun chooseFile (Lio/github/asasa868/dusk/webview/core/FileRequest;)Lio/github/asasa868/dusk/core/Outcome;
+	public fun onDarkMode (Z)V
+	public fun onDownload (Lio/github/asasa868/dusk/webview/core/DownloadRequest;)V
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewPlatform_desktopKt {
+	public static final fun DuskSafeWebView (Ljava/lang/String;Lio/github/asasa868/dusk/webview/core/WebPolicy;Lio/github/asasa868/dusk/webview/core/WebHooks;Landroidx/compose/ui/Modifier;Lio/github/asasa868/dusk/webview/bridge/DuskJsBridge;Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewPolicy : io/github/asasa868/dusk/webview/core/WebPolicy {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun allowsEmbedded (Ljava/lang/String;Ljava/lang/String;)Z
+	public fun getAllowedSchemes ()Ljava/util/Set;
+	public fun getDarkMode ()Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public fun getDataDirectorySuffix ()Ljava/lang/String;
+	public fun getTimeoutSeconds ()J
+	public fun isUrlAllowed (Ljava/lang/String;)Z
+	public fun shouldAlgorithmicDarken (Z)Z
+	public fun sslErrorDecision (Ljava/lang/String;I)Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewRuntime : io/github/asasa868/dusk/core/DuskService {
+	public static final field $stable I
+	public static final field Companion Lio/github/asasa868/dusk/webview/core/DuskWebViewRuntime$Companion;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViewRuntime$Companion {
+	public final fun dataDirectorySuffixApplied ()Z
+	public final fun ensureDataDirectorySuffix ()Z
+	public final fun getKernelInitializations ()I
+	public final fun install (Lio/github/asasa868/dusk/webview/core/DuskWebViewPolicy;)V
+	public final fun isInstalled ()Z
+	public final fun policy ()Lio/github/asasa868/dusk/webview/core/DuskWebViewPolicy;
+	public final fun recordKernelInitialization ()V
+	public final fun reset ()V
+}
+
+public final class io/github/asasa868/dusk/webview/core/DuskWebViews {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/webview/core/DuskWebViews;
+	public final fun create (Ljava/lang/Object;Lio/github/asasa868/dusk/webview/core/WebPolicy;Lio/github/asasa868/dusk/webview/core/WebHooks;Lio/github/asasa868/dusk/webview/bridge/DuskJsBridge;Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;)Lio/github/asasa868/dusk/webview/core/WebViewHandle;
+	public static synthetic fun create$default (Lio/github/asasa868/dusk/webview/core/DuskWebViews;Ljava/lang/Object;Lio/github/asasa868/dusk/webview/core/WebPolicy;Lio/github/asasa868/dusk/webview/core/WebHooks;Lio/github/asasa868/dusk/webview/bridge/DuskJsBridge;Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/WebViewHandle;
+	public final fun embedding ()Lio/github/asasa868/dusk/webview/core/EmbeddingAvailability;
+	public final fun release (Lio/github/asasa868/dusk/webview/core/WebViewHandle;)V
+}
+
+public final class io/github/asasa868/dusk/webview/core/EmbeddingAvailability {
+	public static final field $stable I
+	public fun <init> (Lio/github/asasa868/dusk/webview/core/EmbeddingState;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/webview/core/EmbeddingState;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lio/github/asasa868/dusk/webview/core/EmbeddingState;Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/EmbeddingAvailability;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/core/EmbeddingAvailability;Lio/github/asasa868/dusk/webview/core/EmbeddingState;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/EmbeddingAvailability;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailable ()Z
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getState ()Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/core/EmbeddingState : java/lang/Enum {
+	public static final field AVAILABLE Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public static final field DISABLED Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public static final field UNSUPPORTED Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+	public static fun values ()[Lio/github/asasa868/dusk/webview/core/EmbeddingState;
+}
+
+public final class io/github/asasa868/dusk/webview/core/FileRequest {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/List;Z)Lio/github/asasa868/dusk/webview/core/FileRequest;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/core/FileRequest;Ljava/util/List;ZILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/FileRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcceptTypes ()Ljava/util/List;
+	public final fun getAllowMultiple ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/core/Recovery : java/lang/Enum {
+	public static final field GIVE_UP Lio/github/asasa868/dusk/webview/core/Recovery;
+	public static final field IGNORE Lio/github/asasa868/dusk/webview/core/Recovery;
+	public static final field RECREATE Lio/github/asasa868/dusk/webview/core/Recovery;
+	public static final field RELOAD Lio/github/asasa868/dusk/webview/core/Recovery;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/Recovery;
+	public static fun values ()[Lio/github/asasa868/dusk/webview/core/Recovery;
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/WebController {
+	public abstract fun onRenderProcessGone ()Lio/github/asasa868/dusk/webview/core/Recovery;
+	public abstract fun onTimeout ()Lio/github/asasa868/dusk/webview/core/Recovery;
+	public abstract fun release ()V
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/WebHooks {
+	public fun chooseFile (Lio/github/asasa868/dusk/webview/core/FileRequest;)Lio/github/asasa868/dusk/core/Outcome;
+	public fun onDarkMode (Z)V
+	public fun onDownload (Lio/github/asasa868/dusk/webview/core/DownloadRequest;)V
+}
+
+public final class io/github/asasa868/dusk/webview/core/WebHooks$DefaultImpls {
+	public static fun chooseFile (Lio/github/asasa868/dusk/webview/core/WebHooks;Lio/github/asasa868/dusk/webview/core/FileRequest;)Lio/github/asasa868/dusk/core/Outcome;
+	public static fun onDarkMode (Lio/github/asasa868/dusk/webview/core/WebHooks;Z)V
+	public static fun onDownload (Lio/github/asasa868/dusk/webview/core/WebHooks;Lio/github/asasa868/dusk/webview/core/DownloadRequest;)V
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/WebPolicy {
+	public fun allowsEmbedded (Ljava/lang/String;Ljava/lang/String;)Z
+	public abstract fun getAllowedSchemes ()Ljava/util/Set;
+	public abstract fun getDarkMode ()Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public abstract fun getDataDirectorySuffix ()Ljava/lang/String;
+	public abstract fun getTimeoutSeconds ()J
+	public abstract fun isUrlAllowed (Ljava/lang/String;)Z
+	public abstract fun shouldAlgorithmicDarken (Z)Z
+	public abstract fun sslErrorDecision (Ljava/lang/String;I)Lio/github/asasa868/dusk/webview/core/DuskSslDecision;
+}
+
+public final class io/github/asasa868/dusk/webview/core/WebPolicy$DefaultImpls {
+	public static fun allowsEmbedded (Lio/github/asasa868/dusk/webview/core/WebPolicy;Ljava/lang/String;Ljava/lang/String;)Z
+}
+
+public final class io/github/asasa868/dusk/webview/core/WebViewCallbacks {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function1;
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun component3 ()Lkotlin/jvm/functions/Function1;
+	public final fun component4 ()Lkotlin/jvm/functions/Function0;
+	public final fun component5 ()Lkotlin/jvm/functions/Function0;
+	public final fun component6 ()Lkotlin/jvm/functions/Function1;
+	public final fun component7 ()Lkotlin/jvm/functions/Function1;
+	public final fun component8 ()Lkotlin/jvm/functions/Function2;
+	public final fun copy (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/WebViewCallbacks;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnBlocked ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnCrash ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnEmbeddingUnavailable ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnError ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnFileResult ()Lkotlin/jvm/functions/Function2;
+	public final fun getOnPageFinished ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnPageStarted ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnTimeout ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/webview/core/WebViewConfig {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()J
+	public final fun component3 ()Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;)Lio/github/asasa868/dusk/webview/core/WebViewConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/webview/core/WebViewConfig;Ljava/util/Set;JLio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/webview/core/WebViewConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedSchemes ()Ljava/util/Set;
+	public final fun getDarkMode ()Lio/github/asasa868/dusk/webview/core/DuskWebViewDarkMode;
+	public final fun getDataDirectorySuffix ()Ljava/lang/String;
+	public final fun getTimeoutSeconds ()J
+	public fun hashCode ()I
+	public final fun snapshot ()Lio/github/asasa868/dusk/webview/core/DuskWebViewPolicy;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/WebViewHandle {
+	public abstract fun getCurrentUrl ()Ljava/lang/String;
+	public abstract fun getNative ()Ljava/lang/Object;
+	public abstract fun isDestroyed ()Z
+	public abstract fun loadUrl (Ljava/lang/String;)V
+	public abstract fun release ()V
+	public abstract fun reload ()V
+	public abstract fun stop ()V
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/core/WebViewHost {
+	public abstract fun destroy ()V
+	public abstract fun detachClient ()V
+	public abstract fun isDestroyed ()Z
+	public abstract fun loadUrl (Ljava/lang/String;)V
+	public abstract fun recreate ()V
+	public abstract fun reload ()V
+	public abstract fun removeFromParent ()V
+}
+
+public final class io/github/asasa868/dusk/webview/core/WebViewPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/webview/core/WebViewPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/webview/core/WebViewConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/webview/core/WebViewConfig;)Lio/github/asasa868/dusk/webview/core/WebViewConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/webview/core/WebViewConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/webview/tabs/DuskCustomTabs : io/github/asasa868/dusk/webview/tabs/WebOpener {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/webview/core/WebPolicy;ZLio/github/asasa868/dusk/webview/tabs/WebOpener;)V
+	public synthetic fun <init> (Ljava/lang/Object;Lio/github/asasa868/dusk/webview/core/WebPolicy;ZLio/github/asasa868/dusk/webview/tabs/WebOpener;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun open (Ljava/lang/String;)Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public abstract interface class io/github/asasa868/dusk/webview/tabs/WebOpener {
+	public abstract fun open (Ljava/lang/String;)Lio/github/asasa868/dusk/core/Outcome;
+}
+

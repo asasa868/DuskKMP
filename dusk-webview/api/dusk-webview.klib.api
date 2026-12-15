@@ -1,0 +1,470 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-webview>
+final enum class io.github.asasa868.dusk.webview.core/DuskSslDecision : kotlin/Enum<io.github.asasa868.dusk.webview.core/DuskSslDecision> { // io.github.asasa868.dusk.webview.core/DuskSslDecision|null[0]
+    enum entry CANCEL // io.github.asasa868.dusk.webview.core/DuskSslDecision.CANCEL|null[0]
+    enum entry PROCEED // io.github.asasa868.dusk.webview.core/DuskSslDecision.PROCEED|null[0]
+
+    final val entries // io.github.asasa868.dusk.webview.core/DuskSslDecision.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.webview.core/DuskSslDecision> // io.github.asasa868.dusk.webview.core/DuskSslDecision.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.webview.core/DuskSslDecision // io.github.asasa868.dusk.webview.core/DuskSslDecision.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.webview.core/DuskSslDecision> // io.github.asasa868.dusk.webview.core/DuskSslDecision.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode : kotlin/Enum<io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode> { // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode|null[0]
+    enum entry ALGORITHMIC // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.ALGORITHMIC|null[0]
+    enum entry NONE // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.NONE|null[0]
+
+    final val entries // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode> // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode> // io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.webview.core/EmbeddingState : kotlin/Enum<io.github.asasa868.dusk.webview.core/EmbeddingState> { // io.github.asasa868.dusk.webview.core/EmbeddingState|null[0]
+    enum entry AVAILABLE // io.github.asasa868.dusk.webview.core/EmbeddingState.AVAILABLE|null[0]
+    enum entry DISABLED // io.github.asasa868.dusk.webview.core/EmbeddingState.DISABLED|null[0]
+    enum entry UNSUPPORTED // io.github.asasa868.dusk.webview.core/EmbeddingState.UNSUPPORTED|null[0]
+
+    final val entries // io.github.asasa868.dusk.webview.core/EmbeddingState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.webview.core/EmbeddingState> // io.github.asasa868.dusk.webview.core/EmbeddingState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.webview.core/EmbeddingState // io.github.asasa868.dusk.webview.core/EmbeddingState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.webview.core/EmbeddingState> // io.github.asasa868.dusk.webview.core/EmbeddingState.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.webview.core/Recovery : kotlin/Enum<io.github.asasa868.dusk.webview.core/Recovery> { // io.github.asasa868.dusk.webview.core/Recovery|null[0]
+    enum entry GIVE_UP // io.github.asasa868.dusk.webview.core/Recovery.GIVE_UP|null[0]
+    enum entry IGNORE // io.github.asasa868.dusk.webview.core/Recovery.IGNORE|null[0]
+    enum entry RECREATE // io.github.asasa868.dusk.webview.core/Recovery.RECREATE|null[0]
+    enum entry RELOAD // io.github.asasa868.dusk.webview.core/Recovery.RELOAD|null[0]
+
+    final val entries // io.github.asasa868.dusk.webview.core/Recovery.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.webview.core/Recovery> // io.github.asasa868.dusk.webview.core/Recovery.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.webview.core/Recovery // io.github.asasa868.dusk.webview.core/Recovery.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.webview.core/Recovery> // io.github.asasa868.dusk.webview.core/Recovery.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.asasa868.dusk.webview.tabs/WebOpener { // io.github.asasa868.dusk.webview.tabs/WebOpener|null[0]
+    abstract fun open(kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.webview.tabs/WebOpener.open|open(kotlin.String){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/DuskJsBridgeTransport { // io.github.asasa868.dusk.webview.core/DuskJsBridgeTransport|null[0]
+    abstract fun send(io.github.asasa868.dusk.webview.bridge/WebMessage): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.webview.core/DuskJsBridgeTransport.send|send(io.github.asasa868.dusk.webview.bridge.WebMessage){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/WebController { // io.github.asasa868.dusk.webview.core/WebController|null[0]
+    abstract fun onRenderProcessGone(): io.github.asasa868.dusk.webview.core/Recovery // io.github.asasa868.dusk.webview.core/WebController.onRenderProcessGone|onRenderProcessGone(){}[0]
+    abstract fun onTimeout(): io.github.asasa868.dusk.webview.core/Recovery // io.github.asasa868.dusk.webview.core/WebController.onTimeout|onTimeout(){}[0]
+    abstract fun release() // io.github.asasa868.dusk.webview.core/WebController.release|release(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/WebHooks { // io.github.asasa868.dusk.webview.core/WebHooks|null[0]
+    open fun chooseFile(io.github.asasa868.dusk.webview.core/FileRequest): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef> // io.github.asasa868.dusk.webview.core/WebHooks.chooseFile|chooseFile(io.github.asasa868.dusk.webview.core.FileRequest){}[0]
+    open fun onDarkMode(kotlin/Boolean) // io.github.asasa868.dusk.webview.core/WebHooks.onDarkMode|onDarkMode(kotlin.Boolean){}[0]
+    open fun onDownload(io.github.asasa868.dusk.webview.core/DownloadRequest) // io.github.asasa868.dusk.webview.core/WebHooks.onDownload|onDownload(io.github.asasa868.dusk.webview.core.DownloadRequest){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/WebPolicy { // io.github.asasa868.dusk.webview.core/WebPolicy|null[0]
+    abstract val allowedSchemes // io.github.asasa868.dusk.webview.core/WebPolicy.allowedSchemes|{}allowedSchemes[0]
+        abstract fun <get-allowedSchemes>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.webview.core/WebPolicy.allowedSchemes.<get-allowedSchemes>|<get-allowedSchemes>(){}[0]
+    abstract val darkMode // io.github.asasa868.dusk.webview.core/WebPolicy.darkMode|{}darkMode[0]
+        abstract fun <get-darkMode>(): io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode // io.github.asasa868.dusk.webview.core/WebPolicy.darkMode.<get-darkMode>|<get-darkMode>(){}[0]
+    abstract val dataDirectorySuffix // io.github.asasa868.dusk.webview.core/WebPolicy.dataDirectorySuffix|{}dataDirectorySuffix[0]
+        abstract fun <get-dataDirectorySuffix>(): kotlin/String? // io.github.asasa868.dusk.webview.core/WebPolicy.dataDirectorySuffix.<get-dataDirectorySuffix>|<get-dataDirectorySuffix>(){}[0]
+    abstract val timeoutSeconds // io.github.asasa868.dusk.webview.core/WebPolicy.timeoutSeconds|{}timeoutSeconds[0]
+        abstract fun <get-timeoutSeconds>(): kotlin/Long // io.github.asasa868.dusk.webview.core/WebPolicy.timeoutSeconds.<get-timeoutSeconds>|<get-timeoutSeconds>(){}[0]
+
+    abstract fun isUrlAllowed(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebPolicy.isUrlAllowed|isUrlAllowed(kotlin.String){}[0]
+    abstract fun shouldAlgorithmicDarken(kotlin/Boolean): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebPolicy.shouldAlgorithmicDarken|shouldAlgorithmicDarken(kotlin.Boolean){}[0]
+    abstract fun sslErrorDecision(kotlin/String, kotlin/Int): io.github.asasa868.dusk.webview.core/DuskSslDecision // io.github.asasa868.dusk.webview.core/WebPolicy.sslErrorDecision|sslErrorDecision(kotlin.String;kotlin.Int){}[0]
+    open fun allowsEmbedded(kotlin/String, kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebPolicy.allowsEmbedded|allowsEmbedded(kotlin.String;kotlin.String){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/WebViewHandle { // io.github.asasa868.dusk.webview.core/WebViewHandle|null[0]
+    abstract val currentUrl // io.github.asasa868.dusk.webview.core/WebViewHandle.currentUrl|{}currentUrl[0]
+        abstract fun <get-currentUrl>(): kotlin/String? // io.github.asasa868.dusk.webview.core/WebViewHandle.currentUrl.<get-currentUrl>|<get-currentUrl>(){}[0]
+    abstract val isDestroyed // io.github.asasa868.dusk.webview.core/WebViewHandle.isDestroyed|{}isDestroyed[0]
+        abstract fun <get-isDestroyed>(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebViewHandle.isDestroyed.<get-isDestroyed>|<get-isDestroyed>(){}[0]
+    abstract val native // io.github.asasa868.dusk.webview.core/WebViewHandle.native|{}native[0]
+        abstract fun <get-native>(): kotlin/Any? // io.github.asasa868.dusk.webview.core/WebViewHandle.native.<get-native>|<get-native>(){}[0]
+
+    abstract fun loadUrl(kotlin/String) // io.github.asasa868.dusk.webview.core/WebViewHandle.loadUrl|loadUrl(kotlin.String){}[0]
+    abstract fun release() // io.github.asasa868.dusk.webview.core/WebViewHandle.release|release(){}[0]
+    abstract fun reload() // io.github.asasa868.dusk.webview.core/WebViewHandle.reload|reload(){}[0]
+    abstract fun stop() // io.github.asasa868.dusk.webview.core/WebViewHandle.stop|stop(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.webview.core/WebViewHost { // io.github.asasa868.dusk.webview.core/WebViewHost|null[0]
+    abstract fun destroy() // io.github.asasa868.dusk.webview.core/WebViewHost.destroy|destroy(){}[0]
+    abstract fun detachClient() // io.github.asasa868.dusk.webview.core/WebViewHost.detachClient|detachClient(){}[0]
+    abstract fun isDestroyed(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebViewHost.isDestroyed|isDestroyed(){}[0]
+    abstract fun loadUrl(kotlin/String) // io.github.asasa868.dusk.webview.core/WebViewHost.loadUrl|loadUrl(kotlin.String){}[0]
+    abstract fun recreate() // io.github.asasa868.dusk.webview.core/WebViewHost.recreate|recreate(){}[0]
+    abstract fun reload() // io.github.asasa868.dusk.webview.core/WebViewHost.reload|reload(){}[0]
+    abstract fun removeFromParent() // io.github.asasa868.dusk.webview.core/WebViewHost.removeFromParent|removeFromParent(){}[0]
+}
+
+sealed interface io.github.asasa868.dusk.webview.bridge/BridgeResult { // io.github.asasa868.dusk.webview.bridge/BridgeResult|null[0]
+    final class Handled : io.github.asasa868.dusk.webview.bridge/BridgeResult { // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled|null[0]
+        constructor <init>(kotlin/String? = ...) // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.<init>|<init>(kotlin.String?){}[0]
+
+        final val response // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.response|{}response[0]
+            final fun <get-response>(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.bridge/BridgeResult.Handled.toString|toString(){}[0]
+    }
+
+    final class Malformed : io.github.asasa868.dusk.webview.bridge/BridgeResult { // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed|null[0]
+        constructor <init>(kotlin/String) // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.bridge/BridgeResult.Malformed.toString|toString(){}[0]
+    }
+
+    final class RejectedOrigin : io.github.asasa868.dusk.webview.bridge/BridgeResult { // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin|null[0]
+        constructor <init>(kotlin/String?) // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.<init>|<init>(kotlin.String?){}[0]
+
+        final val origin // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.origin|{}origin[0]
+            final fun <get-origin>(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.origin.<get-origin>|<get-origin>(){}[0]
+
+        final fun component1(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.bridge/BridgeResult.RejectedOrigin.toString|toString(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.webview.bridge/DuskJsBridge { // io.github.asasa868.dusk.webview.bridge/DuskJsBridge|null[0]
+    constructor <init>(kotlin.collections/Set<io.github.asasa868.dusk.webview.bridge/Origin> = ..., kotlin.collections/Map<kotlin/String, kotlin/Function1<io.github.asasa868.dusk.webview.bridge/WebMessage, kotlin/String?>> = ...) // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.<init>|<init>(kotlin.collections.Set<io.github.asasa868.dusk.webview.bridge.Origin>;kotlin.collections.Map<kotlin.String,kotlin.Function1<io.github.asasa868.dusk.webview.bridge.WebMessage,kotlin.String?>>){}[0]
+
+    final val allowedOrigins // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.allowedOrigins|{}allowedOrigins[0]
+        final fun <get-allowedOrigins>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.allowedOrigins.<get-allowedOrigins>|<get-allowedOrigins>(){}[0]
+    final val isClosed // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.isClosed|{}isClosed[0]
+        final fun <get-isClosed>(): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.isClosed.<get-isClosed>|<get-isClosed>(){}[0]
+
+    final fun attachTransport(io.github.asasa868.dusk.webview.core/DuskJsBridgeTransport) // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.attachTransport|attachTransport(io.github.asasa868.dusk.webview.core.DuskJsBridgeTransport){}[0]
+    final fun close() // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.close|close(){}[0]
+    final fun onMessage(io.github.asasa868.dusk.webview.bridge/Origin, kotlin/String): io.github.asasa868.dusk.webview.bridge/BridgeResult // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.onMessage|onMessage(io.github.asasa868.dusk.webview.bridge.Origin;kotlin.String){}[0]
+    final fun send(io.github.asasa868.dusk.webview.bridge/WebMessage): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.send|send(io.github.asasa868.dusk.webview.bridge.WebMessage){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.Companion|null[0]
+        final const val MAX_MESSAGE_LENGTH // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.Companion.MAX_MESSAGE_LENGTH|{}MAX_MESSAGE_LENGTH[0]
+            final fun <get-MAX_MESSAGE_LENGTH>(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.Companion.MAX_MESSAGE_LENGTH.<get-MAX_MESSAGE_LENGTH>|<get-MAX_MESSAGE_LENGTH>(){}[0]
+
+        final fun normalizeOrigin(kotlin/String): kotlin/String? // io.github.asasa868.dusk.webview.bridge/DuskJsBridge.Companion.normalizeOrigin|normalizeOrigin(kotlin.String){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.webview.bridge/WebMessage { // io.github.asasa868.dusk.webview.bridge/WebMessage|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ...) // io.github.asasa868.dusk.webview.bridge/WebMessage.<init>|<init>(kotlin.String;kotlin.String?){}[0]
+
+    final val payload // io.github.asasa868.dusk.webview.bridge/WebMessage.payload|{}payload[0]
+        final fun <get-payload>(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/WebMessage.payload.<get-payload>|<get-payload>(){}[0]
+    final val type // io.github.asasa868.dusk.webview.bridge/WebMessage.type|{}type[0]
+        final fun <get-type>(): kotlin/String // io.github.asasa868.dusk.webview.bridge/WebMessage.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.webview.bridge/WebMessage.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.webview.bridge/WebMessage.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ...): io.github.asasa868.dusk.webview.bridge/WebMessage // io.github.asasa868.dusk.webview.bridge/WebMessage.copy|copy(kotlin.String;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/WebMessage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/WebMessage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.bridge/WebMessage.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.webview.bridge/WebMessage> { // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.webview.bridge/WebMessage // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.webview.bridge/WebMessage) // io.github.asasa868.dusk.webview.bridge/WebMessage.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.webview.bridge.WebMessage){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.webview.bridge/WebMessage.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.webview.bridge/WebMessage> // io.github.asasa868.dusk.webview.bridge/WebMessage.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.webview.core/DownloadRequest { // io.github.asasa868.dusk.webview.core/DownloadRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long = ...) // io.github.asasa868.dusk.webview.core/DownloadRequest.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Long){}[0]
+
+    final val contentDisposition // io.github.asasa868.dusk.webview.core/DownloadRequest.contentDisposition|{}contentDisposition[0]
+        final fun <get-contentDisposition>(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.contentDisposition.<get-contentDisposition>|<get-contentDisposition>(){}[0]
+    final val contentLength // io.github.asasa868.dusk.webview.core/DownloadRequest.contentLength|{}contentLength[0]
+        final fun <get-contentLength>(): kotlin/Long // io.github.asasa868.dusk.webview.core/DownloadRequest.contentLength.<get-contentLength>|<get-contentLength>(){}[0]
+    final val mimeType // io.github.asasa868.dusk.webview.core/DownloadRequest.mimeType|{}mimeType[0]
+        final fun <get-mimeType>(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.mimeType.<get-mimeType>|<get-mimeType>(){}[0]
+    final val url // io.github.asasa868.dusk.webview.core/DownloadRequest.url|{}url[0]
+        final fun <get-url>(): kotlin/String // io.github.asasa868.dusk.webview.core/DownloadRequest.url.<get-url>|<get-url>(){}[0]
+    final val userAgent // io.github.asasa868.dusk.webview.core/DownloadRequest.userAgent|{}userAgent[0]
+        final fun <get-userAgent>(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.userAgent.<get-userAgent>|<get-userAgent>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.webview.core/DownloadRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.webview.core/DownloadRequest.component4|component4(){}[0]
+    final fun component5(): kotlin/Long // io.github.asasa868.dusk.webview.core/DownloadRequest.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long = ...): io.github.asasa868.dusk.webview.core/DownloadRequest // io.github.asasa868.dusk.webview.core/DownloadRequest.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DownloadRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/DownloadRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/DownloadRequest.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/DuskWebViewController : io.github.asasa868.dusk.webview.core/WebController { // io.github.asasa868.dusk.webview.core/DuskWebViewController|null[0]
+    constructor <init>(io.github.asasa868.dusk.webview.core/WebViewHost, io.github.asasa868.dusk.webview.core/WebPolicy = ..., kotlin/Function0<kotlin/Long> = ..., kotlin/Int = ...) // io.github.asasa868.dusk.webview.core/DuskWebViewController.<init>|<init>(io.github.asasa868.dusk.webview.core.WebViewHost;io.github.asasa868.dusk.webview.core.WebPolicy;kotlin.Function0<kotlin.Long>;kotlin.Int){}[0]
+
+    final val recoveryCount // io.github.asasa868.dusk.webview.core/DuskWebViewController.recoveryCount|{}recoveryCount[0]
+        final fun <get-recoveryCount>(): kotlin/Int // io.github.asasa868.dusk.webview.core/DuskWebViewController.recoveryCount.<get-recoveryCount>|<get-recoveryCount>(){}[0]
+
+    final var isReleased // io.github.asasa868.dusk.webview.core/DuskWebViewController.isReleased|{}isReleased[0]
+        final fun <get-isReleased>(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewController.isReleased.<get-isReleased>|<get-isReleased>(){}[0]
+
+    final fun onPageFinished() // io.github.asasa868.dusk.webview.core/DuskWebViewController.onPageFinished|onPageFinished(){}[0]
+    final fun onPageStarted(kotlin/String) // io.github.asasa868.dusk.webview.core/DuskWebViewController.onPageStarted|onPageStarted(kotlin.String){}[0]
+    final fun onRenderProcessGone(): io.github.asasa868.dusk.webview.core/Recovery // io.github.asasa868.dusk.webview.core/DuskWebViewController.onRenderProcessGone|onRenderProcessGone(){}[0]
+    final fun onSslError(kotlin/String, kotlin/Int): io.github.asasa868.dusk.webview.core/DuskSslDecision // io.github.asasa868.dusk.webview.core/DuskWebViewController.onSslError|onSslError(kotlin.String;kotlin.Int){}[0]
+    final fun onTimeout(): io.github.asasa868.dusk.webview.core/Recovery // io.github.asasa868.dusk.webview.core/DuskWebViewController.onTimeout|onTimeout(){}[0]
+    final fun release() // io.github.asasa868.dusk.webview.core/DuskWebViewController.release|release(){}[0]
+    final fun shouldInterceptNavigation(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewController.shouldInterceptNavigation|shouldInterceptNavigation(kotlin.String){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.webview.core/DuskWebViewController.Companion|null[0]
+        final const val BLANK_PAGE // io.github.asasa868.dusk.webview.core/DuskWebViewController.Companion.BLANK_PAGE|{}BLANK_PAGE[0]
+            final fun <get-BLANK_PAGE>(): kotlin/String // io.github.asasa868.dusk.webview.core/DuskWebViewController.Companion.BLANK_PAGE.<get-BLANK_PAGE>|<get-BLANK_PAGE>(){}[0]
+        final const val DEFAULT_MAX_RECOVERIES // io.github.asasa868.dusk.webview.core/DuskWebViewController.Companion.DEFAULT_MAX_RECOVERIES|{}DEFAULT_MAX_RECOVERIES[0]
+            final fun <get-DEFAULT_MAX_RECOVERIES>(): kotlin/Int // io.github.asasa868.dusk.webview.core/DuskWebViewController.Companion.DEFAULT_MAX_RECOVERIES.<get-DEFAULT_MAX_RECOVERIES>|<get-DEFAULT_MAX_RECOVERIES>(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.webview.core/DuskWebViewHooks : io.github.asasa868.dusk.webview.core/WebHooks { // io.github.asasa868.dusk.webview.core/DuskWebViewHooks|null[0]
+    constructor <init>(kotlin/Function1<io.github.asasa868.dusk.webview.core/FileRequest, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef>> = ..., kotlin/Function1<io.github.asasa868.dusk.webview.core/DownloadRequest, kotlin/Unit> = ..., kotlin/Function1<kotlin/Boolean, kotlin/Unit> = ...) // io.github.asasa868.dusk.webview.core/DuskWebViewHooks.<init>|<init>(kotlin.Function1<io.github.asasa868.dusk.webview.core.FileRequest,io.github.asasa868.dusk.core.Outcome<io.github.asasa868.dusk.core.file.FileRef>>;kotlin.Function1<io.github.asasa868.dusk.webview.core.DownloadRequest,kotlin.Unit>;kotlin.Function1<kotlin.Boolean,kotlin.Unit>){}[0]
+
+    final fun chooseFile(io.github.asasa868.dusk.webview.core/FileRequest): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef> // io.github.asasa868.dusk.webview.core/DuskWebViewHooks.chooseFile|chooseFile(io.github.asasa868.dusk.webview.core.FileRequest){}[0]
+    final fun onDarkMode(kotlin/Boolean) // io.github.asasa868.dusk.webview.core/DuskWebViewHooks.onDarkMode|onDarkMode(kotlin.Boolean){}[0]
+    final fun onDownload(io.github.asasa868.dusk.webview.core/DownloadRequest) // io.github.asasa868.dusk.webview.core/DuskWebViewHooks.onDownload|onDownload(io.github.asasa868.dusk.webview.core.DownloadRequest){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/DuskWebViewPolicy : io.github.asasa868.dusk.webview.core/WebPolicy { // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin/String> = ..., kotlin/Long = ..., io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode = ..., kotlin/String? = ...) // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.<init>|<init>(kotlin.collections.Set<kotlin.String>;kotlin.Long;io.github.asasa868.dusk.webview.core.DuskWebViewDarkMode;kotlin.String?){}[0]
+
+    final val allowedSchemes // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.allowedSchemes|{}allowedSchemes[0]
+        final fun <get-allowedSchemes>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.allowedSchemes.<get-allowedSchemes>|<get-allowedSchemes>(){}[0]
+    final val darkMode // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.darkMode|{}darkMode[0]
+        final fun <get-darkMode>(): io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.darkMode.<get-darkMode>|<get-darkMode>(){}[0]
+    final val dataDirectorySuffix // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.dataDirectorySuffix|{}dataDirectorySuffix[0]
+        final fun <get-dataDirectorySuffix>(): kotlin/String? // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.dataDirectorySuffix.<get-dataDirectorySuffix>|<get-dataDirectorySuffix>(){}[0]
+    final val timeoutSeconds // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.timeoutSeconds|{}timeoutSeconds[0]
+        final fun <get-timeoutSeconds>(): kotlin/Long // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.timeoutSeconds.<get-timeoutSeconds>|<get-timeoutSeconds>(){}[0]
+
+    final fun isUrlAllowed(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.isUrlAllowed|isUrlAllowed(kotlin.String){}[0]
+    final fun shouldAlgorithmicDarken(kotlin/Boolean): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.shouldAlgorithmicDarken|shouldAlgorithmicDarken(kotlin.Boolean){}[0]
+    final fun sslErrorDecision(kotlin/String, kotlin/Int): io.github.asasa868.dusk.webview.core/DuskSslDecision // io.github.asasa868.dusk.webview.core/DuskWebViewPolicy.sslErrorDecision|sslErrorDecision(kotlin.String;kotlin.Int){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/DuskWebViewRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime|null[0]
+    final suspend fun close() // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.close|close(){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion|null[0]
+        final val kernelInitializations // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.kernelInitializations|{}kernelInitializations[0]
+            final fun <get-kernelInitializations>(): kotlin/Int // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.kernelInitializations.<get-kernelInitializations>|<get-kernelInitializations>(){}[0]
+
+        final fun dataDirectorySuffixApplied(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.dataDirectorySuffixApplied|dataDirectorySuffixApplied(){}[0]
+        final fun ensureDataDirectorySuffix(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.ensureDataDirectorySuffix|ensureDataDirectorySuffix(){}[0]
+        final fun install(io.github.asasa868.dusk.webview.core/DuskWebViewPolicy) // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.install|install(io.github.asasa868.dusk.webview.core.DuskWebViewPolicy){}[0]
+        final fun isInstalled(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.isInstalled|isInstalled(){}[0]
+        final fun policy(): io.github.asasa868.dusk.webview.core/DuskWebViewPolicy // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.policy|policy(){}[0]
+        final fun recordKernelInitialization() // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.recordKernelInitialization|recordKernelInitialization(){}[0]
+        final fun reset() // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion.reset|reset(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.webview.core/EmbeddingAvailability { // io.github.asasa868.dusk.webview.core/EmbeddingAvailability|null[0]
+    constructor <init>(io.github.asasa868.dusk.webview.core/EmbeddingState, kotlin/String? = ...) // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.<init>|<init>(io.github.asasa868.dusk.webview.core.EmbeddingState;kotlin.String?){}[0]
+
+    final val available // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.available|{}available[0]
+        final fun <get-available>(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.available.<get-available>|<get-available>(){}[0]
+    final val reason // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.reason|{}reason[0]
+        final fun <get-reason>(): kotlin/String? // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.reason.<get-reason>|<get-reason>(){}[0]
+    final val state // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.state|{}state[0]
+        final fun <get-state>(): io.github.asasa868.dusk.webview.core/EmbeddingState // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.state.<get-state>|<get-state>(){}[0]
+
+    final fun component1(): io.github.asasa868.dusk.webview.core/EmbeddingState // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.component2|component2(){}[0]
+    final fun copy(io.github.asasa868.dusk.webview.core/EmbeddingState = ..., kotlin/String? = ...): io.github.asasa868.dusk.webview.core/EmbeddingAvailability // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.copy|copy(io.github.asasa868.dusk.webview.core.EmbeddingState;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/EmbeddingAvailability.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/FileRequest { // io.github.asasa868.dusk.webview.core/FileRequest|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.webview.core/FileRequest.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
+
+    final val acceptTypes // io.github.asasa868.dusk.webview.core/FileRequest.acceptTypes|{}acceptTypes[0]
+        final fun <get-acceptTypes>(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.webview.core/FileRequest.acceptTypes.<get-acceptTypes>|<get-acceptTypes>(){}[0]
+    final val allowMultiple // io.github.asasa868.dusk.webview.core/FileRequest.allowMultiple|{}allowMultiple[0]
+        final fun <get-allowMultiple>(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/FileRequest.allowMultiple.<get-allowMultiple>|<get-allowMultiple>(){}[0]
+
+    final fun component1(): kotlin.collections/List<kotlin/String> // io.github.asasa868.dusk.webview.core/FileRequest.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.webview.core/FileRequest.component2|component2(){}[0]
+    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.webview.core/FileRequest // io.github.asasa868.dusk.webview.core/FileRequest.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/FileRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/FileRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/FileRequest.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/WebViewCallbacks { // io.github.asasa868.dusk.webview.core/WebViewCallbacks|null[0]
+    constructor <init>(kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<io.github.asasa868.dusk.webview.core/EmbeddingAvailability, kotlin/Unit> = ..., kotlin/Function2<io.github.asasa868.dusk.webview.core/FileRequest, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef>, kotlin/Unit> = ...) // io.github.asasa868.dusk.webview.core/WebViewCallbacks.<init>|<init>(kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function0<kotlin.Unit>;kotlin.Function0<kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<io.github.asasa868.dusk.webview.core.EmbeddingAvailability,kotlin.Unit>;kotlin.Function2<io.github.asasa868.dusk.webview.core.FileRequest,io.github.asasa868.dusk.core.Outcome<io.github.asasa868.dusk.core.file.FileRef>,kotlin.Unit>){}[0]
+
+    final val onBlocked // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onBlocked|{}onBlocked[0]
+        final fun <get-onBlocked>(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onBlocked.<get-onBlocked>|<get-onBlocked>(){}[0]
+    final val onCrash // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onCrash|{}onCrash[0]
+        final fun <get-onCrash>(): kotlin/Function0<kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onCrash.<get-onCrash>|<get-onCrash>(){}[0]
+    final val onEmbeddingUnavailable // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onEmbeddingUnavailable|{}onEmbeddingUnavailable[0]
+        final fun <get-onEmbeddingUnavailable>(): kotlin/Function1<io.github.asasa868.dusk.webview.core/EmbeddingAvailability, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onEmbeddingUnavailable.<get-onEmbeddingUnavailable>|<get-onEmbeddingUnavailable>(){}[0]
+    final val onError // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onError|{}onError[0]
+        final fun <get-onError>(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onError.<get-onError>|<get-onError>(){}[0]
+    final val onFileResult // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onFileResult|{}onFileResult[0]
+        final fun <get-onFileResult>(): kotlin/Function2<io.github.asasa868.dusk.webview.core/FileRequest, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef>, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onFileResult.<get-onFileResult>|<get-onFileResult>(){}[0]
+    final val onPageFinished // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onPageFinished|{}onPageFinished[0]
+        final fun <get-onPageFinished>(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onPageFinished.<get-onPageFinished>|<get-onPageFinished>(){}[0]
+    final val onPageStarted // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onPageStarted|{}onPageStarted[0]
+        final fun <get-onPageStarted>(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onPageStarted.<get-onPageStarted>|<get-onPageStarted>(){}[0]
+    final val onTimeout // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onTimeout|{}onTimeout[0]
+        final fun <get-onTimeout>(): kotlin/Function0<kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.onTimeout.<get-onTimeout>|<get-onTimeout>(){}[0]
+
+    final fun component1(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component1|component1(){}[0]
+    final fun component2(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component2|component2(){}[0]
+    final fun component3(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component3|component3(){}[0]
+    final fun component4(): kotlin/Function0<kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component4|component4(){}[0]
+    final fun component5(): kotlin/Function0<kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component5|component5(){}[0]
+    final fun component6(): kotlin/Function1<kotlin/String, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component6|component6(){}[0]
+    final fun component7(): kotlin/Function1<io.github.asasa868.dusk.webview.core/EmbeddingAvailability, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component7|component7(){}[0]
+    final fun component8(): kotlin/Function2<io.github.asasa868.dusk.webview.core/FileRequest, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef>, kotlin/Unit> // io.github.asasa868.dusk.webview.core/WebViewCallbacks.component8|component8(){}[0]
+    final fun copy(kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function1<kotlin/String, kotlin/Unit> = ..., kotlin/Function1<io.github.asasa868.dusk.webview.core/EmbeddingAvailability, kotlin/Unit> = ..., kotlin/Function2<io.github.asasa868.dusk.webview.core/FileRequest, io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.file/FileRef>, kotlin/Unit> = ...): io.github.asasa868.dusk.webview.core/WebViewCallbacks // io.github.asasa868.dusk.webview.core/WebViewCallbacks.copy|copy(kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function0<kotlin.Unit>;kotlin.Function0<kotlin.Unit>;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.Function1<io.github.asasa868.dusk.webview.core.EmbeddingAvailability,kotlin.Unit>;kotlin.Function2<io.github.asasa868.dusk.webview.core.FileRequest,io.github.asasa868.dusk.core.Outcome<io.github.asasa868.dusk.core.file.FileRef>,kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebViewCallbacks.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/WebViewCallbacks.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/WebViewCallbacks.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/WebViewConfig { // io.github.asasa868.dusk.webview.core/WebViewConfig|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin/String> = ..., kotlin/Long = ..., io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode = ..., kotlin/String? = ...) // io.github.asasa868.dusk.webview.core/WebViewConfig.<init>|<init>(kotlin.collections.Set<kotlin.String>;kotlin.Long;io.github.asasa868.dusk.webview.core.DuskWebViewDarkMode;kotlin.String?){}[0]
+
+    final val allowedSchemes // io.github.asasa868.dusk.webview.core/WebViewConfig.allowedSchemes|{}allowedSchemes[0]
+        final fun <get-allowedSchemes>(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.webview.core/WebViewConfig.allowedSchemes.<get-allowedSchemes>|<get-allowedSchemes>(){}[0]
+    final val darkMode // io.github.asasa868.dusk.webview.core/WebViewConfig.darkMode|{}darkMode[0]
+        final fun <get-darkMode>(): io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode // io.github.asasa868.dusk.webview.core/WebViewConfig.darkMode.<get-darkMode>|<get-darkMode>(){}[0]
+    final val dataDirectorySuffix // io.github.asasa868.dusk.webview.core/WebViewConfig.dataDirectorySuffix|{}dataDirectorySuffix[0]
+        final fun <get-dataDirectorySuffix>(): kotlin/String? // io.github.asasa868.dusk.webview.core/WebViewConfig.dataDirectorySuffix.<get-dataDirectorySuffix>|<get-dataDirectorySuffix>(){}[0]
+    final val timeoutSeconds // io.github.asasa868.dusk.webview.core/WebViewConfig.timeoutSeconds|{}timeoutSeconds[0]
+        final fun <get-timeoutSeconds>(): kotlin/Long // io.github.asasa868.dusk.webview.core/WebViewConfig.timeoutSeconds.<get-timeoutSeconds>|<get-timeoutSeconds>(){}[0]
+
+    final fun component1(): kotlin.collections/Set<kotlin/String> // io.github.asasa868.dusk.webview.core/WebViewConfig.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // io.github.asasa868.dusk.webview.core/WebViewConfig.component2|component2(){}[0]
+    final fun component3(): io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode // io.github.asasa868.dusk.webview.core/WebViewConfig.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.webview.core/WebViewConfig.component4|component4(){}[0]
+    final fun copy(kotlin.collections/Set<kotlin/String> = ..., kotlin/Long = ..., io.github.asasa868.dusk.webview.core/DuskWebViewDarkMode = ..., kotlin/String? = ...): io.github.asasa868.dusk.webview.core/WebViewConfig // io.github.asasa868.dusk.webview.core/WebViewConfig.copy|copy(kotlin.collections.Set<kotlin.String>;kotlin.Long;io.github.asasa868.dusk.webview.core.DuskWebViewDarkMode;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/WebViewConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/WebViewConfig.hashCode|hashCode(){}[0]
+    final fun snapshot(): io.github.asasa868.dusk.webview.core/DuskWebViewPolicy // io.github.asasa868.dusk.webview.core/WebViewConfig.snapshot|snapshot(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/WebViewConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.tabs/DuskCustomTabs : io.github.asasa868.dusk.webview.tabs/WebOpener { // io.github.asasa868.dusk.webview.tabs/DuskCustomTabs|null[0]
+    constructor <init>(kotlin/Any? = ..., io.github.asasa868.dusk.webview.core/WebPolicy = ..., kotlin/Boolean = ..., io.github.asasa868.dusk.webview.tabs/WebOpener = ...) // io.github.asasa868.dusk.webview.tabs/DuskCustomTabs.<init>|<init>(kotlin.Any?;io.github.asasa868.dusk.webview.core.WebPolicy;kotlin.Boolean;io.github.asasa868.dusk.webview.tabs.WebOpener){}[0]
+
+    final fun open(kotlin/String): io.github.asasa868.dusk.core/Outcome<kotlin/Unit> // io.github.asasa868.dusk.webview.tabs/DuskCustomTabs.open|open(kotlin.String){}[0]
+}
+
+final value class io.github.asasa868.dusk.webview.bridge/Origin { // io.github.asasa868.dusk.webview.bridge/Origin|null[0]
+    constructor <init>(kotlin/String) // io.github.asasa868.dusk.webview.bridge/Origin.<init>|<init>(kotlin.String){}[0]
+
+    final val value // io.github.asasa868.dusk.webview.bridge/Origin.value|{}value[0]
+        final fun <get-value>(): kotlin/String // io.github.asasa868.dusk.webview.bridge/Origin.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.bridge/Origin.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/Origin.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.bridge/Origin.toString|toString(){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.webview.bridge/Origin.Companion|null[0]
+        final fun parse(kotlin/String): io.github.asasa868.dusk.webview.bridge/Origin? // io.github.asasa868.dusk.webview.bridge/Origin.Companion.parse|parse(kotlin.String){}[0]
+    }
+}
+
+final object io.github.asasa868.dusk.webview.core/DuskWebViews { // io.github.asasa868.dusk.webview.core/DuskWebViews|null[0]
+    final fun create(kotlin/Any? = ..., io.github.asasa868.dusk.webview.core/WebPolicy = ..., io.github.asasa868.dusk.webview.core/WebHooks = ..., io.github.asasa868.dusk.webview.bridge/DuskJsBridge? = ..., io.github.asasa868.dusk.webview.core/WebViewCallbacks = ...): io.github.asasa868.dusk.webview.core/WebViewHandle // io.github.asasa868.dusk.webview.core/DuskWebViews.create|create(kotlin.Any?;io.github.asasa868.dusk.webview.core.WebPolicy;io.github.asasa868.dusk.webview.core.WebHooks;io.github.asasa868.dusk.webview.bridge.DuskJsBridge?;io.github.asasa868.dusk.webview.core.WebViewCallbacks){}[0]
+    final fun embedding(): io.github.asasa868.dusk.webview.core/EmbeddingAvailability // io.github.asasa868.dusk.webview.core/DuskWebViews.embedding|embedding(){}[0]
+    final fun release(io.github.asasa868.dusk.webview.core/WebViewHandle?) // io.github.asasa868.dusk.webview.core/DuskWebViews.release|release(io.github.asasa868.dusk.webview.core.WebViewHandle?){}[0]
+}
+
+final object io.github.asasa868.dusk.webview.core/WebViewPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.webview.core/WebViewConfig, io.github.asasa868.dusk.webview.core/DuskWebViewRuntime> { // io.github.asasa868.dusk.webview.core/WebViewPlugin|null[0]
+    final val key // io.github.asasa868.dusk.webview.core/WebViewPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.webview.core/DuskWebViewRuntime> // io.github.asasa868.dusk.webview.core/WebViewPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.webview.core/WebViewConfig): io.github.asasa868.dusk.webview.core/WebViewConfig // io.github.asasa868.dusk.webview.core/WebViewPlugin.freeze|freeze(io.github.asasa868.dusk.webview.core.WebViewConfig){}[0]
+    final fun validate(io.github.asasa868.dusk.webview.core/WebViewConfig) // io.github.asasa868.dusk.webview.core/WebViewPlugin.validate|validate(io.github.asasa868.dusk.webview.core.WebViewConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.webview.core/WebViewConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.webview.core/DuskWebViewRuntime> // io.github.asasa868.dusk.webview.core/WebViewPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.webview.core.WebViewConfig){}[0]
+}
+
+final object io.github.asasa868.dusk.webview/DuskWebView { // io.github.asasa868.dusk.webview/DuskWebView|null[0]
+    final fun kernelInitializations(): kotlin/Int // io.github.asasa868.dusk.webview/DuskWebView.kernelInitializations|kernelInitializations(){}[0]
+    final fun policy(): io.github.asasa868.dusk.webview.core/DuskWebViewPolicy // io.github.asasa868.dusk.webview/DuskWebView.policy|policy(){}[0]
+}
+
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop[0]
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop[0]
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop[0]
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop[0]
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop[0]
+final val io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop|#static{}io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop|#static{}io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop|#static{}io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop|#static{}io_github_asasa868_dusk_webview_core_FileRequest$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop[0]
+final val io.github.asasa868.dusk.webview.tabs/io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop // io.github.asasa868.dusk.webview.tabs/io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop|#static{}io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop[0]
+final val io.github.asasa868.dusk.webview/io_github_asasa868_dusk_webview_DuskWebView$stableprop // io.github.asasa868.dusk.webview/io_github_asasa868_dusk_webview_DuskWebView$stableprop|#static{}io_github_asasa868_dusk_webview_DuskWebView$stableprop[0]
+
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop_getter|io_github_asasa868_dusk_webview_bridge_BridgeResult_Handled$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop_getter|io_github_asasa868_dusk_webview_bridge_BridgeResult_Malformed$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop_getter|io_github_asasa868_dusk_webview_bridge_BridgeResult_RejectedOrigin$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop_getter|io_github_asasa868_dusk_webview_bridge_DuskJsBridge$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop_getter|io_github_asasa868_dusk_webview_bridge_WebMessage$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.bridge/io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop_getter|io_github_asasa868_dusk_webview_bridge_WebMessage_$serializer$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/DuskSafeWebView(kotlin/String, io.github.asasa868.dusk.webview.core/WebPolicy, io.github.asasa868.dusk.webview.core/WebHooks, androidx.compose.ui/Modifier?, io.github.asasa868.dusk.webview.bridge/DuskJsBridge?, io.github.asasa868.dusk.webview.core/WebViewCallbacks?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.asasa868.dusk.webview.core/DuskSafeWebView|DuskSafeWebView(kotlin.String;io.github.asasa868.dusk.webview.core.WebPolicy;io.github.asasa868.dusk.webview.core.WebHooks;androidx.compose.ui.Modifier?;io.github.asasa868.dusk.webview.bridge.DuskJsBridge?;io.github.asasa868.dusk.webview.core.WebViewCallbacks?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop_getter|io_github_asasa868_dusk_webview_core_DownloadRequest$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViewController$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViewHooks$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViewPolicy$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViewRuntime$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter|io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter|io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.tabs/io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.tabs/io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop_getter|io_github_asasa868_dusk_webview_tabs_DuskCustomTabs$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview/io_github_asasa868_dusk_webview_DuskWebView$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview/io_github_asasa868_dusk_webview_DuskWebView$stableprop_getter|io_github_asasa868_dusk_webview_DuskWebView$stableprop_getter(){}[0]
