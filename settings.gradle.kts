@@ -22,3 +22,5 @@ rootProject.children.forEach { module ->
     val directory = if (module.name.startsWith("dusk-")) "modules" else "apps"
     module.projectDir = file("$directory/${module.name}")
 }
+
+include(":samples:recipes", ":samples:recipes:hilt-demo")
