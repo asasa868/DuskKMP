@@ -1,3 +1,10 @@
+/**
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 14:02"
+ * @version 0.1.0-alpha01
+ * @description 收集组件配置，校验依赖图并管理运行时资源。
+ */
 package io.github.asasa868.dusk.core
 
 import kotlinx.coroutines.CancellationException
@@ -21,6 +28,7 @@ import kotlin.coroutines.CoroutineContext
 internal class Registration(
     val key: ServiceKey<*>,
     val dependencies: Set<ServiceKey<*>>,
+    val copyInto: (DuskBuilder) -> Unit,
     val validate: () -> Unit,
     val create: suspend (DuskContext) -> ResourceBinding<*>,
 )
@@ -46,6 +54,7 @@ public class DuskBuilder internal constructor() {
             registrations[plugin.key] = Registration(
                 plugin.key,
                 plugin.dependencies.toSet(),
+                { target -> target.install(plugin, frozen) },
                 { plugin.validate(frozen) },
                 { plugin.create(it, frozen) },
             )
@@ -76,6 +85,13 @@ public class DuskBuilder internal constructor() {
     public fun disable(key: ServiceKey<*>) {
         check(!sealed && !invalid) { "配置收集器已冻结或失效" }
         if (registrations.remove(key) != null) names.remove(key.name)
+    }
+
+    /** 从登记快照重新冻结配置，禁止复制失败的配置或覆盖已使用的收集器。 */
+    internal fun copyInto(target: DuskBuilder) {
+        check(!invalid && failurePluginName == null) { "配置收集器已失效" }
+        check(target.registrations.isEmpty() && !target.sealed && !target.invalid)
+        registrations.values.forEach { it.copyInto(target) }
     }
 
     internal fun freeze(): List<Registration> {

@@ -22,7 +22,8 @@ public object WebViewPlugin : DuskPlugin<WebViewConfig, DuskWebViewRuntime> {
     override fun validate(configuration: WebViewConfig) { configuration.snapshot() }
 
     override suspend fun create(context: DuskContext, configuration: WebViewConfig): ResourceBinding<DuskWebViewRuntime> {
-        DuskWebViewRuntime.install(configuration.snapshot())
-        return ResourceBinding(DuskWebViewRuntime())
+        val policy = configuration.snapshot()
+        if (kotlin.coroutines.coroutineContext[IsolatedWebPolicy] == null) DuskWebViewRuntime.install(policy)
+        return ResourceBinding(DuskWebViewRuntime(policy))
     }
 }

@@ -280,6 +280,9 @@ final class io.github.asasa868.dusk.webview.core/DuskWebViewPolicy : io.github.a
 }
 
 final class io.github.asasa868.dusk.webview.core/DuskWebViewRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime|null[0]
+    final val hostPolicy // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.hostPolicy|{}hostPolicy[0]
+        final fun <get-hostPolicy>(): io.github.asasa868.dusk.webview.core/DuskWebViewPolicy // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.hostPolicy.<get-hostPolicy>|<get-hostPolicy>(){}[0]
+
     final suspend fun close() // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.close|close(){}[0]
 
     final object Companion { // io.github.asasa868.dusk.webview.core/DuskWebViewRuntime.Companion|null[0]
@@ -328,6 +331,12 @@ final class io.github.asasa868.dusk.webview.core/FileRequest { // io.github.asas
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.webview.core/FileRequest.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.webview.core/FileRequest.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.asasa868.dusk.webview.core/FileRequest.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.webview.core/IsolatedWebPolicy : kotlin.coroutines/AbstractCoroutineContextElement { // io.github.asasa868.dusk.webview.core/IsolatedWebPolicy|null[0]
+    constructor <init>() // io.github.asasa868.dusk.webview.core/IsolatedWebPolicy.<init>|<init>(){}[0]
+
+    final object Key : kotlin.coroutines/CoroutineContext.Key<io.github.asasa868.dusk.webview.core/IsolatedWebPolicy> // io.github.asasa868.dusk.webview.core/IsolatedWebPolicy.Key|null[0]
 }
 
 final class io.github.asasa868.dusk.webview.core/WebViewCallbacks { // io.github.asasa868.dusk.webview.core/WebViewCallbacks|null[0]
@@ -442,6 +451,7 @@ final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_c
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop|#static{}io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop[0]
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop|#static{}io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop[0]
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop|#static{}io_github_asasa868_dusk_webview_core_FileRequest$stableprop[0]
+final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop|#static{}io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop[0]
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop[0]
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop[0]
 final val io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop|#static{}io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop[0]
@@ -463,6 +473,7 @@ final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_c
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter|io_github_asasa868_dusk_webview_core_DuskWebViews$stableprop_getter(){}[0]
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter|io_github_asasa868_dusk_webview_core_EmbeddingAvailability$stableprop_getter(){}[0]
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter|io_github_asasa868_dusk_webview_core_FileRequest$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop_getter|io_github_asasa868_dusk_webview_core_IsolatedWebPolicy$stableprop_getter(){}[0]
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewCallbacks$stableprop_getter(){}[0]
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewConfig$stableprop_getter(){}[0]
 final fun io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.webview.core/io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter|io_github_asasa868_dusk_webview_core_WebViewPlugin$stableprop_getter(){}[0]

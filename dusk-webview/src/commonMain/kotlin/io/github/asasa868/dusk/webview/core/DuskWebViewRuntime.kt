@@ -8,9 +8,18 @@
 package io.github.asasa868.dusk.webview.core
 
 import io.github.asasa868.dusk.core.DuskService
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+
+/** 测试宿主按协程隔离装配，避免覆盖进程默认网页策略。 */
+public class IsolatedWebPolicy : AbstractCoroutineContextElement(Key) {
+    public companion object Key : CoroutineContext.Key<IsolatedWebPolicy>
+}
 
 /** 网页运行时服务，同时以伴随对象暴露策略与内核计数。 */
-public class DuskWebViewRuntime internal constructor() : DuskService() {
+public class DuskWebViewRuntime internal constructor(
+    public val hostPolicy: DuskWebViewPolicy,
+) : DuskService() {
     override suspend fun close() {}
 
     public companion object {

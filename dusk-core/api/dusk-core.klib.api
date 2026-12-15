@@ -552,6 +552,7 @@ final class io.github.asasa868.dusk.core.plugin/PluginPlan { // io.github.asasa8
     final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> preset(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core.plugin/PluginPlan.preset|preset(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
     final fun <#A1: kotlin/Any, #B1: io.github.asasa868.dusk.core/DuskService> replace(io.github.asasa868.dusk.core/DuskPlugin<#A1, #B1>, #A1) // io.github.asasa868.dusk.core.plugin/PluginPlan.replace|replace(io.github.asasa868.dusk.core.DuskPlugin<0:0,0:1>;0:0){0§<kotlin.Any>;1§<io.github.asasa868.dusk.core.DuskService>}[0]
     final fun disable(io.github.asasa868.dusk.core/ServiceKey<*>) // io.github.asasa868.dusk.core.plugin/PluginPlan.disable|disable(io.github.asasa868.dusk.core.ServiceKey<*>){}[0]
+    final fun fork(): io.github.asasa868.dusk.core.plugin/PluginPlan // io.github.asasa868.dusk.core.plugin/PluginPlan.fork|fork(){}[0]
     final fun stage(io.github.asasa868.dusk.core/ServiceKey<*>, io.github.asasa868.dusk.core.plugin/InitStage, io.github.asasa868.dusk.core.plugin/ProcessPolicy = ...) // io.github.asasa868.dusk.core.plugin/PluginPlan.stage|stage(io.github.asasa868.dusk.core.ServiceKey<*>;io.github.asasa868.dusk.core.plugin.InitStage;io.github.asasa868.dusk.core.plugin.ProcessPolicy){}[0]
 }
 

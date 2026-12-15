@@ -1,3 +1,10 @@
+/**
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date "Created by Lzq on 2026/12/15 14:02"
+ * @version 0.1.0-alpha01
+ * @description 管理插件装配阶段、进程策略与独立计划副本。
+ */
 package io.github.asasa868.dusk.core.plugin
 
 import io.github.asasa868.dusk.core.*
@@ -45,6 +52,12 @@ public class PluginPlan {
     public fun stage(key: ServiceKey<*>, at: InitStage, process: ProcessPolicy = ProcessPolicy.ALL) {
         check(!frozen)
         entries[key] = entries.getValue(key).copy(stage = at, process = process)
+    }
+
+    /** 按登记快照复制装配计划，保留阶段与进程策略。外部借用资源仍由插件配置控制。 */
+    public fun fork(): PluginPlan = PluginPlan().also { next ->
+        builder.copyInto(next.builder)
+        next.entries.putAll(entries)
     }
 
     internal fun freeze(role: ProcessRole): List<Pair<Registration, InitializationEntry>> {
