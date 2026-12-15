@@ -1,5 +1,5 @@
 {
-  "milestone": "M5",
+  "milestone": "M6",
   "platforms": [
     "Android",
     "Desktop",
@@ -1899,6 +1899,424 @@
           }
         }
       }
+    },
+    {
+      "id": "W01",
+      "title": "按需调度与取消",
+      "assertion": "观察待执行状态，取消后移出队列",
+      "commit": "d73d456393171d9452f0da469a2d0c3354c7e7b4",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "W02",
+      "title": "断点下载",
+      "assertion": "校验分段响应、偏移量与版本标识",
+      "commit": "2b45b07254418195f677cb00aabd67ece71a9608",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.ranges": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "WorkContractTest.ranges": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.ranges": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "W03",
+      "title": "离线操作队列",
+      "assertion": "关闭宿主后重开，同一任务恢复且只执行一次",
+      "commit": "59971fd1ecca131cf295f468ae9bc941a9b14234",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.replayOnce": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "通",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "WorkContractTest.replayOnce": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "通",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.replayOnce": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "W04",
+      "title": "前台服务与进度",
+      "assertion": "校验进度边界、取消和拒绝通知的结果",
+      "commit": "31d9bf61fb4a072d85e6d2d941bdb2e25469c9dd",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.progressBounds": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "WorkContractTest.progressBounds": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.progressBounds": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q01",
+      "title": "发现与下载",
+      "assertion": "记录检查时间，未完成下载时不写入下载时间",
+      "commit": "e21d065b4b9089797e8c350194ae4c10ef561450",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.discovery": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "UpdateContractTest.discovery": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.discovery": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q02",
+      "title": "包校验和用户安装",
+      "assertion": "拒绝错误摘要，安卓安装前复核权限和包版本",
+      "commit": "ffaf97f966489dd729d5012646d55f15756df0e4",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.verification": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "缺",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新，无安卓安装入口",
+          "tests": {
+            "UpdateContractTest.verification": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "缺",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活，无安卓安装入口",
+          "tests": {
+            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.verification": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q03",
+      "title": "等价升级入口",
+      "assertion": "验证授权和签名，不把刷新或转交标为安装完成",
+      "commit": "1d0d3abac72ac68e2c0cbfff46ad08bc2de4013c",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.consent": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "UpdateContractTest.consent": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.consent": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X03",
+      "title": "渠道、分组和默认集",
+      "assertion": "保留渠道重要性，区分不支持与创建成功",
+      "commit": "30132505b05fbec99c1c131e8e7cdd2ceb99679a",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "NotificationAndroidTest.channelThreshold": "dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationAndroidTest.xml",
+            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "缺",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新，无安卓系统渠道",
+          "tests": {
+            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml",
+            "NotificationDesktopTest.noSystemChannels": "dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "缺",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活，无安卓系统渠道",
+          "tests": {
+            "NotificationBrowserTest.noSystemChannels": "dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationBrowserTest.xml",
+            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X05",
+      "title": "通用文件分享",
+      "assertion": "拒绝空列表，安卓拒绝目录越界并撤销临时授权",
+      "commit": "94a74135e12c2b4a8e65405d566e07d6b9a91291",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
+          "tests": {
+            "ShareAndroidTest.rejectOutside": "dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareAndroidTest.xml",
+            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml"
+          }
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "macOS，未实际安装更新",
+          "tests": {
+            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml",
+            "ShareDesktopTest.exportCopy": "dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
+          "tests": {
+            "ShareBrowserTest.requiresGesture": "dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareBrowserTest.xml",
+            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareContractTest.xml"
+          }
+        }
+      }
     }
   ],
   "devices": {
@@ -1915,8 +2333,8 @@
       "evidence": "m2/desktop.log"
     },
     "browser": {
-      "name": "ChromeHeadless158.0.0.0",
-      "evidence": "m2/web.log"
+      "name": "ChromeHeadless159.0.0.0",
+      "evidence": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml"
     },
     "quota": {
       "name": "Chrome/158.0.8127.108",
@@ -1979,6 +2397,34 @@
     "web": {
       "name": "Chrome/158.0.8127.108",
       "evidence": "m5/browser.json"
+    }
+  },
+  "m6Devices": {
+    "api26": {
+      "name": "Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m6/api26-final.log"
+    },
+    "api33": {
+      "name": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+      "evidence": "m6/api33-network.log"
+    },
+    "api37": {
+      "name": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m6/api37-network.log"
+    },
+    "window": {
+      "name": "MacBook-Pro / AWT",
+      "evidence": "m6/desktop.log"
+    },
+    "web": {
+      "name": "159.0.8154.59",
+      "evidence": "m6/browser.json"
+    },
+    "browserRunners": {
+      "dusk-work": "ChromeHeadless159.0.0.0",
+      "dusk-notification": "ChromeHeadless158.0.0.0",
+      "dusk-share": "ChromeHeadless158.0.0.0",
+      "dusk-update": "ChromeHeadless158.0.0.0"
     }
   }
 }

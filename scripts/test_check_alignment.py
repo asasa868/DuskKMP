@@ -169,6 +169,53 @@ class AlignmentTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gate.check_m5_browser({**data, **change}, trace)
 
+    def test_m6_rejects_duplicate_execution_and_online_reopen(self):
+        events = ["DuskM6 saved=abc", "DuskM6 complete", "DuskM6 reopened=abc online=false",
+                  "DuskM6 restored=abc calls=1", "DuskM6 complete"]
+        gate.check_m6_journey(events)
+        for index, value in [(2, "DuskM6 reopened=abc online=true"), (3, "DuskM6 restored=abc calls=2"),
+                             (3, "DuskM6 restored=other calls=1")]:
+            with self.assertRaises(ValueError):
+                gate.check_m6_journey(events[:index] + [value] + events[index + 1:])
+
+    def test_m6_requires_two_distinct_processes_in_order(self):
+        events = ["DuskM6 pid=17", "DuskM6 saved=abc", "DuskM6 complete", "DuskM6 pid=24",
+                  "DuskM6 reopened=abc online=true", "DuskM6 restored=abc calls=1", "DuskM6 complete"]
+        gate.check_m6_journey(events, desktop=True)
+        for invalid in (events[:3] + events[:1] + events[4:], [events[0], events[3]] + events[1:3] + events[4:]):
+            with self.assertRaises(ValueError):
+                gate.check_m6_journey(invalid, desktop=True)
+
+    def test_m6_rejects_missing_cases_and_installation_failure(self):
+        with self.assertRaises(ValueError):
+            gate.check_connected(lambda _: b'<testsuites tests="0"/>')
+        names = [*gate.M6_CASES, "contentUriRoundTrip", *[f"other{i}" for i in range(11)]]
+
+        def report(names, failures, timestamp):
+            cases = []
+            for name in names:
+                cls = "M6DeviceTest" if name in gate.M6_CASES else "AndroidSessionTest"
+                failure = '<failure/>' if name == 'contentUriRoundTrip' and failures else ''
+                cases.append(f'<testcase classname="{gate.journey.APP}.{cls}" name="{name}">{failure}</testcase>')
+            return (f'<testsuites tests="{len(names)}" failures="{failures}" errors="0" skipped="0" '
+                    f'timestamp="{timestamp}"><testsuite tests="{len(names)}" failures="{failures}" errors="0" skipped="0">'
+                    f'<properties><property name="device" value="emulator-5558"/>'
+                    f'</properties>{"".join(cases)}</testsuite></testsuites>').encode()
+
+        data = {"connected-first.xml": report(names, 1, "2026-12-15T00:00:00"),
+                "session-file.xml": report(["contentUriRoundTrip"], 0, "2026-12-15T00:01:00"),
+                "session-file.log": b"INSTALL_FAILED_UPDATE_INCOMPATIBLE, BUILD SUCCESSFUL"}
+        with self.assertRaises(ValueError):
+            gate.check_connected(data.__getitem__)
+        data["session-file.log"] = b"BUILD SUCCESSFUL"
+        gate.check_connected(data.__getitem__)
+        for before, after in [(b"5558", b"5560"), (b"00:01:00", b"00:00:00"), (b"RoundTrip", b"Other"),
+                              (b'<testsuite tests="1"', b'<testsuite tests="0"'),
+                              (b"</testcase>", b"<skipped/></testcase>")]:
+            with self.subTest(after=after), self.assertRaises(ValueError):
+                changed = data["session-file.xml"].replace(before, after)
+                gate.check_connected({**data, "session-file.xml": changed}.__getitem__)
+
 
 if __name__ == "__main__":
     unittest.main()

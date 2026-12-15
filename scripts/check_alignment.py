@@ -2,6 +2,7 @@
 """逐期累计核对原始结果。归档时加 --record，复核时只读归档并重算摘要。"""
 import argparse
 import base64
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +11,8 @@ import shlex
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+
+import check_android_journey as journey
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"Android": "testAndroidHostTest", "Desktop": "jvmTest", "Wasm": "wasmJsBrowserTest"}
@@ -486,11 +489,14 @@ def collect_m4(directory, matrix, files):
     return rows
 
 
-def platform_methods(matrix, modules, files):
+def platform_methods(matrix, modules, files, browser_runners=None):
     methods = {}
     for platform, task in TARGETS.items():
         runner = matrix["devices"][M4_HOSTS[platform][0]]["name"]
         for module in modules:
+            if platform == "Wasm" and browser_runners is not None:
+                runner = browser_runners[module]
+                require(runner.startswith("ChromeHeadless"), runner)
             folder = ROOT / module / "build/test-results" / task
             reports = sorted(folder.glob("TEST-*.xml"))
             require(reports, folder)
@@ -610,7 +616,7 @@ def collect_m5(directory, matrix, files):
         files.add(path)
         return read(path)
 
-    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    check_ci(evidence, git("show", "647d577789d341f795fed8b259b1b479ea9844ce:.github/workflows/ci.yml"), check_reports=True)
     require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
     modules = ["dusk-media", "dusk-camera"]
     for name, tasks in {
@@ -655,11 +661,152 @@ def collect_m5(directory, matrix, files):
     return rows
 
 
+M6_TESTS = {
+    # 模块与测试包、契约方法、安卓/桌面/网页的支持状态
+    "W01": ("work.runtime", "cancelAndObserve", "通替替"),
+    "W02": ("work.runtime", "ranges", "通替替"),
+    "W03": ("work.runtime", "replayOnce", "通通通"),
+    "W04": ("work.runtime", "progressBounds", "通替替"),
+    "Q01": ("update.install", "discovery", "通替替"),
+    "Q02": ("update.install", "verification", "通缺缺"),
+    "Q03": ("update.install", "consent", "通替替"),
+    "X03": ("notification.channel", "preserveImportance", "通缺缺"),
+    "X05": ("share.file", "rejectEmpty", "通替替"),
+}
+M6_CASES = {"persistence", "channelsAndProgress", "grantAndRevoke", "verifyAndReject"}
+M6_HOSTS = {"Android": ["androidHost", "api26", "api33", "api37"],
+            "Desktop": ["desktop", "window"], "Wasm": ["browser", "web"]}
+
+
+def check_m6_journey(events, desktop=False):
+    if desktop:
+        require(len(events) == 7 and events[0] != events[3] and all(
+            re.fullmatch(r"DuskM6 pid=[1-9][0-9]*", events[i]) for i in (0, 3)), "进程未更换")
+        events = events[1:3] + events[4:]
+    require(len(events) == 5 and re.fullmatch(r"DuskM6 saved=\S+", events[0]), "缺少保存记录")
+    key = events[0].split("=", 1)[1]
+    require(events[1:] == ["DuskM6 complete", f"DuskM6 reopened={key} online={str(desktop).lower()}",
+                           f"DuskM6 restored={key} calls=1", "DuskM6 complete"], "恢复状态、编号或次数不符")
+
+
+def check_connected(evidence):
+    # 首轮的失败只能由同设备、同用例、时间更晚的成功报告消除。
+    first = ET.fromstring(evidence("connected-first.xml"))
+    cases = first.findall(".//testcase")
+
+    def key(case):
+        return case.attrib["classname"], case.attrib["name"]
+
+    require(first.tag == "testsuites" and len({key(c) for c in cases}) == len(cases) == int(first.get("tests")) == 16
+            and first.get("errors") == first.get("skipped") == "0" and first.find(".//skipped") is None
+            and first.find(".//error") is None, "连接测试报告缺项")
+    require({c.get("name") for c in cases if c.get("classname") == journey.APP + ".M6DeviceTest"} == M6_CASES,
+            "缺少 M6 设备测试")
+    serials = {p.get("value") for p in first.findall(".//property[@name='device']")}
+    require(len(serials) == 1 and next(iter(serials)).startswith("emulator-"), "设备不符")
+    pending = {key(c) for c in cases if c.find("failure") is not None}
+    require(len(pending) == int(first.get("failures")), "失败计数异常")
+    retries = {tuple((journey.APP + "." + case).split("#")): label for label, case in journey.CASES.items()}
+    for failed in sorted(pending):
+        require(failed in retries, f"设备测试缺少复测 {failed}")
+        name = retries[failed]
+        trace = evidence(name + ".log").decode()
+        raw = evidence(name + ".xml")
+        journey.verify_report(raw, name, next(iter(serials)))
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace and "AndroidTestRunner failed" not in trace
+                and "INSTALL_FAILED" not in trace and datetime.fromisoformat(ET.fromstring(raw).attrib["timestamp"])
+                > datetime.fromisoformat(first.attrib["timestamp"]), name)
+        if name == "journey-final":
+            require(tuple(re.findall(r"^CHECKPOINT (\S+)", trace, re.M)) == journey.PHASES, "设备旅程检查点不完整")
+
+
+def check_m6_devices(evidence, devices):
+    for name in M6_HOSTS["Android"][1:]:
+        device = devices[name]
+        log = name + ("-final.log" if name == "api26" else "-network.log")
+        lines = evidence(log).decode().splitlines()
+        require(device["evidence"] == "m6/" + log and lines[1] == "std_" + name and lines[3] == device["name"]
+                and not any("INSTALL_FAILED" in s or "INSTRUMENTATION_FAILED" in s for s in lines)
+                and "OK (1 test)" in lines and "OK (4 tests)" in lines and lines.count("INSTRUMENTATION_CODE: -1") == 2,
+                name)
+        # 设备记录必须先断网保存，再终止进程并恢复网络，最后才执行复测。
+        steps = ("'svc', 'data', 'disable'", "saveXML=", "'am', 'force-stop'", "'svc', 'data', 'enable'", "restoreXML=")
+        remaining = iter(lines)
+        require(all(any(step in line for line in remaining) for step in steps), name)
+        for stage, expected in (("save", {"persistence"}), ("restore", M6_CASES)):
+            encoded, = [s.split("=", 1)[1] for s in lines if s.startswith(stage + "XML=")]
+            suite = ET.fromstring(base64.b64decode(encoded, validate=True))
+            cases = suite.findall("testcase")
+            require(suite.tag == "testsuite" and not any(suite.find(".//" + tag) is not None for tag in ("failure", "error", "skipped"))
+                    and {c.get("name") for c in cases} == expected and len(cases) == len(expected) == int(suite.get("tests"))
+                    and all(c.get("classname") == "io.github.asasa868.dusk.samples.android.M6DeviceTest" and not list(c)
+                            for c in cases) and all(suite.get(k) == "0" for k in ("errors", "failures", "skipped")), name)
+        records = [s for s in lines if " I DuskM6 " in s]
+        last = max(i for i, s in enumerate(records) if "offline id=" in s)
+        key = records[last].split("offline id=")[1]
+        result = records[last + 1:]
+        progress = "progress=Value" if name == "api26" else "code=notification_denied"
+        require(len(result) == 4 and result[0].endswith(f"restored id={key} count=1")
+                and records[last].split()[2] != result[0].split()[2] and "channels=4" in result[1] and progress in result[1]
+                and "share denied escape and revoked" in result[2] and "digest package version permission recheck passed" in result[3], name)
+
+
+def collect_m6(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m6" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
+    devices = matrix["m6Devices"]
+    check_connected(evidence)
+    check_m6_devices(evidence, devices)
+    web = json.loads(evidence("browser.json"))
+    require(web["offlineReopen"] is True and devices["web"] == dict(name=web["browser"], evidence="m6/browser.json"), "网页未离线重开")
+    check_m6_journey(web["events"])
+    desktop = evidence("desktop.log").decode()
+    require(devices["window"]["evidence"] == "m6/desktop.log" and desktop.count("BUILD SUCCESSFUL") == 2
+            and "BUILD FAILED" not in desktop, "桌面启动失败")
+    check_m6_journey([s for s in desktop.splitlines() if s.startswith("DuskM6 ")], desktop=True)
+    modules = {"dusk-" + package.split('.')[0] for package, _, _ in M6_TESTS.values()}
+    for log, tasks in {"tests": [f":{m}:allTests" for m in modules], "abi": [f":{m}:checkKotlinAbi" for m in modules],
+                       "apps": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                                ":composeApp:wasmJsBrowserDevelopmentWebpack"]}.items():
+        trace = evidence(log + ".log").decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace and all(
+            re.search(rf"^> Task {task}( UP-TO-DATE| FROM-CACHE)?$", trace, re.M) for task in tasks), log)
+    methods = platform_methods(matrix, modules, files, devices["browserRunners"])
+    rows = []
+    for item in (row for row in matrix["items"] if row["id"] in M6_TESTS):
+        key, commit = item["id"], item["commit"]
+        package, method, statuses = M6_TESTS[key]
+        module = "dusk-" + package.split('.')[0]
+        require(set(item["platforms"]) == set(TARGETS) and item["title"].strip() and item["assertion"].strip()
+                and re.fullmatch("[a-f0-9]{40}", commit), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", module + "/src"), key)
+        for platform, status in zip(TARGETS, statuses):
+            record = item["platforms"][platform]
+            contract = module[5:].title() + "ContractTest." + method
+            require(record["status"] == status and record["devices"] == M6_HOSTS[platform] and record["limits"].strip()
+                    and contract in record["tests"] and any(test.startswith(module[5:].title() +
+                        ("Browser" if platform == "Wasm" else platform) + "Test.") for test in record["tests"]), key)
+            for test, xml in record["tests"].items():
+                require(xml == methods[platform, module, f"io.github.asasa868.dusk.{package}.{test}"], test)
+            hosts = [devices.get(r) or matrix["devices"][r] for r in record["devices"]]
+            if platform == "Wasm":
+                hosts[0] = dict(name=devices["browserRunners"][module], evidence=record["tests"][contract])
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"], hosts=hosts, **record))
+    return rows
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
     milestones["M4"] = milestones["M3"] + list(M4_TESTS)
     milestones["M5"] = milestones["M4"] + list(M5_TESTS)
+    milestones["M6"] = milestones["M5"] + list(M6_TESTS)
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
@@ -741,14 +888,16 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through in {"M2", "M3", "M4", "M5"}:
+    if through in {"M2", "M3", "M4", "M5", "M6"}:
         rows.extend(collect_m2(directory, matrix, files))
-    if through in {"M3", "M4", "M5"}:
+    if through in {"M3", "M4", "M5", "M6"}:
         rows.extend(collect_m3(directory, matrix, files))
-    if through in {"M4", "M5"}:
+    if through in {"M4", "M5", "M6"}:
         rows.extend(collect_m4(directory, matrix, files))
-    if through == "M5":
+    if through in {"M5", "M6"}:
         rows.extend(collect_m5(directory, matrix, files))
+    if through == "M6":
+        rows.extend(collect_m6(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -760,7 +909,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()

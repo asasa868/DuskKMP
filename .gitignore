@@ -11,3 +11,4 @@ DerivedData/
 .claude
 
 /kotlin-js-store/
+/scripts/__pycache__/
