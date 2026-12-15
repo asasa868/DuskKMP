@@ -176,6 +176,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
         self.send_header("Sec-WebSocket-Accept", base64.b64encode(digest).decode())
         self.end_headers()
         self.close_connection = True
+        # 升级后按帧等待，空闲保护须覆盖 echoAndClose 的 5 秒总预算。
+        self.connection.settimeout(10)
         while True:
             head = self.rfile.read(2)
             if len(head) != 2 or not head[1] & 128:
