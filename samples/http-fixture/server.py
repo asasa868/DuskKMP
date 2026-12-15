@@ -1,5 +1,6 @@
 import argparse
 import base64
+import gzip
 import hashlib
 import signal
 import struct
@@ -89,9 +90,9 @@ class FixtureHandler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
             self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Credentials", "true")
-            self.send_header("Access-Control-Expose-Headers", "Content-Range, ETag")
+            self.send_header("Access-Control-Expose-Headers", "Content-Range, ETag, X-Debug-Marker")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "X-Request-ID, X-Fixture-Preflight, Content-Type, Range, If-Range, Idempotency-Key, Cache-Control, Last-Event-ID, Pragma")
+            self.send_header("Access-Control-Allow-Headers", "X-Request-ID, X-Fixture-Preflight, Content-Type, Range, If-Range, Idempotency-Key, Cache-Control, Last-Event-ID, Pragma, Authorization, X-Api-Key")
         self.end_headers()
         self.wfile.write(data)
         self.wfile.flush()
@@ -233,6 +234,25 @@ class FixtureHandler(BaseHTTPRequestHandler):
             return self.send_body(200, json.dumps({"demo": "true"}))
         if url.path == "/fixture/update":
             return self.send_body(204, "")
+        if url.path == "/fixture/debug/host":
+            return self.send_body(200, json.dumps({"port": self.server.server_port}))
+        if url.path == "/fixture/debug/no-cors":
+            return self.send_body(200, json.dumps({"cors": False}), cors=False)
+        if url.path == "/fixture/debug/text":
+            return self.send_body(200, json.dumps({"id": "debug", "token": "fixture-token-value", "password": "fixture-password-value", "name": "林远"}, ensure_ascii=False), headers={"Set-Cookie": "fixture_session=fixture-cookie-secret; Path=/", "X-Debug-Marker": "text"})
+        if url.path == "/fixture/debug/large":
+            return self.send_body(200, json.dumps({"data": "x" * 2048}))
+        if url.path == "/fixture/debug/binary":
+            return self.send_body(200, bytes(range(256)) * 4, mime="application/octet-stream")
+        if url.path == "/fixture/debug/compressed":
+            payload = gzip.compress(json.dumps({"compressed": True, "value": "compressed-fixture"}).encode("utf-8"))
+            return self.send_body(200, payload, headers={"Content-Encoding": "gzip"}, mime="application/json; charset=utf-8")
+        if url.path == "/fixture/debug/events":
+            return self.send_body(200, "data: one\n\n", mime="text/event-stream")
+        if url.path == "/fixture/debug/slow":
+            delay = float(query.get("ms", ["600"])[0]) / 1000.0
+            time.sleep(min(max(delay, 0.0), 5.0))
+            return self.send_body(200, json.dumps({"slow": True, "port": self.server.server_port}))
         if url.path == "/fixture/web/view":
             host = self.headers.get("Host", "127.0.0.1:18891").split(":")[0]
             frame = "http://" + host + ":18892/fixture/web/frame"

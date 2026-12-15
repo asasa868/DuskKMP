@@ -6,8 +6,39 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.asasa868:dusk-network>
+final enum class io.github.asasa868.dusk.network.http/NetworkBodyKind : kotlin/Enum<io.github.asasa868.dusk.network.http/NetworkBodyKind> { // io.github.asasa868.dusk.network.http/NetworkBodyKind|null[0]
+    enum entry BINARY // io.github.asasa868.dusk.network.http/NetworkBodyKind.BINARY|null[0]
+    enum entry COMPRESSED // io.github.asasa868.dusk.network.http/NetworkBodyKind.COMPRESSED|null[0]
+    enum entry EMPTY // io.github.asasa868.dusk.network.http/NetworkBodyKind.EMPTY|null[0]
+    enum entry EVENT_STREAM // io.github.asasa868.dusk.network.http/NetworkBodyKind.EVENT_STREAM|null[0]
+    enum entry OMITTED // io.github.asasa868.dusk.network.http/NetworkBodyKind.OMITTED|null[0]
+    enum entry TEXT // io.github.asasa868.dusk.network.http/NetworkBodyKind.TEXT|null[0]
+    enum entry TOO_LARGE // io.github.asasa868.dusk.network.http/NetworkBodyKind.TOO_LARGE|null[0]
+
+    final val entries // io.github.asasa868.dusk.network.http/NetworkBodyKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.network.http/NetworkBodyKind> // io.github.asasa868.dusk.network.http/NetworkBodyKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.network.http/NetworkBodyKind // io.github.asasa868.dusk.network.http/NetworkBodyKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.network.http/NetworkBodyKind> // io.github.asasa868.dusk.network.http/NetworkBodyKind.values|values#static(){}[0]
+}
+
 abstract fun interface io.github.asasa868.dusk.network.http/NetworkObserver { // io.github.asasa868.dusk.network.http/NetworkObserver|null[0]
     abstract fun response(kotlin/String, kotlin/Int) // io.github.asasa868.dusk.network.http/NetworkObserver.response|response(kotlin.String;kotlin.Int){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.network.http/NetworkObserver.Companion|null[0]
+        final val None // io.github.asasa868.dusk.network.http/NetworkObserver.Companion.None|{}None[0]
+            final fun <get-None>(): io.github.asasa868.dusk.network.http/NetworkObserver // io.github.asasa868.dusk.network.http/NetworkObserver.Companion.None.<get-None>|<get-None>(){}[0]
+    }
+}
+
+abstract interface io.github.asasa868.dusk.network.http/NetworkExchangeObserver : io.github.asasa868.dusk.network.http/NetworkObserver { // io.github.asasa868.dusk.network.http/NetworkExchangeObserver|null[0]
+    open val previewLimitBytes // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.previewLimitBytes|{}previewLimitBytes[0]
+        open fun <get-previewLimitBytes>(): kotlin/Int // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.previewLimitBytes.<get-previewLimitBytes>|<get-previewLimitBytes>(){}[0]
+
+    open fun failure(io.github.asasa868.dusk.network.http/NetworkRequestInfo, kotlin/String, kotlin/Long) // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.failure|failure(io.github.asasa868.dusk.network.http.NetworkRequestInfo;kotlin.String;kotlin.Long){}[0]
+    open fun request(io.github.asasa868.dusk.network.http/NetworkRequestInfo) // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.request|request(io.github.asasa868.dusk.network.http.NetworkRequestInfo){}[0]
+    open fun response(io.github.asasa868.dusk.network.http/NetworkRequestInfo, io.github.asasa868.dusk.network.http/NetworkResponseInfo) // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.response|response(io.github.asasa868.dusk.network.http.NetworkRequestInfo;io.github.asasa868.dusk.network.http.NetworkResponseInfo){}[0]
+    open fun response(kotlin/String, kotlin/Int) // io.github.asasa868.dusk.network.http/NetworkExchangeObserver.response|response(kotlin.String;kotlin.Int){}[0]
 }
 
 abstract interface io.github.asasa868.dusk.network.transfer/TransferFiles { // io.github.asasa868.dusk.network.transfer/TransferFiles|null[0]
@@ -256,6 +287,68 @@ final class io.github.asasa868.dusk.network.http/NetworkBuilder { // io.github.a
         final fun <set-observerFactory>(kotlin/Function0<io.github.asasa868.dusk.network.http/NetworkObserver>?) // io.github.asasa868.dusk.network.http/NetworkBuilder.observerFactory.<set-observerFactory>|<set-observerFactory>(kotlin.Function0<io.github.asasa868.dusk.network.http.NetworkObserver>?){}[0]
 
     final fun build(): io.github.asasa868.dusk.network/NetworkConfiguration // io.github.asasa868.dusk.network.http/NetworkBuilder.build|build(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/NetworkRequestInfo { // io.github.asasa868.dusk.network.http/NetworkRequestInfo|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> = ..., kotlin/Long? = ...) // io.github.asasa868.dusk.network.http/NetworkRequestInfo.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>;kotlin.Long?){}[0]
+
+    final val bodyBytes // io.github.asasa868.dusk.network.http/NetworkRequestInfo.bodyBytes|{}bodyBytes[0]
+        final fun <get-bodyBytes>(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkRequestInfo.bodyBytes.<get-bodyBytes>|<get-bodyBytes>(){}[0]
+    final val headers // io.github.asasa868.dusk.network.http/NetworkRequestInfo.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> // io.github.asasa868.dusk.network.http/NetworkRequestInfo.headers.<get-headers>|<get-headers>(){}[0]
+    final val method // io.github.asasa868.dusk.network.http/NetworkRequestInfo.method|{}method[0]
+        final fun <get-method>(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkRequestInfo.method.<get-method>|<get-method>(){}[0]
+    final val url // io.github.asasa868.dusk.network.http/NetworkRequestInfo.url|{}url[0]
+        final fun <get-url>(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkRequestInfo.url.<get-url>|<get-url>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkRequestInfo.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkRequestInfo.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> // io.github.asasa868.dusk.network.http/NetworkRequestInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkRequestInfo.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> = ..., kotlin/Long? = ...): io.github.asasa868.dusk.network.http/NetworkRequestInfo // io.github.asasa868.dusk.network.http/NetworkRequestInfo.copy|copy(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/NetworkRequestInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/NetworkRequestInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkRequestInfo.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.network.http/NetworkResponseInfo { // io.github.asasa868.dusk.network.http/NetworkResponseInfo|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/Long = ..., io.github.asasa868.dusk.network.http/NetworkBodyKind = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Boolean = ...) // io.github.asasa868.dusk.network.http/NetworkResponseInfo.<init>|<init>(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>;kotlin.String?;kotlin.String?;kotlin.Long?;kotlin.Long;io.github.asasa868.dusk.network.http.NetworkBodyKind;kotlin.Long?;kotlin.String?;kotlin.Boolean){}[0]
+
+    final val bodyBytes // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyBytes|{}bodyBytes[0]
+        final fun <get-bodyBytes>(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyBytes.<get-bodyBytes>|<get-bodyBytes>(){}[0]
+    final val bodyKind // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyKind|{}bodyKind[0]
+        final fun <get-bodyKind>(): io.github.asasa868.dusk.network.http/NetworkBodyKind // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyKind.<get-bodyKind>|<get-bodyKind>(){}[0]
+    final val bodyPreview // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyPreview|{}bodyPreview[0]
+        final fun <get-bodyPreview>(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyPreview.<get-bodyPreview>|<get-bodyPreview>(){}[0]
+    final val bodyTruncated // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyTruncated|{}bodyTruncated[0]
+        final fun <get-bodyTruncated>(): kotlin/Boolean // io.github.asasa868.dusk.network.http/NetworkResponseInfo.bodyTruncated.<get-bodyTruncated>|<get-bodyTruncated>(){}[0]
+    final val contentEncoding // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentEncoding|{}contentEncoding[0]
+        final fun <get-contentEncoding>(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentEncoding.<get-contentEncoding>|<get-contentEncoding>(){}[0]
+    final val contentLength // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentLength|{}contentLength[0]
+        final fun <get-contentLength>(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentLength.<get-contentLength>|<get-contentLength>(){}[0]
+    final val contentType // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentType|{}contentType[0]
+        final fun <get-contentType>(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.contentType.<get-contentType>|<get-contentType>(){}[0]
+    final val durationMillis // io.github.asasa868.dusk.network.http/NetworkResponseInfo.durationMillis|{}durationMillis[0]
+        final fun <get-durationMillis>(): kotlin/Long // io.github.asasa868.dusk.network.http/NetworkResponseInfo.durationMillis.<get-durationMillis>|<get-durationMillis>(){}[0]
+    final val headers // io.github.asasa868.dusk.network.http/NetworkResponseInfo.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> // io.github.asasa868.dusk.network.http/NetworkResponseInfo.headers.<get-headers>|<get-headers>(){}[0]
+    final val status // io.github.asasa868.dusk.network.http/NetworkResponseInfo.status|{}status[0]
+        final fun <get-status>(): kotlin/Int // io.github.asasa868.dusk.network.http/NetworkResponseInfo.status.<get-status>|<get-status>(){}[0]
+
+    final fun component1(): kotlin/Int // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component1|component1(){}[0]
+    final fun component10(): kotlin/Boolean // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component10|component10(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component4|component4(){}[0]
+    final fun component5(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component5|component5(){}[0]
+    final fun component6(): kotlin/Long // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component6|component6(){}[0]
+    final fun component7(): io.github.asasa868.dusk.network.http/NetworkBodyKind // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component7|component7(){}[0]
+    final fun component8(): kotlin/Long? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component8|component8(){}[0]
+    final fun component9(): kotlin/String? // io.github.asasa868.dusk.network.http/NetworkResponseInfo.component9|component9(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/Long = ..., io.github.asasa868.dusk.network.http/NetworkBodyKind = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Boolean = ...): io.github.asasa868.dusk.network.http/NetworkResponseInfo // io.github.asasa868.dusk.network.http/NetworkResponseInfo.copy|copy(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>;kotlin.String?;kotlin.String?;kotlin.Long?;kotlin.Long;io.github.asasa868.dusk.network.http.NetworkBodyKind;kotlin.Long?;kotlin.String?;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.network.http/NetworkResponseInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.network.http/NetworkResponseInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.network.http/NetworkResponseInfo.toString|toString(){}[0]
 }
 
 final class io.github.asasa868.dusk.network.http/Request { // io.github.asasa868.dusk.network.http/Request|null[0]
