@@ -1,5 +1,5 @@
 {
-  "milestone": "M6",
+  "milestone": "M7",
   "platforms": [
     "Android",
     "Desktop",
@@ -2317,6 +2317,354 @@
           }
         }
       }
+    },
+    {
+      "id": "V01",
+      "title": "安全加载与内核隔离",
+      "assertion": "禁用文件、混合内容与证书放行，首次内核前设隔离目录并提示嵌入不可用",
+      "commit": "30c39a1e297908c8971d1c5fe3f9f1ed3daaee81",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "title": "双向消息",
+      "assertion": "主框消息校验精确来源、窗口与结构，无法验证来源时关闭桥",
+      "commit": "2844c8d25ae8e136e001e1bfdcc3c5d02529ba3c",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "title": "超时、崩溃与文件钩子",
+      "assertion": "超时与渲染进程退出受限重建，释放解绑销毁并明确拒绝或委托文件钩子",
+      "commit": "56ca439446c4c382a9a8e541614574647428df12",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "V04",
+      "title": "外部浏览器兜底",
+      "assertion": "用户手势打开外部浏览，隔离 opener，禁用或阻止时返回错误",
+      "commit": "0ab4e2d44f57b63f660608440857b38b758c8679",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "title": "网页目的地互跳",
+      "assertion": "主机许可取本地与远端交集，拦截、外开和桥接转路由均有结果且外开无桥",
+      "commit": "7fec231132cf1e266e895c94f49ede1953eccca8",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X10",
+      "title": "延迟推送与厂商通道",
+      "assertion": "激活前仅经 enqueue 排工厂不注册不读令牌，激活后订阅，注销先撤订阅",
+      "commit": "0f9b00376a11f3335c8a75c2fff91075a858b021",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "AndroidPushTest.messageDefaultsAndIdValidation": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
+            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushDesktopTest.parsesDesktopLineJson": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "PushBrowserTest.adapterWithoutBackendOrVapidFailsExplicitly": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushBrowserTest.browserCapabilitiesDescribed": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
+          }
+        }
+      }
+    },
+    {
+      "id": "X11",
+      "title": "点击分发与通知授权",
+      "assertion": "点击自动路由可关，单次点击交路由；安卓 33 起申请通知权限并区分旧版本模式",
+      "commit": "ccfedf225a35c302accf7b132041e8cc98afaf58",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "devices": [
+            "androidHost",
+            "api26",
+            "api33",
+            "api37"
+          ],
+          "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+          "tests": {
+            "AndroidPushTest.androidPermissionThresholds": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
+            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
+          },
+          "deviceTest": "M7DeviceTest.notificationPermissionAndRealHost"
+        },
+        "Desktop": {
+          "status": "替",
+          "devices": [
+            "desktop",
+            "window"
+          ],
+          "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+          "tests": {
+            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushDesktopTest.trayMatchesPermissionMode": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
+          }
+        },
+        "Wasm": {
+          "status": "替",
+          "devices": [
+            "browser",
+            "web"
+          ],
+          "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+          "tests": {
+            "PushBrowserTest.browserCapabilitiesDescribed": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
+          }
+        }
+      }
     }
   ],
   "devices": {
@@ -2425,6 +2773,41 @@
       "dusk-notification": "ChromeHeadless158.0.0.0",
       "dusk-share": "ChromeHeadless158.0.0.0",
       "dusk-update": "ChromeHeadless158.0.0.0"
+    }
+  },
+  "m7Devices": {
+    "androidHost": {
+      "name": "DESKTOP-SQ9F419",
+      "evidence": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
+    },
+    "desktop": {
+      "name": "DESKTOP-SQ9F419 / AWT",
+      "evidence": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
+    },
+    "api26": {
+      "name": "emulator-5558 / std_api26 / Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",
+      "evidence": "m7/api26.xml"
+    },
+    "api33": {
+      "name": "emulator-5562 / std_api33 / google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+      "evidence": "m7/api33.xml"
+    },
+    "api37": {
+      "name": "emulator-5560 / std_api37 / google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
+      "evidence": "m7/api37.xml"
+    },
+    "window": {
+      "name": "DESKTOP-SQ9F419 / AWT / Windows 11（Skiko Direct3D 初始化异常）",
+      "evidence": "m7/desktop.log"
+    },
+    "web": {
+      "name": "159.0.8154.59",
+      "evidence": "m7/browser.json"
+    },
+    "browserRunners": {
+      "dusk-webview": "ChromeHeadless159.0.0.0",
+      "dusk-push": "ChromeHeadless159.0.0.0",
+      "dusk-navigation": "ChromeHeadless159.0.0.0"
     }
   }
 }

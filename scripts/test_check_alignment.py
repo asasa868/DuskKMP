@@ -217,5 +217,119 @@ class AlignmentTest(unittest.TestCase):
                 gate.check_connected({**data, "session-file.xml": changed}.__getitem__)
 
 
+    def test_m7_rejects_wrong_status_devices_limits_and_cases(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        rows = {row["id"]: row["platforms"] for row in matrix["items"] if row["id"] in gate.M7_TESTS}
+        for key, platform, field, fake in [
+            ("V01", "Android", "devices", ["androidHost"]),
+            ("V02", "Desktop", "status", "通"),
+            ("V03", "Wasm", "limits", "无限制"),
+            ("V04", "Desktop", "tests", {"DuskWebViewContractTest.hooksAndOpenerErrors": "fake.xml"}),
+            ("R07", "Android", "deviceTest", "M7DeviceTest.webViewSecurityAndCrash"),
+            ("X10", "Wasm", "tests", {}),
+            ("X11", "Android", "deviceTest", "M7DeviceTest.pushDeferredClickAndH5"),
+        ]:
+            record = rows[key][platform]
+            with self.subTest(key=key, platform=platform, field=field):
+                gate.check_m7_platform(key, platform, record)
+                with self.assertRaises(ValueError):
+                    gate.check_m7_platform(key, platform, {**record, field: fake})
+
+    def test_m7_browser_requires_real_sw_duplicate_clicks_and_explicit_failure(self):
+        events = [*sorted(gate.M7_BROWSER_EVENTS - {"DuskM7 complete"}),
+                  "DuskM7 real web sw=Value(value=http://127.0.0.1:8080/) describe=sw=true secure=true "
+                  "notification=granted push=failed:网页推送订阅失败 outcome=Failure(failure=DuskFailure("
+                  "message=网页推送订阅失败, code=push_subscribe_failed, category=UNKNOWN, correlationId=null))",
+                  "DuskM7 complete"]
+        data = dict(browser="159.0.8154.59", secureContext=True, notificationPermission="granted",
+                    serviceWorker=dict(active=True, scriptURL="http://127.0.0.1:8080/service-worker.js",
+                                       scope="http://127.0.0.1:8080/"),
+                    serviceWorkerClicks=["dusk://push/web", "dusk://push/web"],
+                    subscriptions={"subscriptions": []}, events=events)
+        gate.check_m7_browser(data)
+        for change in [
+            {"secureContext": False}, {"notificationPermission": "default"}, {"browser": "Chrome/159"},
+            {"serviceWorkerClicks": ["dusk://push/web"]},
+            {"serviceWorker": dict(active=True, scriptURL="http://evil/service-worker.js",
+                                   scope="http://127.0.0.1:8080/")},
+            {"events": events[:-2] + [events[-1]]},
+            {"events": events[:-3] + ["DuskM7 real web sw=Value(value=http://127.0.0.1:8080/)"
+                                      " describe=sw=true secure=true notification=granted push=ok", events[-1]]},
+            {"subscriptions": {"subscriptions": ["fake"]}},
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.check_m7_browser({**data, **change})
+
+    def _m7_evidence(self, devices):
+        files = {}
+        package = "io.github.asasa868.dusk.samples.android"
+        for name in ("api26", "api33", "api37"):
+            serial, avd, fingerprint = devices[name]["name"].split(" / ")
+            files[name + "-device.txt"] = f"{fingerprint}\nsdk_gphone_x86_64\n".encode()
+            files[name + "-connected.log"] = (
+                f"> Task :androidApp:connectedDebugAndroidTest\nRunning tests on devices: {avd}(AVD) - 8.0.0\n"
+                "BUILD SUCCESSFUL in 1s\n").encode()
+            cases = "".join(f'<testcase name="{case}" classname="{package}.M7DeviceTest" />'
+                            for case in sorted(gate.M7_CASES))
+            files[name + ".xml"] = (
+                f'<testsuites tests="3" failures="0" errors="0" skipped="0"><testsuite '
+                f'name="{package}.M7DeviceTest" tests="3" failures="0" errors="0" skipped="0">'
+                f'<properties><property name="device" value="{serial}" /></properties>{cases}'
+                '</testsuite></testsuites>').encode()
+            files[name + ".png"] = b"\x89PNG\r\n\x1a\n"
+            events = sorted(gate.M7_DEVICE_EVENTS - {
+                "device real android token=android-local-vendor-real deliver=Value(value=kotlin.Unit)"})
+            if name == "api26":
+                events.append("device permission api=26 mode=NOT_REQUIRED calls=0 outcome=Value(value=GRANTED)")
+            else:
+                api = 33 if name == "api33" else 37
+                events.append(f"device permission api={api} mode=REQUIRED calls=1 outcome=Value(value=GRANTED)")
+                events.append("device notification denied=Failure(failure=DuskFailure(message=通知不可用, "
+                              "code=notification_unavailable, category=UNKNOWN, correlationId=null))")
+            events.append("device real android token=android-local-vendor-real deliver=Value(value=kotlin.Unit)")
+            files[name + "-logcat.log"] = "".join(
+                f"12-15 04:00:00.000 1 1 I DuskM7  : {event}\n" for event in events).encode()
+        desktop = [*sorted(gate.M7_DESKTOP_EVENTS), "DuskM7 window visible=true pid=10",
+                   "DuskKMP 窗口关闭 CLOSED", "[SKIKO] error: Render exception", "org.jetbrains.skiko.RenderException"]
+        files["desktop.log"] = ("\n".join(desktop) + "\n").encode("utf-8")
+        real = ("DuskM7 real web sw=Value(value=http://127.0.0.1:8080/) describe=sw=true secure=true "
+                "notification=granted push=failed:网页推送订阅失败 outcome=Failure(failure=DuskFailure("
+                "message=网页推送订阅失败, code=push_subscribe_failed, category=UNKNOWN, correlationId=null))")
+        events = [*sorted(gate.M7_BROWSER_EVENTS - {"DuskM7 real web externalNoGesture=external_requires_gesture",
+                                                    "DuskM7 complete"}),
+                  "DuskM7 real web externalNoGesture=external_requires_gesture", real, "DuskM7 complete"]
+        files["browser.json"] = json.dumps(dict(
+            browser="159.0.8154.59", secureContext=True, notificationPermission="granted",
+            serviceWorker=dict(active=True, scriptURL="http://127.0.0.1:8080/service-worker.js",
+                               scope="http://127.0.0.1:8080/"),
+            serviceWorkerClicks=["dusk://push/web", "dusk://push/web"],
+            subscriptions={"subscriptions": []}, events=events), ensure_ascii=False).encode()
+        files["browser.png"] = b"\x89PNG\r\n\x1a\n"
+        files["fixture-browser.log"] = b"HTTP-01_READY 18891,18892\n"
+        return files
+
+    def test_m7_devices_reject_missing_or_forged_runtime_evidence(self):
+        devices = json.loads((gate.ROOT / "gradle/alignment.json").read_text())["m7Devices"]
+        files = self._m7_evidence(devices)
+        gate.check_m7_devices(files.__getitem__, devices, self.report.parent)
+        mutations = {
+            "api26.png": files["api26.png"][:-1],
+            "api26-device.txt": b"other/fingerprint\nsdk_gphone\n",
+            "api26-connected.log": files["api26-connected.log"].replace(b"BUILD SUCCESSFUL", b"BUILD FAILED"),
+            "api26.xml": files["api26.xml"].replace(b'value="emulator-5558"', b'value="emulator-9999"'),
+            "api33.xml": files["api33.xml"].replace(b'name="pushDeferredClickAndH5"', b'name="other"'),
+            "api33-logcat.log": files["api33-logcat.log"].replace(b"device notification denied=", b"device denied="),
+            "api37-logcat.log": files["api37-logcat.log"] + b"12-15 04:00:00.000 1 1 I DuskM7  : web crash\n",
+            "desktop.log": b"\n".join(line for line in files["desktop.log"].splitlines()
+                                      if b"SKIKO" not in line and b"RenderException" not in line),
+            "browser.json": files["browser.json"].replace(b'"granted"', b'"denied"'),
+        }
+        for name, content in mutations.items():
+            with self.subTest(name=name):
+                changed = {**files, name: content}
+                with self.assertRaises(ValueError):
+                    gate.check_m7_devices(changed.__getitem__, devices, self.report.parent)
+
+
 if __name__ == "__main__":
     unittest.main()

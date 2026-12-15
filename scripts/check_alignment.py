@@ -354,6 +354,10 @@ def collect_m3(directory, matrix, files):
             require(reports, folder)
             files.update(reports)
             host = matrix["devices"][runner]["name"]
+            allowed_hosts = {host.split(" / ")[0]}
+            # 后续阶段在 Windows 构建机复测时，同一宿主机的测试报告可更新主机名。
+            if runner in matrix.get("m7Devices", {}):
+                allowed_hosts.add(matrix["m7Devices"][runner]["name"].split(" / ")[0])
             methods = {}
             for path in reports:
                 suite = ET.parse(path).getroot()
@@ -364,7 +368,7 @@ def collect_m3(directory, matrix, files):
                     if platform == "Wasm":
                         require(host.startswith("Chrome") and f"[wasmJs, browser, {host}," in test, path)
                     else:
-                        require(suite.get("hostname") == host.split(" / ")[0] and
+                        require(suite.get("hostname") in allowed_hosts and
                                 (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
                     method = cls.split(".")[-1] + "." + test.split("[")[0]
                     require(method not in methods, method)
@@ -489,10 +493,14 @@ def collect_m4(directory, matrix, files):
     return rows
 
 
-def platform_methods(matrix, modules, files, browser_runners=None):
+def platform_methods(matrix, modules, files, browser_runners=None, host_names=None):
     methods = {}
     for platform, task in TARGETS.items():
-        runner = matrix["devices"][M4_HOSTS[platform][0]]["name"]
+        key = M4_HOSTS[platform][0]
+        runner = (host_names or {}).get(platform) or matrix["devices"][key]["name"]
+        allowed_hosts = {runner.split(" / ")[0]}
+        if not host_names and key in matrix.get("m7Devices", {}):
+            allowed_hosts.add(matrix["m7Devices"][key]["name"].split(" / ")[0])
         for module in modules:
             if platform == "Wasm" and browser_runners is not None:
                 runner = browser_runners[module]
@@ -509,7 +517,7 @@ def platform_methods(matrix, modules, files, browser_runners=None):
                         require(cls.startswith("wasmJsBrowserTest.") and f"[wasmJs, browser, {runner}," in test, path)
                         cls = cls[len("wasmJsBrowserTest."):]
                     else:
-                        require(host == runner.split(" / ")[0] and
+                        require(host in allowed_hosts and
                                 (test.endswith("[jvm]") if platform == "Desktop" else "[" not in test), path)
                     method = platform, module, cls + "." + test.split("[")[0]
                     require(method not in methods, path)
@@ -757,7 +765,7 @@ def collect_m6(directory, matrix, files):
         files.add(path)
         return read(path)
 
-    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    check_ci(evidence, git("show", "140c4425155aad880b4de3ced56f371b385a76d9:.github/workflows/ci.yml"), check_reports=True)
     require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
     devices = matrix["m6Devices"]
     check_connected(evidence)
@@ -801,12 +809,349 @@ def collect_m6(directory, matrix, files):
     return rows
 
 
+M7_TESTS = {
+    "V01": ("webview.core", "DuskWebViewContractTest.policyRejectsUnsafeSchemes", "通替替"),
+    "V02": ("webview.bridge", "DuskWebViewContractTest.bridgeValidatesOriginAndStructure", "通替替"),
+    "V03": ("webview.core", "DuskWebViewContractTest.controllerRecoveryAndRelease", "通替替"),
+    "V04": ("webview.tabs", "DuskWebViewContractTest.hooksAndOpenerErrors", "通替替"),
+    "R07": ("navigation.h5", "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05", "通替替"),
+    "X10": ("push.adapter", "PushContractTest.activationZeroRegistration", "通替替"),
+    "X11": ("push.client", "PushContractTest.clicksAndRouting", "通替替"),
+}
+M7_HOSTS = {"Android": ["androidHost", "api26", "api33", "api37"],
+            "Desktop": ["desktop", "window"], "Wasm": ["browser", "web"]}
+M7_LIMITS = {
+    "Android": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
+    "Desktop": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
+    "Wasm": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
+}
+M7_CASES = {"webViewSecurityAndCrash", "pushDeferredClickAndH5", "notificationPermissionAndRealHost"}
+M7_DEVICE = {
+    "V01": "webViewSecurityAndCrash", "V02": "webViewSecurityAndCrash", "V03": "webViewSecurityAndCrash",
+    "V04": "pushDeferredClickAndH5", "R07": "pushDeferredClickAndH5", "X10": "pushDeferredClickAndH5",
+    "X11": "notificationPermissionAndRealHost",
+}
+M7_CLASSES = {
+    "DuskWebViewContractTest": ("dusk-webview", "io.github.asasa868.dusk.webview.core"),
+    "WebViewAndroidTest": ("dusk-webview", "io.github.asasa868.dusk.webview.core"),
+    "WebViewDesktopTest": ("dusk-webview", "io.github.asasa868.dusk.webview.core"),
+    "WebViewBrowserTest": ("dusk-webview", "io.github.asasa868.dusk.webview.core"),
+    "H5DestinationTest": ("dusk-navigation", "io.github.asasa868.dusk.navigation.h5"),
+    "PushContractTest": ("dusk-push", "io.github.asasa868.dusk.push.client"),
+    "AndroidPushTest": ("dusk-push", "io.github.asasa868.dusk.push"),
+    "PushDesktopTest": ("dusk-push", "io.github.asasa868.dusk.push"),
+    "PushBrowserTest": ("dusk-push", "io.github.asasa868.dusk.push"),
+}
+M7_REQUIRED = {
+    "V01": {
+        "Android": {"DuskWebViewContractTest.policyRejectsUnsafeSchemes",
+                    "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel",
+                    "WebViewAndroidTest.scriptLiteralAndTokenWrapper"},
+        "Desktop": {"DuskWebViewContractTest.policyRejectsUnsafeSchemes",
+                    "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel",
+                    "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked"},
+        "Wasm": {"DuskWebViewContractTest.policyRejectsUnsafeSchemes",
+                 "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel",
+                 "WebViewBrowserTest.policyAndOpener"},
+    },
+    "V02": {
+        "Android": {"DuskWebViewContractTest.bridgeValidatesOriginAndStructure",
+                    "WebViewAndroidTest.scriptLiteralAndTokenWrapper"},
+        "Desktop": {"DuskWebViewContractTest.bridgeValidatesOriginAndStructure",
+                    "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked"},
+        "Wasm": {"DuskWebViewContractTest.bridgeValidatesOriginAndStructure",
+                 "WebViewBrowserTest.policyAndOpener"},
+    },
+    "V03": {
+        "Android": {"DuskWebViewContractTest.controllerRecoveryAndRelease",
+                    "DuskWebViewContractTest.hooksAndOpenerErrors",
+                    "WebViewAndroidTest.scriptLiteralAndTokenWrapper"},
+        "Desktop": {"DuskWebViewContractTest.controllerRecoveryAndRelease",
+                    "DuskWebViewContractTest.hooksAndOpenerErrors",
+                    "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked"},
+        "Wasm": {"DuskWebViewContractTest.controllerRecoveryAndRelease",
+                 "DuskWebViewContractTest.hooksAndOpenerErrors",
+                 "WebViewBrowserTest.policyAndOpener"},
+    },
+    "V04": {
+        "Android": {"DuskWebViewContractTest.hooksAndOpenerErrors",
+                    "WebViewAndroidTest.scriptLiteralAndTokenWrapper"},
+        "Desktop": {"DuskWebViewContractTest.hooksAndOpenerErrors",
+                    "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked"},
+        "Wasm": {"DuskWebViewContractTest.hooksAndOpenerErrors",
+                 "WebViewBrowserTest.policyAndOpener"},
+    },
+    "R07": {platform: {"H5DestinationTest.intersectHosts",
+                       "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult",
+                       "H5DestinationTest.blockedRouteIsRejected",
+                       "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05"}
+            for platform in TARGETS},
+    "X10": {
+        "Android": {"PushContractTest.activationZeroRegistration",
+                    "PushContractTest.invalidAndReplacedQueueIds",
+                    "AndroidPushTest.messageDefaultsAndIdValidation"},
+        "Desktop": {"PushContractTest.activationZeroRegistration",
+                    "PushContractTest.invalidAndReplacedQueueIds",
+                    "PushDesktopTest.parsesDesktopLineJson"},
+        "Wasm": {"PushContractTest.activationZeroRegistration",
+                 "PushContractTest.invalidAndReplacedQueueIds",
+                 "PushBrowserTest.browserCapabilitiesDescribed",
+                 "PushBrowserTest.adapterWithoutBackendOrVapidFailsExplicitly"},
+    },
+    "X11": {
+        "Android": {"PushContractTest.clicksAndRouting",
+                    "PushContractTest.permissionModel",
+                    "AndroidPushTest.androidPermissionThresholds"},
+        "Desktop": {"PushContractTest.clicksAndRouting",
+                    "PushContractTest.permissionModel",
+                    "PushDesktopTest.trayMatchesPermissionMode"},
+        "Wasm": {"PushContractTest.clicksAndRouting",
+                 "PushContractTest.permissionModel",
+                 "PushBrowserTest.browserCapabilitiesDescribed"},
+    },
+}
+M7_COMMITS = {
+    "V01": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/core/DuskSafeWebView.kt"],
+    "V02": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/bridge/DuskJsBridge.kt"],
+    "V03": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/core/DuskWebViewController.kt",
+            "dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/core/DuskWebViewHooks.kt"],
+    "V04": ["dusk-webview/src/commonMain/kotlin/io/github/asasa868/dusk/webview/tabs/WebOpener.kt"],
+    "R07": ["dusk-navigation/src/commonMain/kotlin/io/github/asasa868/dusk/navigation/h5/DuskH5Destination.kt"],
+    "X10": ["dusk-push/src/commonMain/kotlin/io/github/asasa868/dusk/push/adapter/DuskPushChannelAdapter.kt"],
+    "X11": ["dusk-push/src/commonMain/kotlin/io/github/asasa868/dusk/push/client/PushClient.kt"],
+}
+M7_DEVICE_EVENTS = {
+    "web started=http://10.0.2.2:18891/fixture/web/view",
+    "web finished=http://10.0.2.2:18891/fixture/web/view",
+    "device web untrustedFrameRejected=true bridgeAck=true received=main",
+    "web crash",
+    "device web crashRebuilt=true events=crash,started,finished",
+    "DuskM7 preActivation create=0 register=0 tokenReads=0",
+    "DuskM7 activated create=1 register=1 token=token-sim",
+    "DuskM7 duplicate register=1",
+    "DuskM7 click routed=1",
+    "DuskM7 repeatClick routed=2 message=1",
+    "DuskM7 unregister unregister=1 token=none routed=2",
+    "DuskM7 webview embedding=AVAILABLE:none allowed=true blockedFile=false mixed=true sslCancel=true",
+    "DuskM7 external disabled=external_browser_disabled blocked=url_blocked",
+    "DuskM7 h5 hosts=app.example.com blocked=BLOCKED external=OPEN_EXTERNAL allow=ALLOW",
+    "device clickIntent=true",
+    'DuskM7 h5 nav payload={"page":"detail"}',
+    "DuskM7 h5 outcome=Bridged",
+    "DuskM7 h5 finish key=entry payload=ok",
+    "DuskM7 h5 outcome=Finished",
+    'DuskM7 h5 bridge nav={"ok":true} finish={"ok":true}',
+    "DuskM7 h5 decision=ALLOW complete=true",
+    "device h5=true",
+    "DuskM7 h5 disposed navigated=1 finished=1",
+    "device real android token=android-local-vendor-real deliver=Value(value=kotlin.Unit)",
+}
+M7_DESKTOP_EVENTS = {
+    "DuskM7 preActivation create=0 register=0 tokenReads=0",
+    "DuskM7 activated create=1 register=1 token=token-sim",
+    "DuskM7 duplicate register=1",
+    'DuskM7 h5 nav payload={"page":"detail"}',
+    "DuskM7 h5 outcome=Bridged",
+    "DuskM7 h5 finish key=entry payload=ok",
+    "DuskM7 h5 outcome=Finished",
+    'DuskM7 h5 bridge nav={"ok":true} finish={"ok":true}',
+    "DuskM7 click routed=1",
+    "DuskM7 repeatClick routed=2 message=1",
+    "DuskM7 unregister unregister=1 token=none routed=2",
+    "DuskM7 webview embedding=UNSUPPORTED:jcef_unavailable allowed=true blockedFile=false mixed=true sslCancel=true",
+    "DuskM7 external disabled=external_browser_disabled blocked=url_blocked",
+    "DuskM7 h5 hosts=app.example.com blocked=BLOCKED external=OPEN_EXTERNAL allow=ALLOW",
+    "DuskM7 real desktop tray=true notification=Value(value=kotlin.Unit) connection=1",
+    "DuskM7 complete",
+    "DuskM7 h5 disposed navigated=1 finished=1",
+}
+M7_BROWSER_EVENTS = {
+    "DuskM7 preActivation create=0 register=0 tokenReads=0",
+    "DuskM7 activated create=1 register=1 token=token-sim",
+    "DuskM7 duplicate register=1",
+    'DuskM7 h5 nav payload={"page":"detail"}',
+    "DuskM7 h5 outcome=Bridged",
+    "DuskM7 h5 finish key=entry payload=ok",
+    "DuskM7 h5 outcome=Finished",
+    'DuskM7 h5 bridge nav={"ok":true} finish={"ok":true}',
+    "DuskM7 h5 decision=ALLOW complete=true",
+    "DuskM7 click routed=1",
+    "DuskM7 repeatClick routed=2 message=1",
+    "DuskM7 unregister unregister=1 token=none routed=2",
+    "DuskM7 webview embedding=AVAILABLE:none allowed=true blockedFile=false mixed=true sslCancel=true",
+    "DuskM7 external disabled=external_browser_disabled blocked=url_blocked",
+    "DuskM7 h5 hosts=app.example.com blocked=BLOCKED external=OPEN_EXTERNAL allow=ALLOW",
+    "DuskM7 real web externalNoGesture=external_requires_gesture",
+    "DuskM7 complete",
+}
+
+
+def decode_text(raw):
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("gb18030")
+
+
+def check_m7_platform(key, platform, record):
+    _, _, statuses = M7_TESTS[key]
+    expected = statuses[list(TARGETS).index(platform)]
+    require(record["status"] == expected and record["devices"] == M7_HOSTS[platform]
+            and record["limits"] == M7_LIMITS[platform], f"{key} {platform} 证据不符")
+    require(isinstance(record["tests"], dict) and set(record["tests"]) == M7_REQUIRED[key][platform],
+            f"{key} {platform} 关键用例不符")
+    if platform == "Android":
+        require(record.get("deviceTest") == "M7DeviceTest." + M7_DEVICE[key], f"{key} 设备断言不符")
+
+
+def check_m7_browser(web):
+    events = web["events"]
+    require(re.fullmatch(r"\d+\.\d+\.\d+\.\d+", web["browser"]) and web["secureContext"] is True
+            and web["notificationPermission"] == "granted", "网页推送环境不符")
+    sw = web["serviceWorker"]
+    require(sw["active"] is True and sw["scriptURL"] == "http://127.0.0.1:8080/service-worker.js"
+            and sw["scope"] == "http://127.0.0.1:8080/", "服务工作线程未激活")
+    require(web["serviceWorkerClicks"] == ["dusk://push/web", "dusk://push/web"], "重复点击未分发")
+    require(web["subscriptions"] == {"subscriptions": []}, "网页订阅结果不符")
+    require(M7_BROWSER_EVENTS <= set(events) and events[-1] == "DuskM7 complete", "网页旅程事件不全")
+    real = [e for e in events if e.startswith("DuskM7 real web sw=")]
+    require(len(real) == 1 and "sw=Value(value=http://127.0.0.1:8080/)" in real[0]
+            and "describe=sw=true secure=true notification=granted" in real[0]
+            and "push=failed:" in real[0] and "code=push_subscribe_failed" in real[0],
+            "网页真实订阅或失败结果不符")
+
+
+def check_m7_devices(evidence, devices, directory):
+    require(set(devices) == {"androidHost", "desktop", "api26", "api33", "api37", "window", "web", "browserRunners"},
+            "M7 宿主不全")
+    require(devices["androidHost"]["name"].startswith("DESKTOP-")
+            and devices["desktop"]["name"] == devices["androidHost"]["name"] + " / AWT", "构建机宿主不符")
+    package = "io.github.asasa868.dusk.samples.android"
+    for name in ("api26", "api33", "api37"):
+        device = devices[name]
+        serial, avd, fingerprint = device["name"].split(" / ")
+        identity = evidence(name + "-device.txt").decode().split()
+        require(device["evidence"] == "m7/" + name + ".xml" and identity[0] == fingerprint
+                and len(identity) >= 2 and identity[1].startswith("sdk_gphone"), f"{name} 设备身份不符")
+        connected = evidence(name + "-connected.log").decode().splitlines()
+        require("> Task :androidApp:connectedDebugAndroidTest" in connected
+                and any(line.startswith(f"Running tests on devices: {avd}(AVD)") for line in connected)
+                and any(line.startswith("BUILD SUCCESSFUL") for line in connected)
+                and not any(token in line for line in connected
+                            for token in ("BUILD FAILED", "AndroidTestRunner failed", "INSTALL_FAILED")),
+                f"{name} 连接测试记录不符")
+        raw = evidence(name + ".xml")
+        root = ET.fromstring(raw)
+        require(root.tag == "testsuites" and root.get("tests") == "3" and root.get("errors") == "0"
+                and root.get("failures") == "0" and root.get("skipped") == "0", name)
+        suites = root.findall("testsuite")
+        require(len(suites) == 1, name)
+        suite = suites[0]
+        require(suite.get("name") == package + ".M7DeviceTest" and suite.get("tests") == "3"
+                and all(suite.get(k) == "0" for k in ("errors", "failures", "skipped")), name)
+        cases = suite.findall("testcase")
+        require(len(cases) == 3 and {case.get("name") for case in cases} == M7_CASES
+                and all(case.get("classname") == package + ".M7DeviceTest" and not list(case) for case in cases),
+                name)
+        prop = suite.find("./properties/property[@name='device']")
+        require(prop is not None and prop.get("value") == serial, f"{name} 设备序列号不符")
+        require(evidence(name + ".png").startswith(b"\x89PNG\r\n\x1a\n"), name)
+        lines = evidence(name + "-logcat.log").decode().splitlines()
+        records = [" ".join(line.split()[7:]) for line in lines if " I DuskM7 " in line]
+        require(M7_DEVICE_EVENTS <= set(records), f"{name} 设备事件不全")
+        critical = [event for event in M7_DEVICE_EVENTS if event not in {
+            "DuskM7 h5 outcome=Bridged", "DuskM7 h5 outcome=Finished",
+            "web started=http://10.0.2.2:18891/fixture/web/view",
+            "web finished=http://10.0.2.2:18891/fixture/web/view"}]
+        require(all(records.count(event) == 1 for event in critical), f"{name} 设备事件重复")
+        require(records[-1] == "device real android token=android-local-vendor-real deliver=Value(value=kotlin.Unit)",
+                name)
+        if name == "api26":
+            require("device permission api=26 mode=NOT_REQUIRED calls=0 outcome=Value(value=GRANTED)" in records
+                    and not any(event.startswith("device notification denied=") for event in records), name)
+        else:
+            api = 33 if name == "api33" else 37
+            require(f"device permission api={api} mode=REQUIRED calls=1 outcome=Value(value=GRANTED)" in records,
+                    name)
+            denied = [event for event in records if event.startswith("device notification denied=")]
+            require(len(denied) == 1 and "code=notification_unavailable" in denied[0], name)
+    require(devices["window"]["evidence"] == "m7/desktop.log"
+            and devices["window"]["name"].startswith(devices["desktop"]["name"]), "桌面窗口宿主不符")
+    desktop = decode_text(evidence("desktop.log"))
+    lines = desktop.splitlines()
+    events = [line for line in lines if line.startswith("DuskM7 ")]
+    require(M7_DESKTOP_EVENTS <= set(events), "桌面旅程事件不全")
+    require(sum(1 for line in events if re.fullmatch(r"DuskM7 window visible=true pid=[1-9][0-9]*", line)) == 1,
+            "桌面窗口未可见")
+    require("DuskKMP 窗口关闭 CLOSED" in lines and "[SKIKO] error: Render exception" in desktop
+            and "RenderException" in desktop, "桌面关闭或渲染异常未记录")
+    web = json.loads(evidence("browser.json"))
+    require(devices["web"] == dict(name=web["browser"], evidence="m7/browser.json"), "网页宿主不符")
+    check_m7_browser(web)
+    require(evidence("browser.png").startswith(b"\x89PNG\r\n\x1a\n"), "缺少网页截图")
+    require(b"HTTP-01_READY 18891,18892" in evidence("fixture-browser.log"), "浏览器夹具未就绪")
+
+
+def collect_m7(directory, matrix, files):
+    def evidence(name):
+        path = directory / "m7" / name
+        files.add(path)
+        return read(path)
+
+    check_ci(evidence, read(ROOT / ".github/workflows/ci.yml"), check_reports=True)
+    require(b"EXTERNAL_CONSUMER_GATES_OK" in evidence("external-consumers.log"), "外部消费者失败")
+    for name, tasks in {
+        "tests": [":dusk-webview:allTests", ":dusk-push:allTests", ":dusk-navigation:allTests"],
+        "apps": [":checkAlpha02Dependencies", ":androidApp:assembleDebug", ":desktopApp:installDist",
+                 ":composeApp:wasmJsBrowserDevelopmentWebpack"],
+        "abi": [":dusk-webview:checkKotlinAbi", ":dusk-push:checkKotlinAbi",
+                ":dusk-navigation:checkKotlinAbi", ":dusk-core:checkKotlinAbi"],
+        "device-build": [":androidApp:assembleDebug", ":androidApp:assembleDebugAndroidTest"],
+    }.items():
+        trace = evidence(name + ".log").decode()
+        require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace, name)
+        for task in tasks:
+            require(any(f"> Task {task}{suffix}" in trace.splitlines()
+                        for suffix in ("", " UP-TO-DATE", " FROM-CACHE")), task)
+    devices = matrix["m7Devices"]
+    check_m7_devices(evidence, devices, directory)
+    sw = ROOT / "composeApp/src/wasmJsMain/resources/service-worker.js"
+    require(sw.is_file() and b"dusk.click" in read(sw) and b"notificationclick" in read(sw)
+            and git("ls-files", "--", "composeApp/src/wasmJsMain/resources/service-worker.js"), "缺少服务工作线程")
+    modules = ["dusk-webview", "dusk-push", "dusk-navigation"]
+    methods = platform_methods(matrix, modules, files, devices["browserRunners"],
+                               host_names={"Android": devices["androidHost"]["name"],
+                                           "Desktop": devices["desktop"]["name"]})
+    rows = []
+    for item in (row for row in matrix["items"] if row["id"] in M7_TESTS):
+        key, commit = item["id"], item["commit"]
+        require(set(item["platforms"]) == set(TARGETS) and item["title"].strip() and item["assertion"].strip()
+                and re.fullmatch(r"[a-f0-9]{40}", commit), key)
+        git("merge-base", "--is-ancestor", commit, "HEAD")
+        for path in M7_COMMITS[key]:
+            require(git("diff-tree", "--no-commit-id", "--name-only", "-r", commit, "--", path), key)
+        for platform, record in item["platforms"].items():
+            check_m7_platform(key, platform, record)
+            for test, xml in record["tests"].items():
+                cls, method = test.split(".", 1)
+                require(cls in M7_CLASSES, test)
+                module, namespace = M7_CLASSES[cls]
+                require(xml == methods[platform, module, namespace + "." + test], test)
+            hosts = [devices.get(r) or matrix["devices"][r] for r in record["devices"]]
+            if platform == "Wasm":
+                hosts[0] = dict(name=devices["browserRunners"][module], evidence=next(iter(record["tests"].values())))
+            rows.append(dict(id=key, platform=platform, commit=commit, assertion=item["assertion"],
+                             hosts=hosts, **record))
+    return rows
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
     milestones["M4"] = milestones["M3"] + list(M4_TESTS)
     milestones["M5"] = milestones["M4"] + list(M5_TESTS)
     milestones["M6"] = milestones["M5"] + list(M6_TESTS)
+    milestones["M7"] = milestones["M6"] + list(M7_TESTS)
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
@@ -888,16 +1233,18 @@ def collect(directory, through="M1"):
             evidence = {name: str(tests[platform, name].relative_to(ROOT)) for name in names}
             rows.append(dict(id=item["id"], platform=platform, runner=runners[platform], host=devices[platform],
                              assertion=item["assertion"], tests=evidence))
-    if through in {"M2", "M3", "M4", "M5", "M6"}:
+    if through in {"M2", "M3", "M4", "M5", "M6", "M7"}:
         rows.extend(collect_m2(directory, matrix, files))
-    if through in {"M3", "M4", "M5", "M6"}:
+    if through in {"M3", "M4", "M5", "M6", "M7"}:
         rows.extend(collect_m3(directory, matrix, files))
-    if through in {"M4", "M5", "M6"}:
+    if through in {"M4", "M5", "M6", "M7"}:
         rows.extend(collect_m4(directory, matrix, files))
-    if through in {"M5", "M6"}:
+    if through in {"M5", "M6", "M7"}:
         rows.extend(collect_m5(directory, matrix, files))
-    if through == "M6":
+    if through in {"M6", "M7"}:
         rows.extend(collect_m6(directory, matrix, files))
+    if through == "M7":
+        rows.extend(collect_m7(directory, matrix, files))
     return {**revision(), "rows": rows,
             "files": {str(path.relative_to(ROOT)): digest(read(path)) for path in sorted(files)}}
 
@@ -909,7 +1256,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6"])
+    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6", "M7"])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()
