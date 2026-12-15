@@ -1,0 +1,147 @@
+public final class io/github/asasa868/dusk/push/DuskPush {
+	public static final field INSTANCE Lio/github/asasa868/dusk/push/DuskPush;
+	public final fun attachHost (Ljava/lang/Object;)V
+	public final fun client ()Lio/github/asasa868/dusk/push/client/DuskPushClient;
+}
+
+public abstract interface class io/github/asasa868/dusk/push/adapter/DuskPushChannelAdapter {
+	public abstract fun getClicks ()Lkotlinx/coroutines/flow/SharedFlow;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getMessages ()Lkotlinx/coroutines/flow/SharedFlow;
+	public abstract fun getToken ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun register (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun unregister (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/push/client/DuskPushClient {
+	public static final field Companion Lio/github/asasa868/dusk/push/client/DuskPushClient$Companion;
+	public final fun enqueue (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun getActive ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getChannels ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getClicks ()Lkotlinx/coroutines/flow/SharedFlow;
+	public final fun getMessages ()Lkotlinx/coroutines/flow/SharedFlow;
+	public final fun getTokens ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun handleClickUri (Ljava/lang/String;)Z
+	public final fun notificationPermissionMode (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun register (Lio/github/asasa868/dusk/push/adapter/DuskPushChannelAdapter;)V
+	public final fun requestNotificationPermission (Lio/github/asasa868/dusk/core/system/PermissionRequester;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun unregister (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/push/client/DuskPushClient$Companion {
+}
+
+public final class io/github/asasa868/dusk/push/client/PushChannelStatus : java/lang/Enum {
+	public static final field FAILED Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+	public static final field PENDING Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+	public static final field REGISTERED Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+	public static final field UNREGISTERED Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+	public static fun values ()[Lio/github/asasa868/dusk/push/client/PushChannelStatus;
+}
+
+public final class io/github/asasa868/dusk/push/event/DuskPushMessage {
+	public static final field Companion Lio/github/asasa868/dusk/push/event/DuskPushMessage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)Lio/github/asasa868/dusk/push/event/DuskPushMessage;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/push/event/DuskPushMessage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/push/event/DuskPushMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getChannelId ()Ljava/lang/String;
+	public final fun getClickUri ()Ljava/lang/String;
+	public final fun getData ()Ljava/util/Map;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/asasa868/dusk/push/event/DuskPushMessage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/asasa868/dusk/push/event/DuskPushMessage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/asasa868/dusk/push/event/DuskPushMessage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/asasa868/dusk/push/event/DuskPushMessage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/push/event/DuskPushMessage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/asasa868/dusk/push/platform/AndroidPushHost {
+	public fun <init> (Landroid/content/Context;)V
+	public final fun ensureChannel (Ljava/lang/String;Ljava/lang/String;)Lio/github/asasa868/dusk/core/Outcome;
+	public static synthetic fun ensureChannel$default (Lio/github/asasa868/dusk/push/platform/AndroidPushHost;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/Outcome;
+	public final fun handleClickIntent (Landroid/content/Intent;)Z
+	public final fun showNotification (Lio/github/asasa868/dusk/push/event/DuskPushMessage;Ljava/lang/Class;I)Lio/github/asasa868/dusk/core/Outcome;
+	public static synthetic fun showNotification$default (Lio/github/asasa868/dusk/push/platform/AndroidPushHost;Lio/github/asasa868/dusk/push/event/DuskPushMessage;Ljava/lang/Class;IILjava/lang/Object;)Lio/github/asasa868/dusk/core/Outcome;
+}
+
+public final class io/github/asasa868/dusk/push/platform/AndroidVendorPushAdapter : io/github/asasa868/dusk/push/adapter/DuskPushChannelAdapter {
+	public fun <init> (Landroid/content/Context;Ljava/lang/String;Ljava/lang/Class;)V
+	public synthetic fun <init> (Landroid/content/Context;Ljava/lang/String;Ljava/lang/Class;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun deliver (Lio/github/asasa868/dusk/push/event/DuskPushMessage;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun deliverClick (Lio/github/asasa868/dusk/push/event/DuskPushMessage;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getClicks ()Lkotlinx/coroutines/flow/SharedFlow;
+	public fun getId ()Ljava/lang/String;
+	public fun getMessages ()Lkotlinx/coroutines/flow/SharedFlow;
+	public fun getToken ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun register (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun unregister (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/push/platform/NotificationPermissionMode : java/lang/Enum {
+	public static final field DISABLED Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+	public static final field NOT_REQUIRED Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+	public static final field REQUIRED Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+	public static final field UNAVAILABLE Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+	public static fun values ()[Lio/github/asasa868/dusk/push/platform/NotificationPermissionMode;
+}
+
+public final class io/github/asasa868/dusk/push/plugin/PushConfig {
+	public fun <init> ()V
+	public fun <init> (ZZLkotlin/jvm/functions/Function1;Ljava/lang/Object;)V
+	public synthetic fun <init> (ZZLkotlin/jvm/functions/Function1;Ljava/lang/Object;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Lkotlin/jvm/functions/Function1;
+	public final fun component4 ()Ljava/lang/Object;
+	public final fun copy (ZZLkotlin/jvm/functions/Function1;Ljava/lang/Object;)Lio/github/asasa868/dusk/push/plugin/PushConfig;
+	public static synthetic fun copy$default (Lio/github/asasa868/dusk/push/plugin/PushConfig;ZZLkotlin/jvm/functions/Function1;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/asasa868/dusk/push/plugin/PushConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutoRouteClicks ()Z
+	public final fun getEnabled ()Z
+	public final fun getHost ()Ljava/lang/Object;
+	public final fun getRouter ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/asasa868/dusk/push/plugin/PushPlugin : io/github/asasa868/dusk/core/DuskPlugin {
+	public static final field INSTANCE Lio/github/asasa868/dusk/push/plugin/PushPlugin;
+	public fun create (Lio/github/asasa868/dusk/core/DuskContext;Lio/github/asasa868/dusk/push/plugin/PushConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun freeze (Lio/github/asasa868/dusk/push/plugin/PushConfig;)Lio/github/asasa868/dusk/push/plugin/PushConfig;
+	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
+	public fun getDependencies ()Ljava/util/Set;
+	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
+	public fun validate (Lio/github/asasa868/dusk/push/plugin/PushConfig;)V
+	public synthetic fun validate (Ljava/lang/Object;)V
+}
+
+public final class io/github/asasa868/dusk/push/plugin/PushRuntime : io/github/asasa868/dusk/core/DuskService {
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

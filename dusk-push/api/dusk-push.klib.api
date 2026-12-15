@@ -1,0 +1,176 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-push>
+final enum class io.github.asasa868.dusk.push.client/PushChannelStatus : kotlin/Enum<io.github.asasa868.dusk.push.client/PushChannelStatus> { // io.github.asasa868.dusk.push.client/PushChannelStatus|null[0]
+    enum entry FAILED // io.github.asasa868.dusk.push.client/PushChannelStatus.FAILED|null[0]
+    enum entry PENDING // io.github.asasa868.dusk.push.client/PushChannelStatus.PENDING|null[0]
+    enum entry REGISTERED // io.github.asasa868.dusk.push.client/PushChannelStatus.REGISTERED|null[0]
+    enum entry UNREGISTERED // io.github.asasa868.dusk.push.client/PushChannelStatus.UNREGISTERED|null[0]
+
+    final val entries // io.github.asasa868.dusk.push.client/PushChannelStatus.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.push.client/PushChannelStatus> // io.github.asasa868.dusk.push.client/PushChannelStatus.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.push.client/PushChannelStatus // io.github.asasa868.dusk.push.client/PushChannelStatus.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.push.client/PushChannelStatus> // io.github.asasa868.dusk.push.client/PushChannelStatus.values|values#static(){}[0]
+}
+
+final enum class io.github.asasa868.dusk.push.platform/NotificationPermissionMode : kotlin/Enum<io.github.asasa868.dusk.push.platform/NotificationPermissionMode> { // io.github.asasa868.dusk.push.platform/NotificationPermissionMode|null[0]
+    enum entry DISABLED // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.DISABLED|null[0]
+    enum entry NOT_REQUIRED // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.NOT_REQUIRED|null[0]
+    enum entry REQUIRED // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.REQUIRED|null[0]
+    enum entry UNAVAILABLE // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.UNAVAILABLE|null[0]
+
+    final val entries // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.asasa868.dusk.push.platform/NotificationPermissionMode> // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.asasa868.dusk.push.platform/NotificationPermissionMode // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.asasa868.dusk.push.platform/NotificationPermissionMode> // io.github.asasa868.dusk.push.platform/NotificationPermissionMode.values|values#static(){}[0]
+}
+
+abstract interface io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter { // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter|null[0]
+    abstract val clicks // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.clicks|{}clicks[0]
+        abstract fun <get-clicks>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.clicks.<get-clicks>|<get-clicks>(){}[0]
+    abstract val id // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.id|{}id[0]
+        abstract fun <get-id>(): kotlin/String // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.id.<get-id>|<get-id>(){}[0]
+    abstract val messages // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.messages|{}messages[0]
+        abstract fun <get-messages>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.messages.<get-messages>|<get-messages>(){}[0]
+    abstract val token // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.token|{}token[0]
+        abstract fun <get-token>(): kotlinx.coroutines.flow/StateFlow<kotlin/String?> // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.token.<get-token>|<get-token>(){}[0]
+
+    abstract suspend fun register() // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.register|register(){}[0]
+    abstract suspend fun unregister() // io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter.unregister|unregister(){}[0]
+}
+
+final class io.github.asasa868.dusk.push.client/DuskPushClient { // io.github.asasa868.dusk.push.client/DuskPushClient|null[0]
+    final val active // io.github.asasa868.dusk.push.client/DuskPushClient.active|{}active[0]
+        final fun <get-active>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // io.github.asasa868.dusk.push.client/DuskPushClient.active.<get-active>|<get-active>(){}[0]
+    final val channels // io.github.asasa868.dusk.push.client/DuskPushClient.channels|{}channels[0]
+        final fun <get-channels>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<kotlin/String, io.github.asasa868.dusk.push.client/PushChannelStatus>> // io.github.asasa868.dusk.push.client/DuskPushClient.channels.<get-channels>|<get-channels>(){}[0]
+    final val clicks // io.github.asasa868.dusk.push.client/DuskPushClient.clicks|{}clicks[0]
+        final fun <get-clicks>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.client/DuskPushClient.clicks.<get-clicks>|<get-clicks>(){}[0]
+    final val messages // io.github.asasa868.dusk.push.client/DuskPushClient.messages|{}messages[0]
+        final fun <get-messages>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.client/DuskPushClient.messages.<get-messages>|<get-messages>(){}[0]
+    final val tokens // io.github.asasa868.dusk.push.client/DuskPushClient.tokens|{}tokens[0]
+        final fun <get-tokens>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<kotlin/String, kotlin/String>> // io.github.asasa868.dusk.push.client/DuskPushClient.tokens.<get-tokens>|<get-tokens>(){}[0]
+
+    final fun enqueue(kotlin/String, kotlin/Function0<io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter>) // io.github.asasa868.dusk.push.client/DuskPushClient.enqueue|enqueue(kotlin.String;kotlin.Function0<io.github.asasa868.dusk.push.adapter.DuskPushChannelAdapter>){}[0]
+    final fun handleClickUri(kotlin/String): kotlin/Boolean // io.github.asasa868.dusk.push.client/DuskPushClient.handleClickUri|handleClickUri(kotlin.String){}[0]
+    final fun register(io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter) // io.github.asasa868.dusk.push.client/DuskPushClient.register|register(io.github.asasa868.dusk.push.adapter.DuskPushChannelAdapter){}[0]
+    final suspend fun notificationPermissionMode(): io.github.asasa868.dusk.push.platform/NotificationPermissionMode // io.github.asasa868.dusk.push.client/DuskPushClient.notificationPermissionMode|notificationPermissionMode(){}[0]
+    final suspend fun requestNotificationPermission(io.github.asasa868.dusk.core.system/PermissionRequester): io.github.asasa868.dusk.core/Outcome<io.github.asasa868.dusk.core.system/PermissionStatus> // io.github.asasa868.dusk.push.client/DuskPushClient.requestNotificationPermission|requestNotificationPermission(io.github.asasa868.dusk.core.system.PermissionRequester){}[0]
+    final suspend fun unregister(kotlin/String) // io.github.asasa868.dusk.push.client/DuskPushClient.unregister|unregister(kotlin.String){}[0]
+
+    final object Companion // io.github.asasa868.dusk.push.client/DuskPushClient.Companion|null[0]
+}
+
+final class io.github.asasa868.dusk.push.event/DuskPushMessage { // io.github.asasa868.dusk.push.event/DuskPushMessage|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/String? = ...) // io.github.asasa868.dusk.push.event/DuskPushMessage.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String?){}[0]
+
+    final val body // io.github.asasa868.dusk.push.event/DuskPushMessage.body|{}body[0]
+        final fun <get-body>(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.body.<get-body>|<get-body>(){}[0]
+    final val channelId // io.github.asasa868.dusk.push.event/DuskPushMessage.channelId|{}channelId[0]
+        final fun <get-channelId>(): kotlin/String // io.github.asasa868.dusk.push.event/DuskPushMessage.channelId.<get-channelId>|<get-channelId>(){}[0]
+    final val clickUri // io.github.asasa868.dusk.push.event/DuskPushMessage.clickUri|{}clickUri[0]
+        final fun <get-clickUri>(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.clickUri.<get-clickUri>|<get-clickUri>(){}[0]
+    final val data // io.github.asasa868.dusk.push.event/DuskPushMessage.data|{}data[0]
+        final fun <get-data>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.push.event/DuskPushMessage.data.<get-data>|<get-data>(){}[0]
+    final val title // io.github.asasa868.dusk.push.event/DuskPushMessage.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.asasa868.dusk.push.event/DuskPushMessage.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.asasa868.dusk.push.event/DuskPushMessage.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // io.github.asasa868.dusk.push.event/DuskPushMessage.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/String? = ...): io.github.asasa868.dusk.push.event/DuskPushMessage // io.github.asasa868.dusk.push.event/DuskPushMessage.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.push.event/DuskPushMessage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.push.event/DuskPushMessage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.push.event/DuskPushMessage.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.asasa868.dusk.push.event/DuskPushMessage> { // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer|null[0]
+        final val descriptor // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.asasa868.dusk.push.event/DuskPushMessage // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.asasa868.dusk.push.event/DuskPushMessage) // io.github.asasa868.dusk.push.event/DuskPushMessage.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.asasa868.dusk.push.event.DuskPushMessage){}[0]
+    }
+
+    final object Companion { // io.github.asasa868.dusk.push.event/DuskPushMessage.Companion|null[0]
+        final val $childSerializers // io.github.asasa868.dusk.push.event/DuskPushMessage.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.event/DuskPushMessage.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.asasa868.dusk.push.platform/BrowserPushAdapter : io.github.asasa868.dusk.push.adapter/DuskPushChannelAdapter { // io.github.asasa868.dusk.push.platform/BrowserPushAdapter|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ...) // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.<init>|<init>(kotlin.String;kotlin.String;kotlin.String?;kotlin.String?){}[0]
+
+    final val clicks // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.clicks|{}clicks[0]
+        final fun <get-clicks>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.clicks.<get-clicks>|<get-clicks>(){}[0]
+    final val id // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.id.<get-id>|<get-id>(){}[0]
+    final val messages // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.messages|{}messages[0]
+        final fun <get-messages>(): kotlinx.coroutines.flow/SharedFlow<io.github.asasa868.dusk.push.event/DuskPushMessage> // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.messages.<get-messages>|<get-messages>(){}[0]
+    final val token // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.token|{}token[0]
+        final fun <get-token>(): kotlinx.coroutines.flow/StateFlow<kotlin/String?> // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.token.<get-token>|<get-token>(){}[0]
+
+    final var lastOutcome // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.lastOutcome|{}lastOutcome[0]
+        final fun <get-lastOutcome>(): io.github.asasa868.dusk.core/Outcome<kotlin/String>? // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.lastOutcome.<get-lastOutcome>|<get-lastOutcome>(){}[0]
+
+    final suspend fun register() // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.register|register(){}[0]
+    final suspend fun unregister() // io.github.asasa868.dusk.push.platform/BrowserPushAdapter.unregister|unregister(){}[0]
+}
+
+final class io.github.asasa868.dusk.push.plugin/PushConfig { // io.github.asasa868.dusk.push.plugin/PushConfig|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Function1<kotlin/String, kotlin/Boolean> = ..., kotlin/Any? = ...) // io.github.asasa868.dusk.push.plugin/PushConfig.<init>|<init>(kotlin.Boolean;kotlin.Boolean;kotlin.Function1<kotlin.String,kotlin.Boolean>;kotlin.Any?){}[0]
+
+    final val autoRouteClicks // io.github.asasa868.dusk.push.plugin/PushConfig.autoRouteClicks|{}autoRouteClicks[0]
+        final fun <get-autoRouteClicks>(): kotlin/Boolean // io.github.asasa868.dusk.push.plugin/PushConfig.autoRouteClicks.<get-autoRouteClicks>|<get-autoRouteClicks>(){}[0]
+    final val enabled // io.github.asasa868.dusk.push.plugin/PushConfig.enabled|{}enabled[0]
+        final fun <get-enabled>(): kotlin/Boolean // io.github.asasa868.dusk.push.plugin/PushConfig.enabled.<get-enabled>|<get-enabled>(){}[0]
+    final val host // io.github.asasa868.dusk.push.plugin/PushConfig.host|{}host[0]
+        final fun <get-host>(): kotlin/Any? // io.github.asasa868.dusk.push.plugin/PushConfig.host.<get-host>|<get-host>(){}[0]
+    final val router // io.github.asasa868.dusk.push.plugin/PushConfig.router|{}router[0]
+        final fun <get-router>(): kotlin/Function1<kotlin/String, kotlin/Boolean> // io.github.asasa868.dusk.push.plugin/PushConfig.router.<get-router>|<get-router>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.asasa868.dusk.push.plugin/PushConfig.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.asasa868.dusk.push.plugin/PushConfig.component2|component2(){}[0]
+    final fun component3(): kotlin/Function1<kotlin/String, kotlin/Boolean> // io.github.asasa868.dusk.push.plugin/PushConfig.component3|component3(){}[0]
+    final fun component4(): kotlin/Any? // io.github.asasa868.dusk.push.plugin/PushConfig.component4|component4(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Function1<kotlin/String, kotlin/Boolean> = ..., kotlin/Any? = ...): io.github.asasa868.dusk.push.plugin/PushConfig // io.github.asasa868.dusk.push.plugin/PushConfig.copy|copy(kotlin.Boolean;kotlin.Boolean;kotlin.Function1<kotlin.String,kotlin.Boolean>;kotlin.Any?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.asasa868.dusk.push.plugin/PushConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.asasa868.dusk.push.plugin/PushConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.asasa868.dusk.push.plugin/PushConfig.toString|toString(){}[0]
+}
+
+final class io.github.asasa868.dusk.push.plugin/PushRuntime : io.github.asasa868.dusk.core/DuskService { // io.github.asasa868.dusk.push.plugin/PushRuntime|null[0]
+    final suspend fun close() // io.github.asasa868.dusk.push.plugin/PushRuntime.close|close(){}[0]
+}
+
+final object io.github.asasa868.dusk.push.platform/BrowserPush { // io.github.asasa868.dusk.push.platform/BrowserPush|null[0]
+    final fun describe(): kotlin/String // io.github.asasa868.dusk.push.platform/BrowserPush.describe|describe(){}[0]
+    final fun notificationPermission(): kotlin/String // io.github.asasa868.dusk.push.platform/BrowserPush.notificationPermission|notificationPermission(){}[0]
+    final fun serviceWorkerSupported(): kotlin/Boolean // io.github.asasa868.dusk.push.platform/BrowserPush.serviceWorkerSupported|serviceWorkerSupported(){}[0]
+    final suspend fun registerServiceWorker(): io.github.asasa868.dusk.core/Outcome<kotlin/String> // io.github.asasa868.dusk.push.platform/BrowserPush.registerServiceWorker|registerServiceWorker(){}[0]
+}
+
+final object io.github.asasa868.dusk.push.plugin/PushPlugin : io.github.asasa868.dusk.core/DuskPlugin<io.github.asasa868.dusk.push.plugin/PushConfig, io.github.asasa868.dusk.push.plugin/PushRuntime> { // io.github.asasa868.dusk.push.plugin/PushPlugin|null[0]
+    final val defaultStage // io.github.asasa868.dusk.push.plugin/PushPlugin.defaultStage|{}defaultStage[0]
+        final fun <get-defaultStage>(): io.github.asasa868.dusk.core.plugin/InitStage // io.github.asasa868.dusk.push.plugin/PushPlugin.defaultStage.<get-defaultStage>|<get-defaultStage>(){}[0]
+    final val key // io.github.asasa868.dusk.push.plugin/PushPlugin.key|{}key[0]
+        final fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<io.github.asasa868.dusk.push.plugin/PushRuntime> // io.github.asasa868.dusk.push.plugin/PushPlugin.key.<get-key>|<get-key>(){}[0]
+
+    final fun freeze(io.github.asasa868.dusk.push.plugin/PushConfig): io.github.asasa868.dusk.push.plugin/PushConfig // io.github.asasa868.dusk.push.plugin/PushPlugin.freeze|freeze(io.github.asasa868.dusk.push.plugin.PushConfig){}[0]
+    final suspend fun create(io.github.asasa868.dusk.core/DuskContext, io.github.asasa868.dusk.push.plugin/PushConfig): io.github.asasa868.dusk.core/ResourceBinding<io.github.asasa868.dusk.push.plugin/PushRuntime> // io.github.asasa868.dusk.push.plugin/PushPlugin.create|create(io.github.asasa868.dusk.core.DuskContext;io.github.asasa868.dusk.push.plugin.PushConfig){}[0]
+}
+
+final object io.github.asasa868.dusk.push/DuskPush { // io.github.asasa868.dusk.push/DuskPush|null[0]
+    final fun attachHost(kotlin/Any?) // io.github.asasa868.dusk.push/DuskPush.attachHost|attachHost(kotlin.Any?){}[0]
+    final fun client(): io.github.asasa868.dusk.push.client/DuskPushClient // io.github.asasa868.dusk.push/DuskPush.client|client(){}[0]
+}
