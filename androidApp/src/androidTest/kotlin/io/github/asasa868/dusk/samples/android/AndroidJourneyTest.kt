@@ -36,15 +36,40 @@ class AndroidJourneyTest {
     }
 
     private fun metrics(): JSONObject {
+        // 模拟器网关可能提前关闭短连接。只重试未收齐的只读响应。
+        repeat(3) {
+            readMetrics()?.let { return it }
+        }
+        error("夹具指标响应不完整")
+    }
+
+    private fun readMetrics(): JSONObject? {
         // 独立短连接探针，避免系统 HttpURLConnection 复用跨检查点的过期连接。
         return Socket().use { socket ->
             socket.connect(InetSocketAddress(if (android.os.Build.FINGERPRINT.contains("generic") || android.os.Build.MODEL.contains("sdk")) "10.0.2.2" else "127.0.0.1", 18891), 2_000)
             socket.soTimeout = 2_000
-            socket.getOutputStream().write("GET /metrics HTTP/1.0\r\nHost: 10.0.2.2\r\nConnection: close\r\n\r\n".toByteArray())
+            socket.getOutputStream().write("GET /metrics HTTP/1.1\r\nHost: 10.0.2.2\r\nConnection: keep-alive\r\n\r\n".toByteArray())
             socket.getOutputStream().flush()
-            val response = socket.getInputStream().bufferedReader().readText()
-            check(response.startsWith("HTTP/1.1 200")) { "夹具指标响应失败：$response" }
-            JSONObject(response.substringAfter("\r\n\r\n"))
+            val reader = socket.getInputStream().bufferedReader(Charsets.US_ASCII)
+            val status = reader.readLine() ?: return null
+            check(status.startsWith("HTTP/1.1 200")) { "夹具指标响应失败：$status" }
+            var length = -1
+            while (true) {
+                val header = reader.readLine() ?: return null
+                if (header.isEmpty()) break
+                if (header.startsWith("Content-Length:", ignoreCase = true)) {
+                    length = header.substringAfter(':').trim().toInt()
+                }
+            }
+            check(length in 1..4096) { "夹具指标长度异常 $length" }
+            val body = CharArray(length)
+            var offset = 0
+            while (offset < length) {
+                val count = reader.read(body, offset, length - offset)
+                if (count < 0) return null
+                offset += count
+            }
+            JSONObject(String(body))
         }
     }
 
