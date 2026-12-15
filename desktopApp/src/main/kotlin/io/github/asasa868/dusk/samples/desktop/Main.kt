@@ -14,6 +14,20 @@ import io.github.asasa868.dusk.navigation.deeplink.*
 import io.github.asasa868.dusk.navigation.route.DuskRoute
 
 fun main(args: Array<String>) = application {
+    if (args.firstOrNull()?.startsWith("--work-") == true) {
+        LaunchedEffect(Unit) {
+            try {
+                val save = args.first() == "--work-save"
+                val dir = java.io.File(args[1])
+                println("DuskM6 pid=" + ProcessHandle.current().pid())
+                io.github.asasa868.dusk.samples.compose.workJourney(
+                    io.github.asasa868.dusk.storage.plugin.desktopStorage(dir),
+                    kotlinx.coroutines.flow.MutableStateFlow(!save), save,
+                )
+            } finally { exitApplication() }
+        }
+        return@application
+    }
     val scope = rememberCoroutineScope()
     val owner = remember { DesktopHost(scope) }
     val config = remember { DuskNavigationConfig(links = listOf(DuskDeepLink("dusk://home") { DuskRoute.Home })) }

@@ -18,6 +18,18 @@ private fun movieUrl(blob: JsAny): String = js("URL.createObjectURL(blob)")
 private fun releaseUrl(url: String): Unit = js("URL.revokeObjectURL(url)")
 public fun main() {
     ComposeViewport(document.body!!) {
+        val phase = kotlinx.browser.window.location.search
+        if (phase == "?work-save" || phase == "?work-restore") {
+            LaunchedEffect(phase) {
+                val monitor = io.github.asasa868.dusk.core.system.BrowserNetworkMonitor()
+                monitor.start()
+                try {
+                    workJourney(io.github.asasa868.dusk.storage.plugin.browserStorage("journey"),
+                        monitor.isConnected, phase == "?work-save")
+                } finally { monitor.stop() }
+            }
+            return@ComposeViewport
+        }
         val scope = rememberCoroutineScope()
         val owner = remember { BrowserHost(scope) }
         val config = remember { DuskNavigationConfig(links = listOf(DuskDeepLink("dusk://home") { DuskRoute.Home })) }
