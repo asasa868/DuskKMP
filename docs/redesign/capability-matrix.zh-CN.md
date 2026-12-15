@@ -80,8 +80,8 @@
 | C39 API 快照与候选消费者 | `dawn/build.gradle.kts:378–405`；`dawn/api/dawn.api:1`；`examples/quick-start/settings.gradle.kts:5–10` | A+C：保留可执行接口差异和仓外消费者门禁；实现应是 KMP 多目标验证 | 防止不可接入的“发布成功” | P0 规划／候选版前落地 |
 | C40 发布与 JitPack | `gradle.properties:27–31`；`dawn/build.gradle.kts:150–162`；`jitpack.yml:12–13` | C：DuskKMP 使用独立模块坐标与 KMP 变体；不复制 AAR＋KSP classifier 的单坐标策略 | 消费者可靠解析 | P0 设计；实际公共发布另行授权 |
 | C41 域名容灾（DuskMVX 2.4） | DuskMVX `docs/dusk-2.4-runtime-capabilities.zh-CN.md` §4 | A+C：现有 Ktor HTTP 与结构化错误已覆盖传输基础，但无备用域名策略；KMP 采用独立 `NetworkWithFailover` 显式列出 HTTPS 来源，仅对可识别超时重放冻结的 GET/HEAD 请求；不支持自动域名发现、软质量切换、跨配置版本重放或任意客户端 | 显式容灾对网络边界有价值，不能隐式转发凭据或降低 TLS | P1 候选；行为门槛与宿主安全授权通过后再定版本 |
-| C42 键值存储与宿主加密装饰（DuskMVX 2.4 对齐） | `dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/KeyValueStore.kt:7–99`：`KeyValueStore`、`MemoryKeyValueStore`、`KeyValueCipher`、`EncryptedKeyValueStore` | B+C：core 先提供字符串键值契约与实例隔离内存实现；持久化后端（DataStore、SQLDelight 等）另立模块并重跑同一契约，不能在当前六模块暗加持久化依赖；加密装饰只收发密文并绑定存储键作为关联数据，算法、密钥、字节编码与密文版本由宿主实现，平台密钥本轮不交付 | 会话、开关与小配置；加密边界显式可控 | P1 候选；持久化与平台密钥通过独立验收后再定版本 |
-| C43 显式遥测与白名单诊断（DuskMVX 2.4 对齐） | `dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/Telemetry.kt:14–112`；`dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/DebugDiagnostics.kt:5–30` | B：默认无同意、无自动采集与回放；只发送宿主显式提交的业务事件，输出端异常向调用方传播；诊断仅保存白名单 `DuskDiagnostic` 且有界，默认禁用，无请求正文、URL 或头部捕获；崩溃 SDK、持久队列与 Android 性能钩子不做 | 隐私门控与联调诊断 | P1 候选；自动采集与平台崩溃集成不进入 |
+| C42 键值存储与宿主加密装饰（DuskMVX 2.4 对齐） | `modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/KeyValueStore.kt:7–99`：`KeyValueStore`、`MemoryKeyValueStore`、`KeyValueCipher`、`EncryptedKeyValueStore` | B+C：core 先提供字符串键值契约与实例隔离内存实现；持久化后端（DataStore、SQLDelight 等）另立模块并重跑同一契约，不能在当前六模块暗加持久化依赖；加密装饰只收发密文并绑定存储键作为关联数据，算法、密钥、字节编码与密文版本由宿主实现，平台密钥本轮不交付 | 会话、开关与小配置；加密边界显式可控 | P1 候选；持久化与平台密钥通过独立验收后再定版本 |
+| C43 显式遥测与白名单诊断（DuskMVX 2.4 对齐） | `modules/dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/Telemetry.kt:14–112`；`modules/dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/DebugDiagnostics.kt:5–30` | B：默认无同意、无自动采集与回放；只发送宿主显式提交的业务事件，输出端异常向调用方传播；诊断仅保存白名单 `DuskDiagnostic` 且有界，默认禁用，无请求正文、URL 或头部捕获；崩溃 SDK、持久队列与 Android 性能钩子不做 | 隐私门控与联调诊断 | P1 候选；自动采集与平台崩溃集成不进入 |
 
 矩阵没有把 Android 专属实现在新平台“打勾”。P2/P3 能力按平台列出支持面；缺失必须是显式 `Unsupported` 或未发布该变体，禁止空实现假通过。
 
@@ -127,12 +127,12 @@
 
 | 资产 | 处置建议 | 依据与必须补上的验证 |
 |---|---|---|
-| `dusk-core/Store.kt` | **改造后移入 `dusk-state`**，保留 StateFlow 与纯 Reducer 价值 | `KMP/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:16–65`；锁内发送 effect、重入 dispatch、慢订阅者、父取消与 close 交错有待补验；现有测试未覆盖这些边界，不能宣称已复现缺陷 |
-| `dusk-core/AsyncTask.kt` | **保留需求，改造实现边界**，归状态模块而非框架定义 | `AsyncTask.kt:18–45,48–105`；已有最新请求、取消、错误映射语义。补取消但底层不合作返回、启动/取消并发、资源关闭与失败映射保真测试 |
-| 当前 `dusk-core` 模块名 | **重新承担框架核心**；不让状态工具继续定义框架定位 | 当前仅两个生产文件、依赖协程：`KMP/dusk-core/build.gradle.kts:34–40`；尚未公共发布，迁移成本低 |
-| `dusk-compose` | **改造或移除冗余别名**，最终承担生命周期与消息宿主接入 | `KMP/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10` 只转调 collectAsState，无自有测试；不能称生命周期感知适配已完成 |
-| 共用示例与三个活跃宿主 | **保留骨架，重做主场景** | `KMP/composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:59–81` 目前用 delay 和常量资料，不是真网络；保留取消、失败、重试操作作为验收入口 |
-| iOS 示例／framework 配置 | **保留暂停，不补最终验收** | `KMP/composeApp/build.gradle.kts:24–28`；历史 CI 仅证明当时模拟器测试、链接与构建，不能宣称当前交互验收完成 |
+| `modules/dusk-core/Store.kt` | **改造后移入 `dusk-state`**，保留 StateFlow 与纯 Reducer 价值 | `KMP/modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:16–65`；锁内发送 effect、重入 dispatch、慢订阅者、父取消与 close 交错有待补验；现有测试未覆盖这些边界，不能宣称已复现缺陷 |
+| `modules/dusk-core/AsyncTask.kt` | **保留需求，改造实现边界**，归状态模块而非框架定义 | `AsyncTask.kt:18–45,48–105`；已有最新请求、取消、错误映射语义。补取消但底层不合作返回、启动/取消并发、资源关闭与失败映射保真测试 |
+| 当前 `dusk-core` 模块名 | **重新承担框架核心**；不让状态工具继续定义框架定位 | 当前仅两个生产文件、依赖协程：`KMP/modules/dusk-core/build.gradle.kts:34–40`；尚未公共发布，迁移成本低 |
+| `dusk-compose` | **改造或移除冗余别名**，最终承担生命周期与消息宿主接入 | `KMP/modules/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10` 只转调 collectAsState，无自有测试；不能称生命周期感知适配已完成 |
+| 共用示例与三个活跃宿主 | **保留骨架，重做主场景** | `KMP/apps/composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:59–81` 目前用 delay 和常量资料，不是真网络；保留取消、失败、重试操作作为验收入口 |
+| iOS 示例／framework 配置 | **保留暂停，不补最终验收** | `KMP/apps/composeApp/build.gradle.kts:24–28`；历史 CI 仅证明当时模拟器测试、链接与构建，不能宣称当前交互验收完成 |
 | `dev` | **保留命令入口，未来加隔离与诊断** | `KMP/dev:39–80`：三端启动可复用；Android 分支实际本机构建、iOS 可启动模拟器，未来实施应遵循工作区构建规则；本次未执行 |
 | 测试与 CI | **保留基础任务，再按新能力扩展行为门禁** | 11 个核心 common 测试、1 个 Android host 用例、3 个示例 reducer 用例；`.github/workflows/ci.yml:11–63`。空测试任务不算适配器或桌面行为测试通过 |
 

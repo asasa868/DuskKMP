@@ -16,7 +16,7 @@
 
 ### B01 · 阻断：事件交付、提交时点和重入背压仍未形成可测试契约
 
-**位置**：`docs/redesign/architecture.zh-CN.md:153`、`docs/redesign/architecture.zh-CN.md:155`、`docs/redesign/architecture.zh-CN.md:157`；`docs/redesign/roadmap.zh-CN.md:39`、`docs/redesign/roadmap.zh-CN.md:53`；`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:48`。
+**位置**：`docs/redesign/architecture.zh-CN.md:153`、`docs/redesign/architecture.zh-CN.md:155`、`docs/redesign/architecture.zh-CN.md:157`；`docs/redesign/roadmap.zh-CN.md:39`、`docs/redesign/roadmap.zh-CN.md:53`；`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:48`。
 
 **问题**：D1 只确定无订阅者时允许丢弃，仍将慢消费者、顺序、容量、溢出、重入和关闭等待留到“先写用例再决定”。A-T03 又要求与“已定义串行顺序”一致，但没有定义并发动作的接纳点或顺序来源，也没有定义 `dispatch` 返回代表状态已提交、事件已入队还是消费者已处理。测试只能据实现反推答案，不能独立验收。
 
@@ -36,7 +36,7 @@
 
 ### I01 · 重要：异步任务遗漏执行前取消与映射器取消，不能直接继承现有取消承诺
 
-**位置**：`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:47`、`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:54`、`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:63`、`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:73`；`dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/CoroutineTaskTest.kt:93`；`docs/redesign/roadmap.zh-CN.md:54`。
+**位置**：`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:47`、`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:54`、`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:63`、`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:73`；`modules/dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/CoroutineTaskTest.kt:93`；`docs/redesign/roadmap.zh-CN.md:54`。
 
 **问题**：现接口允许直接取消 `start` 返回的任务，但先发布加载状态，取消状态仅在任务体内的捕获分支发布。任务在默认启动调度执行前就被取消时，不能依赖这个分支执行，可能留下加载状态；现有父取消测试先执行了任务体，没有覆盖这个窗口。失败映射器还被 `runCatching` 整体包住，映射器抛出的取消异常会走普通失败兜底，与 D1 的取消透传规则不一致。
 
@@ -46,7 +46,7 @@ generation 对旧请求结果提交的校验值得保留，但它不自动补全
 
 ### I02 · 重要：稳定错误模型尚未与状态迁移及超时分类接合
 
-**位置**：`docs/redesign/architecture.zh-CN.md:46`、`docs/redesign/architecture.zh-CN.md:47`、`docs/redesign/architecture.zh-CN.md:51`、`docs/redesign/architecture.zh-CN.md:193`；`docs/redesign/roadmap.zh-CN.md:39`、`docs/redesign/roadmap.zh-CN.md:54`、`docs/redesign/roadmap.zh-CN.md:80`、`docs/redesign/roadmap.zh-CN.md:81`；`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:19`、`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:28`。
+**位置**：`docs/redesign/architecture.zh-CN.md:46`、`docs/redesign/architecture.zh-CN.md:47`、`docs/redesign/architecture.zh-CN.md:51`、`docs/redesign/architecture.zh-CN.md:193`；`docs/redesign/roadmap.zh-CN.md:39`、`docs/redesign/roadmap.zh-CN.md:54`、`docs/redesign/roadmap.zh-CN.md:80`、`docs/redesign/roadmap.zh-CN.md:81`；`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:19`、`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:28`。
 
 **问题**：新契约使用 `LoadState` 与 `DuskFailure`，旧公开状态却使用 `AsyncState.Failure(TaskFailure)`，错误码允许为空。迁移步骤只写移动状态、审查包名，没有决定两套模型是替换、映射还是长期并存，也没有给出稳定类别、代码的最小表及框架初始化/关闭错误的归属。alpha01 固定公开接口后，alpha02 再引入网络错误容易产生二次破坏。
 
@@ -84,7 +84,7 @@ generation 对旧请求结果提交的校验值得保留，但它不自动补全
 
 ### N01 · 次要：Compose 首次交付版本与当前唯一别名的处置没有单一答案
 
-**位置**：`docs/redesign/architecture.zh-CN.md:66`、`docs/redesign/architecture.zh-CN.md:161`、`docs/redesign/architecture.zh-CN.md:163`、`docs/redesign/architecture.zh-CN.md:206`；`docs/redesign/roadmap.zh-CN.md:43`、`docs/redesign/roadmap.zh-CN.md:47`、`docs/redesign/roadmap.zh-CN.md:119`；`dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:10`。
+**位置**：`docs/redesign/architecture.zh-CN.md:66`、`docs/redesign/architecture.zh-CN.md:161`、`docs/redesign/architecture.zh-CN.md:163`、`docs/redesign/architecture.zh-CN.md:206`；`docs/redesign/roadmap.zh-CN.md:43`、`docs/redesign/roadmap.zh-CN.md:47`、`docs/redesign/roadmap.zh-CN.md:119`；`modules/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:10`。
 
 **问题**：模块表称 0.1 初始交付，正文建议使用官方收集接口并移除冗余别名，有实际语义的生命周期和消息宿主却在 0.2.0；alpha01 工作包没有说首批 Compose 制品包含什么。若删掉现有唯一公开函数而仍列入首批发布，就会出现空接口模块；若保留，又需要说明它只是迁移过渡，不是生命周期适配。
 
@@ -105,7 +105,7 @@ generation 对旧请求结果提交的校验值得保留，但它不自动补全
 
 旧 core 迁到 state 的 M01→M03 顺序合理，文档也已显式禁止 core 再导出 state 造成环；没有公共包的前提下，一次性迁移比兼容外壳更可控。实施前须由同一次接口审查落定新包名、公开类型归属及 I02 的错误模型关系，随后同时移动 common/Android 主机测试、更新 Compose 与共享示例的依赖和导入。现在示例通过 Compose 的公开 core 依赖使用状态类型，迁移后必须核对 state 的导出关系，不能只移动文件。
 
-依据：`architecture.zh-CN.md:193`、`architecture.zh-CN.md:194`、`architecture.zh-CN.md:195`；`dusk-compose/build.gradle.kts:34`；`composeApp/build.gradle.kts:37`；`composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:3`。现有苹果端壳可以按暂停规则保留；新模型或包迁移影响苹果端源代码时应记录“待恢复核验”，不能声称迁移后仍可用。
+依据：`architecture.zh-CN.md:193`、`architecture.zh-CN.md:194`、`architecture.zh-CN.md:195`；`modules/dusk-compose/build.gradle.kts:34`；`apps/composeApp/build.gradle.kts:37`；`apps/composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:3`。现有苹果端壳可以按暂停规则保留；新模型或包迁移影响苹果端源代码时应记录“待恢复核验”，不能声称迁移后仍可用。
 
 ## 4. A-T01–A-T05 的执行可行性
 
@@ -121,7 +121,7 @@ generation 对旧请求结果提交的校验值得保留，但它不自动补全
 
 现有构建仅启用 Android 主机测试，持续集成另构建应用；未配置设备测试任务。Android 实际日志输出需要真机或模拟器运行证据，纯取证可以通过设备日志完成，不必增加无关界面交互；未来涉及界面判断再使用 ARTEMIS。浏览器应运行真实 WasmGC 浏览器测试，不能以 JVM 测试替代。Desktop alpha01 控制台证据不要求先实现 0.2.0 窗口生命周期适配。
 
-依据：`dusk-core/build.gradle.kts:16`、`dusk-core/build.gradle.kts:29`、`dusk-core/build.gradle.kts:38`；`.github/workflows/ci.yml:25`、`.github/workflows/ci.yml:39`；`roadmap.zh-CN.md:57`。当前有 4 个状态仓库 common 用例、7 个异步任务 common 用例、1 个 Android 主机用例、3 个共享示例归约用例；本次只读取其源码，未重新运行。
+依据：`modules/dusk-core/build.gradle.kts:16`、`modules/dusk-core/build.gradle.kts:29`、`modules/dusk-core/build.gradle.kts:38`；`.github/workflows/ci.yml:25`、`.github/workflows/ci.yml:39`；`roadmap.zh-CN.md:57`。当前有 4 个状态仓库 common 用例、7 个异步任务 common 用例、1 个 Android 主机用例、3 个共享示例归约用例；本次只读取其源码，未重新运行。
 
 ## 5. G01–G07 的自动化可行性
 

@@ -82,7 +82,7 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 
 alpha02 候选制品已由独立 `samples/consumer` 工程按精确坐标完成 JVM plain、Compose、state-only 运行及依赖检查；错误版本坐标、缺 JVM 变体和 starter 额外模块反例均被拒绝。Android/Wasm 候选变体元数据存在性已检查，未执行独立 Android/Wasm 消费者编译；iOS 未恢复。
 
-源码按职责位于 dusk-core、dusk-state、dusk-logging、dusk-network；各模块的公共行为测试位于 commonTest，真实请求另有平台测试。Android host tests 已显式启用。示例位于 androidApp、samples/iosApp、desktopApp 与 composeApp，共享界面和演示控制器不属于公共库制品。
+库模块位于 `modules/` 下，如 `modules/dusk-core/`、`modules/dusk-state/`、`modules/dusk-logging/`、`modules/dusk-network/`；各模块的公共行为测试位于 commonTest，真实请求另有平台测试。Android host tests 已显式启用。示例位于 `apps/androidApp/`、`samples/iosApp/`、`apps/desktopApp/` 与 `apps/composeApp/`，共享界面和演示控制器不属于公共库制品。
 
 ### 安全边界
 

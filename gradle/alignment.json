@@ -196,10 +196,10 @@
             "androidHost"
           ],
           "tests": {
-            "StreamTest.concurrentHundred": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml",
-            "RealHttpTest.realEngineCompletesOneHundredRequestsThenReleasesConnectionsAndJobs": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
-            "RealHttpTest.realSlowCancellationClosesCallAndBorrowedHostRemainsUsable": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
-            "AndroidClientTest.createService": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.AndroidClientTest.xml"
+            "StreamTest.concurrentHundred": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml",
+            "RealHttpTest.realEngineCompletesOneHundredRequestsThenReleasesConnectionsAndJobs": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
+            "RealHttpTest.realSlowCancellationClosesCallAndBorrowedHostRemainsUsable": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
+            "AndroidClientTest.createService": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.AndroidClientTest.xml"
           }
         },
         "Desktop": {
@@ -208,9 +208,9 @@
             "desktop"
           ],
           "tests": {
-            "StreamTest.concurrentHundred": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml",
-            "RealHttpTest.realEngineCompletesOneHundredRequestsThenReleasesConnectionsAndJobs": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
-            "RealHttpTest.realSlowCancellationClosesCallAndBorrowedHostRemainsUsable": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml"
+            "StreamTest.concurrentHundred": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml",
+            "RealHttpTest.realEngineCompletesOneHundredRequestsThenReleasesConnectionsAndJobs": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml",
+            "RealHttpTest.realSlowCancellationClosesCallAndBorrowedHostRemainsUsable": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RealHttpTest.xml"
           }
         },
         "Wasm": {
@@ -219,11 +219,11 @@
             "browser"
           ],
           "tests": {
-            "StreamTest.concurrentHundred": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml",
-            "BrowserHttpTest.browserOneHundredRequestsLeaveNoCallsOrClientJobsAfterClose": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
-            "BrowserHttpTest.browserCancellationAndRuntimeClosePreserveBorrowedHostClient": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
-            "BrowserHttpTest.browserRejectedPreflightBecomesTransportFailure": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
-            "BrowserHttpTest.browserRejectedSimpleCrossOriginResponseBecomesTransportFailure": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml"
+            "StreamTest.concurrentHundred": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml",
+            "BrowserHttpTest.browserOneHundredRequestsLeaveNoCallsOrClientJobsAfterClose": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
+            "BrowserHttpTest.browserCancellationAndRuntimeClosePreserveBorrowedHostClient": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
+            "BrowserHttpTest.browserRejectedPreflightBecomesTransportFailure": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml",
+            "BrowserHttpTest.browserRejectedSimpleCrossOriginResponseBecomesTransportFailure": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml"
           }
         }
       }
@@ -240,8 +240,8 @@
             "androidHost"
           ],
           "tests": {
-            "EnvelopeTest.frozenCodesAndExplicitNulls": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.EnvelopeTest.xml",
-            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
+            "EnvelopeTest.frozenCodesAndExplicitNulls": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.EnvelopeTest.xml",
+            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         },
         "Desktop": {
@@ -250,8 +250,8 @@
             "desktop"
           ],
           "tests": {
-            "EnvelopeTest.frozenCodesAndExplicitNulls": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.EnvelopeTest.xml",
-            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
+            "EnvelopeTest.frozenCodesAndExplicitNulls": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.EnvelopeTest.xml",
+            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         },
         "Wasm": {
@@ -260,8 +260,8 @@
             "browser"
           ],
           "tests": {
-            "EnvelopeTest.frozenCodesAndExplicitNulls": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.EnvelopeTest.xml",
-            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml"
+            "EnvelopeTest.frozenCodesAndExplicitNulls": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.EnvelopeTest.xml",
+            "NetworkTest.networkResultCapturesOnlyStructuredNetworkFailures": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         }
       }
@@ -278,7 +278,7 @@
             "androidHost"
           ],
           "tests": {
-            "StreamTest.multilineAndCancel": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.multilineAndCancel": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
           }
         },
         "Desktop": {
@@ -287,7 +287,7 @@
             "desktop"
           ],
           "tests": {
-            "StreamTest.multilineAndCancel": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.multilineAndCancel": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
           }
         },
         "Wasm": {
@@ -296,7 +296,7 @@
             "browser"
           ],
           "tests": {
-            "StreamTest.multilineAndCancel": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.multilineAndCancel": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml"
           }
         }
       }
@@ -313,7 +313,7 @@
             "androidHost"
           ],
           "tests": {
-            "StreamTest.echoAndClose": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.echoAndClose": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
           }
         },
         "Desktop": {
@@ -322,7 +322,7 @@
             "desktop"
           ],
           "tests": {
-            "StreamTest.echoAndClose": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.echoAndClose": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
           }
         },
         "Wasm": {
@@ -331,7 +331,7 @@
             "browser"
           ],
           "tests": {
-            "StreamTest.echoAndClose": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml"
+            "StreamTest.echoAndClose": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.StreamTest.xml"
           }
         }
       }
@@ -357,7 +357,7 @@
             "desktop"
           ],
           "tests": {
-            "TransferTest.fileRoundTrip": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.TransferTest.xml"
+            "TransferTest.fileRoundTrip": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.TransferTest.xml"
           }
         },
         "Wasm": {
@@ -366,7 +366,7 @@
             "browser"
           ],
           "tests": {
-            "BrowserTransferTest.browserFile": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserTransferTest.xml"
+            "BrowserTransferTest.browserFile": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserTransferTest.xml"
           }
         }
       }
@@ -383,8 +383,8 @@
             "androidHost"
           ],
           "tests": {
-            "RefreshTest.refreshOnceForHundredCalls": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml",
-            "RefreshTest.logoutAndCancellationInvalidateRefresh": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml"
+            "RefreshTest.refreshOnceForHundredCalls": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml",
+            "RefreshTest.logoutAndCancellationInvalidateRefresh": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml"
           }
         },
         "Desktop": {
@@ -393,8 +393,8 @@
             "desktop"
           ],
           "tests": {
-            "RefreshTest.refreshOnceForHundredCalls": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml",
-            "RefreshTest.logoutAndCancellationInvalidateRefresh": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml"
+            "RefreshTest.refreshOnceForHundredCalls": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml",
+            "RefreshTest.logoutAndCancellationInvalidateRefresh": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.RefreshTest.xml"
           }
         },
         "Wasm": {
@@ -403,8 +403,8 @@
             "browser"
           ],
           "tests": {
-            "RefreshTest.refreshOnceForHundredCalls": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.RefreshTest.xml",
-            "RefreshTest.logoutAndCancellationInvalidateRefresh": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.RefreshTest.xml"
+            "RefreshTest.refreshOnceForHundredCalls": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.RefreshTest.xml",
+            "RefreshTest.logoutAndCancellationInvalidateRefresh": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.RefreshTest.xml"
           }
         }
       }
@@ -421,10 +421,10 @@
             "androidHost"
           ],
           "tests": {
-            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
+            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         },
         "Desktop": {
@@ -433,10 +433,10 @@
             "desktop"
           ],
           "tests": {
-            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
+            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         },
         "Wasm": {
@@ -445,10 +445,10 @@
             "browser"
           ],
           "tests": {
-            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
-            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml"
+            "NetworkTest.networkWithRetrySharesOneTotalBudgetAcrossAttempts": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.networkRetryRejectsTrivialPolicyAndCoexistsWithNoOtherNetworkPlugin": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverDoesNotRetryNonTimeoutFailuresOrHttpResponses": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml",
+            "NetworkTest.failoverOnlyReplaysBodylessReadRequestsAndHonorsAttemptBudget": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.NetworkTest.xml"
           }
         }
       }
@@ -465,7 +465,7 @@
             "androidHost"
           ],
           "tests": {
-            "StoreTest.atomicSnapshot": "dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.atomicSnapshot": "modules/dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         },
         "Desktop": {
@@ -474,7 +474,7 @@
             "desktop"
           ],
           "tests": {
-            "StoreTest.atomicSnapshot": "dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.atomicSnapshot": "modules/dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         },
         "Wasm": {
@@ -483,7 +483,7 @@
             "browser"
           ],
           "tests": {
-            "StoreTest.atomicSnapshot": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.atomicSnapshot": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         }
       }
@@ -509,7 +509,7 @@
             "desktop"
           ],
           "tests": {
-            "DesktopStorageTest.persistenceAndCorruption": "dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
+            "DesktopStorageTest.persistenceAndCorruption": "modules/dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
           }
         },
         "Wasm": {
@@ -519,8 +519,8 @@
             "quota"
           ],
           "tests": {
-            "BrowserStorageTest.browserEncryption": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml",
-            "BrowserStorageTest.migrationAndQuotaFailure": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
+            "BrowserStorageTest.browserEncryption": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml",
+            "BrowserStorageTest.migrationAndQuotaFailure": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
           }
         }
       }
@@ -546,7 +546,7 @@
             "desktop"
           ],
           "tests": {
-            "DesktopStorageTest.persistenceAndCorruption": "dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
+            "DesktopStorageTest.persistenceAndCorruption": "modules/dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
           }
         },
         "Wasm": {
@@ -555,7 +555,7 @@
             "browser"
           ],
           "tests": {
-            "BrowserStorageTest.browserEncryption": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
+            "BrowserStorageTest.browserEncryption": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
           }
         }
       }
@@ -572,7 +572,7 @@
             "androidHost"
           ],
           "tests": {
-            "StoreTest.lastValidCache": "dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.lastValidCache": "modules/dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         },
         "Desktop": {
@@ -581,7 +581,7 @@
             "desktop"
           ],
           "tests": {
-            "StoreTest.lastValidCache": "dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.lastValidCache": "modules/dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         },
         "Wasm": {
@@ -590,7 +590,7 @@
             "browser"
           ],
           "tests": {
-            "StoreTest.lastValidCache": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.StoreTest.xml"
+            "StoreTest.lastValidCache": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.StoreTest.xml"
           }
         }
       }
@@ -608,7 +608,7 @@
             "androidDevice"
           ],
           "tests": {
-            "RoomPolicyTest.rejectUnsafeOptions": "dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.RoomPolicyTest.xml",
+            "RoomPolicyTest.rejectUnsafeOptions": "modules/dusk-storage/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.storage.RoomPolicyTest.xml",
             "AndroidSessionTest.roomMigratesExistingRow": "m2/device.xml"
           }
         },
@@ -618,7 +618,7 @@
             "desktop"
           ],
           "tests": {
-            "DesktopStorageTest.powerLossAndMigration": "dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
+            "DesktopStorageTest.powerLossAndMigration": "modules/dusk-storage/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.storage.DesktopStorageTest.xml"
           }
         },
         "Wasm": {
@@ -627,7 +627,7 @@
             "browser"
           ],
           "tests": {
-            "BrowserStorageTest.migrationAndQuotaFailure": "dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
+            "BrowserStorageTest.migrationAndQuotaFailure": "modules/dusk-storage/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.storage.BrowserStorageTest.xml"
           }
         }
       }
@@ -645,9 +645,9 @@
             "androidDevice"
           ],
           "tests": {
-            "SessionTest.pathHostSecureAndExpiry": "dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "SessionTest.clearWinsAgainstDelayedWrite": "dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "AndroidCookiesTest.jarUsesActualTarget": "dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.AndroidCookiesTest.xml",
+            "SessionTest.pathHostSecureAndExpiry": "modules/dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "SessionTest.clearWinsAgainstDelayedWrite": "modules/dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "AndroidCookiesTest.jarUsesActualTarget": "modules/dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.AndroidCookiesTest.xml",
             "AndroidSessionTest.deviceCipherAndRestart": "m2/device.xml"
           }
         },
@@ -657,9 +657,9 @@
             "desktop"
           ],
           "tests": {
-            "SessionTest.pathHostSecureAndExpiry": "dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "SessionTest.clearWinsAgainstDelayedWrite": "dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "DesktopSessionTest.encryptedRestartAndLogout": "dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.DesktopSessionTest.xml"
+            "SessionTest.pathHostSecureAndExpiry": "modules/dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "SessionTest.clearWinsAgainstDelayedWrite": "modules/dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "DesktopSessionTest.encryptedRestartAndLogout": "modules/dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.DesktopSessionTest.xml"
           }
         },
         "Wasm": {
@@ -668,7 +668,7 @@
             "browser"
           ],
           "tests": {
-            "ManagedTest.serverConfirmsLogout": "dusk-session/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.session.cookie.ManagedTest.xml"
+            "ManagedTest.serverConfirmsLogout": "modules/dusk-session/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.session.cookie.ManagedTest.xml"
           }
         }
       }
@@ -686,8 +686,8 @@
             "androidDevice"
           ],
           "tests": {
-            "SessionTest.readFailurePreservesMemory": "dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "AndroidCookiesTest.jarUsesActualTarget": "dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.AndroidCookiesTest.xml",
+            "SessionTest.readFailurePreservesMemory": "modules/dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "AndroidCookiesTest.jarUsesActualTarget": "modules/dusk-session/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.session.cookie.AndroidCookiesTest.xml",
             "AndroidSessionTest.deviceCipherAndRestart": "m2/device.xml"
           }
         },
@@ -697,8 +697,8 @@
             "desktop"
           ],
           "tests": {
-            "SessionTest.readFailurePreservesMemory": "dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
-            "DesktopSessionTest.importsOnlyLegalDomains": "dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.DesktopSessionTest.xml"
+            "SessionTest.readFailurePreservesMemory": "modules/dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.SessionTest.xml",
+            "DesktopSessionTest.importsOnlyLegalDomains": "modules/dusk-session/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.session.cookie.DesktopSessionTest.xml"
           }
         },
         "Wasm": {
@@ -707,7 +707,7 @@
             "browser"
           ],
           "tests": {
-            "ManagedTest.encryptedAndFlushUnavailable": "dusk-session/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.session.cookie.ManagedTest.xml"
+            "ManagedTest.encryptedAndFlushUnavailable": "modules/dusk-session/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.session.cookie.ManagedTest.xml"
           }
         }
       }
@@ -724,8 +724,8 @@
             "androidHost"
           ],
           "tests": {
-            "ResilienceTest.oneHalfOpenProbe": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml",
-            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml"
+            "ResilienceTest.oneHalfOpenProbe": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml",
+            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml"
           }
         },
         "Desktop": {
@@ -734,8 +734,8 @@
             "desktop"
           ],
           "tests": {
-            "ResilienceTest.oneHalfOpenProbe": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml",
-            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml"
+            "ResilienceTest.oneHalfOpenProbe": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml",
+            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "modules/dusk-network/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.network.ResilienceTest.xml"
           }
         },
         "Wasm": {
@@ -744,8 +744,8 @@
             "browser"
           ],
           "tests": {
-            "ResilienceTest.oneHalfOpenProbe": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.ResilienceTest.xml",
-            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.ResilienceTest.xml"
+            "ResilienceTest.oneHalfOpenProbe": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.ResilienceTest.xml",
+            "ResilienceTest.refuseUnsafeReplayAndFreezeHeaders": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.ResilienceTest.xml"
           }
         }
       }
@@ -759,8 +759,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
-            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+            "StackTest.stackRoundTrip": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
           },
           "devices": [
             "androidHost",
@@ -773,8 +773,8 @@
         "Desktop": {
           "status": "通",
           "tests": {
-            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
-            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+            "StackTest.stackRoundTrip": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.controller.StackTest.xml"
           },
           "devices": [
             "desktop"
@@ -783,8 +783,8 @@
         "Wasm": {
           "status": "通",
           "tests": {
-            "StackTest.stackRoundTrip": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml",
-            "StackTest.invalidEntryDropsWholeSnapshot": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml"
+            "StackTest.stackRoundTrip": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml",
+            "StackTest.invalidEntryDropsWholeSnapshot": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.controller.StackTest.xml"
           },
           "devices": [
             "browser"
@@ -801,9 +801,9 @@
         "Android": {
           "status": "通",
           "tests": {
-            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+            "GuardTest.boundedRedirect": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
           },
           "devices": [
             "androidHost",
@@ -816,9 +816,9 @@
         "Desktop": {
           "status": "通",
           "tests": {
-            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+            "GuardTest.boundedRedirect": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
           },
           "devices": [
             "desktop"
@@ -827,9 +827,9 @@
         "Wasm": {
           "status": "通",
           "tests": {
-            "GuardTest.boundedRedirect": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.onceAfterRestore": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
-            "GuardTest.cancelAndError": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
+            "GuardTest.boundedRedirect": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.onceAfterRestore": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml",
+            "GuardTest.cancelAndError": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.guard.GuardTest.xml"
           },
           "devices": [
             "browser"
@@ -846,8 +846,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
-            "AndroidLinkTest.rejectDangerousScheme": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.AndroidLinkTest.xml"
+            "DispatchTest.detachedAndUnsafe": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "AndroidLinkTest.rejectDangerousScheme": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.deeplink.AndroidLinkTest.xml"
           },
           "devices": [
             "androidHost",
@@ -860,8 +860,8 @@
         "Desktop": {
           "status": "替",
           "tests": {
-            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
-            "StartupTest.firstArgument": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.StartupTest.xml"
+            "DispatchTest.detachedAndUnsafe": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "StartupTest.firstArgument": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.deeplink.StartupTest.xml"
           },
           "devices": [
             "desktop"
@@ -870,8 +870,8 @@
         "Wasm": {
           "status": "替",
           "tests": {
-            "DispatchTest.detachedAndUnsafe": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
-            "HistoryTest.sameOriginOnly": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.HistoryTest.xml"
+            "DispatchTest.detachedAndUnsafe": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.DispatchTest.xml",
+            "HistoryTest.sameOriginOnly": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.deeplink.HistoryTest.xml"
           },
           "devices": [
             "browser"
@@ -888,8 +888,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
-            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+            "ConfigTest.cacheSurvivesDowngrade": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
           },
           "devices": [
             "androidHost",
@@ -902,8 +902,8 @@
         "Desktop": {
           "status": "通",
           "tests": {
-            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
-            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+            "ConfigTest.cacheSurvivesDowngrade": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
           },
           "devices": [
             "desktop"
@@ -912,8 +912,8 @@
         "Wasm": {
           "status": "通",
           "tests": {
-            "ConfigTest.cacheSurvivesDowngrade": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
-            "ConfigTest.invalidRules": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
+            "ConfigTest.cacheSurvivesDowngrade": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml",
+            "ConfigTest.invalidRules": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.config.ConfigTest.xml"
           },
           "devices": [
             "browser"
@@ -930,8 +930,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
-            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+            "PayloadTest.explicitParams": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
           },
           "devices": [
             "androidHost",
@@ -944,8 +944,8 @@
         "Desktop": {
           "status": "通",
           "tests": {
-            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
-            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+            "PayloadTest.explicitParams": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
           },
           "devices": [
             "desktop"
@@ -954,8 +954,8 @@
         "Wasm": {
           "status": "通",
           "tests": {
-            "PayloadTest.explicitParams": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
-            "PayloadTest.intersectHosts": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
+            "PayloadTest.explicitParams": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml",
+            "PayloadTest.intersectHosts": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.payload.PayloadTest.xml"
           },
           "devices": [
             "browser"
@@ -972,8 +972,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
-            "AndroidErrorsTest.providerAndCancellation": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AndroidErrorsTest.xml"
+            "AuthTest.separateCapabilities": "modules/dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "AndroidErrorsTest.providerAndCancellation": "modules/dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.credential.AndroidErrorsTest.xml"
           },
           "devices": [
             "androidHost",
@@ -986,8 +986,8 @@
         "Desktop": {
           "status": "替",
           "tests": {
-            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
-            "BrowserTest.cancelCallback": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
+            "AuthTest.separateCapabilities": "modules/dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "BrowserTest.cancelCallback": "modules/dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
           },
           "devices": [
             "desktop"
@@ -996,8 +996,8 @@
         "Wasm": {
           "status": "替",
           "tests": {
-            "AuthTest.separateCapabilities": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.AuthTest.xml",
-            "BrowserTest.passkeyRequest": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
+            "AuthTest.separateCapabilities": "modules/dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.AuthTest.xml",
+            "BrowserTest.passkeyRequest": "modules/dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.credential.BrowserTest.xml"
           },
           "devices": [
             "browser"
@@ -1014,8 +1014,8 @@
         "Android": {
           "status": "通",
           "tests": {
-            "PromptTest.validLabels": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
-            "AndroidBiometricTest.lockoutAndEnrollment": "dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.AndroidBiometricTest.xml"
+            "PromptTest.validLabels": "modules/dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "AndroidBiometricTest.lockoutAndEnrollment": "modules/dusk-auth/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.auth.biometric.AndroidBiometricTest.xml"
           },
           "devices": [
             "androidHost",
@@ -1028,8 +1028,8 @@
         "Desktop": {
           "status": "缺",
           "tests": {
-            "PromptTest.validLabels": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
-            "UnsupportedTest.unsupported": "dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
+            "PromptTest.validLabels": "modules/dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "UnsupportedTest.unsupported": "modules/dusk-auth/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
           },
           "devices": [
             "desktop"
@@ -1038,8 +1038,8 @@
         "Wasm": {
           "status": "缺",
           "tests": {
-            "PromptTest.validLabels": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
-            "UnsupportedTest.unsupported": "dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
+            "PromptTest.validLabels": "modules/dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.PromptTest.xml",
+            "UnsupportedTest.unsupported": "modules/dusk-auth/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.auth.biometric.UnsupportedTest.xml"
           },
           "devices": [
             "browser"
@@ -1062,7 +1062,7 @@
             "api37"
           ],
           "tests": {
-            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+            "FeedbackTest.directSwitch": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1073,7 +1073,7 @@
             "window"
           ],
           "tests": {
-            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+            "FeedbackTest.directSwitch": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
           }
         },
         "Wasm": {
@@ -1083,7 +1083,7 @@
             "web"
           ],
           "tests": {
-            "FeedbackTest.directSwitch": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
+            "FeedbackTest.directSwitch": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.FeedbackTest.xml"
           }
         }
       }
@@ -1103,7 +1103,7 @@
             "api37"
           ],
           "tests": {
-            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
+            "HostTest.resizeAndBack": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1114,7 +1114,7 @@
             "window"
           ],
           "tests": {
-            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
+            "HostTest.resizeAndBack": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.host.HostTest.xml"
           }
         },
         "Wasm": {
@@ -1124,7 +1124,7 @@
             "web"
           ],
           "tests": {
-            "HostTest.resizeAndBack": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.host.HostTest.xml"
+            "HostTest.resizeAndBack": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.host.HostTest.xml"
           }
         }
       }
@@ -1144,7 +1144,7 @@
             "api37"
           ],
           "tests": {
-            "PickerTest.selectionLimits": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
+            "PickerTest.selectionLimits": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel",
           "cancel": "系统选择器返回"
@@ -1156,7 +1156,7 @@
             "window"
           ],
           "tests": {
-            "PickerTest.selectionLimits": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
+            "PickerTest.selectionLimits": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.media.PickerTest.xml"
           },
           "cancel": "仅空结果单测，原生对话框取消未验证"
         },
@@ -1167,7 +1167,7 @@
             "web"
           ],
           "tests": {
-            "PickerTest.selectionLimits": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.media.PickerTest.xml"
+            "PickerTest.selectionLimits": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.media.PickerTest.xml"
           },
           "cancel": "文件输入模拟取消事件"
         }
@@ -1188,7 +1188,7 @@
             "api37"
           ],
           "tests": {
-            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+            "ThemeTest.localeAndRestart": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1199,7 +1199,7 @@
             "window"
           ],
           "tests": {
-            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+            "ThemeTest.localeAndRestart": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
           }
         },
         "Wasm": {
@@ -1209,7 +1209,7 @@
             "web"
           ],
           "tests": {
-            "ThemeTest.localeAndRestart": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
+            "ThemeTest.localeAndRestart": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.theme.ThemeTest.xml"
           }
         }
       }
@@ -1229,7 +1229,7 @@
             "api37"
           ],
           "tests": {
-            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+            "HostReadyTest.firstReadyOnly": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1240,7 +1240,7 @@
             "window"
           ],
           "tests": {
-            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+            "HostReadyTest.firstReadyOnly": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
           }
         },
         "Wasm": {
@@ -1250,7 +1250,7 @@
             "web"
           ],
           "tests": {
-            "HostReadyTest.firstReadyOnly": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
+            "HostReadyTest.firstReadyOnly": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.activity.HostReadyTest.xml"
           }
         }
       }
@@ -1270,7 +1270,7 @@
             "api37"
           ],
           "tests": {
-            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+            "OverlayTest.exclusiveAndFallback": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1281,7 +1281,7 @@
             "window"
           ],
           "tests": {
-            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+            "OverlayTest.exclusiveAndFallback": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
           }
         },
         "Wasm": {
@@ -1291,7 +1291,7 @@
             "web"
           ],
           "tests": {
-            "OverlayTest.exclusiveAndFallback": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
+            "OverlayTest.exclusiveAndFallback": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.overlay.OverlayTest.xml"
           }
         }
       }
@@ -1311,7 +1311,7 @@
             "api37"
           ],
           "tests": {
-            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+            "ScreenTest.deduplicatePage": "modules/dusk-compose/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1322,7 +1322,7 @@
             "window"
           ],
           "tests": {
-            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+            "ScreenTest.deduplicatePage": "modules/dusk-compose/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
           }
         },
         "Wasm": {
@@ -1332,7 +1332,7 @@
             "web"
           ],
           "tests": {
-            "ScreenTest.deduplicatePage": "dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
+            "ScreenTest.deduplicatePage": "modules/dusk-compose/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.compose.screen.ScreenTest.xml"
           }
         }
       }
@@ -1352,7 +1352,7 @@
             "api37"
           ],
           "tests": {
-            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+            "AnalyticsTest.privacyAndSinks": "modules/dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1363,7 +1363,7 @@
             "window"
           ],
           "tests": {
-            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+            "AnalyticsTest.privacyAndSinks": "modules/dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
           }
         },
         "Wasm": {
@@ -1373,7 +1373,7 @@
             "web"
           ],
           "tests": {
-            "AnalyticsTest.privacyAndSinks": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
+            "AnalyticsTest.privacyAndSinks": "modules/dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.event.AnalyticsTest.xml"
           }
         }
       }
@@ -1393,7 +1393,7 @@
             "api37"
           ],
           "tests": {
-            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+            "ExposureTest.continuousOnly": "modules/dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1404,7 +1404,7 @@
             "window"
           ],
           "tests": {
-            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+            "ExposureTest.continuousOnly": "modules/dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
           }
         },
         "Wasm": {
@@ -1414,7 +1414,7 @@
             "web"
           ],
           "tests": {
-            "ExposureTest.continuousOnly": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
+            "ExposureTest.continuousOnly": "modules/dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.compose.ExposureTest.xml"
           }
         }
       }
@@ -1434,7 +1434,7 @@
             "api37"
           ],
           "tests": {
-            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+            "FrameTest.marksOnce": "modules/dusk-telemetry/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
           },
           "deviceTest": "AndroidHostTest.hostAndCancel"
         },
@@ -1445,7 +1445,7 @@
             "window"
           ],
           "tests": {
-            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+            "FrameTest.marksOnce": "modules/dusk-telemetry/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
           }
         },
         "Wasm": {
@@ -1455,7 +1455,7 @@
             "web"
           ],
           "tests": {
-            "FrameTest.marksOnce": "dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
+            "FrameTest.marksOnce": "modules/dusk-telemetry/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.telemetry.jank.FrameTest.xml"
           }
         }
       }
@@ -1476,7 +1476,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.playback": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.playback": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
         },
@@ -1488,7 +1488,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.playback": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.playback": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1499,7 +1499,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.playback": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.playback": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1520,7 +1520,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.headers": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.headers": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
         },
@@ -1532,7 +1532,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.headers": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.headers": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1543,7 +1543,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.headers": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.headers": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1564,7 +1564,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.policies": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.policies": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
         },
@@ -1576,7 +1576,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.policies": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.policies": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1587,7 +1587,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.policies": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.policies": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1608,7 +1608,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.viewOwnership": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
         },
@@ -1620,7 +1620,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.viewOwnership": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1631,7 +1631,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.viewOwnership": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.viewOwnership": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1652,7 +1652,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.closedSession": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.closedSession": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.formatsCacheAndBackground"
         },
@@ -1664,7 +1664,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.closedSession": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.closedSession": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1675,7 +1675,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.closedSession": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.closedSession": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1696,7 +1696,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "CameraContractTest.permissions": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.permissions": "modules/dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
         },
@@ -1708,7 +1708,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "CameraContractTest.permissions": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.permissions": "modules/dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         },
         "Wasm": {
@@ -1719,7 +1719,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "CameraContractTest.permissions": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.permissions": "modules/dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         }
       }
@@ -1740,7 +1740,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "CameraContractTest.controls": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.controls": "modules/dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
         },
@@ -1752,7 +1752,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "CameraContractTest.controls": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.controls": "modules/dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         },
         "Wasm": {
@@ -1763,7 +1763,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "CameraContractTest.controls": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.controls": "modules/dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         }
       }
@@ -1784,7 +1784,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.cancelRecording": "modules/dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
         },
@@ -1796,7 +1796,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.cancelRecording": "modules/dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         },
         "Wasm": {
@@ -1807,7 +1807,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "CameraContractTest.cancelRecording": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.cancelRecording": "modules/dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         }
       }
@@ -1828,7 +1828,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.latestFrame": "modules/dusk-camera/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
         },
@@ -1840,7 +1840,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.latestFrame": "modules/dusk-camera/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         },
         "Wasm": {
@@ -1851,7 +1851,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "CameraContractTest.latestFrame": "dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
+            "CameraContractTest.latestFrame": "modules/dusk-camera/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.camera.CameraContractTest.xml"
           }
         }
       }
@@ -1872,7 +1872,7 @@
           ],
           "limits": "模拟器，真实硬件未验证",
           "tests": {
-            "MediaContractTest.signatures": "dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.signatures": "modules/dusk-media/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           },
           "deviceTest": "MediaDeviceTest.captureFramesAndCopies"
         },
@@ -1884,7 +1884,7 @@
           ],
           "limits": "摄像头与播放运行库不可用",
           "tests": {
-            "MediaContractTest.signatures": "dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.signatures": "modules/dusk-media/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         },
         "Wasm": {
@@ -1895,7 +1895,7 @@
           ],
           "limits": "模拟摄像头，真实硬件未验证",
           "tests": {
-            "MediaContractTest.signatures": "dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
+            "MediaContractTest.signatures": "modules/dusk-media/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.media.MediaContractTest.xml"
           }
         }
       }
@@ -1916,8 +1916,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
-            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkAndroidTest.resumeFile": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.cancelAndObserve": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         },
         "Desktop": {
@@ -1928,9 +1928,9 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
-            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
-            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+            "WorkContractTest.cancelAndObserve": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -1941,8 +1941,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
-            "WorkContractTest.cancelAndObserve": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkBrowserTest.resumeBlob": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.cancelAndObserve": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         }
       }
@@ -1963,8 +1963,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
-            "WorkContractTest.ranges": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkAndroidTest.resumeFile": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.ranges": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         },
         "Desktop": {
@@ -1975,9 +1975,9 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "WorkContractTest.ranges": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
-            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
-            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+            "WorkContractTest.ranges": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -1988,8 +1988,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
-            "WorkContractTest.ranges": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkBrowserTest.resumeBlob": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.ranges": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         }
       }
@@ -2010,8 +2010,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
-            "WorkContractTest.replayOnce": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkAndroidTest.resumeFile": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.replayOnce": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         },
         "Desktop": {
@@ -2022,9 +2022,9 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "WorkContractTest.replayOnce": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
-            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
-            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+            "WorkContractTest.replayOnce": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2035,8 +2035,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
-            "WorkContractTest.replayOnce": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkBrowserTest.resumeBlob": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.replayOnce": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         }
       }
@@ -2057,8 +2057,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "WorkAndroidTest.resumeFile": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
-            "WorkContractTest.progressBounds": "dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkAndroidTest.resumeFile": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkAndroidTest.xml",
+            "WorkContractTest.progressBounds": "modules/dusk-work/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         },
         "Desktop": {
@@ -2069,9 +2069,9 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "WorkContractTest.progressBounds": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
-            "WorkDesktopTest.realRange": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
-            "WorkDesktopTest.resumeFile": "dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
+            "WorkContractTest.progressBounds": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkContractTest.xml",
+            "WorkDesktopTest.realRange": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml",
+            "WorkDesktopTest.resumeFile": "modules/dusk-work/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.work.runtime.WorkDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2082,8 +2082,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "WorkBrowserTest.resumeBlob": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
-            "WorkContractTest.progressBounds": "dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
+            "WorkBrowserTest.resumeBlob": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkBrowserTest.xml",
+            "WorkContractTest.progressBounds": "modules/dusk-work/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.work.runtime.WorkContractTest.xml"
           }
         }
       }
@@ -2104,8 +2104,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
-            "UpdateContractTest.discovery": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateAndroidTest.alteredBytes": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.discovery": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         },
         "Desktop": {
@@ -2116,8 +2116,8 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "UpdateContractTest.discovery": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
-            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+            "UpdateContractTest.discovery": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2128,8 +2128,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
-            "UpdateContractTest.discovery": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateBrowserTest.refreshOnly": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.discovery": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         }
       }
@@ -2150,8 +2150,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
-            "UpdateContractTest.verification": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateAndroidTest.alteredBytes": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.verification": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         },
         "Desktop": {
@@ -2162,8 +2162,8 @@
           ],
           "limits": "macOS，未实际安装更新，无安卓安装入口",
           "tests": {
-            "UpdateContractTest.verification": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
-            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+            "UpdateContractTest.verification": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2174,8 +2174,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活，无安卓安装入口",
           "tests": {
-            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
-            "UpdateContractTest.verification": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateBrowserTest.refreshOnly": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.verification": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         }
       }
@@ -2196,8 +2196,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "UpdateAndroidTest.alteredBytes": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
-            "UpdateContractTest.consent": "dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateAndroidTest.alteredBytes": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateAndroidTest.xml",
+            "UpdateContractTest.consent": "modules/dusk-update/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         },
         "Desktop": {
@@ -2208,8 +2208,8 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "UpdateContractTest.consent": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
-            "UpdateDesktopTest.signatureRequired": "dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
+            "UpdateContractTest.consent": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateContractTest.xml",
+            "UpdateDesktopTest.signatureRequired": "modules/dusk-update/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.update.install.UpdateDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2220,8 +2220,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "UpdateBrowserTest.refreshOnly": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
-            "UpdateContractTest.consent": "dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
+            "UpdateBrowserTest.refreshOnly": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateBrowserTest.xml",
+            "UpdateContractTest.consent": "modules/dusk-update/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.update.install.UpdateContractTest.xml"
           }
         }
       }
@@ -2242,8 +2242,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "NotificationAndroidTest.channelThreshold": "dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationAndroidTest.xml",
-            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
+            "NotificationAndroidTest.channelThreshold": "modules/dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationAndroidTest.xml",
+            "NotificationContractTest.preserveImportance": "modules/dusk-notification/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
           }
         },
         "Desktop": {
@@ -2254,8 +2254,8 @@
           ],
           "limits": "macOS，未实际安装更新，无安卓系统渠道",
           "tests": {
-            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml",
-            "NotificationDesktopTest.noSystemChannels": "dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationDesktopTest.xml"
+            "NotificationContractTest.preserveImportance": "modules/dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml",
+            "NotificationDesktopTest.noSystemChannels": "modules/dusk-notification/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.notification.channel.NotificationDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2266,8 +2266,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活，无安卓系统渠道",
           "tests": {
-            "NotificationBrowserTest.noSystemChannels": "dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationBrowserTest.xml",
-            "NotificationContractTest.preserveImportance": "dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
+            "NotificationBrowserTest.noSystemChannels": "modules/dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationBrowserTest.xml",
+            "NotificationContractTest.preserveImportance": "modules/dusk-notification/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.notification.channel.NotificationContractTest.xml"
           }
         }
       }
@@ -2288,8 +2288,8 @@
           ],
           "limits": "模拟器 API 26、33、37，24–25 仅宿主分支测试",
           "tests": {
-            "ShareAndroidTest.rejectOutside": "dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareAndroidTest.xml",
-            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml"
+            "ShareAndroidTest.rejectOutside": "modules/dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareAndroidTest.xml",
+            "ShareContractTest.rejectEmpty": "modules/dusk-share/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml"
           }
         },
         "Desktop": {
@@ -2300,8 +2300,8 @@
           ],
           "limits": "macOS，未实际安装更新",
           "tests": {
-            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml",
-            "ShareDesktopTest.exportCopy": "dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareDesktopTest.xml"
+            "ShareContractTest.rejectEmpty": "modules/dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareContractTest.xml",
+            "ShareDesktopTest.exportCopy": "modules/dusk-share/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.share.file.ShareDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2312,8 +2312,8 @@
           ],
           "limits": "Chrome，离线重开使用本地构建资源，未验证后台保活",
           "tests": {
-            "ShareBrowserTest.requiresGesture": "dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareBrowserTest.xml",
-            "ShareContractTest.rejectEmpty": "dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareContractTest.xml"
+            "ShareBrowserTest.requiresGesture": "modules/dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareBrowserTest.xml",
+            "ShareContractTest.rejectEmpty": "modules/dusk-share/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.share.file.ShareContractTest.xml"
           }
         }
       }
@@ -2334,9 +2334,9 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
           },
           "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
         },
@@ -2348,9 +2348,9 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2361,9 +2361,9 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+            "DuskWebViewContractTest.pluginFreezesPolicyWithoutKernel": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.policyRejectsUnsafeSchemes": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
           }
         }
       }
@@ -2384,8 +2384,8 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
           },
           "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
         },
@@ -2397,8 +2397,8 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2409,8 +2409,8 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+            "DuskWebViewContractTest.bridgeValidatesOriginAndStructure": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
           }
         }
       }
@@ -2431,9 +2431,9 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
           },
           "deviceTest": "M7DeviceTest.webViewSecurityAndCrash"
         },
@@ -2445,9 +2445,9 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2458,9 +2458,9 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "DuskWebViewContractTest.controllerRecoveryAndRelease": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+            "DuskWebViewContractTest.controllerRecoveryAndRelease": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
           }
         }
       }
@@ -2481,8 +2481,8 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewAndroidTest.scriptLiteralAndTokenWrapper": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.WebViewAndroidTest.xml"
           },
           "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
         },
@@ -2494,8 +2494,8 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewDesktopTest.embeddingUnavailableAndOpenerBlocked": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.WebViewDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2506,8 +2506,8 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "DuskWebViewContractTest.hooksAndOpenerErrors": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
-            "WebViewBrowserTest.policyAndOpener": "dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
+            "DuskWebViewContractTest.hooksAndOpenerErrors": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml",
+            "WebViewBrowserTest.policyAndOpener": "modules/dusk-webview/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.webview.core.WebViewBrowserTest.xml"
           }
         }
       }
@@ -2528,10 +2528,10 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "modules/dusk-navigation/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
           },
           "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
         },
@@ -2543,10 +2543,10 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "modules/dusk-navigation/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
           }
         },
         "Wasm": {
@@ -2557,10 +2557,10 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.blockedRouteIsRejected": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
-            "H5DestinationTest.intersectHosts": "dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
+            "H5DestinationTest.allowedBridgeNavigatesAndFinishesThroughR05": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.blockedRouteIsRejected": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.externalOpenHasNoBridgeAndRecordsResult": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml",
+            "H5DestinationTest.intersectHosts": "modules/dusk-navigation/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.navigation.h5.H5DestinationTest.xml"
           }
         }
       }
@@ -2581,9 +2581,9 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "AndroidPushTest.messageDefaultsAndIdValidation": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
-            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
+            "AndroidPushTest.messageDefaultsAndIdValidation": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
+            "PushContractTest.activationZeroRegistration": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
           },
           "deviceTest": "M7DeviceTest.pushDeferredClickAndH5"
         },
@@ -2595,9 +2595,9 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushDesktopTest.parsesDesktopLineJson": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
+            "PushContractTest.activationZeroRegistration": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushDesktopTest.parsesDesktopLineJson": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2608,10 +2608,10 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "PushBrowserTest.adapterWithoutBackendOrVapidFailsExplicitly": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
-            "PushBrowserTest.browserCapabilitiesDescribed": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
-            "PushContractTest.activationZeroRegistration": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.invalidAndReplacedQueueIds": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
+            "PushBrowserTest.adapterWithoutBackendOrVapidFailsExplicitly": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushBrowserTest.browserCapabilitiesDescribed": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushContractTest.activationZeroRegistration": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.invalidAndReplacedQueueIds": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
           }
         }
       }
@@ -2632,9 +2632,9 @@
           ],
           "limits": "模拟器 API 26、33、37；24–25 仅宿主分支；真实厂商推送未接入，使用本地通知与令牌替身；ARTEMIS 不可用，仅 adb 日志与截图",
           "tests": {
-            "AndroidPushTest.androidPermissionThresholds": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
-            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.permissionModel": "dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
+            "AndroidPushTest.androidPermissionThresholds": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.AndroidPushTest.xml",
+            "PushContractTest.clicksAndRouting": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "modules/dusk-push/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml"
           },
           "deviceTest": "M7DeviceTest.notificationPermissionAndRealHost"
         },
@@ -2646,9 +2646,9 @@
           ],
           "limits": "Windows 11 构建机；JCEF 不可用，Skiko Direct3D 异常但窗口可见关闭；桌面托盘、常驻连接与外部浏览器为真实宿主",
           "tests": {
-            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.permissionModel": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushDesktopTest.trayMatchesPermissionMode": "dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
+            "PushContractTest.clicksAndRouting": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushDesktopTest.trayMatchesPermissionMode": "modules/dusk-push/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.push.PushDesktopTest.xml"
           }
         },
         "Wasm": {
@@ -2659,9 +2659,9 @@
           ],
           "limits": "Chrome 159 无头与本机 159；服务工作线程与点击为真实浏览器，Web Push 订阅缺少服务明确失败；无跨域渲染进程监听",
           "tests": {
-            "PushBrowserTest.browserCapabilitiesDescribed": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
-            "PushContractTest.clicksAndRouting": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
-            "PushContractTest.permissionModel": "dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
+            "PushBrowserTest.browserCapabilitiesDescribed": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.PushBrowserTest.xml",
+            "PushContractTest.clicksAndRouting": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml",
+            "PushContractTest.permissionModel": "modules/dusk-push/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.push.client.PushContractTest.xml"
           }
         }
       }
@@ -2676,30 +2676,30 @@
           "status": "通",
           "limits": "安卓主机测试及三台模拟器，未测物理机",
           "tests": {
-            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         },
         "Desktop": {
           "status": "通",
           "limits": "桌面窗口与公共断言，未测人工交互",
           "tests": {
-            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         },
         "Wasm": {
           "status": "通",
           "limits": "浏览器安全上下文与公共断言，未测其他内核",
           "tests": {
-            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessResetAndCloseNoResidual": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.dualHarnessesAreIsolatedAndCloseReliably": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessResetAndCloseNoResidual": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.parallelWebPoliciesStayWithTheirHosts": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.harnessRejectsLeakedActiveRuntimeTaskAtClose": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         }
       }
@@ -2714,24 +2714,24 @@
           "status": "通",
           "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
           "tests": {
-            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         },
         "Desktop": {
           "status": "通",
           "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
           "tests": {
-            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         },
         "Wasm": {
           "status": "通",
           "limits": "内存替身验证取消与恢复，不代表系统授权及实际断网",
           "tests": {
-            "TestingContractTest.fakeClockPermissionNetworkAndStore": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
+            "TestingContractTest.fakeClockPermissionNetworkAndStore": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "TestingContractTest.resetDetachesOldReferencesAndClosesObservers": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml"
           }
         }
       }
@@ -2746,24 +2746,24 @@
           "status": "通",
           "limits": "安卓主机测试及三台模拟器，未测物理机",
           "tests": {
-            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "JUnitRuleAndroidHostTest.ruleCleansUpOnFailure": "dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleAndroidHostTest.xml"
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "JUnitRuleAndroidHostTest.ruleCleansUpOnFailure": "modules/dusk-testing/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleAndroidHostTest.xml"
           }
         },
         "Desktop": {
           "status": "通",
           "limits": "桌面窗口与公共断言，未测人工交互",
           "tests": {
-            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "JUnitRuleDesktopTest.ruleCleansUpOnFailure": "dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleDesktopTest.xml"
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "JUnitRuleDesktopTest.ruleCleansUpOnFailure": "modules/dusk-testing/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.testing.JUnitRuleDesktopTest.xml"
           }
         },
         "Wasm": {
           "status": "通",
           "limits": "浏览器安全上下文与公共断言，未测其他内核",
           "tests": {
-            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
-            "WasmTestingTest.browserRecorderUsesSharedAssertions": "dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.WasmTestingTest.xml"
+            "TestingContractTest.eventRecorderVirtualTimeOrderAndTimeout": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.TestingContractTest.xml",
+            "WasmTestingTest.browserRecorderUsesSharedAssertions": "modules/dusk-testing/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.testing.WasmTestingTest.xml"
           }
         }
       }
@@ -2778,33 +2778,33 @@
           "status": "通",
           "limits": "安卓主机测试及三台模拟器，未测物理机",
           "tests": {
-            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         },
         "Desktop": {
           "status": "通",
           "limits": "桌面窗口与公共断言，未测人工交互",
           "tests": {
-            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         },
         "Wasm": {
           "status": "替",
           "limits": "仅捕获浏览器可见响应，跨域拒绝已实测",
           "tests": {
-            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.lateInstallAndReleaseDisableCapture": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.metadataKindsAndPreviewBounds": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.capturesFrameworkTextAndRedactsBeforeBuffer": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.ringBufferEvictsOldestAndClearResetsIds": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.lateInstallAndReleaseDisableCapture": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.metadataKindsAndPreviewBounds": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugContractTest.directRawClientIsNotObservedAndDisabledConfigSkipsHooks": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         }
       }
@@ -2819,21 +2819,21 @@
           "status": "通",
           "limits": "安卓主机测试及三台模拟器，未测物理机",
           "tests": {
-            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         },
         "Desktop": {
           "status": "通",
           "limits": "桌面窗口与公共断言，未测人工交互",
           "tests": {
-            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         },
         "Wasm": {
           "status": "通",
           "limits": "浏览器安全上下文与公共断言，未测其他内核",
           "tests": {
-            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
+            "DebugContractTest.flagsBaseUrlBindingsSnapshotAndFactoryRewrite": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml"
           }
         }
       }
@@ -2848,24 +2848,24 @@
           "status": "通",
           "limits": "安卓持久化与发布包验证",
           "tests": {
-            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugAndroidHostTest.debugLifecycleDetachesOnClose": "dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugAndroidHostTest.xml"
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugAndroidHostTest.debugLifecycleDetachesOnClose": "modules/dusk-debug/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.debug.DebugAndroidHostTest.xml"
           }
         },
         "Desktop": {
           "status": "替",
           "limits": "桌面使用独立 SQLite 数据库",
           "tests": {
-            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugDesktopDataTest.sqliteRowsLimitsMasksAndExport": "dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugDesktopDataTest.xml"
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugDesktopDataTest.sqliteRowsLimitsMasksAndExport": "modules/dusk-debug/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.debug.DebugDesktopDataTest.xml"
           }
         },
         "Wasm": {
           "status": "替",
           "limits": "网页使用 IndexedDB 对象仓",
           "tests": {
-            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
-            "DebugBrowserDataTest.indexedDbRowsMaskingLimitAndExport": "dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugBrowserDataTest.xml"
+            "DebugContractTest.localDataLimitsMasksAndExportOmitsSecrets": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugContractTest.xml",
+            "DebugBrowserDataTest.indexedDbRowsMaskingLimitAndExport": "modules/dusk-debug/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.debug.DebugBrowserDataTest.xml"
           }
         }
       }
@@ -2874,7 +2874,7 @@
   "devices": {
     "androidHost": {
       "name": "MacBook-Pro",
-      "evidence": "dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
+      "evidence": "modules/dusk-network/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.network.StreamTest.xml"
     },
     "androidDevice": {
       "name": "emulator-5558 / std_api34 / google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
@@ -2886,7 +2886,7 @@
     },
     "browser": {
       "name": "ChromeHeadless159.0.0.0",
-      "evidence": "dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml"
+      "evidence": "modules/dusk-network/build/test-results/wasmJsBrowserTest/TEST-wasmJsBrowserTest.io.github.asasa868.dusk.network.BrowserHttpTest.xml"
     },
     "quota": {
       "name": "Chrome/158.0.8127.108",
@@ -2982,11 +2982,11 @@
   "m7Devices": {
     "androidHost": {
       "name": "DESKTOP-SQ9F419",
-      "evidence": "dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
+      "evidence": "modules/dusk-webview/build/test-results/testAndroidHostTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
     },
     "desktop": {
       "name": "DESKTOP-SQ9F419 / AWT",
-      "evidence": "dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
+      "evidence": "modules/dusk-webview/build/test-results/jvmTest/TEST-io.github.asasa868.dusk.webview.core.DuskWebViewContractTest.xml"
     },
     "api26": {
       "name": "emulator-5558 / std_api26 / Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys",

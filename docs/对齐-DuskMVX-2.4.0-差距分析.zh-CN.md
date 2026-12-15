@@ -22,7 +22,7 @@ A 表示已有或近似覆盖；B 表示需新增且跨端可实现；C 表示 A
 
 ### 阶段一，装配覆盖与禁装（dusk-core）
 
-落点文件：`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Dusk.kt`。测试：`dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/AssemblyTest.kt`、`DuskTest.kt`。
+落点文件：`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Dusk.kt`。测试：`modules/dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/AssemblyTest.kt`、`DuskTest.kt`。
 
 公开 API：`DuskBuilder.install(plugin, configuration)`（既有）、`DuskBuilder.replace(plugin, configuration)`、`DuskBuilder.disable(key)`。
 
@@ -37,7 +37,7 @@ A 表示已有或近似覆盖；B 表示需新增且跨端可实现；C 表示 A
 
 ### 阶段二，网络重试与受限容灾（dusk-network）
 
-落点文件：`dusk-network/src/commonMain/kotlin/io/github/asasa868/dusk/network/NetworkResult.kt`、`Failover.kt`、`NetworkRetry.kt`、`Network.kt`。测试：`dusk-network/src/commonTest/kotlin/io/github/asasa868/dusk/network/NetworkTest.kt`。
+落点文件：`modules/dusk-network/src/commonMain/kotlin/io/github/asasa868/dusk/network/NetworkResult.kt`、`Failover.kt`、`NetworkRetry.kt`、`Network.kt`。测试：`modules/dusk-network/src/commonTest/kotlin/io/github/asasa868/dusk/network/NetworkTest.kt`。
 
 公开 API：`NetworkResult.Success/Failure`、`networkResult`、`RetryPolicy`、`retryNetwork`、`NetworkRetryConfiguration`、`NetworkWithRetry`、`DuskFailoverPolicy`、`NetworkWithFailover`、`NetworkFailoverConfiguration`；`NetworkException.diagnostic` 为新增只读属性。
 
@@ -55,7 +55,7 @@ A 表示已有或近似覆盖；B 表示需新增且跨端可实现；C 表示 A
 
 ### 阶段三，键值存储（dusk-core）
 
-落点文件：`dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/KeyValueStore.kt`。测试：`dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/KeyValueStoreTest.kt`。
+落点文件：`modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/KeyValueStore.kt`。测试：`modules/dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/KeyValueStoreTest.kt`。
 
 公开 API：`KeyValueStore.get/put/remove/clear`、`MemoryKeyValueStore`、`KeyValueCipher.encrypt/decrypt`、`EncryptedKeyValueStore`。
 
@@ -69,7 +69,7 @@ A 表示已有或近似覆盖；B 表示需新增且跨端可实现；C 表示 A
 
 ### 阶段四，观测与诊断（dusk-logging）
 
-落点文件：`dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/Telemetry.kt`、`DebugDiagnostics.kt`。测试：`dusk-logging/src/commonTest/kotlin/io/github/asasa868/dusk/logging/TelemetryTest.kt`、`DebugDiagnosticsTest.kt`。
+落点文件：`modules/dusk-logging/src/commonMain/kotlin/io/github/asasa868/dusk/logging/Telemetry.kt`、`DebugDiagnostics.kt`。测试：`modules/dusk-logging/src/commonTest/kotlin/io/github/asasa868/dusk/logging/TelemetryTest.kt`、`DebugDiagnosticsTest.kt`。
 
 公开 API：`Telemetry`、`TelemetryConfiguration`、`DuskTelemetry`、`TelemetrySink`、`TelemetryEvent`、`DebugDiagnostics`。
 
@@ -148,7 +148,7 @@ A 表示已有或近似覆盖；B 表示需新增且跨端可实现；C 表示 A
 
 ## 统一契约与验证
 
-以上阶段共享既有 DuskFailure、DuskResource、DuskPlugin、DuskEnvironment，不建立第二套错误/全局容器。阶段一至四分别补正常、边界、异常用例，随后执行活跃三端模块测试、示例构建、ABI 与依赖门禁。dusk-starter/dusk-compose 无生产运行时源码，不能把空测试统计成能力；starter 以聚合与消费者验证，compose 保持未发布。
+以上阶段共享既有 DuskFailure、DuskResource、DuskPlugin、DuskEnvironment，不建立第二套错误/全局容器。阶段一至四分别补正常、边界、异常用例，随后执行活跃三端模块测试、示例构建、ABI 与依赖门禁。dusk-starter、dusk-compose 无生产运行时源码，不能把空测试统计成能力；starter 以聚合与消费者验证，compose 保持未发布。
 
 加密候选采用宿主注入 KeyValueCipher，避免用 expect/actual 编译桩伪造平台安全存储；未来 Android 使用 Keystore、Desktop 使用系统密钥服务、Web 使用 WebCrypto 的可导出性与安全上下文各自验证，缺后端时明确不能持久化凭据。软质量阈值、跨配置更新重试、域名授权粒度不是参考基线可直接推导的默认值，本次只冻结实例配置、显式来源授权，不实现这些未定义语义。
 

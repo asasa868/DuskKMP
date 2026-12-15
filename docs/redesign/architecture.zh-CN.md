@@ -160,7 +160,7 @@ KMP 形态采用**显式创建、实例隔离、有限的内置组件**。一个
 
 ### 5.2 Compose 与现有 MVVM
 
-现存 `collectAsDuskState` 只是 `collectAsState()` 别名（`dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10`）。若不增加生命周期/作用域语义，优先直接使用官方 API 并迁移示例；不要仅为保留模块而冻结无价值别名。
+现存 `collectAsDuskState` 只是 `collectAsState()` 别名（`modules/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10`）。若不增加生命周期/作用域语义，优先直接使用官方 API 并迁移示例；不要仅为保留模块而冻结无价值别名。
 
 0.2.0 才明确生命周期感知桥接与应用内消息宿主；采用官方 KMP Lifecycle 2.11.0 的平台映射，Desktop 补 Main dispatcher 的宿主依赖。MVVM 用户可在自己的 ViewModel 中组合框架服务，不要求改成 MVI；不迁移 LiveData、RxJava、BaseActivity/Fragment 的继承树。
 
@@ -184,7 +184,7 @@ KMP 形态采用**显式创建、实例隔离、有限的内置组件**。一个
 
 ### 7.1 目录演进
 
-保留当前扁平模块名以减少无价值搬家：`dusk-core/`、新 `dusk-state/`、`dusk-logging/`、`dusk-network/`、`dusk-starter/`；已有 `dusk-compose/`、`composeApp/`、`androidApp/`、`desktopApp/`、`samples/iosApp/` 暂不改位置。新增能力达到对应版本进入条件才创建模块。
+库模块位于 `modules/`，三个应用位于 `apps/`，`samples/iosApp/` 保持原位。根设置文件映射物理目录，工程名和任务路径保持扁平。新增能力达到对应版本进入条件才创建模块。
 
 新增消费者验收工程建议未来置于 `samples/consumer/`，作为独立 settings 工程，只解析仓外精确坐标，不允许 `includeBuild`、project substitution 或源码项目依赖。测试服务、故障夹具归测试目录，不增加生产后端模块。文档当前仅在 `docs/redesign/`，不自动创建 README/AGENTS/CLAUDE。
 

@@ -57,12 +57,12 @@
 | R11 | `MVX/gradle.properties:27–31`；`dawn/build.gradle.kts:150–162,378–405`；`dawn/api/dawn.api:1–3066`；`auto-service-ksp/api/auto-service-ksp.api:1–13` | 配置版本 1.1.0，目标坐标 io.github.asasa868:Dusk；处理器为 ksp classifier；已有 ABI 快照与比较任务 |
 | R12 | `MVX/README.md:29–37,49–65,94`；`jitpack.yml:12–13` | README 记载公开 JitPack 1.1.0，消费坐标 com.github.asasa868:DuskMVX；Central 是待核实目标；内部 JitPack 构建 group/artifact 不等于用户应声明的模块坐标 |
 | R13 | `KMP/settings.gradle.kts:18`；`build.gradle.kts:10–12`；`gradle/libs.versions.toml:1–17`；`gradle/wrapper/gradle-wrapper.properties:3–4` | 当前五模块、group io.github.asasa868、版本 0.1.0-SNAPSHOT；Kotlin 2.5.0／AGP 9.4.1／Compose 1.13.0／coroutines 1.10.2／Gradle 9.8.1 |
-| R14 | `KMP/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:16–65` | StoreUpdate、Reducer、StateStore；状态热流；effect 无重放；锁内 emit 需要专门并发/重入验收 |
-| R15 | `KMP/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:18–45,48–105` | AsyncState、TaskFailure、CoroutineTask；generation 保护、取消和错误映射；本轮未实测 |
-| R16 | `KMP/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10`；`dusk-compose/build.gradle.kts:32–39` | 单一 Compose 别名；依赖 core/runtime，无自有测试源码 |
-| R17 | `KMP/dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/StateStoreTest.kt:16–65`；`CoroutineTaskTest.kt:21–124`；`src/androidHostTest/kotlin/io/github/asasa868/dusk/core/AndroidHostStoreTest.kt:8`；`composeApp/src/commonTest/kotlin/io/github/asasa868/dusk/samples/compose/DemoReducerTest.kt:8–29` | 4 个 Store common 用例、7 个 Task common 用例、1 个 Android host 用例、3 个示例 reducer 用例；未覆盖新框架和所有并发边界 |
-| R18 | `KMP/composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:59–81`；`App.kt:39–70` | 目前是 delay＋常量数据示例，不能称 HTTP 已实现 |
-| R19 | `KMP/androidApp/src/main/kotlin/io/github/asasa868/dusk/samples/android/MainActivity.kt:8–12`；`desktopApp/src/main/kotlin/io/github/asasa868/dusk/samples/desktop/Main.kt:8–11`；`composeApp/src/wasmJsMain/kotlin/io/github/asasa868/dusk/samples/compose/Main.kt:6–7`；`src/iosMain/kotlin/io/github/asasa868/dusk/samples/compose/MainViewController.kt:6` | 四端宿主都接同一个共享 App；平台外壳可复用 |
+| R14 | `KMP/modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/Store.kt:16–65` | StoreUpdate、Reducer、StateStore；状态热流；effect 无重放；锁内 emit 需要专门并发/重入验收 |
+| R15 | `KMP/modules/dusk-core/src/commonMain/kotlin/io/github/asasa868/dusk/core/AsyncTask.kt:18–45,48–105` | AsyncState、TaskFailure、CoroutineTask；generation 保护、取消和错误映射；本轮未实测 |
+| R16 | `KMP/modules/dusk-compose/src/commonMain/kotlin/io/github/asasa868/dusk/compose/StateFlowCompose.kt:8–10`；`modules/dusk-compose/build.gradle.kts:32–39` | 单一 Compose 别名；依赖 core/runtime，无自有测试源码 |
+| R17 | `KMP/modules/dusk-core/src/commonTest/kotlin/io/github/asasa868/dusk/core/StateStoreTest.kt:16–65`；`CoroutineTaskTest.kt:21–124`；`src/androidHostTest/kotlin/io/github/asasa868/dusk/core/AndroidHostStoreTest.kt:8`；`apps/composeApp/src/commonTest/kotlin/io/github/asasa868/dusk/samples/compose/DemoReducerTest.kt:8–29` | 4 个 Store common 用例、7 个 Task common 用例、1 个 Android host 用例、3 个示例 reducer 用例；未覆盖新框架和所有并发边界 |
+| R18 | `KMP/apps/composeApp/src/commonMain/kotlin/io/github/asasa868/dusk/samples/compose/DemoPresenter.kt:59–81`；`App.kt:39–70` | 目前是 delay＋常量数据示例，不能称 HTTP 已实现 |
+| R19 | `KMP/apps/androidApp/src/main/kotlin/io/github/asasa868/dusk/samples/android/MainActivity.kt:8–12`；`apps/desktopApp/src/main/kotlin/io/github/asasa868/dusk/samples/desktop/Main.kt:8–11`；`apps/composeApp/src/wasmJsMain/kotlin/io/github/asasa868/dusk/samples/compose/Main.kt:6–7`；`src/iosMain/kotlin/io/github/asasa868/dusk/samples/compose/MainViewController.kt:6` | 四端宿主都接同一个共享 App；平台外壳可复用 |
 | R20 | `KMP/dev:39–80`；`.github/workflows/ci.yml:11–63`；`samples/iosApp/iosAppUITests/DuskKMPAppUITests.swift:3–16` | 启动器含四端入口；CI iOS job 是模拟器测试/链接/构建，未执行这个 UI 测试；UI 源码存在不算运行通过 |
 
 ### 3.1 规模口径与可重算结果
@@ -210,11 +210,11 @@ git log --format='%h %s' -9
 git -C ../DuskMVX ls-files
 git diff --numstat
 git -C ../DuskMVX diff --numstat
-rg --files dusk-core dusk-compose composeApp androidApp desktopApp samples .github gradle
+rg --files modules/dusk-core modules/dusk-compose apps/composeApp apps/androidApp apps/desktopApp samples .github gradle
 rg --files ../DuskMVX/dawn/src/main ../DuskMVX/auto-service-ksp/src/main
 rg -n -e '^PUBLISH_(GROUP_ID|ARTIFACT_ID|VERSION)=' ../DuskMVX/gradle.properties
 rg -n -e 'SharedPreferences' -e 'MMKV' -e 'DataStore' ../DuskMVX/dawn/src/main
-rg -n -e '@Test' -e '^    fun ' -e '^    public fun' dusk-core/src composeApp/src/commonTest
+rg -n -e '@Test' -e '^    fun ' -e '^    public fun' modules/dusk-core/src apps/composeApp/src/commonTest
 ```
 
 DuskKMP 无 `.codegraph/`，使用精确搜索与带行号读取；DuskMVX 有索引，**先执行** `codegraph_explore(projectPath=/Users/macbook/LZQ/private_project/DuskMVX, query=RootApplication ModuleApplicationProxy DawnBridge DawnNetWork BaseMviViewModel BaseMvvmViewModel DawnSseClient WebSocket AutoServiceProcessor, maxFiles=10)`，再按未覆盖文件做目标读取。没有初始化/重建索引或升级工具。服务提示可升级，未执行升级。
