@@ -1,0 +1,137 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-testing>
+final class <#A: kotlin/Any?> io.github.asasa868.dusk.testing.harness/DuskEventRecorder { // io.github.asasa868.dusk.testing.harness/DuskEventRecorder|null[0]
+    constructor <init>() // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.<init>|<init>(){}[0]
+
+    final fun assertSequence(kotlin.collections/List<#A>) // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.assertSequence|assertSequence(kotlin.collections.List<1:0>){}[0]
+    final fun clear() // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.clear|clear(){}[0]
+    final fun record(#A) // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.record|record(1:0){}[0]
+    final fun snapshot(): kotlin.collections/List<#A> // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.snapshot|snapshot(){}[0]
+    final suspend fun awaitCount(kotlin/Int, kotlin/Long = ...): kotlin.collections/List<#A> // io.github.asasa868.dusk.testing.harness/DuskEventRecorder.awaitCount|awaitCount(kotlin.Int;kotlin.Long){}[0]
+}
+
+final class io.github.asasa868.dusk.testing.fakes/FakeDuskClock : kotlin.time/Clock { // io.github.asasa868.dusk.testing.fakes/FakeDuskClock|null[0]
+    constructor <init>(kotlin/Long = ...) // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.<init>|<init>(kotlin.Long){}[0]
+
+    final val millis // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.millis|{}millis[0]
+        final fun <get-millis>(): kotlinx.coroutines.flow/StateFlow<kotlin/Long> // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.millis.<get-millis>|<get-millis>(){}[0]
+
+    final fun advanceBy(kotlin/Long) // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.advanceBy|advanceBy(kotlin.Long){}[0]
+    final fun now(): kotlin.time/Instant // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.now|now(){}[0]
+    final fun reset(kotlin/Long = ...) // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.reset|reset(kotlin.Long){}[0]
+    final fun set(kotlin/Long) // io.github.asasa868.dusk.testing.fakes/FakeDuskClock.set|set(kotlin.Long){}[0]
+}
+
+final class io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore : io.github.asasa868.dusk.storage.keyvalue/ObservableStore { // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val errors // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.errors|{}errors[0]
+        final fun <get-errors>(): kotlinx.coroutines.flow/Flow<io.github.asasa868.dusk.core/DuskFailure> // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.errors.<get-errors>|<get-errors>(){}[0]
+    final val snapshot // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.snapshot|{}snapshot[0]
+        final fun <get-snapshot>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Map<kotlin/String, kotlin/String>?> // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.snapshot.<get-snapshot>|<get-snapshot>(){}[0]
+
+    final fun observe(kotlin/String): kotlinx.coroutines.flow/Flow<kotlin/String?> // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.observe|observe(kotlin.String){}[0]
+    final fun reset(kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.reset|reset(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final suspend fun clear() // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.clear|clear(){}[0]
+    final suspend fun close() // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.close|close(){}[0]
+    final suspend fun emitError(io.github.asasa868.dusk.core/DuskFailure) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.emitError|emitError(io.github.asasa868.dusk.core.DuskFailure){}[0]
+    final suspend fun get(kotlin/String): kotlin/String? // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.get|get(kotlin.String){}[0]
+    final suspend fun put(kotlin/String, kotlin/String) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.put|put(kotlin.String;kotlin.String){}[0]
+    final suspend fun remove(kotlin/String) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.remove|remove(kotlin.String){}[0]
+    final suspend fun writeAll(kotlin.collections/Map<kotlin/String, kotlin/String>) // io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore.writeAll|writeAll(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
+final class io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor : io.github.asasa868.dusk.core.system/NetworkMonitor { // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor|null[0]
+    constructor <init>() // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.<init>|<init>(){}[0]
+
+    final val isConnected // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.isConnected|{}isConnected[0]
+        final fun <get-isConnected>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean?> // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.isConnected.<get-isConnected>|<get-isConnected>(){}[0]
+    final val isStarted // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.isStarted|{}isStarted[0]
+        final fun <get-isStarted>(): kotlin/Boolean // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.isStarted.<get-isStarted>|<get-isStarted>(){}[0]
+    final val type // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.type|{}type[0]
+        final fun <get-type>(): kotlinx.coroutines.flow/StateFlow<io.github.asasa868.dusk.core.system/NetworkType> // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.type.<get-type>|<get-type>(){}[0]
+
+    final fun reset() // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.reset|reset(){}[0]
+    final fun setConnected(kotlin/Boolean) // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.setConnected|setConnected(kotlin.Boolean){}[0]
+    final fun setType(io.github.asasa868.dusk.core.system/NetworkType) // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.setType|setType(io.github.asasa868.dusk.core.system.NetworkType){}[0]
+    final fun start() // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.start|start(){}[0]
+    final fun stop() // io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor.stop|stop(){}[0]
+}
+
+final class io.github.asasa868.dusk.testing.fakes/FakePermissionRequester : io.github.asasa868.dusk.core.system/PermissionRequester { // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester|null[0]
+    constructor <init>() // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.<init>|<init>(){}[0]
+
+    final val pendingCount // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.pendingCount|{}pendingCount[0]
+        final fun <get-pendingCount>(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.pendingCount.<get-pendingCount>|<get-pendingCount>(){}[0]
+    final val requested // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.requested|{}requested[0]
+        final fun <get-requested>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<io.github.asasa868.dusk.core.system/Permission>> // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.requested.<get-requested>|<get-requested>(){}[0]
+
+    final fun completeAllPending(io.github.asasa868.dusk.core.system/PermissionStatus = ...) // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.completeAllPending|completeAllPending(io.github.asasa868.dusk.core.system.PermissionStatus){}[0]
+    final fun completePending() // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.completePending|completePending(){}[0]
+    final fun completePending(io.github.asasa868.dusk.core.system/PermissionStatus) // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.completePending|completePending(io.github.asasa868.dusk.core.system.PermissionStatus){}[0]
+    final fun reset() // io.github.asasa868.dusk.testing.fakes/FakePermissionRequester.reset|reset(){}[0]
+}
+
+final class io.github.asasa868.dusk.testing.harness/DuskTestHarness : io.github.asasa868.dusk.core/DuskResource { // io.github.asasa868.dusk.testing.harness/DuskTestHarness|null[0]
+    final val clock // io.github.asasa868.dusk.testing.harness/DuskTestHarness.clock|{}clock[0]
+        final fun <get-clock>(): io.github.asasa868.dusk.testing.fakes/FakeDuskClock // io.github.asasa868.dusk.testing.harness/DuskTestHarness.clock.<get-clock>|<get-clock>(){}[0]
+    final val databases // io.github.asasa868.dusk.testing.harness/DuskTestHarness.databases|{}databases[0]
+        final fun <get-databases>(): io.github.asasa868.dusk.storage.room/DatabaseRegistry // io.github.asasa868.dusk.testing.harness/DuskTestHarness.databases.<get-databases>|<get-databases>(){}[0]
+    final val di // io.github.asasa868.dusk.testing.harness/DuskTestHarness.di|{}di[0]
+        final fun <get-di>(): io.github.asasa868.dusk.core.di/DuskDI // io.github.asasa868.dusk.testing.harness/DuskTestHarness.di.<get-di>|<get-di>(){}[0]
+    final val dispatcher // io.github.asasa868.dusk.testing.harness/DuskTestHarness.dispatcher|{}dispatcher[0]
+        final fun <get-dispatcher>(): kotlinx.coroutines.test/TestDispatcher // io.github.asasa868.dusk.testing.harness/DuskTestHarness.dispatcher.<get-dispatcher>|<get-dispatcher>(){}[0]
+    final val environment // io.github.asasa868.dusk.testing.harness/DuskTestHarness.environment|{}environment[0]
+        final fun <get-environment>(): io.github.asasa868.dusk.core/DuskEnvironment // io.github.asasa868.dusk.testing.harness/DuskTestHarness.environment.<get-environment>|<get-environment>(){}[0]
+    final val feedback // io.github.asasa868.dusk.testing.harness/DuskTestHarness.feedback|{}feedback[0]
+        final fun <get-feedback>(): io.github.asasa868.dusk.compose.overlay/Feedback // io.github.asasa868.dusk.testing.harness/DuskTestHarness.feedback.<get-feedback>|<get-feedback>(){}[0]
+    final val host // io.github.asasa868.dusk.testing.harness/DuskTestHarness.host|{}host[0]
+        final fun <get-host>(): io.github.asasa868.dusk.core.plugin/DuskHost // io.github.asasa868.dusk.testing.harness/DuskTestHarness.host.<get-host>|<get-host>(){}[0]
+    final val keyValueStore // io.github.asasa868.dusk.testing.harness/DuskTestHarness.keyValueStore|{}keyValueStore[0]
+        final fun <get-keyValueStore>(): io.github.asasa868.dusk.testing.fakes/FakeKeyValueStore // io.github.asasa868.dusk.testing.harness/DuskTestHarness.keyValueStore.<get-keyValueStore>|<get-keyValueStore>(){}[0]
+    final val networkMonitor // io.github.asasa868.dusk.testing.harness/DuskTestHarness.networkMonitor|{}networkMonitor[0]
+        final fun <get-networkMonitor>(): io.github.asasa868.dusk.testing.fakes/FakeNetworkMonitor // io.github.asasa868.dusk.testing.harness/DuskTestHarness.networkMonitor.<get-networkMonitor>|<get-networkMonitor>(){}[0]
+    final val overlay // io.github.asasa868.dusk.testing.harness/DuskTestHarness.overlay|{}overlay[0]
+        final fun <get-overlay>(): io.github.asasa868.dusk.compose.overlay/OverlayController // io.github.asasa868.dusk.testing.harness/DuskTestHarness.overlay.<get-overlay>|<get-overlay>(){}[0]
+    final val permissions // io.github.asasa868.dusk.testing.harness/DuskTestHarness.permissions|{}permissions[0]
+        final fun <get-permissions>(): io.github.asasa868.dusk.testing.fakes/FakePermissionRequester // io.github.asasa868.dusk.testing.harness/DuskTestHarness.permissions.<get-permissions>|<get-permissions>(){}[0]
+    final val runtime // io.github.asasa868.dusk.testing.harness/DuskTestHarness.runtime|{}runtime[0]
+        final fun <get-runtime>(): io.github.asasa868.dusk.core/DuskRuntime // io.github.asasa868.dusk.testing.harness/DuskTestHarness.runtime.<get-runtime>|<get-runtime>(){}[0]
+    final val scheduler // io.github.asasa868.dusk.testing.harness/DuskTestHarness.scheduler|{}scheduler[0]
+        final fun <get-scheduler>(): kotlinx.coroutines.test/TestCoroutineScheduler // io.github.asasa868.dusk.testing.harness/DuskTestHarness.scheduler.<get-scheduler>|<get-scheduler>(){}[0]
+    final val scope // io.github.asasa868.dusk.testing.harness/DuskTestHarness.scope|{}scope[0]
+        final fun <get-scope>(): kotlinx.coroutines/CoroutineScope // io.github.asasa868.dusk.testing.harness/DuskTestHarness.scope.<get-scope>|<get-scope>(){}[0]
+    final val storage // io.github.asasa868.dusk.testing.harness/DuskTestHarness.storage|{}storage[0]
+        final fun <get-storage>(): io.github.asasa868.dusk.storage.plugin/StorageLocation // io.github.asasa868.dusk.testing.harness/DuskTestHarness.storage.<get-storage>|<get-storage>(){}[0]
+
+    final suspend fun close() // io.github.asasa868.dusk.testing.harness/DuskTestHarness.close|close(){}[0]
+    final suspend fun reset() // io.github.asasa868.dusk.testing.harness/DuskTestHarness.reset|reset(){}[0]
+
+    final object Companion { // io.github.asasa868.dusk.testing.harness/DuskTestHarness.Companion|null[0]
+        final suspend fun create(io.github.asasa868.dusk.core.plugin/PluginPlan): io.github.asasa868.dusk.testing.harness/DuskTestHarness // io.github.asasa868.dusk.testing.harness/DuskTestHarness.Companion.create|create(io.github.asasa868.dusk.core.plugin.PluginPlan){}[0]
+    }
+}
+
+final object io.github.asasa868.dusk.testing.fakes/FakeCatalog // io.github.asasa868.dusk.testing.fakes/FakeCatalog|null[0]
+
+final val io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop|#static{}io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop[0]
+final val io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop|#static{}io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop[0]
+final val io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop|#static{}io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop[0]
+final val io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop|#static{}io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop[0]
+final val io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop|#static{}io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop[0]
+final val io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop // io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop|#static{}io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop[0]
+final val io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop // io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop|#static{}io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop[0]
+
+final fun io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop_getter|io_github_asasa868_dusk_testing_fakes_FakeCatalog$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop_getter|io_github_asasa868_dusk_testing_fakes_FakeDuskClock$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop_getter|io_github_asasa868_dusk_testing_fakes_FakeKeyValueStore$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop_getter|io_github_asasa868_dusk_testing_fakes_FakeNetworkMonitor$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.fakes/io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop_getter|io_github_asasa868_dusk_testing_fakes_FakePermissionRequester$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop_getter|io_github_asasa868_dusk_testing_harness_DuskEventRecorder$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.testing.harness/io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop_getter|io_github_asasa868_dusk_testing_harness_DuskTestHarness$stableprop_getter(){}[0]

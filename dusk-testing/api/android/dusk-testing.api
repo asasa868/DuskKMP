@@ -1,0 +1,107 @@
+public final class io/github/asasa868/dusk/testing/fakes/FakeCatalog {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/asasa868/dusk/testing/fakes/FakeCatalog;
+}
+
+public final class io/github/asasa868/dusk/testing/fakes/FakeDuskClock : kotlin/time/Clock {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun advanceBy (J)V
+	public final fun getMillis ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun now ()Lkotlin/time/Instant;
+	public final fun reset (J)V
+	public static synthetic fun reset$default (Lio/github/asasa868/dusk/testing/fakes/FakeDuskClock;JILjava/lang/Object;)V
+	public final fun set (J)V
+}
+
+public final class io/github/asasa868/dusk/testing/fakes/FakeKeyValueStore : io/github/asasa868/dusk/storage/keyvalue/ObservableStore {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun emitError (Lio/github/asasa868/dusk/core/DuskFailure;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getErrors ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getSnapshot ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun put (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun reset (Ljava/util/Map;)V
+	public static synthetic fun reset$default (Lio/github/asasa868/dusk/testing/fakes/FakeKeyValueStore;Ljava/util/Map;ILjava/lang/Object;)V
+	public fun writeAll (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/testing/fakes/FakeNetworkMonitor : io/github/asasa868/dusk/core/system/NetworkMonitor {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun getType ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isConnected ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isStarted ()Z
+	public final fun reset ()V
+	public final fun setConnected (Z)V
+	public final fun setType (Lio/github/asasa868/dusk/core/system/NetworkType;)V
+	public fun start ()V
+	public fun stop ()V
+}
+
+public final class io/github/asasa868/dusk/testing/fakes/FakePermissionRequester : io/github/asasa868/dusk/core/system/PermissionRequester {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun completeAllPending (Lio/github/asasa868/dusk/core/system/PermissionStatus;)V
+	public static synthetic fun completeAllPending$default (Lio/github/asasa868/dusk/testing/fakes/FakePermissionRequester;Lio/github/asasa868/dusk/core/system/PermissionStatus;ILjava/lang/Object;)V
+	public final fun completePending ()V
+	public final fun completePending (Lio/github/asasa868/dusk/core/system/PermissionStatus;)V
+	public final fun getPendingCount ()I
+	public final fun getRequested ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun reset ()V
+}
+
+public final class io/github/asasa868/dusk/testing/harness/DuskEventRecorder {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun assertSequence (Ljava/util/List;)V
+	public final fun awaitCount (IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun awaitCount$default (Lio/github/asasa868/dusk/testing/harness/DuskEventRecorder;IJLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun clear ()V
+	public final fun record (Ljava/lang/Object;)V
+	public final fun snapshot ()Ljava/util/List;
+}
+
+public final class io/github/asasa868/dusk/testing/harness/DuskJUnitRule : org/junit/rules/TestRule {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function0;J)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun apply (Lorg/junit/runners/model/Statement;Lorg/junit/runner/Description;)Lorg/junit/runners/model/Statement;
+	public final fun getHarness ()Lio/github/asasa868/dusk/testing/harness/DuskTestHarness;
+}
+
+public final class io/github/asasa868/dusk/testing/harness/DuskTestHarness : io/github/asasa868/dusk/core/DuskResource {
+	public static final field $stable I
+	public static final field Companion Lio/github/asasa868/dusk/testing/harness/DuskTestHarness$Companion;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getClock ()Lio/github/asasa868/dusk/testing/fakes/FakeDuskClock;
+	public final fun getDatabases ()Lio/github/asasa868/dusk/storage/room/DatabaseRegistry;
+	public final fun getDi ()Lio/github/asasa868/dusk/core/di/DuskDI;
+	public final fun getDispatcher ()Lkotlinx/coroutines/test/TestDispatcher;
+	public final fun getEnvironment ()Lio/github/asasa868/dusk/core/DuskEnvironment;
+	public final fun getFeedback ()Lio/github/asasa868/dusk/compose/overlay/Feedback;
+	public final fun getHost ()Lio/github/asasa868/dusk/core/plugin/DuskHost;
+	public final fun getKeyValueStore ()Lio/github/asasa868/dusk/testing/fakes/FakeKeyValueStore;
+	public final fun getNetworkMonitor ()Lio/github/asasa868/dusk/testing/fakes/FakeNetworkMonitor;
+	public final fun getOverlay ()Lio/github/asasa868/dusk/compose/overlay/OverlayController;
+	public final fun getPermissions ()Lio/github/asasa868/dusk/testing/fakes/FakePermissionRequester;
+	public final fun getRuntime ()Lio/github/asasa868/dusk/core/DuskRuntime;
+	public final fun getScheduler ()Lkotlinx/coroutines/test/TestCoroutineScheduler;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getStorage ()Lio/github/asasa868/dusk/storage/plugin/StorageLocation;
+	public final fun reset (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/asasa868/dusk/testing/harness/DuskTestHarness$Companion {
+	public final fun create (Lio/github/asasa868/dusk/core/plugin/PluginPlan;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
