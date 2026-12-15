@@ -25,7 +25,7 @@ kotlin {
     wasmJs {
         browser { testTask { useKarma { useChromeHeadless() } } }
         binaries.library()
-        if (project.name in setOf("dusk-navigation", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update", "dusk-webview", "dusk-push", "dusk-debug", "dusk-testing")) {
+        if (project.name in setOf("dusk-navigation", "dusk-compose", "dusk-telemetry", "dusk-media", "dusk-camera", "dusk-notification", "dusk-share", "dusk-work", "dusk-update", "dusk-webview", "dusk-push", "dusk-debug", "dusk-testing", "dusk-preset")) {
             binaries.executable()
         }
     }

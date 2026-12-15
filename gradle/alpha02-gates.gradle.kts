@@ -17,6 +17,22 @@ tasks.register("checkAlpha02Dependencies") {
         check(runCatching { validateStarter(starter + "dusk-compose") }.isFailure) { "门禁未拒绝额外可选模块" }
         check(runCatching { validateStarter(starter - "dusk-network") }.isFailure) { "门禁未拒绝缺失模块" }
         val libraries = subprojects.filter { it.name.startsWith("dusk-") }
+        val full = project(":dusk-starter-full")
+        val exports = full.configurations.getByName("commonMainApi").dependencies.map { it.name }
+        val production = libraries.map { it.name }.toSet() - expected - setOf("dusk-starter-full", "dusk-debug", "dusk-testing")
+        fun validateFull(names: List<String>) {
+            check(names.size == production.size && names.toSet() == production) { "完整聚合必须精确导出生产模块" }
+        }
+        validateFull(exports)
+        check(full.fileTree("src").files.isEmpty()) { "完整聚合必须零源码" }
+        check(runCatching { validateFull(exports + "dusk-debug") }.isFailure)
+        check(runCatching { validateFull(exports - "dusk-preset") }.isFailure)
+        for (target in listOf("android", "jvm", "wasmJs")) {
+            val components = full.configurations.getByName(target + "RuntimeClasspath").incoming.resolutionResult.allComponents
+            val names = components.mapNotNull { it.moduleVersion?.name }.toSet()
+            check(names.none { it.startsWith("dusk-debug") || it.startsWith("dusk-testing") || it.startsWith("hilt-") || it.startsWith("benchmark-") })
+            check(names.containsAll(production + expected)) { "完整聚合目标依赖缺失：" + (production + expected - names) }
+        }
         val desktopModules = libraries.filter { it.file("src/desktopMain/kotlin").isDirectory }
         desktopModules.forEach { module ->
             val sources = module.extensions.extraProperties["duskDesktopSource"] as Set<*>
@@ -55,7 +71,7 @@ tasks.register("checkAlpha02Dependencies") {
             }
         }
         JsonOutput.prettyPrint(JsonOutput.toJson(mapOf(
-            "result" to "通过", "starterExports" to starter.sorted(), "graph" to graph, "desktopSources" to desktopModules.map { it.name },
+            "result" to "通过", "fullExports" to exports.sorted(), "starterExports" to starter.sorted(), "graph" to graph, "desktopSources" to desktopModules.map { it.name },
             "resolvedDependencies" to dependencyRows, "negativeOptionalModule" to "已拒绝", "negativeCycle" to "已拒绝",
         )))
     }

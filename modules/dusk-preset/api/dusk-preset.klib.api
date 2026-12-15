@@ -1,0 +1,42 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.asasa868:dusk-preset>
+final class io.github.asasa868.dusk.preset/FullOptions { // io.github.asasa868.dusk.preset/FullOptions|null[0]
+    constructor <init>(io.github.asasa868.dusk.logging/LoggingConfiguration? = ..., io.github.asasa868.dusk.navigation.config/DuskNavigationConfig? = ..., io.github.asasa868.dusk.network/NetworkConfiguration? = ..., io.github.asasa868.dusk.storage.plugin/StorageLocation? = ..., io.github.asasa868.dusk.auth.credential/DuskAuthConfig? = ..., io.github.asasa868.dusk.media.config/DuskMediaConfig? = ..., io.github.asasa868.dusk.camera.config/DuskCameraConfig? = ..., io.github.asasa868.dusk.webview.core/WebViewConfig? = ..., io.github.asasa868.dusk.work.runtime/WorkConfig? = ..., io.github.asasa868.dusk.logging/TelemetryConfiguration? = ..., io.github.asasa868.dusk.telemetry.event/TelemetryConfig? = ..., io.github.asasa868.dusk.logging.crash/CrashOptions? = ..., io.github.asasa868.dusk.push.plugin/PushConfig? = ...) // io.github.asasa868.dusk.preset/FullOptions.<init>|<init>(io.github.asasa868.dusk.logging.LoggingConfiguration?;io.github.asasa868.dusk.navigation.config.DuskNavigationConfig?;io.github.asasa868.dusk.network.NetworkConfiguration?;io.github.asasa868.dusk.storage.plugin.StorageLocation?;io.github.asasa868.dusk.auth.credential.DuskAuthConfig?;io.github.asasa868.dusk.media.config.DuskMediaConfig?;io.github.asasa868.dusk.camera.config.DuskCameraConfig?;io.github.asasa868.dusk.webview.core.WebViewConfig?;io.github.asasa868.dusk.work.runtime.WorkConfig?;io.github.asasa868.dusk.logging.TelemetryConfiguration?;io.github.asasa868.dusk.telemetry.event.TelemetryConfig?;io.github.asasa868.dusk.logging.crash.CrashOptions?;io.github.asasa868.dusk.push.plugin.PushConfig?){}[0]
+
+    final val analytics // io.github.asasa868.dusk.preset/FullOptions.analytics|{}analytics[0]
+        final fun <get-analytics>(): io.github.asasa868.dusk.telemetry.event/TelemetryConfig? // io.github.asasa868.dusk.preset/FullOptions.analytics.<get-analytics>|<get-analytics>(){}[0]
+    final val auth // io.github.asasa868.dusk.preset/FullOptions.auth|{}auth[0]
+        final fun <get-auth>(): io.github.asasa868.dusk.auth.credential/DuskAuthConfig? // io.github.asasa868.dusk.preset/FullOptions.auth.<get-auth>|<get-auth>(){}[0]
+    final val camera // io.github.asasa868.dusk.preset/FullOptions.camera|{}camera[0]
+        final fun <get-camera>(): io.github.asasa868.dusk.camera.config/DuskCameraConfig? // io.github.asasa868.dusk.preset/FullOptions.camera.<get-camera>|<get-camera>(){}[0]
+    final val crash // io.github.asasa868.dusk.preset/FullOptions.crash|{}crash[0]
+        final fun <get-crash>(): io.github.asasa868.dusk.logging.crash/CrashOptions? // io.github.asasa868.dusk.preset/FullOptions.crash.<get-crash>|<get-crash>(){}[0]
+    final val logging // io.github.asasa868.dusk.preset/FullOptions.logging|{}logging[0]
+        final fun <get-logging>(): io.github.asasa868.dusk.logging/LoggingConfiguration? // io.github.asasa868.dusk.preset/FullOptions.logging.<get-logging>|<get-logging>(){}[0]
+    final val media // io.github.asasa868.dusk.preset/FullOptions.media|{}media[0]
+        final fun <get-media>(): io.github.asasa868.dusk.media.config/DuskMediaConfig? // io.github.asasa868.dusk.preset/FullOptions.media.<get-media>|<get-media>(){}[0]
+    final val navigation // io.github.asasa868.dusk.preset/FullOptions.navigation|{}navigation[0]
+        final fun <get-navigation>(): io.github.asasa868.dusk.navigation.config/DuskNavigationConfig? // io.github.asasa868.dusk.preset/FullOptions.navigation.<get-navigation>|<get-navigation>(){}[0]
+    final val network // io.github.asasa868.dusk.preset/FullOptions.network|{}network[0]
+        final fun <get-network>(): io.github.asasa868.dusk.network/NetworkConfiguration? // io.github.asasa868.dusk.preset/FullOptions.network.<get-network>|<get-network>(){}[0]
+    final val push // io.github.asasa868.dusk.preset/FullOptions.push|{}push[0]
+        final fun <get-push>(): io.github.asasa868.dusk.push.plugin/PushConfig? // io.github.asasa868.dusk.preset/FullOptions.push.<get-push>|<get-push>(){}[0]
+    final val storage // io.github.asasa868.dusk.preset/FullOptions.storage|{}storage[0]
+        final fun <get-storage>(): io.github.asasa868.dusk.storage.plugin/StorageLocation? // io.github.asasa868.dusk.preset/FullOptions.storage.<get-storage>|<get-storage>(){}[0]
+    final val telemetry // io.github.asasa868.dusk.preset/FullOptions.telemetry|{}telemetry[0]
+        final fun <get-telemetry>(): io.github.asasa868.dusk.logging/TelemetryConfiguration? // io.github.asasa868.dusk.preset/FullOptions.telemetry.<get-telemetry>|<get-telemetry>(){}[0]
+    final val webView // io.github.asasa868.dusk.preset/FullOptions.webView|{}webView[0]
+        final fun <get-webView>(): io.github.asasa868.dusk.webview.core/WebViewConfig? // io.github.asasa868.dusk.preset/FullOptions.webView.<get-webView>|<get-webView>(){}[0]
+    final val work // io.github.asasa868.dusk.preset/FullOptions.work|{}work[0]
+        final fun <get-work>(): io.github.asasa868.dusk.work.runtime/WorkConfig? // io.github.asasa868.dusk.preset/FullOptions.work.<get-work>|<get-work>(){}[0]
+}
+
+final object io.github.asasa868.dusk.preset/FullPreset { // io.github.asasa868.dusk.preset/FullPreset|null[0]
+    final fun plan(io.github.asasa868.dusk.preset/FullOptions = ...): io.github.asasa868.dusk.core.plugin/PluginPlan // io.github.asasa868.dusk.preset/FullPreset.plan|plan(io.github.asasa868.dusk.preset.FullOptions){}[0]
+}

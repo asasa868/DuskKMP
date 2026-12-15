@@ -1,0 +1,25 @@
+public final class io/github/asasa868/dusk/preset/FullOptions {
+	public fun <init> ()V
+	public fun <init> (Lio/github/asasa868/dusk/logging/LoggingConfiguration;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/storage/plugin/StorageLocation;Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lio/github/asasa868/dusk/media/config/DuskMediaConfig;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lio/github/asasa868/dusk/webview/core/WebViewConfig;Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lio/github/asasa868/dusk/logging/TelemetryConfiguration;Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Lio/github/asasa868/dusk/logging/crash/CrashOptions;Lio/github/asasa868/dusk/push/plugin/PushConfig;)V
+	public synthetic fun <init> (Lio/github/asasa868/dusk/logging/LoggingConfiguration;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/storage/plugin/StorageLocation;Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lio/github/asasa868/dusk/media/config/DuskMediaConfig;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lio/github/asasa868/dusk/webview/core/WebViewConfig;Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lio/github/asasa868/dusk/logging/TelemetryConfiguration;Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Lio/github/asasa868/dusk/logging/crash/CrashOptions;Lio/github/asasa868/dusk/push/plugin/PushConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAnalytics ()Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;
+	public final fun getAuth ()Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;
+	public final fun getCamera ()Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;
+	public final fun getCrash ()Lio/github/asasa868/dusk/logging/crash/CrashOptions;
+	public final fun getLogging ()Lio/github/asasa868/dusk/logging/LoggingConfiguration;
+	public final fun getMedia ()Lio/github/asasa868/dusk/media/config/DuskMediaConfig;
+	public final fun getNavigation ()Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;
+	public final fun getNetwork ()Lio/github/asasa868/dusk/network/NetworkConfiguration;
+	public final fun getPush ()Lio/github/asasa868/dusk/push/plugin/PushConfig;
+	public final fun getStorage ()Lio/github/asasa868/dusk/storage/plugin/StorageLocation;
+	public final fun getTelemetry ()Lio/github/asasa868/dusk/logging/TelemetryConfiguration;
+	public final fun getWebView ()Lio/github/asasa868/dusk/webview/core/WebViewConfig;
+	public final fun getWork ()Lio/github/asasa868/dusk/work/runtime/WorkConfig;
+}
+
+public final class io/github/asasa868/dusk/preset/FullPreset {
+	public static final field INSTANCE Lio/github/asasa868/dusk/preset/FullPreset;
+	public final fun plan (Lio/github/asasa868/dusk/preset/FullOptions;)Lio/github/asasa868/dusk/core/plugin/PluginPlan;
+	public static synthetic fun plan$default (Lio/github/asasa868/dusk/preset/FullPreset;Lio/github/asasa868/dusk/preset/FullOptions;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/plugin/PluginPlan;
+}
+
