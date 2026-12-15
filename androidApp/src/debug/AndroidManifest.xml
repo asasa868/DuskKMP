@@ -4,6 +4,7 @@
         <activity android:name=".ProbeActivity" android:exported="false" />
         <activity android:name=".M7WebActivity" android:exported="false" />
         <activity android:name=".M7H5Activity" android:exported="false" />
+        <activity android:name=".M8DebugActivity" android:exported="false" />
         <activity android:name=".ResultActivity" android:exported="false" />
         <provider android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.probe" android:exported="false" android:grantUriPermissions="true">

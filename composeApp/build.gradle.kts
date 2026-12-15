@@ -36,6 +36,14 @@ kotlin {
     }
 
     sourceSets {
+        // 仅显式选用调试宿主时编入面板，默认分发与安卓公共代码没有调试依赖。
+        val debugHost = providers.gradleProperty("dusk.debugHost").orNull == "true"
+        for (target in listOf("jvmMain", "wasmJsMain")) {
+            getByName(target).apply {
+                kotlin.srcDir(if (debugHost) "src/debugHost/kotlin" else "src/standardHost/kotlin")
+                if (debugHost) dependencies { implementation(project(":dusk-debug")) }
+            }
+        }
         commonMain.dependencies {
             implementation(project(":dusk-state"))
             implementation(project(":dusk-storage"))

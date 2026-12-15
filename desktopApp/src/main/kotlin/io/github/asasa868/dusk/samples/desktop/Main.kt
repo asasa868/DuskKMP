@@ -51,6 +51,15 @@ fun main(args: Array<String>) = application {
                 println("DuskM3 desktop depth=" + controller.stack.value.size + " biometric=" + result)
             }
         }
+        if ("--m8" in args || "--debug-panel" in args) {
+            val mounted = io.github.asasa868.dusk.samples.compose.debugHostPanel(false) {
+                if ("--m8" in args) {
+                    println("DuskM8 window visible=" + window.isShowing)
+                    window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING))
+                }
+            }
+            if (mounted) return@Window
+        }
         if ("--m7" in args) {
             var probeDone by remember { mutableStateOf(false) }
             var journeyDone by remember { mutableStateOf(false) }

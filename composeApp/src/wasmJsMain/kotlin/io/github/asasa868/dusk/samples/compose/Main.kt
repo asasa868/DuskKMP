@@ -19,6 +19,7 @@ private fun releaseUrl(url: String): Unit = js("URL.revokeObjectURL(url)")
 public fun main() {
     ComposeViewport(document.body!!) {
         val phase = kotlinx.browser.window.location.search
+        if ((phase == "?m8" || phase == "?debug-panel") && debugHostPanel(true) {}) return@ComposeViewport
         if (phase == "?work-save" || phase == "?work-restore") {
             LaunchedEffect(phase) {
                 val monitor = io.github.asasa868.dusk.core.system.BrowserNetworkMonitor()
