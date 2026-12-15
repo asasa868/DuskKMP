@@ -20,7 +20,7 @@ public class PluginPlan {
     /** 安装业务插件，同名插件必须显式替换。 */
     public fun <C : Any, S : DuskService> install(plugin: DuskPlugin<C, S>, configuration: C) {
         builder.install(plugin, configuration)
-        entries[plugin.key] = InitializationEntry(plugin.key.name, PluginSource.CUSTOM)
+        entries[plugin.key] = InitializationEntry(plugin.key.name, PluginSource.CUSTOM, stage = plugin.defaultStage)
     }
 
     /** 登记宿主提供的预设。 */

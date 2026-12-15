@@ -29,6 +29,7 @@ public final class io/github/asasa868/dusk/network/Network : io/github/asasa868/
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/network/NetworkConfiguration;)Lio/github/asasa868/dusk/network/NetworkConfiguration;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/network/NetworkConfiguration;)V
@@ -138,6 +139,7 @@ public final class io/github/asasa868/dusk/network/NetworkWithFailover : io/gith
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/network/NetworkFailoverConfiguration;)Lio/github/asasa868/dusk/network/NetworkFailoverConfiguration;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/network/NetworkFailoverConfiguration;)V
@@ -150,6 +152,7 @@ public final class io/github/asasa868/dusk/network/NetworkWithRetry : io/github/
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/network/NetworkRetryConfiguration;)Lio/github/asasa868/dusk/network/NetworkRetryConfiguration;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/network/NetworkRetryConfiguration;)V
@@ -213,6 +216,7 @@ public final class io/github/asasa868/dusk/network/failover/NetworkWithResilienc
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/network/failover/ResilienceConfig;)Lio/github/asasa868/dusk/network/failover/ResilienceConfig;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/network/failover/ResilienceConfig;)V

@@ -213,6 +213,8 @@ abstract fun interface io.github.asasa868.dusk.core.system/UriRouter { // io.git
 abstract interface <#A: kotlin/Any, #B: io.github.asasa868.dusk.core/DuskService> io.github.asasa868.dusk.core/DuskPlugin { // io.github.asasa868.dusk.core/DuskPlugin|null[0]
     abstract val key // io.github.asasa868.dusk.core/DuskPlugin.key|{}key[0]
         abstract fun <get-key>(): io.github.asasa868.dusk.core/ServiceKey<#B> // io.github.asasa868.dusk.core/DuskPlugin.key.<get-key>|<get-key>(){}[0]
+    open val defaultStage // io.github.asasa868.dusk.core/DuskPlugin.defaultStage|{}defaultStage[0]
+        open fun <get-defaultStage>(): io.github.asasa868.dusk.core.plugin/InitStage // io.github.asasa868.dusk.core/DuskPlugin.defaultStage.<get-defaultStage>|<get-defaultStage>(){}[0]
     open val dependencies // io.github.asasa868.dusk.core/DuskPlugin.dependencies|{}dependencies[0]
         open fun <get-dependencies>(): kotlin.collections/Set<io.github.asasa868.dusk.core/ServiceKey<*>> // io.github.asasa868.dusk.core/DuskPlugin.dependencies.<get-dependencies>|<get-dependencies>(){}[0]
 

@@ -81,6 +81,7 @@ public final class io/github/asasa868/dusk/logging/Logging : io/github/asasa868/
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/logging/LoggingConfiguration;)Lio/github/asasa868/dusk/logging/LoggingConfiguration;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/logging/LoggingConfiguration;)V
@@ -118,6 +119,7 @@ public final class io/github/asasa868/dusk/logging/Telemetry : io/github/asasa86
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/logging/TelemetryConfiguration;)Lio/github/asasa868/dusk/logging/TelemetryConfiguration;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/logging/TelemetryConfiguration;)V
@@ -181,6 +183,7 @@ public final class io/github/asasa868/dusk/logging/crash/CrashPlugin : io/github
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/logging/crash/CrashOptions;)Lio/github/asasa868/dusk/logging/crash/CrashOptions;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public final fun install (Lio/github/asasa868/dusk/logging/crash/CrashOptions;)Lio/github/asasa868/dusk/logging/crash/CrashService;

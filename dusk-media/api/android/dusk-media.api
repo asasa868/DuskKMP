@@ -246,6 +246,7 @@ public final class io/github/asasa868/dusk/media/plugin/MediaPlugin : io/github/
 	public synthetic fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun freeze (Lio/github/asasa868/dusk/media/config/DuskMediaConfig;)Lio/github/asasa868/dusk/media/config/DuskMediaConfig;
 	public synthetic fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Lio/github/asasa868/dusk/media/config/DuskMediaConfig;)V

@@ -121,12 +121,14 @@ public final class io/github/asasa868/dusk/core/DuskPhase : java/lang/Enum {
 public abstract interface class io/github/asasa868/dusk/core/DuskPlugin {
 	public abstract fun create (Lio/github/asasa868/dusk/core/DuskContext;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun freeze (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun getDefaultStage ()Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public fun getDependencies ()Ljava/util/Set;
 	public abstract fun getKey ()Lio/github/asasa868/dusk/core/ServiceKey;
 	public fun validate (Ljava/lang/Object;)V
 }
 
 public final class io/github/asasa868/dusk/core/DuskPlugin$DefaultImpls {
+	public static fun getDefaultStage (Lio/github/asasa868/dusk/core/DuskPlugin;)Lio/github/asasa868/dusk/core/plugin/InitStage;
 	public static fun getDependencies (Lio/github/asasa868/dusk/core/DuskPlugin;)Ljava/util/Set;
 	public static fun validate (Lio/github/asasa868/dusk/core/DuskPlugin;Ljava/lang/Object;)V
 }

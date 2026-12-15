@@ -1,5 +1,6 @@
 package io.github.asasa868.dusk.core
 
+import io.github.asasa868.dusk.core.plugin.InitStage
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -124,6 +125,9 @@ public interface DuskPlugin<Configuration : Any, Service : DuskService> {
 
     /** 声明创建时可访问的依赖；不得通过未声明的服务获取隐式依赖。 */
     public val dependencies: Set<ServiceKey<*>> get() = emptySet()
+
+    /** 宿主未显式指定阶段时采用的默认阶段；延迟插件须覆盖为 DEFERRED。 */
+    public val defaultStage: InitStage get() = InitStage.STARTUP
 
     /** 复制可变配置，产出不会再随宿主修改而变化的安装快照。 */
     public fun freeze(configuration: Configuration): Configuration
