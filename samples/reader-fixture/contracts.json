@@ -1,0 +1,1145 @@
+{
+  "@projectName": "DuskKMP",
+  "@author": "Lzq",
+  "@date": "2026/12/16",
+  "@version": "0.1.0-alpha02",
+  "@description": "五十三项独立冻结的本地传输夹具契约及示例，修改生产枚举不会自动更新本表。",
+  "contracts": [
+    {
+      "code": "B01",
+      "name": "articles",
+      "method": "GET",
+      "path": "article/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "cid",
+          "numeric": true,
+          "optional": true,
+          "default": null
+        },
+        {
+          "key": "author",
+          "numeric": false,
+          "optional": true,
+          "default": null
+        },
+        {
+          "key": "order_type",
+          "numeric": true,
+          "optional": true,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "article/list/2/json",
+        "query": "cid=7&author=作者&order_type=1",
+        "form": ""
+      }
+    },
+    {
+      "code": "B02",
+      "name": "banners",
+      "method": "GET",
+      "path": "banner/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "banner/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B03",
+      "name": "friends",
+      "method": "GET",
+      "path": "friend/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "friend/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B04",
+      "name": "hotkeys",
+      "method": "GET",
+      "path": "hotkey/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "hotkey/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B05",
+      "name": "top",
+      "method": "GET",
+      "path": "article/top/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "article/top/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B06",
+      "name": "tree",
+      "method": "GET",
+      "path": "tree/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "tree/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B07",
+      "name": "navigation",
+      "method": "GET",
+      "path": "navi/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "navi/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B08",
+      "name": "projectTree",
+      "method": "GET",
+      "path": "project/tree/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "project/tree/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B09",
+      "name": "projects",
+      "method": "GET",
+      "path": "project/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "cid",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "project/list/2/json",
+        "query": "cid=7",
+        "form": ""
+      }
+    },
+    {
+      "code": "B10",
+      "name": "login",
+      "method": "POST",
+      "path": "user/login",
+      "arguments": [
+        {
+          "key": "username",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "password",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "user/login",
+        "query": "",
+        "form": "username=读者&password=密码"
+      }
+    },
+    {
+      "code": "B11",
+      "name": "register",
+      "method": "POST",
+      "path": "user/register",
+      "arguments": [
+        {
+          "key": "username",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "password",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "repassword",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "user/register",
+        "query": "",
+        "form": "username=读者&password=密码&repassword=密码"
+      }
+    },
+    {
+      "code": "B12",
+      "name": "logout",
+      "method": "GET",
+      "path": "user/logout/json",
+      "arguments": [],
+      "nullable": true,
+      "sample": {
+        "path": "user/logout/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B13",
+      "name": "collections",
+      "method": "GET",
+      "path": "lg/collect/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/collect/list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B14",
+      "name": "collect",
+      "method": "POST",
+      "path": "lg/collect/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/collect/7/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B15",
+      "name": "addCollection",
+      "method": "POST",
+      "path": "lg/collect/add/json",
+      "arguments": [
+        {
+          "key": "title",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "author",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "link",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/collect/add/json",
+        "query": "",
+        "form": "title=标题&author=作者&link=https://example.com"
+      }
+    },
+    {
+      "code": "B16",
+      "name": "updateCollection",
+      "method": "POST",
+      "path": "lg/collect/user_article/update/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "title",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "author",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "link",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/collect/user_article/update/7/json",
+        "query": "",
+        "form": "title=标题&author=作者&link=https://example.com"
+      }
+    },
+    {
+      "code": "B17",
+      "name": "uncollectOrigin",
+      "method": "POST",
+      "path": "lg/uncollect_originId/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/uncollect_originId/7/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B18",
+      "name": "uncollect",
+      "method": "POST",
+      "path": "lg/uncollect/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "originId",
+          "numeric": true,
+          "optional": false,
+          "default": -1
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/uncollect/7/json",
+        "query": "",
+        "form": "originId=-1"
+      }
+    },
+    {
+      "code": "B19",
+      "name": "userTools",
+      "method": "GET",
+      "path": "lg/collect/usertools/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "lg/collect/usertools/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B20",
+      "name": "addTool",
+      "method": "POST",
+      "path": "lg/collect/addtool/json",
+      "arguments": [
+        {
+          "key": "name",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "link",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/collect/addtool/json",
+        "query": "",
+        "form": "name=网站&link=https://example.com"
+      }
+    },
+    {
+      "code": "B21",
+      "name": "updateTool",
+      "method": "POST",
+      "path": "lg/collect/updatetool/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "name",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "link",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/collect/updatetool/json",
+        "query": "",
+        "form": "id=7&name=网站&link=https://example.com"
+      }
+    },
+    {
+      "code": "B22",
+      "name": "deleteTool",
+      "method": "POST",
+      "path": "lg/collect/deletetool/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/collect/deletetool/json",
+        "query": "",
+        "form": "id=7"
+      }
+    },
+    {
+      "code": "B23",
+      "name": "search",
+      "method": "POST",
+      "path": "article/query/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "k",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "article/query/2/json",
+        "query": "",
+        "form": "k=关键字"
+      }
+    },
+    {
+      "code": "B24",
+      "name": "addTodo",
+      "method": "POST",
+      "path": "lg/todo/add/json",
+      "arguments": [
+        {
+          "key": "title",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "content",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "date",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "type",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "priority",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/todo/add/json",
+        "query": "",
+        "form": "title=标题&content=内容&date=2026-12-16&type=0&priority=1"
+      }
+    },
+    {
+      "code": "B25",
+      "name": "updateTodo",
+      "method": "POST",
+      "path": "lg/todo/update/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "title",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "content",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "date",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "status",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "type",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "priority",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/todo/update/7/json",
+        "query": "",
+        "form": "title=标题&content=内容&date=2026-12-16&status=1&type=0&priority=1"
+      }
+    },
+    {
+      "code": "B26",
+      "name": "deleteTodo",
+      "method": "POST",
+      "path": "lg/todo/delete/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/todo/delete/7/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B27",
+      "name": "doneTodo",
+      "method": "POST",
+      "path": "lg/todo/done/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "status",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/todo/done/7/json",
+        "query": "",
+        "form": "status=1"
+      }
+    },
+    {
+      "code": "B28",
+      "name": "todos",
+      "method": "GET",
+      "path": "lg/todo/v2/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "status",
+          "numeric": true,
+          "optional": true,
+          "default": null
+        },
+        {
+          "key": "type",
+          "numeric": true,
+          "optional": true,
+          "default": null
+        },
+        {
+          "key": "priority",
+          "numeric": true,
+          "optional": true,
+          "default": null
+        },
+        {
+          "key": "orderby",
+          "numeric": true,
+          "optional": false,
+          "default": 4
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/todo/v2/list/2/json",
+        "query": "orderby=4",
+        "form": ""
+      }
+    },
+    {
+      "code": "B29",
+      "name": "ranking",
+      "method": "GET",
+      "path": "coin/rank/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "coin/rank/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B30",
+      "name": "coinInfo",
+      "method": "GET",
+      "path": "lg/coin/userinfo/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "lg/coin/userinfo/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B31",
+      "name": "coins",
+      "method": "GET",
+      "path": "lg/coin/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "lg/coin/list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B32",
+      "name": "square",
+      "method": "GET",
+      "path": "user_article/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "user_article/list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B33",
+      "name": "shares",
+      "method": "GET",
+      "path": "user/{id}/share_articles/{page}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "user/7/share_articles/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B34",
+      "name": "privateArticles",
+      "method": "GET",
+      "path": "user/lg/private_articles/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "user/lg/private_articles/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B35",
+      "name": "deleteShare",
+      "method": "POST",
+      "path": "lg/user_article/delete/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/user_article/delete/7/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B36",
+      "name": "addShare",
+      "method": "POST",
+      "path": "lg/user_article/add/json",
+      "arguments": [
+        {
+          "key": "title",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "link",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": true,
+      "sample": {
+        "path": "lg/user_article/add/json",
+        "query": "",
+        "form": "title=标题&link=https://example.com"
+      }
+    },
+    {
+      "code": "B37",
+      "name": "questions",
+      "method": "GET",
+      "path": "wenda/list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "wenda/list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B38",
+      "name": "comments",
+      "method": "GET",
+      "path": "wenda/comments/{id}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "wenda/comments/7/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B39",
+      "name": "userInfo",
+      "method": "GET",
+      "path": "user/lg/userinfo/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "user/lg/userinfo/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B40",
+      "name": "unreadCount",
+      "method": "GET",
+      "path": "message/lg/count_unread/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "message/lg/count_unread/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B41",
+      "name": "unread",
+      "method": "GET",
+      "path": "message/lg/unread_list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "message/lg/unread_list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B42",
+      "name": "read",
+      "method": "GET",
+      "path": "message/lg/readed_list/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "message/lg/readed_list/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B43",
+      "name": "wxChapters",
+      "method": "GET",
+      "path": "wxarticle/chapters/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "wxarticle/chapters/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B44",
+      "name": "wxArticles",
+      "method": "GET",
+      "path": "wxarticle/list/{id}/{page}/json",
+      "arguments": [
+        {
+          "key": "id",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        },
+        {
+          "key": "k",
+          "numeric": false,
+          "optional": true,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "wxarticle/list/7/2/json",
+        "query": "k=关键字",
+        "form": ""
+      }
+    },
+    {
+      "code": "B45",
+      "name": "latestProjects",
+      "method": "GET",
+      "path": "article/listproject/{page}/json",
+      "arguments": [
+        {
+          "key": "page",
+          "numeric": true,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "article/listproject/2/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B46",
+      "name": "tools",
+      "method": "GET",
+      "path": "tools/list/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "tools/list/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B47",
+      "name": "tutorials",
+      "method": "GET",
+      "path": "chapter/547/sublist/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "chapter/547/sublist/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B48",
+      "name": "harmony",
+      "method": "GET",
+      "path": "harmony/index/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "harmony/index/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B49",
+      "name": "popularQuestions",
+      "method": "GET",
+      "path": "popular/wenda/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "popular/wenda/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B50",
+      "name": "columns",
+      "method": "GET",
+      "path": "popular/column/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "popular/column/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B51",
+      "name": "routes",
+      "method": "GET",
+      "path": "popular/route/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "popular/route/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B52",
+      "name": "mavenPackages",
+      "method": "GET",
+      "path": "maven_pom/package/json",
+      "arguments": [],
+      "nullable": false,
+      "sample": {
+        "path": "maven_pom/package/json",
+        "query": "",
+        "form": ""
+      }
+    },
+    {
+      "code": "B53",
+      "name": "mavenSearch",
+      "method": "GET",
+      "path": "maven_pom/search/json",
+      "arguments": [
+        {
+          "key": "k",
+          "numeric": false,
+          "optional": false,
+          "default": null
+        }
+      ],
+      "nullable": false,
+      "sample": {
+        "path": "maven_pom/search/json",
+        "query": "k=关键字",
+        "form": ""
+      }
+    }
+  ]
+}

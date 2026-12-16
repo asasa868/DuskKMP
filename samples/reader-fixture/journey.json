@@ -1,0 +1,119 @@
+{
+  "@projectName": "DuskKMP",
+  "@author": "Lzq",
+  "@date": "2026/12/16",
+  "@version": "0.1.0-alpha02",
+  "@description": "五首页、登录、收藏、待办、消息、搜索、原文、设置和历史的三端真实传输复现旅程。",
+  "scope": "本地回环夹具的真实 HTTP 传输，不能作为线上服务已验证的证据。",
+  "start": "python -B samples/reader-fixture/server.py --port 18909 --web-root <Wasm分发目录> --events <本次平台日志.jsonl>",
+  "unitTests": "python -B -m unittest discover -s samples/reader-fixture -p 'test_*.py' -v",
+  "verify": "python -B samples/reader-fixture/verify_journey.py --events <本次平台日志.jsonl> --platform <android|desktop|web>",
+  "host": {
+    "entry": "ReaderApp(baseUrl = readerBase, allowInsecureHttp = readerBase.startsWith(\"http://\"))",
+    "readerBase": "http://127.0.0.1:18909/",
+    "defaultProductionBase": "https://www.wanandroid.com/",
+    "android": "adb -s emulator-5560 reverse tcp:18909 tcp:18909；仅测试宿主允许明文流量。",
+    "web": "用夹具 --web-root 托管的页面同源访问；跨域客户端是否发送 Cookie 需浏览器实际验证，不能仅凭允许跨域响应头认定。",
+    "isolation": "三端分别启动独立进程和独立日志，或每个平台使用独立端口；中途重置状态会使已有会话过期。"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": "打开首页，加载更多，再点体系、公众号、导航、我的。",
+      "expect": "首页两页编号不同，末页停止加载；体系与公众号可点查看文章；导航可阅读原文；未登录我的显示登录过期边界。",
+      "codes": [
+        "B01",
+        "B06",
+        "B43",
+        "B07",
+        "B39"
+      ]
+    },
+    {
+      "step": 2,
+      "action": "我的 → 登录，填写本地任意非空账号密码并确认，再点账号信息。",
+      "expect": "登录成功后，后续私有请求实际携带会话；使用本地测试凭据，日志不能出现密码或会话值。",
+      "codes": [
+        "B10",
+        "B39"
+      ]
+    },
+    {
+      "step": 3,
+      "action": "首页第二篇文章 → 收藏 → 确认；我的 → 我的收藏，检查新增文章，再取消收藏。",
+      "expect": "写操作只在确认后发生；刷新看见新增和删除结果；收藏编号与原文编号保持独立。",
+      "codes": [
+        "B14",
+        "B13",
+        "B18"
+      ]
+    },
+    {
+      "step": 4,
+      "action": "我的 → 阅读待办 → 添加待办，日期填 2026-12-16，分类与优先级填 0；标为完成，筛选完成状态，再删除新增项。",
+      "expect": "新增、状态切换、筛选和删除均在后续读取可观察；非法日期和非整数在发送前被拒绝。",
+      "codes": [
+        "B24",
+        "B27",
+        "B28",
+        "B26"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "我的 → 消息，分别点击未读消息、已读消息和未读数量。",
+      "expect": "未读列表显示夹具消息，已读显示空态，未读数量显示一。",
+      "codes": [
+        "B41",
+        "B42",
+        "B40"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "搜索输入 中文 & + / ?，查询并加载更多；再搜索 无结果；首页热门搜索 → 夹具阅读 → 搜索相关文章。",
+      "expect": "表单编码保留完整中文及特殊符号，两页不重复，末页终止；无结果为空态；热门词进入搜索后仍保留关键词。",
+      "codes": [
+        "B23"
+      ]
+    },
+    {
+      "step": 7,
+      "action": "任一夹具文章 → 阅读原文；若宿主不支持嵌入则使用 在浏览器中打开；返回历史。",
+      "expect": "服务日志出现 original 请求；页面明确显示本地夹具原文；历史新增且重复阅读去重。",
+      "event": "original"
+    },
+    {
+      "step": 8,
+      "action": "我的 → 阅读设置 → 切换深色；退出并重新打开阅读器；检查主题与历史恢复，再清空历史并重开。",
+      "expect": "主题与历史使用当前宿主真实持久化存储；清空后不重新出现；此步骤需要三端实际 UI 和重启证据，HTTP 日志不能证明。",
+      "proof": "主工作器采集真实界面、重启与持久化检查证据。"
+    },
+    {
+      "step": 9,
+      "action": "注入失败后进入对应页面，验证错误文案、读取重试和写入结果未知提示。",
+      "expect": "HTTP、业务、解码、会话失效、空态、超时、取消和原文外部回退各自可观察；失败写入不自动重放。"
+    }
+  ],
+  "failureControl": {
+    "command": "POST /__fixture__/fault，表单 code=B01&mode=http503&count=1",
+    "modes": {
+      "http503": "读取返回 503，下次同页恢复；建议 B01。",
+      "business": "业务错误 -9，建议 B02。",
+      "session": "业务错误 -1001，建议 B13；真实会话失效也可 POST /__fixture__/expire。",
+      "malformed": "返回无法解码的内容，建议 B01。",
+      "missingData": "成功信封缺少必填数据，建议 B02。",
+      "empty": "返回合法空列表或零未读，建议 B01/B40。",
+      "delay": "延迟 delayMs，默认三十秒；用于十五秒客户端超时或立即取消，建议 B01。",
+      "disconnect": "未处理业务即断开响应，建议 B01。",
+      "unknownWrite": "先执行写入再断开；建议 B24，必须刷新读取确认新增一次，不能自动重试。"
+    },
+    "reset": "POST /__fixture__/reset，清理会话和业务状态，保留日志；校验器只检查最近一次重置之后的旅程。",
+    "events": "GET /__fixture__/events，查看内存脱敏记录；文件日志由 --events 输出。"
+  },
+  "pending": [
+    "本工作器不运行 Gradle、Kotlin、浏览器、模拟器或远程构建。",
+    "新增 Kotlin switchingSourceInvalidatesPreviousFailureBeforeCurrentRequestCompletes 需主工作器运行。",
+    "三端 UI、持久化、原文宿主嵌入与超时实际文案由主工作器验证。"
+  ]
+}

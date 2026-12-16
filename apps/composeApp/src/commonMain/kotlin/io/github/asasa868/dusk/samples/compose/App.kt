@@ -45,7 +45,28 @@ import io.github.asasa868.dusk.network.NetworkConfiguration
 
 @Composable
 public fun App(baseUrl: String = defaultFixtureBaseUrl()) {
-    HostedApp(baseUrl = baseUrl)
+    SampleApp { HostedApp(baseUrl = baseUrl) }
+}
+
+/** 主宿主显式切换阅读消费者，切换时由组合生命周期关闭上一组服务。 */
+@Composable
+public fun SampleApp(
+    readerBase: String = "https://www.wanandroid.com/",
+    initialReader: Boolean = false,
+    demo: @Composable () -> Unit,
+) {
+    require(readerBase == "https://www.wanandroid.com/" || readerBase == "http://127.0.0.1:18909/")
+    var reader by remember { mutableStateOf(initialReader) }
+    Column(Modifier.fillMaxSize()) {
+        Button(onClick = { reader = !reader }) {
+            Text(if (reader) "返回能力示例" else "打开暮光阅读")
+        }
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            if (reader) io.github.asasa868.dusk.samples.compose.reader.ReaderApp(
+                baseUrl = readerBase, allowInsecureHttp = readerBase.startsWith("http://"),
+            ) else demo()
+        }
+    }
 }
 
 /** 宿主绑定页面作用域，恢复请求次数，不恢复任务与授权。 */

@@ -143,6 +143,12 @@ fun main(args: Array<String>) = application {
                     "complete" -> window.dispatchEvent(java.awt.event.WindowEvent(window, java.awt.event.WindowEvent.WINDOW_CLOSING))
                 }
             }
-        } else MaterialTheme { HostedApp(host = owner.host) }
+        } else MaterialTheme {
+            val fixture = "--reader-fixture" in args
+            io.github.asasa868.dusk.samples.compose.SampleApp(
+                readerBase = if (fixture) "http://127.0.0.1:18909/" else "https://www.wanandroid.com/",
+                initialReader = fixture || "--reader" in args,
+            ) { HostedApp() }
+        }
     }
 }

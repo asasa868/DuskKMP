@@ -111,6 +111,9 @@ public fun main() {
                 { movieUrl(io.github.asasa868.dusk.core.file.BrowserFileAccess.blob(it)) }, ::releaseUrl) {}
         } else if (kotlinx.browser.window.location.search == "?journey") {
             HostJourney { println("DuskM4 " + it) }
-        } else HostedApp(host = owner.host)
+        } else SampleApp(
+            readerBase = if (phase == "?reader-fixture") "http://127.0.0.1:18909/" else "https://www.wanandroid.com/",
+            initialReader = phase == "?reader-fixture" || phase == "?reader",
+        ) { HostedApp() }
     }
 }

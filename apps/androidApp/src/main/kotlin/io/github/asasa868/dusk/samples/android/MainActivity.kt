@@ -26,7 +26,12 @@ class MainActivity : DuskComposeActivity() {
         val emulator = Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk")
         val url = if (emulator) "http://10.0.2.2:18891" else "http://127.0.0.1:18891"
         Log.d("DuskPage", "恢复次数=$attempts")
-        HostedApp(baseUrl = url, attempts = attempts, saveAttempts = { model.page.setState(it) })
+        val fixture = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0 &&
+            intent.getBooleanExtra("readerFixture", false)
+        val readerBase = if (fixture) "http://127.0.0.1:18909/" else "https://www.wanandroid.com/"
+        io.github.asasa868.dusk.samples.compose.SampleApp(readerBase, initialReader = fixture) {
+            HostedApp(baseUrl = url, attempts = attempts, saveAttempts = { model.page.setState(it) })
+        }
     }
     override fun onSaveInstanceState(outState: Bundle) {
         if (model.page.saveState()) Log.d("DuskPage", "保存次数=" + model.page.state.value)
