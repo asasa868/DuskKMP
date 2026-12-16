@@ -1,7 +1,12 @@
+"""验证逐期证据门禁与全量对齐清单的成功、待验和拒绝边界。"""
+import copy
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
 import check_alignment as gate
 
@@ -364,6 +369,303 @@ class AlignmentTest(unittest.TestCase):
                   f'{cases}</testsuite></testsuites>')
         with self.assertRaisesRegex(ValueError, "M8DeviceTest"):
             gate.check_m8_device(report, "emulator-5560", "")
+
+
+class M9AlignmentTest(unittest.TestCase):
+    """使用隔离证据检查拒绝路径，不运行构建或设备。"""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        self.folder = self.root / "build/reports/alignment"
+        (self.folder / "m9").mkdir(parents=True)
+        self.matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        self.manifest = dict(schemaVersion=1, files={}, builds={}, rows=[])
+        self.environment = dict(schemaVersion=2, capturedAtEpochMs=1, packageBytes=100,
+            benchmarkPackageBytes=50, fingerprint="google/emulator/device:17/test", model="sdk_gphone",
+            sdk=37, abi="x86_64", supportedAbis=["x86_64"], pageBytes=4096, page16k="pending",
+            page16kScope="runtime-page-size-only", native16kCompatibility="not-measured",
+            packageSizeComparison="not-measured", packageSizeScope="installed-base-and-split-apks")
+
+    def add(self, name, content, kind, **extra):
+        raw = content if isinstance(content, bytes) else content.encode()
+        path = self.folder / "m9" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        self.manifest["files"][name] = dict(kind=kind, sha256=gate.digest(raw), **extra)
+        return name
+
+    def store(self, engine):
+        return dict(schemaVersion=2, engine=engine, dataset="m9-v1", count=100, verifiedCount=100,
+            reopened=True, removeVerified=True, clearReopened=True, persistenceScope="same-process-reopen",
+            writeNs=[1] * 100, readNs=[1] * 100, openNs=1, reopenNs=1)
+
+    def benchmark(self, platform):
+        desktop = platform == "Desktop"
+        samples = [dict(index=i, start=1.5, store=self.store("SQLite" if desktop else "IndexedDB"),
+                        **(dict(pid=i+1) if desktop else dict(targetId=str(i), origin=i+1))) for i in range(10)]
+        return dict(schemaVersion=2, complete=True, iterationsRequested=10, samples=samples,
+            firstPresentedFrame="not-measured", page16k="not-measured", capturedAt="2026-12-16",
+            runner=dict(os="win32", arch="x64", node="v22"), browser="Chrome/159", url="http://localhost/?m9",
+            startupBoundary="fresh-jvm-uptime-to-host-frame-callback" if desktop else "navigation-time-origin-to-host-frame-callback",
+            coldScope="new-process-per-sample-os-file-cache-not-cleared" if desktop else "fresh-browser-context-and-navigation-shared-browser-process")
+
+    def junit(self, names, platform):
+        suffix = {"Android": "", "Desktop": "[jvm]", "Wasm": "[wasmJs, browser, ChromeHeadless159.0.0.0, test]"}[platform]
+        cases = ''.join('<testcase classname="io.github.asasa868.dusk.' + name.split('.')[0] +
+                        '" name="' + name.split('.')[1] + suffix + '"/>' for name in sorted(names))
+        return f'<testsuite tests="{len(names)}" failures="0" errors="0" skipped="0">{cases}</testsuite>'
+
+    def fixture(self):
+        history = b"historical raw evidence"
+        (self.root / "history.log").write_bytes(history)
+        previous = dict(commit="a"*40, sources="b"*64, files={"history.log": gate.digest(history)}, rows=[
+            dict(id=item["id"], platform=platform) for item in self.matrix["items"][:82] for platform in gate.TARGETS])
+        archive = json.dumps(previous).encode()
+        (self.folder / "M8.json").write_bytes(archive)
+        self.matrix["m9Evidence"]["previousArchiveSha256"] = gate.digest(archive)
+        build_tasks = sorted(set().union(*(gate.m9_build_tasks(task) for task in gate.M9_BUILD_TASKS)))
+        build = self.add("full.log", "\n".join("> Task " + task for task in build_tasks) +
+                         "\nBUILD SUCCESSFUL in 1s\n", "gradle", tasks=build_tasks)
+        self.manifest["builds"] = dict.fromkeys(gate.M9_BUILD_TASKS, build)
+        self.add("dependencies.json", json.dumps(dict(result="通过", negativeOptionalModule="已拒绝",
+                 negativeCycle="已拒绝", starterExports=["dusk-core", "dusk-state", "dusk-network", "dusk-logging"])),
+                 "json", check="dependencies")
+        archive_buffer = io.BytesIO()
+        with zipfile.ZipFile(archive_buffer, "w") as output:
+            output.writestr("AndroidManifest.xml", b"manifest")
+            output.writestr("classes.dex", b"dex")
+            output.writestr("META-INF/MANIFEST.MF", b"Main-Class: example.Main")
+        for role in ("android-debug", "android-release", "desktop"):
+            self.add(role + ".zip", archive_buffer.getvalue(), "artifact", format="zip", role=role)
+        self.add("web.wasm", b"\0asm\1\0\0\0", "artifact", format="wasm", role="web")
+        consumer = dict(result="通过", version="test", matrix=True, checks=[dict(
+            name="consumer-matrix-" + profile, profile=profile, expectedFailure=False, exitCode=0,
+            android=[dict(variant=variant, sha256=gate.digest(archive_buffer.getvalue()), permissions=[])
+                     for variant in ("debug", "release")], releaseRuntime=dict(verified=True))
+            for profile in ("starter", "small", "full", "state", "debug", "testing")])
+        consumer["checks"] += [dict(name=name, expectedFailure=True, exitCode=1) for name in
+            ("consumer-wrong-coordinate", "missing-jvm-artifact", "wrong-module-link")]
+        self.add("consumers.json", json.dumps(consumer), "json", check="consumers")
+        self.manifest["consumerEvidence"] = {}
+        for profile in ("starter", "small", "full", "state", "debug", "testing"):
+            log = self.add("consumer-" + profile + ".log", "BUILD SUCCESSFUL\n" +
+                "DUSK_GRAPH_OK " + profile + " mobile\nDUSK_GRAPH_OK " + profile + " multiplatform", "text")
+            runtime = self.add("runtime-" + profile + ".log", "Status: ok\nDUSK_CONSUMER_" +
+                ("STATE" if profile == "debug" else profile.upper()) + "_OK", "text")
+            tests = {}
+            for target in ("AndroidDebug", "AndroidRelease", "Desktop", "Wasm"):
+                methods = {"EntryTest.opens"}
+                if profile == "testing":
+                    methods |= {"TestingConsumerTest." + name for name in (
+                        "advancesAndResets", "acceptsZeroAtUpperBound", "rejectsInvalidAdvanceWithoutChangingTime")}
+                platform = "Android" if target.startswith("Android") else target
+                tests[target] = self.add(profile + "-" + target + ".xml", self.junit(methods, platform),
+                                         "junit", platform=platform)
+            self.manifest["consumerEvidence"][profile] = dict(log=log, runtime=runtime, tests=tests)
+        self.manifest["negativeConsumers"] = {
+            name: self.add(name + ".log", trace, "text") for name, trace in (
+                ("consumer-wrong-coordinate", "BUILD FAILED dusk-starter:99.99.99-missing"),
+                ("missing-jvm-artifact", "dusk-network 制品阶段：缺少"),
+                ("wrong-module-link", "dusk-network 变体链接阶段：缺少"))}
+        environment = self.add("environment.json", json.dumps(self.environment), "json", check="android-environment")
+        for platform in gate.TARGETS:
+            names = set().union(*(gate.m9_platform_tests(key, platform) for key in gate.M9_IDS))
+            names -= {"StartupScenario.measureColdStart", "StoreBenchmark.run"}
+            report = self.add(platform + ".xml", self.junit(names, platform), "junit", platform=platform)
+            benchmark = None
+            if platform != "Android":
+                benchmark = self.add(platform + "-raw.json", json.dumps(self.benchmark(platform)), "json",
+                                     check="benchmark", platform=platform)
+            for item in self.matrix["items"][-6:]:
+                key = item["id"]
+                tests = {test: benchmark if platform != "Android" and key in {"E01", "E02"} else report
+                         for test in gate.m9_platform_tests(key, platform)}
+                pending = {reason: "明确的环境限制，尚未验证" for reason in gate.M9_PENDING.get((key, platform), ())
+                           if not (key == "E03" and reason == "physical-device")}
+                evidence = sorted(set(tests.values()))
+                if platform == "Android" and key in {"E01", "E02"}:
+                    evidence.append(environment)
+                self.manifest["rows"].append(dict(id=key, platform=platform, tests=tests, evidence=evidence,
+                    capability=item["platforms"][platform]["status"], pending=pending,
+                    verification="pending" if pending else "passed", hosts=["test-host"], limits="明确采样范围"))
+        self.save()
+        return gate.digest(archive)
+
+    def save(self):
+        (self.folder / "m9/manifest.json").write_text(json.dumps(self.manifest), encoding="utf-8")
+
+    def collect(self, anchor):
+        self.save()
+        with patch.object(gate, "ROOT", self.root), patch.object(gate, "M8_ARCHIVE_SHA256", anchor), \
+                patch.object(gate, "revision", return_value=dict(commit="a"*40, sources="b"*64)):
+            return gate.collect_m9(self.folder, self.matrix)
+
+    def test_full_evidence_has_264_rows_and_pending_is_separate(self):
+        anchor = self.fixture()
+        result = self.collect(anchor)
+        self.assertEqual(len(result["rows"]), 264)
+        self.assertEqual(sum(row.get("verification") == "pending" for row in result["rows"]), 8)
+        self.assertEqual(result["rows"][:246], json.loads((self.folder / "M8.json").read_text())["rows"])
+
+    def test_missing_report_and_changed_bytes_are_rejected(self):
+        anchor = self.fixture()
+        path = self.folder / "m9/Android.xml"
+        original = path.read_bytes()
+        path.rename(path.with_suffix(".saved"))
+        with self.assertRaises(FileNotFoundError):
+            self.collect(anchor)
+        path.write_bytes(original + b" ")
+        with self.assertRaisesRegex(ValueError, "摘要"):
+            self.collect(anchor)
+
+    def test_changed_history_and_archive_cannot_be_resealed(self):
+        anchor = self.fixture()
+        (self.root / "history.log").write_bytes(b"forged")
+        with self.assertRaisesRegex(ValueError, "历史证据"):
+            self.collect(anchor)
+        (self.folder / "M8.json").write_bytes(b"forged")
+        with self.assertRaisesRegex(ValueError, "历史归档"):
+            self.collect(anchor)
+
+    def test_missing_duplicate_or_extra_rows_are_rejected(self):
+        anchor = self.fixture()
+        rows = self.manifest["rows"]
+        for changed in (rows[:-1], rows + [rows[0]], rows[:-1] + [rows[0]]):
+            with self.subTest(count=len(changed)):
+                self.manifest["rows"] = changed
+                with self.assertRaisesRegex(ValueError, "十八行"):
+                    self.collect(anchor)
+
+    def test_pending_cannot_claim_pass_or_hide_failed_contracts(self):
+        anchor = self.fixture()
+        row = self.manifest["rows"][0]
+        row["verification"] = "passed"
+        with self.assertRaisesRegex(ValueError, "待验冒充"):
+            self.collect(anchor)
+        row["verification"] = "pending"
+        row["pending"] = {}
+        with self.assertRaisesRegex(ValueError, "待验原因"):
+            self.collect(anchor)
+        row["pending"] = {"physical-device": "没有真机"}
+        row["unverifiedTests"] = {test: "physical-device" for test in row["tests"] if not test.startswith("BenchmarkContractTest.")}
+        row["tests"] = {test: name for test, name in row["tests"].items() if test.startswith("BenchmarkContractTest.")}
+        self.collect(anchor)
+        reader = next(r for r in self.manifest["rows"] if r["id"] == "E05")
+        test = next(iter(reader["tests"]))
+        reader["tests"].pop(test)
+        reader["unverifiedTests"] = {test: "real-service-writes"}
+        with self.assertRaisesRegex(ValueError, "豁免普通契约"):
+            self.collect(anchor)
+
+    def test_junit_counters_and_environment_rejections_are_checked(self):
+        raw = b'<testsuite tests="1" failures="1" errors="0" skipped="0"><testcase classname="StartupBenchmark" name="coldStart"><failure>EMULATOR</failure></testcase></testsuite>'
+        self.assertFalse(gate.m9_junit(raw, rejection=True)["StartupBenchmark.coldStart"])
+        for changed in (raw.replace(b'failures="1"', b'failures="0"'), raw.replace(b"EMULATOR", b"other error"),
+                        raw.replace(b"StartupBenchmark", b"WanContractTest"), raw.replace(b"failure", b"skipped")):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.m9_junit(changed, rejection=True)
+        with self.assertRaises(ValueError):
+            gate.m9_junit(raw)
+
+    def test_report_cannot_switch_platform_or_replace_a_test_with_text(self):
+        anchor = self.fixture()
+        row = next(r for r in self.manifest["rows"] if r["id"] == "E06" and r["platform"] == "Desktop")
+        row["tests"] = dict.fromkeys(row["tests"], "Android.xml")
+        row["evidence"] = ["Android.xml"]
+        with self.assertRaisesRegex(ValueError, "平台不符"):
+            self.collect(anchor)
+        row["tests"] = dict.fromkeys(row["tests"], "full.log")
+        row["evidence"] = ["full.log"]
+        with self.assertRaisesRegex(ValueError, "真实成功证据"):
+            self.collect(anchor)
+
+    def test_gradle_success_requires_real_tasks_and_understands_utf16(self):
+        raw = "> Task :allTests\nBUILD SUCCESSFUL in 1s\n".encode("utf-16")
+        spec = dict(kind="gradle", sha256=gate.digest(raw), tasks=[":allTests"])
+        gate.m9_file(raw, spec)
+        for changed in ("BUILD SUCCESSFUL", "> Task :allTests SKIPPED\nBUILD SUCCESSFUL", "> Task :allTests\nBUILD SUCCESSFUL\nBUILD FAILED"):
+            raw = changed.encode()
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.m9_file(raw, {**spec, "sha256": gate.digest(raw)})
+
+    def test_raw_samples_reject_repeated_processes_partial_runs_and_fake_persistence(self):
+        for platform in ("Desktop", "Wasm"):
+            good = self.benchmark(platform)
+            gate.m9_benchmark(good, platform)
+            changes = [dict(complete=False), dict(samples=good["samples"][:1]), dict(firstPresentedFrame="measured")]
+            repeated = copy.deepcopy(good)
+            repeated["samples"][1]["pid" if platform == "Desktop" else "targetId"] = good["samples"][0]["pid" if platform == "Desktop" else "targetId"]
+            changes.append(dict(samples=repeated["samples"]))
+            for changed in changes:
+                with self.subTest(platform=platform, changed=changed), self.assertRaises(ValueError):
+                    gate.m9_benchmark({**good, **changed}, platform)
+            for field, value in (("clearReopened", False), ("verifiedCount", 0), ("readNs", [0]), ("writeNs", [-1] * 100)):
+                broken = copy.deepcopy(good)
+                broken["samples"][0]["store"][field] = value
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    gate.m9_benchmark(broken, platform)
+
+    def test_android_page_size_and_native_compatibility_cannot_be_inferred(self):
+        gate.m9_android_environment(self.environment)
+        for changed in (dict(page16k="measured"), dict(native16kCompatibility="measured"), dict(packageBytes=0)):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.m9_android_environment({**self.environment, **changed})
+
+    def test_paths_cannot_escape_or_use_a_symlink_to_external_files(self):
+        for name in ("../outside", "/etc/hosts", "C:/outside", "m9\\outside"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                gate.contained_file(self.folder, name)
+        (self.folder / "link").symlink_to(self.root)
+        with self.assertRaises(ValueError):
+            gate.contained_file(self.folder, "link/file")
+
+    def test_missing_build_or_consumers_cannot_be_hidden_by_other_success(self):
+        anchor = self.fixture()
+        self.manifest["builds"].pop(":allTests")
+        with self.assertRaisesRegex(ValueError, "全量构建"):
+            self.collect(anchor)
+        self.manifest["builds"][":allTests"] = "full.log"
+        self.manifest["files"]["consumers.json"].pop("check")
+        with self.assertRaisesRegex(ValueError, "结构化门禁"):
+            self.collect(anchor)
+
+    def test_actual_matrix_and_anchored_history_have_complete_identifiers(self):
+        matrix = json.loads((gate.ROOT / "gradle/alignment.json").read_text())
+        self.assertEqual(matrix["milestone"], "M9")
+        self.assertEqual(len(matrix["items"]), 88)
+        self.assertEqual([r["id"] for r in matrix["items"][-6:]], gate.M9_IDS)
+        for item in matrix["items"][-6:]:
+            for platform in gate.TARGETS:
+                self.assertEqual(set(item["platforms"][platform]["tests"]), gate.m9_platform_tests(item["id"], platform))
+
+    def test_artifacts_and_consumer_apk_hashes_must_have_original_bytes(self):
+        anchor = self.fixture()
+        self.manifest["files"]["web.wasm"].pop("role")
+        with self.assertRaisesRegex(ValueError, "实际发行制品"):
+            self.collect(anchor)
+        self.manifest["files"]["web.wasm"]["role"] = "web"
+        path = self.folder / "m9/consumers.json"
+        data = json.loads(path.read_text())
+        data["checks"][0]["android"][0]["sha256"] = "0" * 64
+        self.add("consumers.json", json.dumps(data), "json", check="consumers")
+        with self.assertRaisesRegex(ValueError, "原始安装包"):
+            self.collect(anchor)
+
+    def test_consumer_summary_cannot_replace_missing_platform_tests_or_runtime(self):
+        anchor = self.fixture()
+        record = self.manifest["consumerEvidence"]["testing"]
+        record["tests"].pop("Wasm")
+        with self.assertRaisesRegex(ValueError, "三端四任务"):
+            self.collect(anchor)
+        record["tests"]["Wasm"] = "starter-Wasm.xml"
+        with self.assertRaisesRegex(ValueError, "重复使用|边界断言"):
+            self.collect(anchor)
+        record["tests"]["Wasm"] = "testing-Wasm.xml"
+        record["runtime"] = "consumer-testing.log"
+        with self.assertRaisesRegex(ValueError, "实际执行"):
+            self.collect(anchor)
 
 
 if __name__ == "__main__":

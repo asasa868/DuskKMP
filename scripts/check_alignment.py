@@ -4,13 +4,16 @@ import argparse
 import base64
 from datetime import datetime
 import hashlib
+import io
 import json
+import math
 from pathlib import Path
 import re
 import shlex
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import zipfile
 
 import check_android_journey as journey
 
@@ -1255,6 +1258,406 @@ def collect_m8(directory, matrix, files):
     return rows
 
 
+M9_IDS = [f"E{i:02}" for i in range(1, 7)]
+M8_ARCHIVE_SHA256 = "6530ac8d4c36e30091397623b9f761d0edbb9f62036fa4df823f1dfe0ef431b7"
+M9_BUILD_TASKS = {
+    ":allTests", ":checkKotlinAbi", ":checkAlpha02Dependencies", ":androidApp:assembleDebug",
+    ":androidApp:assembleRelease", ":androidApp:lint", ":desktopApp:installDist",
+    ":composeApp:wasmJsBrowserProductionWebpack", ":samples:recipes:check",
+    ":publishAllPublicationsToIsolatedTestRepository",
+}
+M9_LIBRARIES = {"dusk-" + name for name in (
+    "core state logging network starter storage session navigation auth compose telemetry media camera "
+    "notification share work update webview push testing debug preset starter-full").split()}
+M9_REQUIRED = {
+    "E01": {"StartupScenario.measureColdStart"},
+    "E02": {"StoreBenchmark.run"},
+    "E03": {"RecipePluginCatalogTest.rejectsEmptyAndDuplicateChannels"},
+    "E04": {"RecipePluginCatalogTest.delayedPluginsAreRegisteredExplicitly",
+            "RecipePluginCatalogTest.simulatedCrashChannelsAreExplicit"},
+    "E05": {"WanContractTest." + name for name in (
+        "allFiftyThreeRequestsMatchAppendix nullableDataIsAcceptedOnlyForDeclaredOperations "
+        "invalidArgumentsNeverReachTransport optionalNullsAreOmittedAndDefaultsCanBeOverridden "
+        "sessionBusinessHttpAndMalformedResponsesRemainDistinct networkFailuresPreserveCategoryAndHttpStatus "
+        "cancellationPropagatesWithoutBeingConvertedToFailure dynamicReadRejectsForeignEncodedAndSessionDestinations"
+    ).split()} | {"ReaderPresenterTest." + name for name in (
+        "firstPageSuccessLoadsMoreWithoutDuplicateArticlesAndStopsAtEnd failedNextPageKeepsItemsAndRetriesSamePage "
+        "emptyListsAndChangingSearchDoNotReusePreviousResults "
+        "sessionExpiryClearsAccountAndPrivateContentWithoutAutomaticWriteRetry "
+        "successfulWriteRefreshesFromFirstPageAndFailedWriteIsNeverReplayed "
+        "cancelledOldRequestCannotOverwriteCurrentPage cancellingWriteWarnsAboutUnknownOutcomeAndCloseCancelsTransport "
+        "historyRejectsUnsafeAddressesAndKeepsLatestHundredUniqueRecords "
+        "formValidatesDatesPasswordsNumbersAndWebAddresses sharingAndHierarchicalResponsesBecomeReadableItems "
+        "malformedPaginationIsFailureInsteadOfSuccessfulEmptyContent "
+        "harmonySectionsArtifactVersionsAndCommentRepliesRemainReadable "
+        "fiveHomePagesMatchOriginalConsumerAndRespectPageOrigins"
+    ).split()},
+    "E06": {"FullPresetTest.independentPlansAndDeferredActivation", "FullPresetTest.rejectsDuplicatesAndInsecureNetwork"},
+}
+M9_ANDROID_REQUIRED = {
+    "E01": {"BaselineProfileGenerator.startupAndHomeScroll", "StartupBenchmark.coldStart",
+            "BenchmarkContractTest.startupRejectsInvalidClockValues"},
+    "E02": {"KeyValueStoreBenchmark.mmkvAndDataStore"} | {"BenchmarkContractTest." + name for name in (
+        "samplesRejectEmptyMismatchedAndNegativeDurations storageRejectsLostWritesAfterReopen "
+        "storageRejectsClearThatDoesNotPersist").split()},
+}
+M9_PENDING = {
+    ("E01", "Android"): {"physical-device"},
+    ("E02", "Android"): {"physical-device", "page16k"},
+    ("E03", "Android"): {"physical-device"},
+    ("E04", "Android"): {"vendor-credentials"},
+    ("E04", "Desktop"): {"vendor-credentials"},
+    ("E04", "Wasm"): {"vendor-credentials"},
+    **{("E05", platform): {"real-service-writes"} for platform in TARGETS},
+}
+
+
+def m9_text(raw):
+    """识别构建机日志字节序，保留错误内容供门禁判断。"""
+    return raw.decode("utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig")
+
+
+def contained_file(directory, name):
+    """拒绝绝对路径、父目录跳转及越界符号链接。"""
+    require(isinstance(name, str), "证据路径必须为字符串")
+    relative = Path(name)
+    require(isinstance(name, str) and name and "\\" not in name and not relative.is_absolute()
+            and ".." not in relative.parts and ":" not in name, f"非法证据路径 {name}")
+    path = (directory / relative).resolve()
+    require(path.is_relative_to(directory.resolve()), f"证据越界 {name}")
+    return path
+
+
+def m9_junit(raw, *, rejection=False):
+    """复算嵌套报告计数，拒绝以汇总成功掩盖失败或跳过。"""
+    root = ET.fromstring(raw)
+    require(root.tag in {"testsuite", "testsuites"}, "测试报告根节点错误")
+    cases = list(root.iter("testcase"))
+    require(cases, "测试报告没有执行用例")
+    names = {}
+    for node in root.iter():
+        if node.tag in {"testsuite", "testsuites"}:
+            descendants = list(node.iter("testcase"))
+            require(int(node.get("tests", "-1")) == len(descendants), "测试计数与实际用例不符")
+            for tag, attribute in (("failure", "failures"), ("error", "errors"), ("skipped", "skipped")):
+                actual = sum(case.find(tag) is not None for case in descendants)
+                require(int(node.get(attribute, "-1")) == actual, f"测试汇总伪成功 {attribute}")
+    for case in cases:
+        cls, method = case.get("classname", ""), case.get("name", "")
+        require(cls and method and case.get("status", "run") == "run", "测试身份缺失或未执行")
+        key = cls.split(".")[-1] + "." + method.split("[", 1)[0]
+        require(key not in names and case.find("skipped") is None and case.find("error") is None,
+                f"重复、跳过或错误用例 {key}")
+        failure = case.find("failure")
+        if failure is not None:
+            reason = " ".join(failure.itertext()) + " " + str(failure.attrib)
+            require(rejection and key in {"StartupBenchmark.coldStart", "KeyValueStoreBenchmark.mmkvAndDataStore",
+                                         "BaselineProfileGenerator.startup", "BaselineProfileGenerator.startupAndHomeScroll"}
+                    and ("EMULATOR" in reason or "需要真实的 16 KB 页环境" in reason),
+                    f"不允许的测试失败 {key}")
+        names[key] = failure is None
+    require(not rejection or not all(names.values()), "环境拒绝报告没有真实拒绝")
+    return names
+
+
+def m9_store(store, engine):
+    """核验同一数据集的原始耗时和重开后的持久性。"""
+    require(store["schemaVersion"] == 2 and store["engine"] == engine and store["dataset"] == "m9-v1"
+            and store["count"] == store["verifiedCount"] == 100
+            and all(store[key] is True for key in ("reopened", "removeVerified", "clearReopened"))
+            and store["persistenceScope"] == "same-process-reopen", "存储结果缺少真实持久性断言")
+    for key in ("writeNs", "readNs"):
+        values = store[key]
+        require(len(values) == 100 and all(type(value) is int and value >= 0 for value in values), "原始耗时不完整")
+    require(all(type(store[key]) is int and store[key] >= 0 for key in ("openNs", "reopenNs")), "重开耗时缺失")
+
+
+def m9_benchmark(data, platform):
+    """独立验证桌面进程和网页导航的采样边界，不能冒充首个呈现帧。"""
+    desktop = platform == "Desktop"
+    require(platform in {"Desktop", "Wasm"} and data["schemaVersion"] == 2 and data["complete"] is True
+            and data["iterationsRequested"] == len(data["samples"]) == 10
+            and data["firstPresentedFrame"] == data["page16k"] == "not-measured", "基准样本不全或夸大边界")
+    boundary = ("fresh-jvm-uptime-to-host-frame-callback" if desktop else
+                "navigation-time-origin-to-host-frame-callback")
+    cold = ("new-process-per-sample-os-file-cache-not-cleared" if desktop else
+            "fresh-browser-context-and-navigation-shared-browser-process")
+    require(data["startupBoundary"] == boundary and data["coldScope"] == cold
+            and data["runner"]["os"] and data["runner"]["arch"] and data["runner"]["node"]
+            and data["capturedAt"], "基准环境或冷启动边界不符")
+    if not desktop:
+        require("Chrome/" in data["browser"] and data["url"].endswith("?m9"), "浏览器身份不符")
+    identities = set()
+    for index, sample in enumerate(data["samples"]):
+        require(type(sample["start"]) in {int, float} and math.isfinite(sample["start"])
+                and sample["start"] > 0 and sample["index"] == index, "启动原始样本无效")
+        identity = sample["pid" if desktop else "targetId"]
+        require(identity and identity not in identities, "重复使用进程或网页采样目标")
+        identities.add(identity)
+        if not desktop:
+            require(type(sample["origin"]) in {int, float} and math.isfinite(sample["origin"])
+                    and sample["origin"] > 0, "网页导航时间原点缺失")
+        m9_store(sample["store"], "SQLite" if desktop else "IndexedDB")
+
+
+def m9_android_environment(data):
+    """保留模拟器与页大小边界，环境信息不能替代兼容性实测。"""
+    require(data["schemaVersion"] == 2 and data["capturedAtEpochMs"] > 0 and data["packageBytes"] > 0
+            and data["benchmarkPackageBytes"] > 0 and data["fingerprint"] and data["model"]
+            and data["sdk"] >= 28 and data["abi"] in data["supportedAbis"]
+            and type(data["pageBytes"]) is int and data["pageBytes"] > 0
+            and data["page16k"] == ("measured" if data["pageBytes"] == 16384 else "pending")
+            and data["page16kScope"] == "runtime-page-size-only"
+            and data["native16kCompatibility"] == data["packageSizeComparison"] == "not-measured"
+            and data["packageSizeScope"] == "installed-base-and-split-apks", "安卓环境缺失或兼容性冒充通过")
+
+
+def m9_consumers(data):
+    """核对六种消费组合、发布入口和实际反例结果。"""
+    require(data["result"] == "通过" and data["matrix"] is True and data["version"], "消费者未执行完整矩阵")
+    rows = data["checks"]
+    profiles = [row for row in rows if "profile" in row]
+    require(len(profiles) == 6 and {row["profile"] for row in profiles} ==
+            {"starter", "small", "full", "state", "debug", "testing"}, "消费者组合不全")
+    for row in profiles:
+        require(row.get("expectedFailure") is False and row.get("exitCode") == 0
+                and len(row["android"]) == 2 and {a["variant"] for a in row["android"]} == {"debug", "release"}
+                and row["releaseRuntime"]["verified"] is True, "消费者构建或发布入口未通过")
+        require(all(re.fullmatch(r"[a-f0-9]{64}", apk["sha256"])
+                    and isinstance(apk["permissions"], list) for apk in row["android"]), "消费者制品缺少摘要或权限记录")
+    names = {row["name"]: row for row in rows}
+    for name in ("consumer-wrong-coordinate", "missing-jvm-artifact", "wrong-module-link"):
+        require(names[name]["expectedFailure"] is True, "消费者反例缺失")
+    require(names["consumer-wrong-coordinate"]["exitCode"] != 0, "错误坐标冒充拒绝")
+
+
+def m9_file(raw, spec):
+    """摘要一致后继续按证据类型解析内容，不能只看文件存在。"""
+    require(re.fullmatch(r"[a-f0-9]{64}", spec["sha256"]) and digest(raw) == spec["sha256"], "证据摘要不一致")
+    kind = spec["kind"]
+    if kind in {"junit", "junit-rejection"}:
+        platform = spec["platform"]
+        require(platform in TARGETS and (kind != "junit-rejection" or platform == "Android"), "测试平台声明不符")
+        for case in ET.fromstring(raw).iter("testcase"):
+            name = case.get("name", "")
+            require((platform == "Desktop" and name.endswith("[jvm]"))
+                    or (platform == "Wasm" and "[wasmJs, browser, Chrome" in name)
+                    or (platform == "Android" and "[" not in name), "测试运行器与平台不符")
+        return m9_junit(raw, rejection=kind == "junit-rejection")
+    if kind == "gradle":
+        trace = m9_text(raw)
+        require(re.search(r"^BUILD SUCCESSFUL(?:\s|$)", trace, re.M) and "BUILD FAILED" not in trace
+                and "FAILURE: Build failed" not in trace and spec["tasks"], "构建缺少真实成功结果")
+        for task in spec["tasks"]:
+            require(re.fullmatch(r":[\w:-]+", task) and re.search(
+                r"^> Task " + re.escape(task) + r"(?: UP-TO-DATE| FROM-CACHE)?\s*$", trace, re.M),
+                f"构建缺少实际任务 {task}")
+        return None
+    if kind == "json":
+        data = json.loads(m9_text(raw))
+        check = spec.get("check")
+        require(check in {None, "benchmark", "android-environment", "android-storage", "consumers", "dependencies"},
+                "未知结构化证据检查")
+        if check == "benchmark":
+            m9_benchmark(data, spec["platform"])
+            return {"StartupScenario.measureColdStart": True, "StoreBenchmark.run": True}
+        if check in {"android-environment", "android-storage"}:
+            m9_android_environment(data)
+            if check == "android-storage":
+                require(data["measurementComplete"] is True and data["evidenceKind"] == "storage-samples"
+                        and len(data["stores"]) == 2 and {s["engine"] for s in data["stores"]} == {"MMKV", "DataStore"},
+                        "安卓存储对照未完成")
+                for store in data["stores"]:
+                    m9_store(store, store["engine"])
+        if check == "consumers":
+            m9_consumers(data)
+        if check == "dependencies":
+            require(data["result"] == "通过" and data["negativeOptionalModule"] == data["negativeCycle"] == "已拒绝"
+                    and set(data["starterExports"]) == {"dusk-core", "dusk-state", "dusk-network", "dusk-logging"},
+                    "依赖门禁不全")
+        return None
+    if kind == "artifact":
+        format = spec["format"]
+        require(format in {"zip", "wasm", "png", "profile"}, "未知制品格式")
+        if format == "zip":
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                require(archive.namelist() and archive.testzip() is None, "压缩制品损坏或为空")
+                role = spec.get("role")
+                if role in {"android-debug", "android-release"}:
+                    require("AndroidManifest.xml" in archive.namelist() and "classes.dex" in archive.namelist(),
+                            "安卓制品缺少清单或代码")
+                if role == "desktop":
+                    require("META-INF/MANIFEST.MF" in archive.namelist(), "桌面制品缺少实际入口清单")
+        elif format in {"wasm", "png"}:
+            require(raw.startswith(b"\0asm\1\0\0\0" if format == "wasm" else b"\x89PNG\r\n\x1a\n"), "制品文件头不符")
+        else:
+            require(any(re.match(r"[HSPL]*L[^;]+;", line) for line in m9_text(raw).splitlines()), "基线配置没有实际规则")
+        return None
+    require(kind == "text" and m9_text(raw).strip(), "未知或空文本证据")
+    return None
+
+
+def m9_platform_tests(key, platform):
+    """按实现入口固定逐端最低断言集合。"""
+    tests = set(M9_REQUIRED[key])
+    if platform == "Android" and key in M9_ANDROID_REQUIRED:
+        tests = set(M9_ANDROID_REQUIRED[key])
+    if key == "E03":
+        tests.add("HiltInjectionTest.generatedGraphDeliversToBothSinks" if platform == "Android" else
+                  "RecipeHostFailureTest.explicitInjection")
+    if key == "E04" and platform != "Android":
+        tests.add("RecipeHostFailureTest.brokenDelayedRecipeReturnsFailureCode")
+    return tests
+
+
+def check_m9_row(row, item, specs, parsed):
+    """待验必须给出有限原因与已验断言，禁止待验变成跳过门禁的后门。"""
+    key, platform = row["id"], row["platform"]
+    require(platform in TARGETS and row["limits"].strip() and row["hosts"]
+            and all(isinstance(host, str) and host.strip() for host in row["hosts"]), "逐端环境或限制缺失")
+    capability = "通" if platform == "Android" or key == "E06" else "替"
+    require(row["capability"] == item["platforms"][platform]["status"] == capability, "能力标记不符")
+    require(set(item["platforms"][platform]["tests"]) == m9_platform_tests(key, platform), "受版本管理的测试映射不符")
+    pending, tests, unverified = row["pending"], row["tests"], row.get("unverifiedTests", {})
+    allowed = M9_PENDING.get((key, platform), set())
+    required = allowed - ({"physical-device"} if key == "E03" else set())
+    require(required <= pending.keys() <= allowed and all(isinstance(reason, str) and reason.strip() for reason in pending.values()),
+            "待验原因缺失或超出明确环境限制")
+    require(row["verification"] == ("pending" if pending else "passed"), "待验冒充通过")
+    require(set(tests).isdisjoint(unverified) and set(tests) | set(unverified) == m9_platform_tests(key, platform),
+            "逐端关键测试不全或出现未经约定的测试")
+    device_tests = {"BaselineProfileGenerator.startupAndHomeScroll", "StartupBenchmark.coldStart",
+                    "KeyValueStoreBenchmark.mmkvAndDataStore", "HiltInjectionTest.generatedGraphDeliversToBothSinks"}
+    require(all(test in device_tests and reason == "physical-device" and reason in pending
+                and platform == "Android" for test, reason in unverified.items()), "不允许豁免普通契约测试")
+    require(row["evidence"] and len(set(row["evidence"])) == len(row["evidence"])
+            and set(row["evidence"]) <= specs.keys() and set(tests.values()) <= set(row["evidence"]), "证据引用缺失")
+    for test, name in tests.items():
+        spec = specs[name]
+        require(spec["kind"] in {"junit", "json"} and parsed[name] and parsed[name].get(test) is True,
+                f"测试没有真实成功证据 {test}")
+        if spec["kind"] == "json":
+            require(key in {"E01", "E02"} and spec.get("check") == "benchmark"
+                    and spec.get("platform") == platform, "用其他平台基准冒充当前平台")
+        else:
+            require(spec.get("platform") == platform, f"测试报告平台不符 {platform} {name}")
+    if key in {"E01", "E02"} and platform == "Android":
+        require(any(specs[name].get("check") == "android-environment" for name in row["evidence"]), "缺少安卓原始环境证据")
+    return {**row, "assertion": item["assertion"]}
+
+
+def m9_consumer_evidence(manifest, folder, parsed):
+    """将消费者汇总关联到原始运行日志与四组实际测试报告。"""
+    profiles = {"starter", "small", "full", "state", "debug", "testing"}
+    records = manifest["consumerEvidence"]
+    require(set(records) == profiles, "消费者原始证据组合不全")
+    specs = manifest["files"]
+    reports = set()
+    for profile, record in records.items():
+        log = m9_text(read(contained_file(folder, record["log"])))
+        runtime = m9_text(read(contained_file(folder, record["runtime"])))
+        require(record["log"] in specs and record["runtime"] in specs and "BUILD SUCCESSFUL" in log
+                and "BUILD FAILED" not in log and all("DUSK_GRAPH_OK " + profile + " " + target in log
+                    for target in ("mobile", "multiplatform")), "消费者依赖图原始证据缺失")
+        marker = "DUSK_CONSUMER_" + ("STATE" if profile == "debug" else profile.upper()) + "_OK"
+        require("Status: ok" in runtime and marker in runtime and "Error:" not in runtime,
+                "消费者压缩发布入口没有实际执行")
+        require(set(record["tests"]) == {"AndroidDebug", "AndroidRelease", "Desktop", "Wasm"}, "消费者三端四任务证据不全")
+        for target, names in record["tests"].items():
+            names = [names] if isinstance(names, str) else names
+            require(names and len(set(names)) == len(names) and not reports.intersection(names), "重复使用消费者测试报告")
+            reports.update(names)
+            methods = set()
+            for name in names:
+                platform = "Android" if target.startswith("Android") else target
+                require(name in specs and specs[name]["kind"] == "junit" and specs[name].get("platform") == platform,
+                        "消费者测试报告类型或平台不符")
+                methods.update(parsed[name])
+            require(any(test.startswith("EntryTest.") for test in methods), "消费者缺少入口测试")
+            if profile == "testing":
+                require({"TestingConsumerTest." + method for method in (
+                    "advancesAndResets", "acceptsZeroAtUpperBound", "rejectsInvalidAdvanceWithoutChangingTime")} <= methods,
+                    "消费者缺少测试工具边界断言")
+    negatives = manifest["negativeConsumers"]
+    expected = {"consumer-wrong-coordinate", "missing-jvm-artifact", "wrong-module-link"}
+    require(set(negatives) == expected, "消费者原始拒绝证据不全")
+    for name, filename in negatives.items():
+        require(filename in specs, "消费者拒绝证据未登记")
+        trace = m9_text(read(contained_file(folder, filename)))
+        if name == "consumer-wrong-coordinate":
+            require("BUILD FAILED" in trace and "99.99.99-missing" in trace, "错误坐标没有真实失败")
+        else:
+            require("dusk-network" in trace and ("制品阶段" if name == "missing-jvm-artifact" else "变体链接阶段") in trace,
+                    "消费者完整性错误缺少实际定位")
+
+
+def m9_build_tasks(selector):
+    """根选择器由各子项目执行，不能要求并不存在的根聚合任务。"""
+    if selector in {":allTests", ":checkKotlinAbi", ":publishAllPublicationsToIsolatedTestRepository"}:
+        modules = M9_LIBRARIES
+        if selector == ":allTests":
+            modules = (modules - {"dusk-starter", "dusk-starter-full"}) | {"composeApp", "samples:recipes"}
+        return {":" + module + selector for module in modules}
+    return {selector}
+
+
+def collect_m9(directory, matrix):
+    """复核不可改写的前期归档，再逐文件解析本期清单。"""
+    archive = directory / "M8.json"
+    archive_raw = read(archive)
+    require(digest(archive_raw) == M8_ARCHIVE_SHA256 == matrix["m9Evidence"]["previousArchiveSha256"], "历史归档摘要不一致")
+    previous = json.loads(archive_raw)
+    expected_ids = [item["id"] for item in matrix["items"] if item["id"] not in M9_IDS]
+    require(len(expected_ids) == 82 and len(previous["rows"]) == 246 and
+            [(r["id"], r["platform"]) for r in previous["rows"]] ==
+            [(key, platform) for key in expected_ids for platform in TARGETS], "历史结论不全")
+    files = dict(previous["files"])
+    for name, sha in files.items():
+        require(digest(read(contained_file(ROOT, name))) == sha, f"历史证据摘要不一致 {name}")
+    files[archive.relative_to(ROOT).as_posix()] = digest(archive_raw)
+    folder = directory / "m9"
+    manifest_path = folder / "manifest.json"
+    raw = read(manifest_path)
+    manifest = json.loads(raw)
+    require(manifest["schemaVersion"] == 1 and manifest["files"], "本期证据清单为空或版本错误")
+    files[manifest_path.relative_to(ROOT).as_posix()] = digest(raw)
+    specs, parsed = manifest["files"], {}
+    for name, spec in specs.items():
+        path = contained_file(folder, name)
+        require(path != manifest_path.resolve(), "清单不能自证")
+        content = read(path)
+        parsed[name] = m9_file(content, spec)
+        files[path.relative_to(ROOT).as_posix()] = digest(content)
+    builds = manifest["builds"]
+    require(M9_BUILD_TASKS <= builds.keys(), "全量构建任务证据不全")
+    for task, name in builds.items():
+        require(name in specs and specs[name]["kind"] == "gradle"
+                and m9_build_tasks(task) <= set(specs[name]["tasks"]), f"缺少任务证据 {task}")
+    for check in ("dependencies", "consumers"):
+        require(any(spec.get("kind") == "json" and spec.get("check") == check for spec in specs.values()),
+                f"缺少 {check} 结构化门禁")
+    for role, format in (("android-debug", "zip"), ("android-release", "zip"), ("desktop", "zip"), ("web", "wasm")):
+        require(any(spec.get("kind") == "artifact" and spec.get("role") == role and spec.get("format") == format
+                    for spec in specs.values()), f"缺少本期实际发行制品 {role}")
+    artifacts = {spec["sha256"] for spec in specs.values() if spec["kind"] == "artifact" and spec["format"] == "zip"}
+    for name, spec in specs.items():
+        if spec.get("check") == "consumers":
+            consumers = json.loads(m9_text(read(contained_file(folder, name))))
+            require(all(apk["sha256"] in artifacts for row in consumers["checks"] if "profile" in row
+                        for apk in row["android"]), "消费者制品摘要没有对应原始安装包")
+    rows = manifest["rows"]
+    m9_consumer_evidence(manifest, folder, parsed)
+    require(len(rows) == 18 and {(r["id"], r["platform"]) for r in rows} ==
+            {(key, platform) for key in M9_IDS for platform in TARGETS}, "本期必须六项三端十八行")
+    items = {item["id"]: item for item in matrix["items"] if item["id"] in M9_IDS}
+    indexed = {(row["id"], row["platform"]): row for row in rows}
+    checked = [check_m9_row(indexed[key, platform], items[key], specs, parsed)
+               for key in M9_IDS for platform in TARGETS]
+    all_rows = previous["rows"] + checked
+    require(len(all_rows) == 264, "最终能力结论必须二百六十四行")
+    return {**revision(), "rows": all_rows, "files": files}
+
+
 def collect(directory, through="M1"):
     matrix = json.loads(read(ROOT / "gradle/alignment.json"))
     milestones = {"M1": IDS, "M2": IDS + M2_IDS, "M3": IDS + M2_IDS + M3_IDS}
@@ -1263,9 +1666,12 @@ def collect(directory, through="M1"):
     milestones["M6"] = milestones["M5"] + list(M6_TESTS)
     milestones["M7"] = milestones["M6"] + list(M7_TESTS)
     milestones["M8"] = milestones["M7"] + list(M8_TESTS)
+    milestones["M9"] = milestones["M8"] + M9_IDS
     expected = milestones[matrix["milestone"]]
     require(matrix["platforms"] == list(TARGETS) and [row["id"] for row in matrix["items"]] == expected
             and len(milestones[through]) <= len(expected), "编号或平台不全")
+    if through == "M9":
+        return collect_m9(directory, matrix)
     files = set()
     tests = {}
     devices = {}
@@ -1369,7 +1775,7 @@ def verify(expected, current):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", required=True, choices=["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"])
+    parser.add_argument("--through", required=True, choices=[f"M{i}" for i in range(1, 10)])
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--record", action="store_true", help="核对原始结果后保存当前提交和证据摘要")
     args = parser.parse_args()
@@ -1381,10 +1787,14 @@ def main():
     verify(json.loads(read(path)), current)
     count = len(current["rows"])
     print(f"{args.through} OK {count // 3} × 3 = {count}  commit={current['commit']}  sources={current['sources']}")
+    if args.through == "M9":
+        pending = [row for row in current["rows"] if row.get("verification") == "pending"]
+        print(f"证据完整性通过；本期待验 {len(pending)} 行，待验不计为能力验证通过")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, ET.ParseError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, ET.ParseError,
+            zipfile.BadZipFile, subprocess.CalledProcessError) as error:
         sys.exit(f"对齐核对失败 {error}")

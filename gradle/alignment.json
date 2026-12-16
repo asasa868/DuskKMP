@@ -1,5 +1,5 @@
 {
-  "milestone": "M8",
+  "milestone": "M9",
   "platforms": [
     "Android",
     "Desktop",
@@ -2869,6 +2869,268 @@
           }
         }
       }
+    },
+    {
+      "id": "E01",
+      "title": "基线配置与冷启动",
+      "assertion": "记录各端独立启动边界和原始样本，安卓模拟器观察不等同真机基准",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "BaselineProfileGenerator.startupAndHomeScroll",
+            "BenchmarkContractTest.startupRejectsInvalidClockValues",
+            "StartupBenchmark.coldStart"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": [
+            "StartupScenario.measureColdStart"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": [
+            "StartupScenario.measureColdStart"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "title": "键值性能与页大小",
+      "assertion": "同数据集逐项读回并重开校验删除与清空，十六千字节环境和原生兼容性独立待验",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "BenchmarkContractTest.samplesRejectEmptyMismatchedAndNegativeDurations",
+            "BenchmarkContractTest.storageRejectsClearThatDoesNotPersist",
+            "BenchmarkContractTest.storageRejectsLostWritesAfterReopen",
+            "KeyValueStoreBenchmark.mmkvAndDataStore"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": [
+            "StoreBenchmark.run"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": [
+            "StoreBenchmark.run"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "title": "依赖注入配方",
+      "assertion": "安卓生成集合注入图，桌面网页显式集合注入，拒绝空渠道及重复渠道",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "HiltInjectionTest.generatedGraphDeliversToBothSinks",
+            "RecipePluginCatalogTest.rejectsEmptyAndDuplicateChannels"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": [
+            "RecipeHostFailureTest.explicitInjection",
+            "RecipePluginCatalogTest.rejectsEmptyAndDuplicateChannels"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": [
+            "RecipeHostFailureTest.explicitInjection",
+            "RecipePluginCatalogTest.rejectsEmptyAndDuplicateChannels"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "title": "延迟插件与第三方适配",
+      "assertion": "延迟创建失败补偿，模拟崩溃渠道明确标记，缺厂商凭证不能宣称送达",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "RecipePluginCatalogTest.delayedPluginsAreRegisteredExplicitly",
+            "RecipePluginCatalogTest.simulatedCrashChannelsAreExplicit"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": [
+            "RecipeHostFailureTest.brokenDelayedRecipeReturnsFailureCode",
+            "RecipePluginCatalogTest.delayedPluginsAreRegisteredExplicitly",
+            "RecipePluginCatalogTest.simulatedCrashChannelsAreExplicit"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": [
+            "RecipeHostFailureTest.brokenDelayedRecipeReturnsFailureCode",
+            "RecipePluginCatalogTest.delayedPluginsAreRegisteredExplicitly",
+            "RecipePluginCatalogTest.simulatedCrashChannelsAreExplicit"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "title": "暮光阅读消费者",
+      "assertion": "五十三项请求与五个首页逐端契约验证，会话失效和写操作不自动重放，真实服务写操作待验",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "ReaderPresenterTest.cancelledOldRequestCannotOverwriteCurrentPage",
+            "ReaderPresenterTest.cancellingWriteWarnsAboutUnknownOutcomeAndCloseCancelsTransport",
+            "ReaderPresenterTest.emptyListsAndChangingSearchDoNotReusePreviousResults",
+            "ReaderPresenterTest.failedNextPageKeepsItemsAndRetriesSamePage",
+            "ReaderPresenterTest.firstPageSuccessLoadsMoreWithoutDuplicateArticlesAndStopsAtEnd",
+            "ReaderPresenterTest.fiveHomePagesMatchOriginalConsumerAndRespectPageOrigins",
+            "ReaderPresenterTest.formValidatesDatesPasswordsNumbersAndWebAddresses",
+            "ReaderPresenterTest.harmonySectionsArtifactVersionsAndCommentRepliesRemainReadable",
+            "ReaderPresenterTest.historyRejectsUnsafeAddressesAndKeepsLatestHundredUniqueRecords",
+            "ReaderPresenterTest.malformedPaginationIsFailureInsteadOfSuccessfulEmptyContent",
+            "ReaderPresenterTest.sessionExpiryClearsAccountAndPrivateContentWithoutAutomaticWriteRetry",
+            "ReaderPresenterTest.sharingAndHierarchicalResponsesBecomeReadableItems",
+            "ReaderPresenterTest.successfulWriteRefreshesFromFirstPageAndFailedWriteIsNeverReplayed",
+            "WanContractTest.allFiftyThreeRequestsMatchAppendix",
+            "WanContractTest.cancellationPropagatesWithoutBeingConvertedToFailure",
+            "WanContractTest.dynamicReadRejectsForeignEncodedAndSessionDestinations",
+            "WanContractTest.invalidArgumentsNeverReachTransport",
+            "WanContractTest.networkFailuresPreserveCategoryAndHttpStatus",
+            "WanContractTest.nullableDataIsAcceptedOnlyForDeclaredOperations",
+            "WanContractTest.optionalNullsAreOmittedAndDefaultsCanBeOverridden",
+            "WanContractTest.sessionBusinessHttpAndMalformedResponsesRemainDistinct"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "替",
+          "tests": [
+            "ReaderPresenterTest.cancelledOldRequestCannotOverwriteCurrentPage",
+            "ReaderPresenterTest.cancellingWriteWarnsAboutUnknownOutcomeAndCloseCancelsTransport",
+            "ReaderPresenterTest.emptyListsAndChangingSearchDoNotReusePreviousResults",
+            "ReaderPresenterTest.failedNextPageKeepsItemsAndRetriesSamePage",
+            "ReaderPresenterTest.firstPageSuccessLoadsMoreWithoutDuplicateArticlesAndStopsAtEnd",
+            "ReaderPresenterTest.fiveHomePagesMatchOriginalConsumerAndRespectPageOrigins",
+            "ReaderPresenterTest.formValidatesDatesPasswordsNumbersAndWebAddresses",
+            "ReaderPresenterTest.harmonySectionsArtifactVersionsAndCommentRepliesRemainReadable",
+            "ReaderPresenterTest.historyRejectsUnsafeAddressesAndKeepsLatestHundredUniqueRecords",
+            "ReaderPresenterTest.malformedPaginationIsFailureInsteadOfSuccessfulEmptyContent",
+            "ReaderPresenterTest.sessionExpiryClearsAccountAndPrivateContentWithoutAutomaticWriteRetry",
+            "ReaderPresenterTest.sharingAndHierarchicalResponsesBecomeReadableItems",
+            "ReaderPresenterTest.successfulWriteRefreshesFromFirstPageAndFailedWriteIsNeverReplayed",
+            "WanContractTest.allFiftyThreeRequestsMatchAppendix",
+            "WanContractTest.cancellationPropagatesWithoutBeingConvertedToFailure",
+            "WanContractTest.dynamicReadRejectsForeignEncodedAndSessionDestinations",
+            "WanContractTest.invalidArgumentsNeverReachTransport",
+            "WanContractTest.networkFailuresPreserveCategoryAndHttpStatus",
+            "WanContractTest.nullableDataIsAcceptedOnlyForDeclaredOperations",
+            "WanContractTest.optionalNullsAreOmittedAndDefaultsCanBeOverridden",
+            "WanContractTest.sessionBusinessHttpAndMalformedResponsesRemainDistinct"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "替",
+          "tests": [
+            "ReaderPresenterTest.cancelledOldRequestCannotOverwriteCurrentPage",
+            "ReaderPresenterTest.cancellingWriteWarnsAboutUnknownOutcomeAndCloseCancelsTransport",
+            "ReaderPresenterTest.emptyListsAndChangingSearchDoNotReusePreviousResults",
+            "ReaderPresenterTest.failedNextPageKeepsItemsAndRetriesSamePage",
+            "ReaderPresenterTest.firstPageSuccessLoadsMoreWithoutDuplicateArticlesAndStopsAtEnd",
+            "ReaderPresenterTest.fiveHomePagesMatchOriginalConsumerAndRespectPageOrigins",
+            "ReaderPresenterTest.formValidatesDatesPasswordsNumbersAndWebAddresses",
+            "ReaderPresenterTest.harmonySectionsArtifactVersionsAndCommentRepliesRemainReadable",
+            "ReaderPresenterTest.historyRejectsUnsafeAddressesAndKeepsLatestHundredUniqueRecords",
+            "ReaderPresenterTest.malformedPaginationIsFailureInsteadOfSuccessfulEmptyContent",
+            "ReaderPresenterTest.sessionExpiryClearsAccountAndPrivateContentWithoutAutomaticWriteRetry",
+            "ReaderPresenterTest.sharingAndHierarchicalResponsesBecomeReadableItems",
+            "ReaderPresenterTest.successfulWriteRefreshesFromFirstPageAndFailedWriteIsNeverReplayed",
+            "WanContractTest.allFiftyThreeRequestsMatchAppendix",
+            "WanContractTest.cancellationPropagatesWithoutBeingConvertedToFailure",
+            "WanContractTest.dynamicReadRejectsForeignEncodedAndSessionDestinations",
+            "WanContractTest.invalidArgumentsNeverReachTransport",
+            "WanContractTest.networkFailuresPreserveCategoryAndHttpStatus",
+            "WanContractTest.nullableDataIsAcceptedOnlyForDeclaredOperations",
+            "WanContractTest.optionalNullsAreOmittedAndDefaultsCanBeOverridden",
+            "WanContractTest.sessionBusinessHttpAndMalformedResponsesRemainDistinct"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "title": "聚合、升级与回退",
+      "assertion": "完整预设独立装配与迟装，隔离候选六种组合三端消费，压缩入口及权限与反例校验",
+      "platforms": {
+        "Android": {
+          "status": "通",
+          "tests": [
+            "FullPresetTest.independentPlansAndDeferredActivation",
+            "FullPresetTest.rejectsDuplicatesAndInsecureNetwork"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Desktop": {
+          "status": "通",
+          "tests": [
+            "FullPresetTest.independentPlansAndDeferredActivation",
+            "FullPresetTest.rejectsDuplicatesAndInsecureNetwork"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        },
+        "Wasm": {
+          "status": "通",
+          "tests": [
+            "FullPresetTest.independentPlansAndDeferredActivation",
+            "FullPresetTest.rejectsDuplicatesAndInsecureNetwork"
+          ],
+          "evidence": "m9/manifest.json",
+          "limits": "详见逐端证据清单中的采样边界及待验原因"
+        }
+      }
     }
   ],
   "devices": {
@@ -3032,5 +3294,12 @@
       "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys",
       "evidence": "m8/api37.xml"
     }
+  },
+  "m9Evidence": {
+    "manifest": "m9/manifest.json",
+    "schemaVersion": 1,
+    "previousArchive": "M8.json",
+    "previousArchiveSha256": "6530ac8d4c36e30091397623b9f761d0edbb9f62036fa4df823f1dfe0ef431b7",
+    "expectedRows": 264
   }
 }
