@@ -7,16 +7,11 @@
  */
 package io.github.asasa868.dusk.benchmark.storage
 
-import android.os.Build
-import android.system.Os
-import android.system.OsConstants
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
 import com.tencent.mmkv.MMKV
-import io.github.asasa868.dusk.benchmark.profile.TARGET
+import io.github.asasa868.dusk.benchmark.BenchmarkEvidence
 import io.github.asasa868.dusk.core.KeyValueStore
 import io.github.asasa868.dusk.storage.plugin.androidStorage
-import java.io.File
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Test
@@ -29,41 +24,31 @@ private class MmkvKeyValueStore(private val delegate: MMKV) : KeyValueStore {
         delegate.sync()
     }
     override suspend fun get(key: String): String? = delegate.decodeString(key)
-    override suspend fun remove(key: String) { delegate.removeValueForKey(key) }
-    override suspend fun clear() { delegate.clearAll() }
+    override suspend fun remove(key: String) { delegate.removeValueForKey(key); delegate.sync() }
+    override suspend fun clear() { delegate.clearAll(); delegate.sync() }
     override suspend fun close() { delegate.close() }
 }
 
 @RunWith(AndroidJUnit4::class)
 class KeyValueStoreBenchmark {
     @Test fun mmkvAndDataStore() = runBlocking {
-        val args = InstrumentationRegistry.getArguments()
-        val context = InstrumentationRegistry.getInstrumentation().context
-        val pageBytes = Os.sysconf(OsConstants._SC_PAGESIZE)
-        check(pageBytes > 0)
-        if (args.getString("require16k") == "true") {
-            check(pageBytes == 16384L) { "需要真实的 16 KB 页环境，当前页大小为 $pageBytes 字节" }
-        }
+        val context = BenchmarkEvidence.context
+        val environment = BenchmarkEvidence.environment()
+        BenchmarkEvidence.write("m9-storage-environment.json", environment)
+        BenchmarkEvidence.requirePageSize()
         MMKV.initialize(context)
         val mmkv = StoreBenchmark.measure("MMKV") {
             MmkvKeyValueStore(checkNotNull(MMKV.mmkvWithID("m9_benchmark")))
         }
         val prefs = StoreBenchmark.measure("DataStore", androidStorage(context))
-        val target = context.packageManager.getApplicationInfo(TARGET, 0)
-        val bytes = (listOf(target.sourceDir) + target.splitSourceDirs.orEmpty()).sumOf { File(it).length() }
-        check(bytes > 0)
         val report = buildJsonObject {
-            put("packageBytes", bytes)
-            put("pageBytes", pageBytes)
-            put("page16k", if (pageBytes == 16384L) "measured" else "pending")
-            put("fingerprint", Build.FINGERPRINT)
-            put("model", Build.MODEL)
-            put("sdk", Build.VERSION.SDK_INT)
-            put("abi", Build.SUPPORTED_ABIS.first())
+            environment.forEach { (key, value) -> put(key, value) }
+            put("evidenceKind", "storage-samples")
+            put("measurementComplete", true)
+            put("writeComparisonScope", "mmkv-sync-versus-datastore-transaction-return")
+            put("readComparisonScope", "mapped-values-versus-session-snapshot")
             putJsonArray("stores") { add(mmkv); add(prefs) }
         }
-        val output = File(checkNotNull(args.getString("additionalTestOutputDir")))
-        check(output.isDirectory || output.mkdirs())
-        File(output, "m9-storage.json").writeText(report.toString())
+        BenchmarkEvidence.write("m9-storage.json", report)
     }
 }

@@ -11,13 +11,29 @@ import io.github.asasa868.dusk.core.KeyValueStore
 import io.github.asasa868.dusk.storage.plugin.StorageLocation
 import io.github.asasa868.dusk.storage.plugin.StorageRuntime
 import kotlin.time.TimeSource
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 
 internal data class BenchmarkReport(val writeNs: List<Long>, val readNs: List<Long>) {
+    init {
+        require(writeNs.isNotEmpty() && writeNs.size == readNs.size)
+        require(writeNs.all { it >= 0 } && readNs.all { it >= 0 })
+    }
+
     fun json(engine: String): JsonObject = buildJsonObject {
+        require(engine.isNotBlank())
+        put("schemaVersion", 2)
         put("engine", engine)
         put("dataset", "m9-v1")
         put("count", writeNs.size)
+        put("clock", "monotonic")
+        put("writeBoundary", "put-return")
+        put("readBoundary", "get-return-in-current-session")
+        put("readSource", if (engine == "MMKV") "memory-mapped-value" else "session-snapshot")
+        put("persistenceScope", "same-process-reopen")
+        put("crashRecovery", "not-measured")
+        put("warmupCount", 0)
         putJsonArray("writeNs") { writeNs.forEach { add(it) } }
         putJsonArray("readNs") { readNs.forEach { add(it) } }
     }
@@ -49,21 +65,44 @@ internal object StoreBenchmark {
 
     /** 只对基准专用仓执行清空，重开后不复用原会话快照。 */
     suspend fun measure(engine: String, open: suspend () -> KeyValueStore): JsonObject {
+        require(engine.isNotBlank())
+        val openStart = TimeSource.Monotonic.markNow()
         val writer = open()
+        val openNs = openStart.elapsedNow().inWholeNanoseconds
         val report = try {
             writer.clear()
             run(writer, COUNT)
-        } finally { writer.close() }
+        } finally { withContext(NonCancellable) { writer.close() } }
+        val reopenStart = TimeSource.Monotonic.markNow()
         val reader = open()
+        val reopenNs = reopenStart.elapsedNow().inWholeNanoseconds
         try {
             repeat(COUNT) { check(reader.get(key(it)) == value(it)) { "重开后数据丢失 $it" } }
+            reader.remove(key(0))
+            check(reader.get(key(0)) == null) { "删除后仍能读到键值" }
             reader.clear()
-        } finally { reader.close() }
-        return JsonObject(report.json(engine) + ("reopened" to JsonPrimitive(true)))
+        } finally { withContext(NonCancellable) { reader.close() } }
+        val verifier = open()
+        try {
+            repeat(COUNT) { check(verifier.get(key(it)) == null) { "清空后重开仍有数据 $it" } }
+        } finally { withContext(NonCancellable) { verifier.close() } }
+        return buildJsonObject {
+            report.json(engine).forEach { (key, value) -> put(key, value) }
+            put("valueEncoding", "UTF-8")
+            put("valueBytesMin", value(0).encodeToByteArray().size)
+            put("valueBytesMax", value(COUNT - 1).encodeToByteArray().size)
+            put("openNs", openNs)
+            put("reopenNs", reopenNs)
+            put("reopened", true)
+            put("verifiedCount", COUNT)
+            put("removeVerified", true)
+            put("clearReopened", true)
+        }
     }
 
     suspend fun measure(engine: String, location: StorageLocation): JsonObject {
         val runtime = StorageRuntime(location)
-        return try { measure(engine) { runtime.store("m9_benchmark") } } finally { runtime.close() }
+        return try { measure(engine) { runtime.store("m9_benchmark") } }
+        finally { withContext(NonCancellable) { runtime.close() } }
     }
 }
