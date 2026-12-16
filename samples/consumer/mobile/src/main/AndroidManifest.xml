@@ -1,0 +1,17 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date 2026/12/16
+ * @version 0.1.0-alpha02
+ * @description 不隐式授权的消费者基础启动清单。
+ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:theme="@android:style/Theme.Material.Light">
+        <activity android:name=".EntryActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

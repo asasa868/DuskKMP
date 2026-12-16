@@ -1,0 +1,22 @@
+<!--
+ * @projectName DuskKMP
+ * @author Lzq
+ * @date 2026/12/16
+ * @version 0.1.0-alpha02
+ * @description 完整宿主显式接受联网与后台调度的普通权限。
+ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <application android:theme="@android:style/Theme.Material.Light">
+        <activity android:name=".EntryActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
