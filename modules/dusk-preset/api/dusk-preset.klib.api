@@ -40,3 +40,9 @@ final class io.github.asasa868.dusk.preset/FullOptions { // io.github.asasa868.d
 final object io.github.asasa868.dusk.preset/FullPreset { // io.github.asasa868.dusk.preset/FullPreset|null[0]
     final fun plan(io.github.asasa868.dusk.preset/FullOptions = ...): io.github.asasa868.dusk.core.plugin/PluginPlan // io.github.asasa868.dusk.preset/FullPreset.plan|plan(io.github.asasa868.dusk.preset.FullOptions){}[0]
 }
+
+final val io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullOptions$stableprop // io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullOptions$stableprop|#static{}io_github_asasa868_dusk_preset_FullOptions$stableprop[0]
+final val io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullPreset$stableprop // io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullPreset$stableprop|#static{}io_github_asasa868_dusk_preset_FullPreset$stableprop[0]
+
+final fun io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullOptions$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullOptions$stableprop_getter|io_github_asasa868_dusk_preset_FullOptions$stableprop_getter(){}[0]
+final fun io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullPreset$stableprop_getter(): kotlin/Int // io.github.asasa868.dusk.preset/io_github_asasa868_dusk_preset_FullPreset$stableprop_getter|io_github_asasa868_dusk_preset_FullPreset$stableprop_getter(){}[0]

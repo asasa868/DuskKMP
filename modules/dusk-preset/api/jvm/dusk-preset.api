@@ -1,4 +1,5 @@
 public final class io/github/asasa868/dusk/preset/FullOptions {
+	public static final field $stable I
 	public fun <init> ()V
 	public fun <init> (Lio/github/asasa868/dusk/logging/LoggingConfiguration;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/storage/plugin/StorageLocation;Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lio/github/asasa868/dusk/media/config/DuskMediaConfig;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lio/github/asasa868/dusk/webview/core/WebViewConfig;Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lio/github/asasa868/dusk/logging/TelemetryConfiguration;Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Lio/github/asasa868/dusk/logging/crash/CrashOptions;Lio/github/asasa868/dusk/push/plugin/PushConfig;)V
 	public synthetic fun <init> (Lio/github/asasa868/dusk/logging/LoggingConfiguration;Lio/github/asasa868/dusk/navigation/config/DuskNavigationConfig;Lio/github/asasa868/dusk/network/NetworkConfiguration;Lio/github/asasa868/dusk/storage/plugin/StorageLocation;Lio/github/asasa868/dusk/auth/credential/DuskAuthConfig;Lio/github/asasa868/dusk/media/config/DuskMediaConfig;Lio/github/asasa868/dusk/camera/config/DuskCameraConfig;Lio/github/asasa868/dusk/webview/core/WebViewConfig;Lio/github/asasa868/dusk/work/runtime/WorkConfig;Lio/github/asasa868/dusk/logging/TelemetryConfiguration;Lio/github/asasa868/dusk/telemetry/event/TelemetryConfig;Lio/github/asasa868/dusk/logging/crash/CrashOptions;Lio/github/asasa868/dusk/push/plugin/PushConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -18,6 +19,7 @@ public final class io/github/asasa868/dusk/preset/FullOptions {
 }
 
 public final class io/github/asasa868/dusk/preset/FullPreset {
+	public static final field $stable I
 	public static final field INSTANCE Lio/github/asasa868/dusk/preset/FullPreset;
 	public final fun plan (Lio/github/asasa868/dusk/preset/FullOptions;)Lio/github/asasa868/dusk/core/plugin/PluginPlan;
 	public static synthetic fun plan$default (Lio/github/asasa868/dusk/preset/FullPreset;Lio/github/asasa868/dusk/preset/FullOptions;ILjava/lang/Object;)Lio/github/asasa868/dusk/core/plugin/PluginPlan;
