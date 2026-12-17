@@ -110,6 +110,12 @@ class ConsumerGateTest(unittest.TestCase):
         self.permission = '<uses-permission android:name="consumer.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />'
         with self.assertRaisesRegex(AssertionError, "签名保护"):
             self.inspect()
+        self.permission = ('<uses-permission android:name="consumer.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />'
+                           '<permission android:name="consumer.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" '
+                           'android:protectionLevel="0x2" />')
+        records = self.inspect()
+        self.assertTrue(all(row["permissions"] == ["consumer.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"]
+                            for row in records))
         self.permission = '<uses-permission android:name="android.permission.INTERNET" />'
         host = self.root / "samples/consumer/mobile/src/main/AndroidManifest.xml"
         host.write_text(self.manifest.format(permission=self.permission), encoding="utf-8")
@@ -294,6 +300,29 @@ class ConsumerMatrixTest(unittest.TestCase):
             self.assertIsNone(second["upgradeLog"])
             self.assertEqual(first["sha256"], second["sha256"])
             execute.assert_called_once()
+
+    def test_zero_dependency_profile_has_no_wasm_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repository = root / "candidate"
+            evidence = root / "evidence"
+            evidence.mkdir()
+            base = root / "samples/consumer/build/wasm"
+            (base / "packages/work").mkdir(parents=True)
+            (base / "package.json").write_text(json.dumps({"dependencies": {}}), encoding="utf-8")
+            (base / "packages/work/package.json").write_text(json.dumps({"devDependencies": {}}), encoding="utf-8")
+
+            with patch.object(GATES, "execute") as execute:
+                result = GATES.prepare_wasm_lock(root, repository, evidence, "candidate", "state")
+
+            self.assertTrue(result["empty"])
+            self.assertIsNone(result["sha256"])
+            execute.assert_called_once()
+
+            (base / "packages/work/package.json").write_text(
+                json.dumps({"dependencies": {"ws": "8.20.1"}}), encoding="utf-8")
+            with patch.object(GATES, "execute"), self.assertRaisesRegex(AssertionError, "存在 npm 依赖"):
+                GATES.prepare_wasm_lock(root, repository, evidence, "candidate", "state")
 
     def test_reuses_only_complete_positive_evidence_for_same_candidate(self):
         with tempfile.TemporaryDirectory() as directory:

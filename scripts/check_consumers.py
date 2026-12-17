@@ -198,7 +198,8 @@ def inspect_android(root, evidence, profile, analyzer):
         own_permission = "consumer.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         generated = set()
         if own_permission in permissions:
-            require(any(node.get(android + "name") == own_permission and node.get(android + "protectionLevel") == "signature"
+            # 合并清单会把签名保护级别写成数值 0x2，源清单仍用名称 signature。
+            require(any(node.get(android + "name") == own_permission and node.get(android + "protectionLevel") in {"signature", "0x2"}
                         for node in manifest.findall("permission")), profile + " 隐式权限阶段：宿主接收器权限缺少签名保护")
             generated.add(own_permission)
         require(permissions == allowed | generated, profile + " 隐式权限阶段：合并权限与宿主声明不一致 " + str(sorted(permissions ^ (allowed | generated))))
@@ -254,6 +255,21 @@ def wasm_lock_file(root, profile):
     return root / "samples/consumer/kotlin-js-store" / profile / "yarn.lock"
 
 
+def npm_dependencies(root):
+    """读取当前组合生成的 npm 工作区声明，用于区分零依赖组合与缺锁。"""
+    base = root / "samples/consumer/build/wasm"
+    paths = [base / "package.json", *sorted((base / "packages").glob("*/package.json"))]
+    dependencies = {}
+    for path in paths:
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for key in ("dependencies", "devDependencies", "optionalDependencies"):
+            for name, selected in (data.get(key) or {}).items():
+                dependencies.setdefault(name, set()).add(selected)
+    return dependencies
+
+
 def prepare_wasm_lock(root, repository, evidence, version, profile):
     """仅为新组合显式初始化锁文件；已有锁继续接受 Kotlin 一致性校验。"""
     path = wasm_lock_file(root, profile)
@@ -261,10 +277,13 @@ def prepare_wasm_lock(root, repository, evidence, version, profile):
     if created:
         execute(root, repository, evidence, "consumer-wasm-lock-" + profile,
                 ["-PduskProfile=" + profile, ":kotlinWasmUpgradeYarnLock"], version=version)
-    require(path.is_file() and path.stat().st_size > 0,
-            profile + " Wasm 锁阶段：缺少独立且非空的 Yarn 锁文件 " + str(path))
-    return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "initialized": created, "upgradeLog": "consumer-wasm-lock-" + profile + ".log" if created else None}
+    upgrade = "consumer-wasm-lock-" + profile + ".log" if created else None
+    if path.is_file() and path.stat().st_size > 0:
+        return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "initialized": created, "upgradeLog": upgrade}
+    # 零依赖组合不会生成锁文件，必须核对工作区声明后才能放行。
+    require(not npm_dependencies(root), profile + " Wasm 锁阶段：存在 npm 依赖却缺少锁文件 " + str(path))
+    return {"path": str(path), "sha256": None, "initialized": created, "empty": True, "upgradeLog": upgrade}
 
 
 def send_to_recycle_bin(path):
@@ -440,10 +459,15 @@ def main():
                     "消费者恢复阶段：缺少可复用的完整构建日志 " + row["profile"])
             lock = row.get("wasmLock", {})
             lock_path = Path(lock.get("path", "")).resolve()
-            require(lock_path.is_relative_to(root.resolve()) and lock_path == wasm_lock_file(root, row["profile"]).resolve()
-                    and lock_path.is_file() and lock_path.stat().st_size > 0
-                    and hashlib.sha256(lock_path.read_bytes()).hexdigest() == lock.get("sha256"),
-                    "消费者恢复阶段：profile Wasm 锁文件缺失或摘要变化 " + row["profile"])
+            require(lock_path.is_relative_to(root.resolve()) and lock_path == wasm_lock_file(root, row["profile"]).resolve(),
+                    "消费者恢复阶段：Wasm 锁文件越界 " + row["profile"])
+            if lock.get("empty"):
+                require(not lock_path.is_file() or lock_path.stat().st_size == 0,
+                        "消费者恢复阶段：零依赖组合出现锁文件 " + row["profile"])
+            else:
+                require(lock_path.is_file() and lock_path.stat().st_size > 0
+                        and hashlib.sha256(lock_path.read_bytes()).hexdigest() == lock.get("sha256"),
+                        "消费者恢复阶段：Wasm 锁文件缺失或摘要变化 " + row["profile"])
             for platform, reports in row["platforms"].items():
                 for item in reports["tests"]:
                     successful_tests(Path(item["directory"]), item["suites"])
