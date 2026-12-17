@@ -112,6 +112,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
             pass
 
     def fields(self, value):
+        if not value:
+            return {}
         parsed = parse_qs(value, keep_blank_values=True, strict_parsing=True, max_num_fields=30)
         if any(len(values) != 1 for values in parsed.values()):
             raise ValueError("不接受重复参数")
@@ -120,7 +122,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
     def dispatch(self):
         parsed = urlsplit(self.path)
         try:
-            query = self.fields(parsed.query)
+            query = {} if parsed.path == "/" and parsed.query == "reader-fixture" else self.fields(parsed.query)
             length = int(self.headers.get("Content-Length", "0"))
             if length < 0 or length > 65536:
                 raise ValueError("请求体超限")

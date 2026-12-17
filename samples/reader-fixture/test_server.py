@@ -87,6 +87,12 @@ class ReaderFixtureTest(unittest.TestCase):
         self.data("GET", "/user/logout/json")
         self.assertEqual(-1001, self.data("GET", "/user/lg/userinfo/json")["errorCode"])
 
+    def test_absent_and_empty_queries_are_valid_but_empty_fields_are_rejected(self):
+        for path in ("/article/list/0/json", "/article/list/0/json?"):
+            with self.subTest(path=path):
+                self.assertEqual(0, self.data("GET", path)["errorCode"])
+        self.assertEqual(400, self.request("GET", "/article/list/0/json?&")[0])
+
     def test_collection_write_read_update_and_delete_are_observable(self):
         self.login()
         self.data("POST", "/lg/collect/2/json")
@@ -188,6 +194,12 @@ class ReaderFixtureTest(unittest.TestCase):
         status, _, body = self.request("GET", "/contracts.json")
         self.assertEqual(200, status)
         self.assertEqual(53, len(json.loads(body)["contracts"]))
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            self.server.web_root = Path(directory).resolve()
+            (self.server.web_root / "index.html").write_text("reader fixture entry", encoding="utf-8")
+            status, _, body = self.request("GET", "/?reader-fixture")
+            self.assertEqual((200, b"reader fixture entry"), (status, body))
         self.assertEqual(404, self.request("GET", "/%2e%2e/benchmark/build.gradle.kts")[0])
 
 
