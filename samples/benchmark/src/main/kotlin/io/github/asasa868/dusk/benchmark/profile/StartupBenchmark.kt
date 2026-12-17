@@ -13,8 +13,8 @@ import androidx.benchmark.macro.StartupTimingMetric
 import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.uiautomator.UiScrollable
-import androidx.test.uiautomator.UiSelector
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Until
 import io.github.asasa868.dusk.benchmark.BenchmarkEvidence
 import kotlinx.serialization.json.*
 import org.junit.Rule
@@ -67,11 +67,20 @@ class BaselineProfileGenerator {
         rule.collect(packageName = TARGET, maxIterations = 10, stableIterations = 3) {
             pressHome()
             startActivityAndWait()
-            val home = UiScrollable(UiSelector().packageName(TARGET).scrollable(true))
-            check(home.waitForExists(10_000)) { "首页滚动区域未就绪" }
-            // 以实际滚动事件确认路径被执行，不能把坐标注入成功视为页面已滚动。
-            check(home.setAsVerticalList().scrollForward()) { "首页没有发生向前滚动" }
+            val home = device.findObject(By.pkg(TARGET).scrollable(true))
+            check(home != null) { "首页滚动区域未就绪" }
             device.waitForIdle()
+            // 以实际内容位移确认滚动发生，不能把坐标注入成功视为页面已滚动。
+            val marker = By.pkg(TARGET).text("加载成功")
+            check(device.wait(Until.hasObject(marker), 10_000) != null) { "首页内容未就绪" }
+            val before = checkNotNull(device.findObject(marker)).visibleBounds
+            val x = home.visibleBounds.centerX()
+            check(device.swipe(x, home.visibleBounds.centerY(), x, home.visibleBounds.centerY() - 300, 12)) {
+                "首页滑动未执行"
+            }
+            device.waitForIdle()
+            val after = device.findObject(marker)?.visibleBounds
+            check(after != null && after.top < before.top) { "首页没有发生向前滚动" }
         }
     }
 }
