@@ -46,6 +46,7 @@ androidx-activityCompose = { module = "androidx.activity:activity-compose", vers
 compose-lifecycle = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version = "2.9.6" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-material = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 androidx-credentials-core = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-provider = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 androidx-biometric = { module = "androidx.biometric:biometric", version = "1.4.0" }
