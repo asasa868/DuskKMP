@@ -490,8 +490,77 @@ class M9AlignmentTest(unittest.TestCase):
                 self.manifest["rows"].append(dict(id=key, platform=platform, tests=tests, evidence=evidence,
                     capability=item["platforms"][platform]["status"], pending=pending,
                     verification="pending" if pending else "passed", hosts=["test-host"], limits="明确采样范围"))
+        for platform in gate.TARGETS:
+            self.reader_evidence(platform)
         self.save()
         return gate.digest(archive)
+
+    def reader_evidence(self, platform):
+        target = gate.READER_PLATFORMS[platform]
+        folder = "reader-" + target + "/"
+        events = [dict(kind="request", code=code, status=200, businessCode=0, contractValid=True)
+                  for code in sorted(set().union(*gate.reader_journey.REQUIRED.values()))]
+        events.append(dict(kind="original", status=200))
+        for sequence, event in enumerate(events, 1):
+            event["sequence"] = sequence
+        events_name = self.add(folder + "events.jsonl", "\n".join(json.dumps(event) for event in events), "text")
+        screenshot = self.add(folder + "screen.png", b"\x89PNG\r\n\x1a\n", "artifact", format="png")
+        audit = dict(schemaVersion=1, platform=target, scope="local-fixture-ui", verification="passed",
+            productionServiceVerified=False, limitations=["仅本地夹具，不代表线上服务"], steps=[
+                dict(step=step, verification="passed", evidence=[screenshot], observation="已核对实际界面")
+                for step in range(1, 10)])
+        audit_name = self.add(folder + "ui-audit.json", json.dumps(audit), "json")
+        summary = self.add(folder + "verify-journey.json", json.dumps(gate.reader_journey.validate_events(events, target)),
+                           "json", check="reader-journey", platform=platform, events=events_name, uiAudit=audit_name)
+        row = next(row for row in self.manifest["rows"] if row["id"] == "E05" and row["platform"] == platform)
+        row["evidence"] = sorted(set(row["evidence"]) | {summary, events_name, audit_name})
+
+    def device_storage_evidence(self):
+        report = "device-real/junit/KeyValueStoreBenchmark.xml"
+        environment = "device-real/benchmark/m9-storage-environment.json"
+        storage = "device-real/benchmark/m9-storage.json"
+        summary = "device-real/junit/instrument-summary.xml"
+        self.add(report, '<testsuite hostname="OPPO-PESM10-api31" tests="1" failures="0" errors="0" skipped="0">'
+                 '<testcase classname="io.github.asasa868.dusk.benchmark.storage.KeyValueStoreBenchmark" '
+                 'name="mmkvAndDataStore" status="run"/></testsuite>', "junit", platform="Android",
+                 check="android-storage-device", environment=environment, storage=storage, failureSummary=summary)
+        env = dict(evidenceKind="environment-only", fingerprint="OPPO/PESM10/API31",
+                   capturedAtEpochMs=1, benchmarkSuppressErrors="", pageBytes=4096, page16k="pending")
+        values = dict(env, evidenceKind="storage-samples", measurementComplete=True)
+        self.add(environment, json.dumps(env), "json", check="android-environment")
+        self.add(storage, json.dumps(values), "json", check="android-storage")
+        failed = {"BaselineProfileGenerator.startup", "BaselineProfileGenerator.startupAndHomeScroll",
+                  "StartupBenchmark.coldStart"}
+        cases = "<testsuites>" + "".join('<testcase classname="x.' + name.split('.')[0] + '" name="' +
+                        name.split('.')[1] + '"><failure>EMULATOR</failure></testcase>' if name in failed else
+                        '<testcase classname="x.Other" name="pass' + str(index) + '"/>'
+                        for index, name in enumerate(sorted(failed | {"Other." + str(i) for i in range(9)}))) + "</testsuites>"
+        self.add(summary, cases, "text")
+        manifest = {"files": self.manifest["files"]}
+        parsed = {report: {"KeyValueStoreBenchmark.mmkvAndDataStore": True},
+                  summary: {name: False for name in failed}}
+        return manifest, report, environment, storage, summary, parsed
+
+    def test_android_storage_device_evidence_is_bound_to_single_success_and_page_size(self):
+        manifest, report, environment, storage, summary, parsed = self.device_storage_evidence()
+        gate.m9_android_storage_device_evidence(manifest, self.folder / "m9", parsed)
+
+        parsed[report] = {"KeyValueStoreBenchmark.mmkvAndDataStore": False}
+        with self.assertRaisesRegex(ValueError, "单项成功"):
+            gate.m9_android_storage_device_evidence(manifest, self.folder / "m9", parsed)
+
+        parsed[report] = {"KeyValueStoreBenchmark.mmkvAndDataStore": True}
+        spec = manifest["files"][report]
+        spec["failureSummary"] = environment
+        with self.assertRaisesRegex(ValueError, "绑定专用证据"):
+            gate.m9_android_storage_device_evidence(manifest, self.folder / "m9", parsed)
+
+    def change_json(self, name, change):
+        spec = self.manifest["files"][name]
+        path = self.folder / "m9" / name
+        data = json.loads(path.read_text())
+        change(data)
+        self.add(name, json.dumps(data), **{key: value for key, value in spec.items() if key != "sha256"})
 
     def save(self):
         (self.folder / "m9/manifest.json").write_text(json.dumps(self.manifest), encoding="utf-8")
@@ -665,6 +734,74 @@ class M9AlignmentTest(unittest.TestCase):
         record["tests"]["Wasm"] = "testing-Wasm.xml"
         record["runtime"] = "consumer-testing.log"
         with self.assertRaisesRegex(ValueError, "实际执行"):
+            self.collect(anchor)
+
+    def test_reader_summary_is_recomputed_from_raw_events(self):
+        anchor = self.fixture()
+        self.change_json("reader-web/verify-journey.json", lambda data: data.update(requestCount=999))
+        with self.assertRaisesRegex(ValueError, "摘要与原始事件"):
+            self.collect(anchor)
+        self.reader_evidence("Wasm")
+        events_name = "reader-web/events.jsonl"
+        path = self.folder / "m9" / events_name
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        events = [event for event in events if event.get("code") != "B10"]
+        self.add(events_name, "\n".join(json.dumps(event) for event in events), "text")
+        with self.assertRaisesRegex(ValueError, "摘要与原始事件"):
+            self.collect(anchor)
+
+    def test_reader_requires_registered_ui_audit_and_e05_binding(self):
+        anchor = self.fixture()
+        audit_name = "reader-android/ui-audit.json"
+        audit = self.manifest["files"].pop(audit_name)
+        with self.assertRaisesRegex(ValueError, "证据引用缺失|原始事件、界面审计"):
+            self.collect(anchor)
+        self.manifest["files"][audit_name] = audit
+        row = next(row for row in self.manifest["rows"] if row["id"] == "E05" and row["platform"] == "Android")
+        row["evidence"].remove(audit_name)
+        with self.assertRaisesRegex(ValueError, "原始事件、界面审计"):
+            self.collect(anchor)
+
+    def test_transport_success_does_not_hide_partial_ui_verification(self):
+        anchor = self.fixture()
+        audit_name = "reader-desktop/ui-audit.json"
+        self.change_json(audit_name, lambda audit: audit["steps"][7].update(verification="unverified", evidence=[]))
+        with self.assertRaisesRegex(ValueError, "不能冒充完整界面"):
+            self.collect(anchor)
+        self.change_json(audit_name, lambda audit: audit.update(verification="partial"))
+        result = self.collect(anchor)
+        row = next(row for row in result["rows"] if row["id"] == "E05" and row["platform"] == "Desktop")
+        self.assertEqual(row["transportVerification"], "passed")
+        self.assertEqual(row["uiVerification"], "partial")
+        self.assertEqual(row["verification"], "pending")
+        self.assertEqual(row["uiAudit"], audit_name)
+        self.change_json(audit_name, lambda audit: audit.update(productionServiceVerified=True))
+        with self.assertRaisesRegex(ValueError, "线上未验证边界"):
+            self.collect(anchor)
+
+    def test_reader_rejects_missing_screenshots_and_repeated_event_sequences(self):
+        anchor = self.fixture()
+        self.change_json("reader-web/ui-audit.json", lambda audit: audit["steps"][0].update(evidence=[]))
+        with self.assertRaisesRegex(ValueError, "缺少实际截图"):
+            self.collect(anchor)
+        self.reader_evidence("Wasm")
+        name = "reader-web/events.jsonl"
+        path = self.folder / "m9" / name
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        events[1]["sequence"] = events[0]["sequence"]
+        self.add(name, "\n".join(json.dumps(event) for event in events), "text")
+        with self.assertRaisesRegex(ValueError, "依序且不重复"):
+            self.collect(anchor)
+
+    def test_reader_requires_three_platforms_and_same_directory_event_snapshot(self):
+        anchor = self.fixture()
+        summary = self.manifest["files"]["reader-web/verify-journey.json"]
+        summary["platform"] = "Desktop"
+        with self.assertRaisesRegex(ValueError, "三端独立"):
+            self.collect(anchor)
+        summary["platform"] = "Wasm"
+        summary["events"] = "reader-desktop/events.jsonl"
+        with self.assertRaisesRegex(ValueError, "同目录"):
             self.collect(anchor)
 
 

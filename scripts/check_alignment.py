@@ -4,6 +4,7 @@ import argparse
 import base64
 from datetime import datetime
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -20,6 +21,11 @@ import check_android_journey as journey
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"Android": "testAndroidHostTest", "Desktop": "jvmTest", "Wasm": "wasmJsBrowserTest"}
 IDS = [f"C{i:02}" for i in range(1, 16)] + ["F01", "F02", "F03"]
+READER_PLATFORMS = {"Android": "android", "Desktop": "desktop", "Wasm": "web"}
+_reader_spec = importlib.util.spec_from_file_location(
+    "dusk_reader_journey_evidence", ROOT / "samples/reader-fixture/verify_journey.py")
+reader_journey = importlib.util.module_from_spec(_reader_spec)
+_reader_spec.loader.exec_module(reader_journey)
 
 
 def require(condition, message):
@@ -1456,8 +1462,12 @@ def m9_file(raw, spec):
     if kind == "json":
         data = json.loads(m9_text(raw))
         check = spec.get("check")
-        require(check in {None, "benchmark", "android-environment", "android-storage", "consumers", "dependencies"},
+        require(check in {None, "benchmark", "android-environment", "android-storage", "consumers", "dependencies",
+                          "reader-journey"},
                 "未知结构化证据检查")
+        if check == "reader-journey":
+            require(spec.get("platform") in READER_PLATFORMS and isinstance(data, dict), "阅读旅程平台或摘要错误")
+            return data
         if check == "benchmark":
             m9_benchmark(data, spec["platform"])
             return {"StartupScenario.measureColdStart": True, "StoreBenchmark.run": True}
@@ -1521,6 +1531,11 @@ def check_m9_row(row, item, specs, parsed):
     pending, tests, unverified = row["pending"], row["tests"], row.get("unverifiedTests", {})
     allowed = M9_PENDING.get((key, platform), set())
     required = allowed - ({"physical-device"} if key == "E03" else set())
+    if key == "E02" and platform == "Android" and "physical-device" not in pending:
+        storage_report = tests.get("KeyValueStoreBenchmark.mmkvAndDataStore")
+        require(storage_report in specs and specs[storage_report].get("check") == "android-storage-device",
+                "真机存储通过必须关联实际设备证据")
+        required -= {"physical-device"}
     require(required <= pending.keys() <= allowed and all(isinstance(reason, str) and reason.strip() for reason in pending.values()),
             "待验原因缺失或超出明确环境限制")
     require(row["verification"] == ("pending" if pending else "passed"), "待验冒充通过")
@@ -1591,6 +1606,104 @@ def m9_consumer_evidence(manifest, folder, parsed):
                     "消费者完整性错误缺少实际定位")
 
 
+def m9_reader_evidence(manifest, folder, parsed):
+    """复算传输证据并绑定人工界面审计，传输成功不代替完整界面通过。"""
+    specs = manifest["files"]
+    summaries = {name: spec for name, spec in specs.items() if spec.get("check") == "reader-journey"}
+    require(len(summaries) == 3 and {spec.get("platform") for spec in summaries.values()} == set(READER_PLATFORMS),
+            "阅读旅程必须有三端独立传输摘要及界面审计")
+    rows = {row["platform"]: row for row in manifest["rows"] if row["id"] == "E05"}
+    results = {}
+    for name, spec in summaries.items():
+        platform = spec["platform"]
+        events_name, audit_name = spec.get("events"), spec.get("uiAudit")
+        require(isinstance(events_name, str) and isinstance(audit_name, str)
+                and len({name, events_name, audit_name}) == 3
+                and Path(events_name).parent == Path(audit_name).parent == Path(name).parent,
+                "阅读旅程摘要、事件和界面审计必须同目录独立保存")
+        require(events_name in specs and specs[events_name]["kind"] == "text"
+                and audit_name in specs and specs[audit_name]["kind"] == "json"
+                and {name, events_name, audit_name} <= set(rows[platform]["evidence"]),
+                "阅读旅程缺少登记的原始事件、界面审计或 E05 引用")
+        events = [json.loads(line) for line in m9_text(read(contained_file(folder, events_name))).splitlines() if line.strip()]
+        require(events and all(isinstance(event, dict) and type(event.get("sequence")) is int
+                               and event["sequence"] > 0 for event in events)
+                and all(before["sequence"] < after["sequence"] for before, after in zip(events, events[1:])),
+                "阅读旅程原始事件必须为依序且不重复的对象")
+        expected = reader_journey.validate_events(events, READER_PLATFORMS[platform])
+        require(expected["passed"] is True and json.dumps(parsed[name], sort_keys=True) == json.dumps(expected, sort_keys=True),
+                "阅读旅程摘要与原始事件不符或传输未通过")
+        audit = json.loads(m9_text(read(contained_file(folder, audit_name))))
+        require(audit["schemaVersion"] == 1 and audit["platform"] == READER_PLATFORMS[platform]
+                and audit["scope"] == "local-fixture-ui" and audit["productionServiceVerified"] is False
+                and isinstance(audit["limitations"], list) and audit["limitations"]
+                and all(isinstance(limit, str) and limit.strip() for limit in audit["limitations"]),
+                "阅读界面审计必须声明逐端范围和线上未验证边界")
+        steps = audit["steps"]
+        require(isinstance(steps, list) and len(steps) == 9
+                and all(isinstance(step, dict) and type(step.get("step")) is int for step in steps)
+                and {step["step"] for step in steps} == set(range(1, 10)), "阅读界面审计必须覆盖九步并标记缺口")
+        for step in steps:
+            evidence = step["evidence"]
+            status = step["verification"]
+            require(status in {"passed", "partial", "unverified"}
+                    and isinstance(step["observation"], str) and step["observation"].strip()
+                    and isinstance(evidence, list) and all(isinstance(ref, str) for ref in evidence)
+                    and len(set(evidence)) == len(evidence) and set(evidence) <= specs.keys(),
+                    "阅读界面步骤缺少结论、观察或已登记证据")
+            require(status == "unverified" or any(specs[ref].get("kind") == "artifact"
+                    and specs[ref].get("format") == "png" for ref in evidence), "阅读界面已审步骤缺少实际截图")
+        status = "passed" if all(step["verification"] == "passed" for step in steps) else "partial"
+        require(audit["verification"] == status, "传输通过不能冒充完整界面验收通过")
+        results[platform] = dict(transportVerification="passed", uiVerification=status, uiAudit=audit_name)
+    return results
+
+
+def m9_android_storage_device_evidence(manifest, folder, parsed):
+    """将真机单项存储成功与同批环境和原始样本绑定。"""
+    specs = manifest["files"]
+    report_name = "device-real/junit/KeyValueStoreBenchmark.xml"
+    environment_name = "device-real/benchmark/m9-storage-environment.json"
+    storage_name = "device-real/benchmark/m9-storage.json"
+    summary_name = "device-real/junit/instrument-summary.xml"
+    names = (report_name, environment_name, storage_name, summary_name)
+    require(all(name in specs for name in names), "缺少真机存储单项、环境、原始样本或汇总失败旁证")
+    report_spec = specs[report_name]
+    require(report_spec.get("kind") == "junit" and report_spec.get("platform") == "Android"
+            and report_spec.get("check") == "android-storage-device"
+            and report_spec.get("environment") == environment_name
+            and report_spec.get("storage") == storage_name
+            and report_spec.get("failureSummary") == summary_name
+            and parsed[report_name] == {"KeyValueStoreBenchmark.mmkvAndDataStore": True},
+            "真机存储报告未绑定专用证据或不是单项成功")
+    report = ET.fromstring(m9_text(read(contained_file(folder, report_name))))
+    require(report.get("hostname") == "OPPO-PESM10-api31" and report.get("tests") == "1"
+            and report.get("failures") == report.get("errors") == report.get("skipped") == "0",
+            "E02 单项成功报告设备身份或计数不符")
+    environment = json.loads(m9_text(read(contained_file(folder, environment_name))))
+    storage = json.loads(m9_text(read(contained_file(folder, storage_name))))
+    require(specs[environment_name].get("kind") == specs[storage_name].get("kind") == "json"
+            and specs[environment_name].get("check") == "android-environment"
+            and specs[storage_name].get("check") == "android-storage"
+            and environment["evidenceKind"] == "environment-only"
+            and storage["evidenceKind"] == "storage-samples"
+            and environment["fingerprint"] == storage["fingerprint"]
+            and environment["fingerprint"].startswith("OPPO/PESM10/")
+            and environment["capturedAtEpochMs"] == storage["capturedAtEpochMs"]
+            and environment["benchmarkSuppressErrors"] == ""
+            and environment["pageBytes"] == storage["pageBytes"] == 4096
+            and environment["page16k"] == storage["page16k"] == "pending"
+            and storage["measurementComplete"] is True,
+            "E02 真机身份、无抑错参数或同批存储样本不符")
+    summary = ET.fromstring(read(contained_file(folder, summary_name)))
+    cases = list(summary.iter("testcase"))
+    failed = {case.get("classname", "").split(".")[-1] + "." + case.get("name", "")
+              for case in cases if case.find("failure") is not None}
+    require(specs[summary_name].get("kind") == "text" and len(cases) == 12
+            and failed == {"BaselineProfileGenerator.startup", "BaselineProfileGenerator.startupAndHomeScroll",
+                           "StartupBenchmark.coldStart"}, "真机失败汇总未如实保留 E01 三项失败")
+
+
 def m9_build_tasks(selector):
     """根选择器由各子项目执行，不能要求并不存在的根聚合任务。"""
     if selector in {":allTests", ":checkKotlinAbi", ":publishAllPublicationsToIsolatedTestRepository"}:
@@ -1628,6 +1741,8 @@ def collect_m9(directory, matrix):
         content = read(path)
         parsed[name] = m9_file(content, spec)
         files[path.relative_to(ROOT).as_posix()] = digest(content)
+    if any(spec.get("check") == "android-storage-device" for spec in specs.values()):
+        m9_android_storage_device_evidence(manifest, folder, parsed)
     builds = manifest["builds"]
     require(M9_BUILD_TASKS <= builds.keys(), "全量构建任务证据不全")
     for task, name in builds.items():
@@ -1653,6 +1768,10 @@ def collect_m9(directory, matrix):
     indexed = {(row["id"], row["platform"]): row for row in rows}
     checked = [check_m9_row(indexed[key, platform], items[key], specs, parsed)
                for key in M9_IDS for platform in TARGETS]
+    reader_results = m9_reader_evidence(manifest, folder, parsed)
+    for row in checked:
+        if row["id"] == "E05":
+            row.update(reader_results[row["platform"]])
     all_rows = previous["rows"] + checked
     require(len(all_rows) == 264, "最终能力结论必须二百六十四行")
     return {**revision(), "rows": all_rows, "files": files}
@@ -1790,6 +1909,9 @@ def main():
     if args.through == "M9":
         pending = [row for row in current["rows"] if row.get("verification") == "pending"]
         print(f"证据完整性通过；本期待验 {len(pending)} 行，待验不计为能力验证通过")
+        reader = [row for row in current["rows"] if row["id"] == "E05"]
+        partial = sum(row["uiVerification"] == "partial" for row in reader)
+        print(f"阅读旅程三端传输通过；界面完整 {3 - partial} 端、部分完成 {partial} 端，线上服务写入仍待验")
 
 
 if __name__ == "__main__":
