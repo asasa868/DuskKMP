@@ -27,7 +27,7 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             if (providers.gradleProperty("duskPrepareDependencies").orNull == "true") {
-                implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")
+                implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")
             }
             // 在这里添加框架依赖。
         }

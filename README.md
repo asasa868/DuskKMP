@@ -1,12 +1,12 @@
 # DuskKMP
 
-DuskKMP 是面向 Kotlin Multiplatform 的模块化核心、状态、日志与 HTTP 库。当前 alpha02 实现和受测目标为 Android host、Desktop JVM 与 WasmGC 浏览器；iOS 仍暂停验收。项目版本保持 0.1.0-alpha01；alpha02 与 0.1.0 试用候选是内部工作包阶段，尚未公开发布。
+DuskKMP 是面向 Kotlin Multiplatform 的模块化核心、状态、日志与 HTTP 库。当前 `0.1.0-alpha02` 内部候选面向 Android host、Desktop JVM 与 WasmGC 浏览器；iOS 仍暂停验收。候选仅写入隔离仓库，尚未公开发布。
 
 ## 使用库
 
-从空 KMP 工程开始接入的完整步骤见 [接入指南](docs/接入指南.zh-CN.md)：先获取同一修订的源码资料快照（或含该修订的仓库）与完整隔离候选 Maven 仓库，再创建自带 Desktop、Android 宿主和 Wasm 浏览器入口的空模板。当前真实候选坐标为 io.github.asasa868:dusk-starter:0.1.0-alpha01，仅在隔离候选仓库中可解析；没有公共发布或公共模板下载声明。Windows 支持原生 PowerShell 的 gradlew.bat 与 Git Bash 的 bash gradlew，系统 WSL Bash 不属于此路径；指南提供显式工具链自检、空模板预热、构建安装及日志入口。
+从空 KMP 工程开始接入的完整步骤见 [接入指南](docs/接入指南.zh-CN.md)：先获取同一修订的源码资料快照（或含该修订的仓库）与完整隔离候选 Maven 仓库，再创建自带 Desktop、Android 宿主和 Wasm 浏览器入口的空模板。候选坐标为 `io.github.asasa868:dusk-starter:0.1.0-alpha02`，仅在配套隔离仓库中可解析；没有公共发布或公共模板下载声明。Windows 支持原生 PowerShell 的 gradlew.bat 与 Git Bash 的 bash gradlew，系统 WSL Bash 不属于此路径；指南提供显式工具链自检、空模板预热、构建安装及日志入口。
 
-五分钟从工具链、模板、依赖缓存与可访问仓库准备完成后的第一个接入步骤开始，到一个目标成功和失败交互均完成；首次下载另记成本。指南与模板经三轮修订后，已由未参与实现者按文重演：安卓、网页、桌面三种目标各两种入口均在五分钟内完成。
+五分钟从工具链、模板、依赖缓存与可访问仓库准备完成后的第一个接入步骤开始，到一个目标成功和失败交互均完成；首次下载另记成本。此前 alpha01 指南与模板经三轮修订后，已由未参与实现者按文重演：安卓、网页、桌面三种目标各两种入口均在五分钟内完成。alpha02 坐标变更后的独立计时演练尚待复验。
 
 ### 仓库快速体验
 
@@ -24,10 +24,10 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 
 ### 添加到业务项目
 
-当前版本 0.1.0-alpha01 尚未发布到公共 Maven 仓库，下面的坐标仅在指定本地隔离候选仓库后可用。`samples/consumer` 是只按精确坐标解析的独立 Gradle 工程，包含 plain、Compose 和 state-only 三种消费者。
+当前版本 0.1.0-alpha02 尚未发布到公共 Maven 仓库，下面的坐标仅在指定本地隔离候选仓库后可用。`samples/consumer` 是只按精确坐标解析的独立 Gradle 工程，包含 plain、Compose 和 state-only 三种消费者。
 
     dependencies {
-        implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")
+        implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")
         // 仅需状态时可改为 dusk-state；starter 精确聚合 core/state/logging/network。
     }
 
@@ -80,7 +80,7 @@ Web 启动器在 http://localhost:8080 提供 WasmGC 页面，需使用支持 We
 
 发布任务只写入命令指定的本地目录，不会连接或上传到公共仓库。对外坐标应在从仓库外的干净 consumer 按精确坐标解析、并完成目标编译验证后再评估发布；公共发布仍需单独配置仓库与凭据。
 
-alpha02 候选制品已由独立 `samples/consumer` 工程按精确坐标完成 JVM plain、Compose、state-only 运行及依赖检查；错误版本坐标、缺 JVM 变体和 starter 额外模块反例均被拒绝。Android/Wasm 候选变体元数据存在性已检查，未执行独立 Android/Wasm 消费者编译；iOS 未恢复。
+alpha02 完整候选门禁和三端消费者矩阵的本轮结果见 `build/m9-alignment-report.md`；Android、桌面与网页目标的证据分开列出，尚未公开发布。
 
 库模块位于 `modules/` 下，如 `modules/dusk-core/`、`modules/dusk-state/`、`modules/dusk-logging/`、`modules/dusk-network/`；各模块的公共行为测试位于 commonTest，真实请求另有平台测试。Android host tests 已显式启用。示例位于 `apps/androidApp/`、`samples/iosApp/`、`apps/desktopApp/` 与 `apps/composeApp/`，共享界面和演示控制器不属于公共库制品。
 

@@ -16,7 +16,7 @@ def main():
     text = build.read_text(encoding="utf-8")
     if text.count(marker) != 1 or page.read_bytes() != (root.parent / "quickstart-template/src/commonMain/kotlin/onboarding/App.kt").read_bytes():
         raise SystemExit("接入目标必须是未修改的空模板，拒绝覆盖既有接入或页面")
-    dependency = 'implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")'
+    dependency = 'implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")'
     content = (root / "App.kt").read_bytes()
     build.write_text(text.replace(marker, dependency), encoding="utf-8")
     page.write_bytes(content)

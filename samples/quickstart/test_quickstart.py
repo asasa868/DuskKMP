@@ -53,7 +53,7 @@ function Start-Sleep {}
             self.assertEqual((self.target / name).read_bytes(), (ROOT / "samples/quickstart-template" / name).read_bytes())
         build = (self.target / "build.gradle.kts").read_text(encoding="utf-8")
         self.assertIn('// 在这里添加框架依赖。', build)
-        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")'), 1)
+        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")'), 1)
         self.assertEqual((self.target / "tools/desktop-session.ps1").read_bytes(),
                          (ROOT / "samples/quickstart-template/tools/desktop-session.ps1").read_bytes())
 
@@ -74,7 +74,7 @@ function Start-Sleep {}
         self.assertEqual(self.prepare().returncode, 0)
         self.assertEqual(self.connect().returncode, 0)
         build = (self.target / "build.gradle.kts").read_text(encoding="utf-8")
-        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")'), 2)
+        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")'), 2)
         self.assertNotIn('// 在这里添加框架依赖。', build)
         self.assertEqual((self.target / "src/commonMain/kotlin/onboarding/App.kt").read_bytes(), (ROOT / "samples/quickstart/App.kt").read_bytes())
         self.assertNotIn("includeBuild", (self.target / "settings.gradle.kts").read_text(encoding="utf-8"))
@@ -94,7 +94,7 @@ function Start-Sleep {}
         self.assertEqual(page.read_bytes(), b"custom page")
         build = (self.target / "build.gradle.kts").read_text(encoding="utf-8")
         self.assertIn('// 在这里添加框架依赖。', build)
-        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha01")'), 1)
+        self.assertEqual(build.count('implementation("io.github.asasa868:dusk-starter:0.1.0-alpha02")'), 1)
 
     @unittest.skipUnless(sys.platform == 'win32', '交互式会话脚本仅支持微软桌面系统')
     def test_desktop_session_reports_environment_without_starting_application(self):

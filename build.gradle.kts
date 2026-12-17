@@ -9,7 +9,7 @@ plugins {
 
 allprojects {
     group = "io.github.asasa868"
-    version = "0.1.0-alpha01"
+    version = "0.1.0-alpha02"
 }
 
 apply(from = "gradle/alpha02-gates.gradle.kts")
