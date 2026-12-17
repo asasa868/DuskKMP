@@ -7,7 +7,19 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
 }
 
+plugins.withType<org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin> {
+    extensions.configure<org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsEnvSpec> {
+        download.set(false)
+    }
+}
+
 val profile = providers.gradleProperty("duskProfile").getOrElse("starter")
+plugins.withType<org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin> {
+    extensions.configure<org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnRootExtension> {
+        lockFileDirectoryProperty.set(layout.projectDirectory.dir("kotlin-js-store/$profile"))
+    }
+}
+
 val selected = when (profile) {
     "starter" -> listOf("starter")
     "small" -> listOf("state", "network")

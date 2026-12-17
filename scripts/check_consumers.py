@@ -29,6 +29,16 @@ def require(condition, message):
         raise AssertionError(message)
 
 
+def consumer_build_scripts(root):
+    """列出消费者源码配置，排除构建目录与 macOS AppleDouble 旁车。"""
+    source = root / "samples/consumer"
+    for path in source.rglob("*.gradle.kts"):
+        relative = path.relative_to(source)
+        if path.name.startswith("._") or any(part in {"build", ".gradle"} for part in relative.parts):
+            continue
+        yield path
+
+
 def candidate_version(root):
     """从发布工程唯一的根版本入口读取默认候选版本。"""
     versions = re.findall(r'^\s*version\s*=\s*"([^"]+)"\s*$', (root / "build.gradle.kts").read_text(encoding="utf-8"), re.MULTILINE)
@@ -96,13 +106,15 @@ def integrity(repository, version=None, modules=MODULES):
 def execute(root, repository, evidence, name, tasks, expected=True, version=None):
     """显式传入候选坐标并将完整执行命令与输出留痕。"""
     version = version or candidate_version(root)
-    command = [bash_executable(), (root / "gradlew").as_posix(), "-p", (root / "samples/consumer").as_posix(), "-PduskTestRepository=" + repository.as_posix(), "-PduskCandidateVersion=" + version, "-Pksp.incremental=false", "-Pkotlin.incremental=false", "--no-configuration-cache", "--console=plain", "--max-workers=3", "--no-daemon"] + tasks
+    command = [bash_executable(), (root / "gradlew").as_posix(), "-p", (root / "samples/consumer").as_posix(), "-PduskTestRepository=" + repository.as_posix(), "-PduskCandidateVersion=" + version, "-Pksp.incremental=false", "-Pkotlin.incremental=false", "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8", "--no-configuration-cache", "--console=plain", "--max-workers=3", "--no-daemon"] + tasks
     with (evidence / (name + ".log")).open("w", encoding="utf-8") as log:
         log.write("命令：" + repr(command) + "\n")
+        log.flush()
         process = subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         for line in process.stdout:
             print(line, end="", flush=True)
             log.write(line)
+            log.flush()
         code = process.wait()
     require((code == 0) == expected, name + " 执行阶段：退出码不符合预期 " + str(code))
     return {"name": name, "exitCode": code, "expectedFailure": not expected}
@@ -137,7 +149,8 @@ def successful_tests(directory, names):
     require(all(not any(case.find(tag) is not None for tag in ("failure", "error", "skipped")) for case in cases),
             str(directory) + " 测试阶段：缺少成功执行的完整测试集")
     for name in names:
-        selected = [case for case in cases if case.get("classname") == "consumer." + name]
+        selected = [case for case in cases if case.get("classname") == "consumer." + name
+                    or case.get("classname", "").endswith(".consumer." + name)]
         require(selected and all(not any(case.find(tag) is not None for tag in ("failure", "error", "skipped")) for case in selected),
                 str(directory) + " 测试阶段：缺少成功执行的 " + name)
         if name == "TestingConsumerTest":
@@ -212,6 +225,102 @@ def inspect_android(root, evidence, profile, analyzer):
     return records
 
 
+def record_negative(evidence, name, command, error):
+    """记录完整性反例实际触发的拒绝结果，便于独立核验。"""
+    (evidence / name).write_text("命令：" + command + "\n预期拒绝：" + str(error) + "\n", encoding="utf-8")
+
+
+def reuse_positive(repository, evidence, version):
+    """仅复用同一仓库和候选版本的完整正向消费者运行记录。"""
+    path = evidence / "consumer-positive.log"
+    require(path.is_file(), "消费者复用阶段：缺少正向运行日志")
+    trace = path.read_text(encoding="utf-8")
+    command = trace.splitlines()[0] if trace.splitlines() else ""
+    require("-PduskTestRepository=" + repository.as_posix() in command and
+            "-PduskCandidateVersion=" + version in command and
+            "BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace and
+            "PLAIN_NETWORK_STATE_OK" in trace and "PLAIN_DEPENDENCIES_OK" in trace and
+            "STATE_ONLY_RUN_OK" in trace and "STATE_ONLY_NO_KTOR_OK" in trace and
+            "COMPOSE_NETWORK_STATE_OK" in trace and "PER_MODULE_NETWORK_STATE_LOGGING_DISABLED_OK" in trace and
+            "PER_MODULE_DEPENDENCIES_OK" in trace and "NO_LOGGING_DEPENDENCIES_OK" in trace,
+            "消费者复用阶段：正向证据缺少当前坐标或成功断言")
+    return {"name": "consumer-positive", "exitCode": 0, "expectedFailure": False,
+            "reused": True, "log": str(path)}
+
+
+def wasm_lock_file(root, profile):
+    """返回指定消费者组合的独立 Kotlin/Wasm Yarn 锁文件。"""
+    require(profile in PROFILES, "Wasm 锁阶段：未知组合 " + profile)
+    return root / "samples/consumer/kotlin-js-store" / profile / "yarn.lock"
+
+
+def prepare_wasm_lock(root, repository, evidence, version, profile):
+    """仅为新组合显式初始化锁文件；已有锁继续接受 Kotlin 一致性校验。"""
+    path = wasm_lock_file(root, profile)
+    created = not path.is_file()
+    if created:
+        execute(root, repository, evidence, "consumer-wasm-lock-" + profile,
+                ["-PduskProfile=" + profile, ":kotlinWasmUpgradeYarnLock"], version=version)
+    require(path.is_file() and path.stat().st_size > 0,
+            profile + " Wasm 锁阶段：缺少独立且非空的 Yarn 锁文件 " + str(path))
+    return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "initialized": created, "upgradeLog": "consumer-wasm-lock-" + profile + ".log" if created else None}
+
+
+def send_to_recycle_bin(path):
+    """按当前平台的系统回收接口移除既有消费者构建产物。"""
+    if sys.platform == "win32":
+        powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+        require(powershell, "消费者清理阶段：缺少 PowerShell 回收工具")
+        escaped = str(path).replace("'", "''")
+        command = ("& { . 'C:/tools/wbuild-recycle.ps1'; "
+                   "Send-WBuildRecycleBin -LiteralPath '" + escaped + "' }")
+        result = subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-Command", command],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                encoding="utf-8", errors="replace")
+    elif sys.platform == "darwin":
+        trash = shutil.which("trash")
+        require(trash, "消费者清理阶段：缺少 trash 回收工具")
+        result = subprocess.run([trash, str(path)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace")
+    elif sys.platform.startswith("linux"):
+        gio = shutil.which("gio")
+        require(gio, "消费者清理阶段：缺少 gio 回收工具")
+        result = subprocess.run([gio, "trash", str(path)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace")
+    else:
+        raise AssertionError("消费者清理阶段：当前平台没有受支持的回收站接口")
+    require(result.returncode == 0 and not path.exists(),
+            "消费者清理阶段：未能将目录送入回收站 " + str(path) + "\n" + result.stdout)
+    return result.stdout
+
+
+def recycle_profile_outputs(root, evidence, profile):
+    """只回收当前组合的两个隔离构建目录，并记录实际路径。"""
+    require(profile in PROFILES, "消费者清理阶段：未知组合 " + profile)
+    root = root.resolve()
+    paths = [root / "samples/consumer" / target / "build" / profile
+             for target in ("mobile", "multiplatform")]
+    with (evidence / ("consumer-recycle-" + profile + ".log")).open("w", encoding="utf-8") as trace:
+        for path in paths:
+            require(not path.is_symlink(), "消费者清理阶段：拒绝回收符号链接 " + str(path))
+            resolved = path.resolve()
+            require(resolved.is_relative_to(root) and path.parent.name == "build",
+                    "消费者清理阶段：目录越出仓库边界 " + str(resolved))
+            if path.exists():
+                message = "回收路径：" + str(resolved)
+                print(message, flush=True)
+                trace.write(message + "\n")
+                trace.flush()
+                output = send_to_recycle_bin(resolved)
+                print(output, end="", flush=True)
+                trace.write(output + "\n")
+            else:
+                message = "目录不存在：" + str(resolved)
+                print(message, flush=True)
+                trace.write(message + "\n")
+
+
 def launch_release(apk, serial, evidence, profile):
     """在调用者指定的专用设备执行压缩入口并保留命令记录。"""
     adb = shutil.which("adb")
@@ -228,15 +337,16 @@ def launch_release(apk, serial, evidence, profile):
         run("install", "-r", str(apk))
         try:
             run("shell", "am", "force-stop", "consumer.mobile")
-            run("logcat", "-c")
             launch = run("shell", "am", "start", "-W", "-n", "consumer.mobile/.EntryActivity")
             require("Status: ok" in launch and "Error:" not in launch, profile + " 压缩入口运行阶段：启动失败")
+            pid = run("shell", "pidof", "consumer.mobile").strip()
+            require(re.fullmatch(r"[1-9][0-9]*", pid), profile + " 压缩入口运行阶段：无法确认当前应用进程")
             marker_profile = "state" if profile == "debug" else profile
             marker = "DUSK_CONSUMER_" + marker_profile.upper() + "_OK"
             deadline = time.monotonic() + 15
             while time.monotonic() < deadline:
-                if marker in run("logcat", "-d", "-s", "DuskConsumer:I", "AndroidRuntime:E", "*:S"):
-                    return {"verified": True, "device": serial, "marker": marker}
+                if marker in run("logcat", "-d", "--pid=" + pid, "-s", "DuskConsumer:I", "AndroidRuntime:E", "*:S"):
+                    return {"verified": True, "device": serial, "pid": int(pid), "marker": marker}
                 time.sleep(0.5)
             raise AssertionError(profile + " 压缩入口运行阶段：未观察到真实执行标记")
         finally:
@@ -245,13 +355,14 @@ def launch_release(apk, serial, evidence, profile):
 
 def consumer_matrix(root, repository, evidence, version, analyzer, device=None):
     """执行六种候选组合并核查三端测试证据和安卓最终制品。"""
-    require(device and device.strip(), "压缩入口运行阶段：矩阵门禁必须提供专用设备序列号")
     rows = []
     for profile in PROFILES:
-        tasks = ["-PduskProfile=" + profile, ":mobile:clean", ":multiplatform:clean", ":mobile:assembleDebug", ":mobile:assembleRelease",
+        recycle_profile_outputs(root, evidence, profile)
+        wasm_lock = prepare_wasm_lock(root, repository, evidence, version, profile)
+        tasks = ["-PduskProfile=" + profile, ":mobile:assembleDebug", ":mobile:assembleRelease",
                  ":mobile:testDebugUnitTest", ":mobile:testReleaseUnitTest", ":mobile:consumerGraph",
                  ":multiplatform:jvmTest", ":multiplatform:wasmJsBrowserTest", ":multiplatform:consumerGraph",
-                 "--rerun-tasks", "--refresh-dependencies"]
+                 "--rerun-tasks"]
         row = execute(root, repository, evidence, "consumer-matrix-" + profile, tasks, version=version)
         trace = (evidence / (row["name"] + ".log")).read_text(encoding="utf-8")
         require(all("DUSK_GRAPH_OK " + profile + " " + target in trace for target in ("mobile", "multiplatform")),
@@ -268,9 +379,10 @@ def consumer_matrix(root, repository, evidence, version, analyzer, device=None):
                 reports.append({"task": ":" + target + ":" + task, "directory": str(report), "suites": list(suites)})
             row["platforms"][platform] = {"verified": True, "tests": reports}
         row["profile"] = profile
+        row["wasmLock"] = wasm_lock
         row["android"] = inspect_android(root, evidence, profile, analyzer)
-        row["releaseRuntime"] = launch_release(Path(row["android"][1]["apk"]), device, evidence, profile)
-        require(row["releaseRuntime"]["verified"], profile + " 压缩入口运行阶段：未执行成功")
+        row["releaseRuntime"] = (launch_release(Path(row["android"][1]["apk"]), device, evidence, profile)
+                                  if device and device.strip() else {"verified": False, "pending": "device"})
         rows.append(row)
     return rows
 
@@ -283,6 +395,8 @@ def main():
     parser.add_argument("--evidence", required=True, type=Path)
     parser.add_argument("--version", default=candidate_version(root))
     parser.add_argument("--matrix", action="store_true", help="额外执行六组安卓、虚拟机和浏览器消费者矩阵")
+    parser.add_argument("--reuse-positive", action="store_true", help="仅复用同仓库、同候选版本且完整成功的现有正向消费者证据")
+    parser.add_argument("--resume-device", action="store_true", help="对已完成的六组矩阵补跑压缩发布设备入口")
     parser.add_argument("--apkanalyzer", type=Path)
     parser.add_argument("--device", help="在专用设备安装并启动压缩发布包，校验实际入口日志")
     args = parser.parse_args()
@@ -290,17 +404,62 @@ def main():
     evidence = args.evidence.resolve()
     version = args.version
     require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", version), "候选版本格式不合法")
-    require(not args.matrix or (args.device and args.device.strip()), "压缩入口运行阶段：矩阵门禁必须提供专用设备序列号")
-    modules = MATRIX_MODULES if args.matrix else MODULES
+    require(not (args.matrix and args.resume_device), "消费者阶段：不能同时重新构建矩阵并恢复设备验证")
+    require(not (args.resume_device and args.reuse_positive), "消费者阶段：设备恢复不能复用正向阶段")
+    require(not args.resume_device or (args.device and args.device.strip()),
+            "压缩入口运行阶段：恢复设备验证必须提供专用设备序列号")
+    modules = MATRIX_MODULES if args.matrix or args.resume_device else MODULES
     evidence.mkdir(parents=True, exist_ok=True)
     report = evidence / "consumer-gates.json"
-    report.write_text(json.dumps({"result": "未通过", "version": version, "matrix": args.matrix, "checks": []}, ensure_ascii=False, indent=2), encoding="utf-8")
-    for path in (root / "samples/consumer").rglob("*.gradle.kts"):
+    if not args.resume_device:
+        report.write_text(json.dumps({"result": "未通过", "version": version, "matrix": args.matrix, "checks": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+    for path in consumer_build_scripts(root):
         text = path.read_text(encoding="utf-8")
         require(not re.search(r"\b(?:includeBuild|mavenLocal|project)\s*\(|\bdependencySubstitution\b", text), str(path) + " 仓外边界阶段：发现源码或本机仓库替换")
     integrity(repository, version, modules)
-    tasks = [":plain:run", ":plain:checkDependencies", ":state-only:run", ":state-only:checkDependencies", ":compose:run", ":per-module:run", ":per-module:checkDependencies", ":no-logging:run", ":no-logging:checkDependencies", "--refresh-dependencies"]
-    rows = [execute(root, repository, evidence, "consumer-positive", tasks, version=version)]
+    if args.resume_device:
+        staged = json.loads(report.read_text(encoding="utf-8"))
+        require(staged.get("result") == "待设备" and staged.get("matrix") is True and staged.get("version") == version,
+                "消费者恢复阶段：缺少同版本完整矩阵的待设备报告")
+        profiles = [row for row in staged["checks"] if "profile" in row]
+        require(len(profiles) == len(PROFILES) and {row["profile"] for row in profiles} == set(PROFILES),
+                "消费者恢复阶段：六组矩阵构建证据不全")
+        names = {row["name"] for row in staged["checks"]}
+        require({"consumer-positive", "consumer-restored-positive", "consumer-wrong-coordinate",
+                 "missing-jvm-artifact", "wrong-module-link"} <= names,
+                "消费者恢复阶段：仓外完整性正反例证据不全")
+        analyzer = android_analyzer(args.apkanalyzer)
+        for row in profiles:
+            require(row["releaseRuntime"] == {"verified": False, "pending": "device"},
+                    "消费者恢复阶段：组合状态不匹配")
+            trace = (evidence / (row["name"] + ".log")).read_text(encoding="utf-8")
+            require("BUILD SUCCESSFUL" in trace and "BUILD FAILED" not in trace and
+                    "kotlinWasmStoreYarnLock" in trace and
+                    all("DUSK_GRAPH_OK " + row["profile"] + " " + target in trace
+                        for target in ("mobile", "multiplatform")),
+                    "消费者恢复阶段：缺少可复用的完整构建日志 " + row["profile"])
+            lock = row.get("wasmLock", {})
+            lock_path = Path(lock.get("path", "")).resolve()
+            require(lock_path.is_relative_to(root.resolve()) and lock_path == wasm_lock_file(root, row["profile"]).resolve()
+                    and lock_path.is_file() and lock_path.stat().st_size > 0
+                    and hashlib.sha256(lock_path.read_bytes()).hexdigest() == lock.get("sha256"),
+                    "消费者恢复阶段：profile Wasm 锁文件缺失或摘要变化 " + row["profile"])
+            for platform, reports in row["platforms"].items():
+                for item in reports["tests"]:
+                    successful_tests(Path(item["directory"]), item["suites"])
+            observed = inspect_android(root, evidence, row["profile"], analyzer)
+            require([item["sha256"] for item in observed] == [item["sha256"] for item in row["android"]],
+                    "消费者恢复阶段：待测应用包摘要已变化 " + row["profile"])
+            row["android"] = observed
+            row["releaseRuntime"] = launch_release(Path(observed[1]["apk"]), args.device, evidence, row["profile"])
+            require(row["releaseRuntime"]["verified"], row["profile"] + " 压缩入口运行阶段：未执行成功")
+        staged["result"] = "通过"
+        report.write_text(json.dumps(staged, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("EXTERNAL_CONSUMER_GATES_OK", flush=True)
+        return
+    tasks = [":plain:run", ":plain:checkDependencies", ":state-only:run", ":state-only:checkDependencies", ":compose:run", ":per-module:run", ":per-module:checkDependencies", ":no-logging:run", ":no-logging:checkDependencies"]
+    rows = ([reuse_positive(repository, evidence, version)] if args.reuse_positive else
+            [execute(root, repository, evidence, "consumer-positive", tasks, version=version)])
     if args.matrix:
         rows.extend(consumer_matrix(root, repository, evidence, version, android_analyzer(args.apkanalyzer), args.device))
     rows.append(execute(root, repository, evidence, "consumer-wrong-coordinate", [":plain:compileKotlin"], False, version="99.99.99-missing"))
@@ -315,6 +474,7 @@ def main():
             integrity(repository, version, modules)
         except AssertionError as error:
             require("dusk-network" in str(error) and "制品阶段" in str(error), "缺制品未定位到模块与阶段")
+            record_negative(evidence, "consumer-missing-jvm-artifact.log", "integrity(候选仓，版本，完整矩阵)", error)
             rows.append({"name": "missing-jvm-artifact", "expectedFailure": True, "error": str(error)})
         else:
             raise AssertionError("缺平台制品门禁未失败")
@@ -330,6 +490,7 @@ def main():
             integrity(repository, version, modules)
         except AssertionError as error:
             require("dusk-network" in str(error) and "变体链接阶段" in str(error), "错误链接未定位到模块与阶段")
+            record_negative(evidence, "consumer-wrong-module-link.log", "integrity(候选仓，版本，完整矩阵)", error)
             rows.append({"name": "wrong-module-link", "expectedFailure": True, "error": str(error)})
         else:
             raise AssertionError("错误变体链接门禁未失败")
@@ -337,9 +498,11 @@ def main():
         metadata.write_bytes(original)
     integrity(repository, version, modules)
     rows.append(execute(root, repository, evidence, "consumer-restored-positive", tasks, version=version))
-    result = {"result": "通过", "version": version, "matrix": args.matrix, "checks": rows}
+    complete = (not args.matrix or all(row.get("releaseRuntime", {}).get("verified") is True
+                                       for row in rows if "profile" in row))
+    result = {"result": "通过" if complete else "待设备", "version": version, "matrix": args.matrix, "checks": rows}
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("EXTERNAL_CONSUMER_GATES_OK", flush=True)
+    print("EXTERNAL_CONSUMER_GATES_OK" if complete else "EXTERNAL_CONSUMER_GATES_PENDING_DEVICE", flush=True)
 
 
 if __name__ == "__main__":

@@ -76,8 +76,10 @@ class ConsumerGateTest(unittest.TestCase):
             self.assertIn("-PduskCandidateVersion=0.1.0-alpha01", start.call_args.args[0])
             GATES.execute(self.root, self.root, self.root, "root-candidate", [":plain:run"])
             self.assertIn("-PduskCandidateVersion=0.1.0-alpha02", start.call_args.args[0])
+        for call in start.call_args_list:
+            self.assertIn("-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8", call.args[0])
         with patch.object(GATES.sys, "platform", "win32"), patch.object(GATES.Path, "is_file", return_value=True), patch.object(GATES.shutil, "which", return_value="C:/Windows/System32/bash.exe"):
-            self.assertEqual("C:/Program Files/Git/bin/bash.exe", GATES.bash_executable())
+            self.assertEqual(str(GATES.Path("C:/Program Files/Git/bin/bash.exe")), GATES.bash_executable())
         with patch.object(GATES.sys, "platform", "win32"), patch.object(GATES.Path, "is_file", return_value=False):
             with self.assertRaisesRegex(AssertionError, "原生命令解释器"):
                 GATES.bash_executable()
@@ -86,6 +88,18 @@ class ConsumerGateTest(unittest.TestCase):
                 (self.root / "build.gradle.kts").write_text(declaration, encoding="utf-8")
                 with self.assertRaises(AssertionError):
                     GATES.candidate_version(self.root)
+
+    def test_consumer_source_scan_ignores_build_outputs_and_appledouble(self):
+        source = self.root / "samples/consumer"
+        expected = source / "mobile/build.gradle.kts"
+        expected.parent.mkdir(parents=True, exist_ok=True)
+        expected.write_text("plugins {}", encoding="utf-8")
+        (source / "._build.gradle.kts").write_bytes(b"\x00\xa3metadata")
+        generated = source / "mobile/build/generated.gradle.kts"
+        generated.parent.mkdir(parents=True, exist_ok=True)
+        generated.write_bytes(b"\x00\xa3generated")
+
+        self.assertEqual([expected], list(GATES.consumer_build_scripts(self.root)))
 
     def test_rejects_implicit_permission(self):
         for permission in ("CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS", "REQUEST_INSTALL_PACKAGES", "INTERNET"):
@@ -115,15 +129,34 @@ class ConsumerGateTest(unittest.TestCase):
             self.inspect()
 
     def test_rejects_missing_entry_marker(self):
-        with patch.object(GATES, "execute") as execute:
-            with self.assertRaisesRegex(AssertionError, "必须提供专用设备"):
-                GATES.consumer_matrix(self.root, self.root, self.root, "0.1.0-alpha02", Path("apkanalyzer"))
-            execute.assert_not_called()
         apk = self.build / "outputs/apk/release/consumer.apk"
         with zipfile.ZipFile(apk, "w") as archive:
             archive.writestr("classes.dex", b"other entry")
         with self.assertRaisesRegex(AssertionError, "缺少入口执行标记"):
             self.inspect()
+
+    def test_release_runtime_reads_only_current_process_without_clearing_device_logs(self):
+        for pid in ("4321", "", "4321 4322"):
+            commands = []
+
+            def run(command, **kwargs):
+                commands.append(command)
+                output = ("Status: ok\n" if "start" in command else pid if "pidof" in command
+                          else "DUSK_CONSUMER_STATE_OK" if "logcat" in command else "")
+                return subprocess.CompletedProcess(command, 0, output)
+
+            with self.subTest(pid=pid), patch.object(GATES.shutil, "which", return_value="adb"), patch.object(GATES.subprocess, "run", side_effect=run):
+                if pid == "4321":
+                    result = GATES.launch_release(self.root / "release.apk", "dedicated-device", self.root, "debug")
+                    self.assertTrue(result["verified"])
+                    self.assertEqual(4321, result["pid"])
+                    self.assertEqual("DUSK_CONSUMER_STATE_OK", result["marker"])
+                    self.assertTrue(any("--pid=4321" in command for command in commands))
+                else:
+                    with self.assertRaisesRegex(AssertionError, "无法确认当前应用进程"):
+                        GATES.launch_release(self.root / "release.apk", "dedicated-device", self.root, "debug")
+                self.assertFalse(any("-c" in command for command in commands))
+                self.assertEqual(["shell", "am", "force-stop", "consumer.mobile"], commands[-1][3:])
 
     def test_requires_executed_successful_test_evidence(self):
         result = self.root / "TEST-consumer.EntryTest.xml"
@@ -142,6 +175,20 @@ class ConsumerGateTest(unittest.TestCase):
                 result.write_text('<testsuite ' + attributes + '><testcase classname="consumer.EntryTest" name="opens" /></testsuite>', encoding="utf-8")
                 with self.assertRaisesRegex(AssertionError, "缺少成功执行"):
                     GATES.successful_tests(self.root, ("EntryTest",))
+
+    def test_accepts_wasm_runner_namespace_but_requires_consumer_class(self):
+        result = self.root / "TEST-wasmJsBrowserTest.consumer.EntryTest.xml"
+        result.write_text(
+            '<testsuite name="wasmJsBrowserTest.consumer.EntryTest" tests="1" skipped="0" failures="0" errors="0">'
+            '<testcase classname="wasmJsBrowserTest.consumer.EntryTest" name="opens[wasmJs, browser, ChromeHeadless]" />'
+            '</testsuite>', encoding="utf-8")
+        GATES.successful_tests(self.root, ("EntryTest",))
+        result.write_text(
+            '<testsuite tests="1" skipped="0" failures="0" errors="0">'
+            '<testcase classname="wasmJsBrowserTest.other.EntryTest" name="opens" />'
+            '</testsuite>', encoding="utf-8")
+        with self.assertRaisesRegex(AssertionError, "缺少成功执行"):
+            GATES.successful_tests(self.root, ("EntryTest",))
 
 
 class CandidateIntegrityTest(unittest.TestCase):
@@ -221,6 +268,118 @@ class CandidateIntegrityTest(unittest.TestCase):
 class ConsumerMatrixTest(unittest.TestCase):
     """检查六种组合确实请求三端测试、压缩包和设备证据。"""
 
+    def test_wasm_locks_are_profile_scoped_and_initialized_only_when_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repository = root / "candidate"
+            evidence = root / "evidence"
+            evidence.mkdir()
+            paths = [GATES.wasm_lock_file(root, profile) for profile in GATES.PROFILES]
+            self.assertEqual(len(paths), len({str(path) for path in paths}))
+
+            def initialize(*arguments, **kwargs):
+                profile = arguments[3].removeprefix("consumer-wasm-lock-")
+                path = GATES.wasm_lock_file(root, profile)
+                path.parent.mkdir(parents=True)
+                path.write_text("profile lock " + profile, encoding="utf-8")
+                return {"name": arguments[3]}
+
+            with patch.object(GATES, "execute", side_effect=initialize) as execute:
+                first = GATES.prepare_wasm_lock(root, repository, evidence, "candidate", "full")
+                second = GATES.prepare_wasm_lock(root, repository, evidence, "candidate", "full")
+
+            self.assertTrue(first["initialized"])
+            self.assertEqual("consumer-wasm-lock-full.log", first["upgradeLog"])
+            self.assertFalse(second["initialized"])
+            self.assertIsNone(second["upgradeLog"])
+            self.assertEqual(first["sha256"], second["sha256"])
+            execute.assert_called_once()
+
+    def test_reuses_only_complete_positive_evidence_for_same_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = root / "evidence"
+            evidence.mkdir()
+            repository = root / "candidate"
+            path = evidence / "consumer-positive.log"
+            markers = ("PLAIN_NETWORK_STATE_OK PLAIN_DEPENDENCIES_OK STATE_ONLY_RUN_OK STATE_ONLY_NO_KTOR_OK "
+                       "COMPOSE_NETWORK_STATE_OK PER_MODULE_NETWORK_STATE_LOGGING_DISABLED_OK "
+                       "PER_MODULE_DEPENDENCIES_OK NO_LOGGING_DEPENDENCIES_OK")
+            command = "['bash', '-PduskTestRepository=" + repository.as_posix() + "', " + \
+                      "'-PduskCandidateVersion=candidate']"
+            path.write_text(command + "\n" + markers + "\nBUILD SUCCESSFUL in 1s\n", encoding="utf-8")
+
+            result = GATES.reuse_positive(repository, evidence, "candidate")
+
+            self.assertTrue(result["reused"])
+            self.assertEqual("consumer-positive", result["name"])
+            self.assertEqual(str(path), result["log"])
+            path.write_text(command + "\nPLAIN_NETWORK_STATE_OK\nBUILD FAILED\n", encoding="utf-8")
+            with self.assertRaisesRegex(AssertionError, "成功断言"):
+                GATES.reuse_positive(repository, evidence, "candidate")
+
+    def test_recycles_only_profile_outputs_through_system_recycle_api(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = root / "evidence"
+            evidence.mkdir()
+            outputs = [root / "samples/consumer" / target / "build/starter"
+                       for target in ("mobile", "multiplatform")]
+            for output in outputs:
+                output.mkdir(parents=True)
+                (output / "result.txt").write_text("old output", encoding="utf-8")
+
+            def recycle(command, **kwargs):
+                output = next(path for path in outputs if str(path.resolve()) in command[-1])
+                output.rename(root / (output.parent.parent.name + "-recycled"))
+                return subprocess.CompletedProcess(command, 0, "sent to recycle bin")
+
+            with patch.object(GATES.sys, "platform", "win32"), patch.object(GATES.shutil, "which", return_value="powershell.exe"), patch.object(GATES.subprocess, "run", side_effect=recycle) as run:
+                GATES.recycle_profile_outputs(root, evidence, "starter")
+
+            self.assertEqual(2, run.call_count)
+            self.assertTrue(all(not output.exists() for output in outputs))
+            self.assertTrue(all("wbuild-recycle.ps1" in call.args[0][-1] for call in run.call_args_list))
+            self.assertIn("回收路径：", (evidence / "consumer-recycle-starter.log").read_text(encoding="utf-8"))
+
+    def test_refuses_unknown_profiles_and_symlinked_output_directories(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = root / "evidence"
+            evidence.mkdir()
+            with self.assertRaisesRegex(AssertionError, "未知组合"):
+                GATES.recycle_profile_outputs(root, evidence, "other")
+
+            outside = root / "outside"
+            outside.mkdir()
+            linked = root / "samples/consumer/mobile/build/starter"
+            linked.parent.mkdir(parents=True)
+            linked.symlink_to(outside, target_is_directory=True)
+            with self.assertRaisesRegex(AssertionError, "符号链接"):
+                GATES.recycle_profile_outputs(root, evidence, "starter")
+
+    def test_matrix_records_device_as_pending_without_holding_a_device(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def execute(*arguments, **kwargs):
+                name = arguments[3]
+                profile = name.removeprefix("consumer-matrix-") if name.startswith("consumer-matrix-") else name.removeprefix("consumer-wasm-lock-")
+                if name.startswith("consumer-wasm-lock-"):
+                    path = GATES.wasm_lock_file(root, profile)
+                    path.parent.mkdir(parents=True)
+                    path.write_text("lock " + profile, encoding="utf-8")
+                else:
+                    (root / (name + ".log")).write_text("> Task :kotlinWasmStoreYarnLock\nDUSK_GRAPH_OK " + profile + " mobile\nDUSK_GRAPH_OK " + profile + " multiplatform\nBUILD SUCCESSFUL\n", encoding="utf-8")
+                return {"name": name}
+
+            with patch.object(GATES, "execute", side_effect=execute), patch.object(GATES, "successful_tests"), patch.object(GATES, "inspect_android", return_value=[{"apk": "debug.apk"}, {"apk": "release.apk"}]), patch.object(GATES, "launch_release") as launches:
+                rows = GATES.consumer_matrix(root, root, root, "candidate", Path("analyzer"))
+
+            self.assertEqual(len(GATES.PROFILES), len(rows))
+            self.assertTrue(all(row["releaseRuntime"] == {"verified": False, "pending": "device"} for row in rows))
+            launches.assert_not_called()
+
     def test_failed_rerun_invalidates_previous_success_report(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -237,8 +396,13 @@ class ConsumerMatrixTest(unittest.TestCase):
 
             def execute(*arguments, **kwargs):
                 name = arguments[3]
-                profile = name.removeprefix("consumer-matrix-")
-                (root / (name + ".log")).write_text("DUSK_GRAPH_OK " + profile + " mobile\nDUSK_GRAPH_OK " + profile + " multiplatform\n", encoding="utf-8")
+                profile = name.removeprefix("consumer-matrix-") if name.startswith("consumer-matrix-") else name.removeprefix("consumer-wasm-lock-")
+                if name.startswith("consumer-wasm-lock-"):
+                    path = GATES.wasm_lock_file(root, profile)
+                    path.parent.mkdir(parents=True)
+                    path.write_text("lock " + profile, encoding="utf-8")
+                else:
+                    (root / (name + ".log")).write_text("> Task :kotlinWasmStoreYarnLock\nDUSK_GRAPH_OK " + profile + " mobile\nDUSK_GRAPH_OK " + profile + " multiplatform\nBUILD SUCCESSFUL\n", encoding="utf-8")
                 return {"name": name}
 
             with patch.object(GATES, "execute", side_effect=execute) as builds, patch.object(GATES, "successful_tests") as tests, patch.object(GATES, "inspect_android", return_value=[{"apk": "debug.apk"}, {"apk": "release.apk"}]), patch.object(GATES, "launch_release", return_value={"verified": True}) as launches:
@@ -247,10 +411,12 @@ class ConsumerMatrixTest(unittest.TestCase):
             self.assertEqual(list(GATES.PROFILES), [row["profile"] for row in rows])
             self.assertEqual(24, tests.call_count)
             self.assertEqual(6, launches.call_count)
-            for row, build in zip(rows, builds.call_args_list):
+            matrix_calls = [call for call in builds.call_args_list if call.args[3].startswith("consumer-matrix-")]
+            for row, build in zip(rows, matrix_calls):
                 self.assertEqual({"android", "jvm", "wasmJs"}, set(row["platforms"]))
                 self.assertTrue(all(value["verified"] for value in row["platforms"].values()))
-                self.assertTrue({":mobile:assembleRelease", ":mobile:testDebugUnitTest", ":mobile:testReleaseUnitTest", ":multiplatform:jvmTest", ":multiplatform:wasmJsBrowserTest", ":mobile:clean", ":multiplatform:clean"} <= set(build.args[4]))
+                self.assertTrue({":mobile:assembleRelease", ":mobile:testDebugUnitTest", ":mobile:testReleaseUnitTest", ":multiplatform:jvmTest", ":multiplatform:wasmJsBrowserTest"} <= set(build.args[4]))
+                self.assertFalse(any(task.endswith(":clean") for task in build.args[4]))
                 self.assertEqual("candidate", build.kwargs["version"])
 
 

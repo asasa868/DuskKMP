@@ -23,11 +23,11 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     }
     if (profile == "debug") {
-        sourceSets.getByName("debug").kotlin.srcDir("../entries/debug")
-        sourceSets.getByName("release").kotlin.srcDir("../entries/state")
+        sourceSets.getByName("debug").kotlin.directories.add("../entries/debug")
+        sourceSets.getByName("release").kotlin.directories.add("../entries/state")
         sourceSets.getByName("debug").manifest.srcFile("src/network/AndroidManifest.xml")
     } else {
-        sourceSets.getByName("main").kotlin.srcDir("../entries/$profile")
+        sourceSets.getByName("main").kotlin.directories.add("../entries/$profile")
         if (profile == "full") {
             sourceSets.getByName("main").manifest.srcFile("src/full/AndroidManifest.xml")
         } else if (profile in setOf("starter", "small")) {
@@ -35,7 +35,15 @@ android {
             sourceSets.getByName("release").manifest.srcFile("src/network/AndroidManifest.xml")
         }
     }
-    if (profile == "testing") sourceSets.getByName("test").kotlin.srcDir("../test-entries")
+    if (profile == "testing") sourceSets.getByName("test").kotlin.directories.add("../test-entries")
+}
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        val unitTest = variant.hostTests.values.single {
+            it.type == com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE
+        }
+        unitTest.enable = true
+    }
 }
 dependencies {
     (project.extra["coordinates"] as List<*>).forEach { implementation(it.toString()) }
